@@ -1,44 +1,26 @@
-/* Syntax highlighting — VS Code "Dark Modern" palette, adapted for Chroma.
-   Chroma is token-based (not semantic), so function calls are recovered with a
-   small JS pass in main.js that adds .nf-call to identifiers before "(". */
-
-.chroma { color: var(--color-editor-fg); background-color: var(--color-editor-bg); }
-.chroma .err { color: #f14c4c; }
-.chroma .hl { background-color: #2a2d2e; display: block; width: 100%; }
-.chroma .ln, .chroma .lnt { color: #6e7681; }
-
-/* Comments */
-.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs { color: #6a9955; font-style: italic; }
-.chroma .cp, .chroma .cpf { color: #6a9955; }
-
-/* Keywords */
-.chroma .k, .chroma .kn, .chroma .kp, .chroma .kr { color: #c586c0; }
-.chroma .kc, .chroma .kd, .chroma .no { color: #569cd6; }
-.chroma .kt { color: #4ec9b0; }
-.chroma .ow { color: #569cd6; }
-
-/* Names */
-.chroma .n, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm, .chroma .na, .chroma .py, .chroma .nl, .chroma .nx { color: #9cdcfe; }
-.chroma .nn, .chroma .nc, .chroma .ne, .chroma .nt { color: #4ec9b0; }
-.chroma .nf, .chroma .fm, .chroma .nb, .chroma .nd { color: #dcdcaa; }
-.chroma .bp { color: #569cd6; }
-.chroma .n.nf-call { color: #dcdcaa; }   /* function calls, marked by JS */
-
-/* Strings */
-.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .sh, .chroma .si, .chroma .sx, .chroma .s1, .chroma .ss { color: #ce9178; }
-.chroma .se { color: #d7ba7d; }
-.chroma .sr { color: #d16969; }
-
-/* Numbers */
-.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: #b5cea8; }
-
-/* Operators & punctuation */
-.chroma .o { color: #d4d4d4; }
-.chroma .p { color: #d4d4d4; }
-
-/* Generic (diffs) */
-.chroma .gd { color: #f14c4c; }
-.chroma .gi { color: #6a9955; }
-.chroma .gh, .chroma .gu { color: #569cd6; }
-.chroma .ge { font-style: italic; }
-.chroma .gs { font-weight: bold; }
+/* Syntax highlighting (Chroma classes): monochrome plus cherry, on the code panel.
+   Every colour is a token with a computed ratio on --code-bg (see tokens.css). */
+.chroma { color: var(--code-fg); background: transparent; }
+.chroma .err { color: var(--code-key); }
+.chroma .hl { display: block; background: #1E1E1E; }
+.chroma .lnt, .chroma .ln { color: var(--code-muted); margin-right: 0.8em; }
+/* keywords */
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt, .chroma .ow { color: var(--code-key); }
+/* names */
+.chroma .nb, .chroma .bp { color: #D9D9D9; font-style: italic; }
+.chroma .nf, .chroma .fm, .chroma .nc, .chroma .nn, .chroma .nd { color: #FFFFFF; font-weight: 600; }
+.chroma .na, .chroma .nt, .chroma .nv { color: #E6E6E6; }
+/* literals */
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: var(--code-str); }
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: var(--code-num); }
+/* comments */
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: var(--code-muted); font-style: italic; }
+/* operators, punctuation */
+.chroma .o { color: #C8C8C8; }
+.chroma .p { color: #BDBDBD; }
+/* shell prompts and output */
+.chroma .gp { color: var(--code-muted); user-select: none; }
+.chroma .go { color: #C8C8C8; }
+.chroma .gh, .chroma .gu { color: #FFFFFF; font-weight: 600; }
+.chroma .gd { color: var(--code-key); }
+.chroma .gi { color: #FFFFFF; }

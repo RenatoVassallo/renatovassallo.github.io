@@ -1,0 +1,32 @@
+{{- /* Schematic: cosine similarity matrix between simulated periods (data/figures/similarity.json). */ -}}
+{{- $d := site.Data.figures.similarity -}}
+{{- $W := 320.0 -}}{{- $H := 180.0 -}}{{- $fs := 11.0 -}}
+{{- $n := int $d.periods -}}{{- $size := 150.0 -}}{{- $x0 := 30.0 -}}{{- $y0 := 8.0 -}}
+{{- $c := div $size (float $n) -}}
+{{- $vals := slice -}}{{- range $d.matrix }}{{ range . }}{{ $vals = $vals | append (float .) }}{{ end }}{{ end -}}
+{{- $lo := index (sort $vals) 0 -}}
+{{- $brk := mul (float $d.break) $c -}}
+<svg class="mini" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="Schematic: a {{ $n }} by {{ $n }} matrix of cosine similarities between simulated periods of news text. Periods before and after period {{ $d.break }} form two blocks that are similar within and dissimilar across. Simulated.">
+  <g class="ch-matrix">
+  {{- range $i, $row := $d.matrix }}{{ range $j, $v := $row }}
+    <rect x="{{ printf "%.2f" (add $x0 (mul (float $j) $c)) }}" y="{{ printf "%.2f" (add $y0 (mul (float $i) $c)) }}" width="{{ printf "%.2f" $c }}" height="{{ printf "%.2f" $c }}" fill-opacity="{{ printf "%.2f" (div (sub (float $v) $lo) (sub 1.0 $lo)) }}"/>
+  {{- end }}{{ end }}
+  </g>
+  <rect class="ch-frame" x="{{ $x0 }}" y="{{ $y0 }}" width="{{ $size }}" height="{{ $size }}"/>
+  <line class="ch-break" x1="{{ add $x0 $brk }}" x2="{{ add $x0 $brk }}" y1="{{ $y0 }}" y2="{{ add $y0 $size }}"/>
+  <line class="ch-break" x1="{{ $x0 }}" x2="{{ add $x0 $size }}" y1="{{ add $y0 $brk }}" y2="{{ add $y0 $brk }}"/>
+  <text class="ch-tick" x="{{ sub $x0 6 }}" y="{{ add $y0 9 }}" text-anchor="end" style="font-size:{{ $fs }}px">1</text>
+  <text class="ch-tick" x="{{ sub $x0 6 }}" y="{{ add $y0 $size }}" text-anchor="end" style="font-size:{{ $fs }}px">{{ $n }}</text>
+  <text class="ch-tick" x="{{ add $x0 $brk }}" y="{{ add (add $y0 $size) 14 }}" text-anchor="middle" style="font-size:{{ $fs }}px">shift</text>
+  {{- /* scale bar */}}
+  {{- $sx := add (add $x0 $size) 26.0 }}
+  <g class="ch-matrix">
+  {{- range $s := seq 0 9 }}
+    <rect x="{{ $sx }}" y="{{ printf "%.1f" (add $y0 (mul (float (sub 9 $s)) (div $size 10.0))) }}" width="10" height="{{ printf "%.1f" (div $size 10.0) }}" fill-opacity="{{ printf "%.2f" (div (float (add $s 1)) 10.0) }}"/>
+  {{- end }}
+  </g>
+  <rect class="ch-frame" x="{{ $sx }}" y="{{ $y0 }}" width="10" height="{{ $size }}"/>
+  <text class="ch-tick" x="{{ add $sx 16 }}" y="{{ add $y0 9 }}" style="font-size:{{ $fs }}px">1.0</text>
+  <text class="ch-tick" x="{{ add $sx 16 }}" y="{{ add $y0 $size }}" style="font-size:{{ $fs }}px">{{ printf "%.1f" $lo }}</text>
+  <text class="ch-label" x="{{ add $sx 16 }}" y="{{ add $y0 (div $size 2) }}" style="font-size:{{ $fs }}px">cosine</text>
+</svg>

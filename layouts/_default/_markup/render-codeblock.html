@@ -1,0 +1,5 @@
+{{- $lang := .Type | default "text" -}}
+<div class="code">
+  <div class="code__bar"><span>{{ $lang }}</span><button class="copy-btn" type="button" data-copy-code hidden>Copy</button></div>
+  {{- highlight .Inner .Type .Options -}}
+</div>

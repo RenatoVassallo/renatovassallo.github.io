@@ -1,0 +1,8 @@
+{{- /* Images in Markdown become numbered, framed plates. */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- $alt := .PlainText -}}
+<figure class="plate">
+  <div class="plate__img"><img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}></div>
+  {{- with $alt }}<figcaption><span class="label">Fig. {{ add $.Ordinal 1 }}</span><span>{{ . }}</span></figcaption>{{ end }}
+</figure>
+{{- /* */ -}}

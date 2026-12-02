@@ -1,0 +1,37 @@
+{{- /* Taxonomy list (/tags/) and term pages (/tags/python/) share this file:
+       Hugo's legacy lookup sends both kinds here. */ -}}
+{{ define "bodyclass" }}page page--{{ .Kind }}{{ end }}
+{{ define "main" }}
+{{- if eq .Kind "term" }}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <p class="crumbs"><a href="{{ "/posts/" | relURL }}">Writing</a><span aria-hidden="true">/</span><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+      <h1 class="phead__title phead__title--term"><span class="muted">{{ if eq .Data.Plural "tags" }}#{{ end }}</span>{{ .Title }}</h1>
+      <p class="label phead__count">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "post" "posts" }}</p>
+    </header>
+  </div>
+  <section aria-label="Posts">
+    <ol class="plist-posts">
+      {{- range .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+    </ol>
+  </section>
+</div>
+{{- else }}
+{{- $terms := .Data.Terms.Alphabetical -}}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <p class="crumbs"><a href="{{ "/posts/" | relURL }}">Writing</a><span aria-hidden="true">/</span><span>{{ .Title }}</span></p>
+      <h1 class="phead__title">{{ .Title }}</h1>
+      <p class="label phead__count">{{ len $terms }} {{ lower .Title }}</p>
+    </header>
+  </div>
+  <ul class="grid terms">
+    {{- range $terms }}
+    <li class="mod l-3 m-6 term"><a href="{{ .Page.RelPermalink }}"><span class="term__name">{{ .Page.Title }}</span><span class="term__n">{{ .Count }}</span></a></li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}
+{{ end }}

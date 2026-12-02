@@ -1,21 +1,17 @@
 {{ define "main" }}
-<div class="container">
-  <div class="page">
-    <header class="section-head">
-      {{- if .Title }}<h1 class="section-head__title">{{ .Title }}</h1>{{ end }}
-      {{ partial "fan-divider.html" . }}
-      {{- with .Description }}<p class="hero__tagline" style="margin-top:var(--space-4);">{{ . }}</p>{{ end }}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <p class="label phead__eyebrow">{{ with .Data.Singular }}{{ humanize . }}{{ else }}Section{{ end }} · {{ len .Pages }} {{ cond (eq (len .Pages) 1) "item" "items" }}</p>
+      <h1 class="phead__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
-    {{- with .Content }}
-    <div class="prose rich-text">{{ . }}</div>
-    {{- end }}
-    {{- with .Pages }}
-    <ul class="site-footer__links" style="margin-top:var(--space-6);">
-      {{- range . }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-      {{- end }}
-    </ul>
-    {{- end }}
+    {{- with .Content }}<div class="mod"><div class="prose">{{ . }}</div></div>{{ end }}
   </div>
+  <section aria-label="Pages">
+    <ol class="plist-posts">
+      {{- range .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+    </ol>
+  </section>
 </div>
 {{ end }}

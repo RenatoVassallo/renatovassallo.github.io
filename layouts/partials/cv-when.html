@@ -1,0 +1,2 @@
+{{- /* Date span for a CV entry: `when`, or `start` and `end`. */ -}}
+{{- if .when }}{{ .when }}{{ else }}{{ .start }}{{ with .end }}<span class="entry__dash">–</span>{{ . }}{{ end }}{{ end -}}

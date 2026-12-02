@@ -5,6 +5,7 @@ weight: 10
 open: false   # set to false to hide the "Open course" link on the Teaching page
 role: "Instructor"
 term: "2025-2026"
+themes: ["text", "warning"]
 summary: "Turning unstructured text into forecasting and nowcasting signals, from dictionaries to LLMs."
 # description: "An applied introduction to turning unstructured language into measurable signals, and signals into decisions in macroeconomics and political science."
 program: "Master's in Data Science for Decision Making"

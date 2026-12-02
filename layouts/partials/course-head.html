@@ -1,0 +1,8 @@
+{{- /* Page head for course pages: breadcrumbs, badges, title, meta. */ -}}
+<header class="phead">
+  <p class="crumbs"><a href="{{ "/teaching/" | relURL }}">Teaching</a><span aria-hidden="true">/</span><span>{{ .page.Title }}</span></p>
+  {{- with .badges }}<p class="chip-row phead__badges">{{ range . }}<span class="badge">{{ . }}</span>{{ end }}</p>{{ end }}
+  <h1 class="phead__title phead__title--course">{{ .title }}</h1>
+  {{- with .meta }}<p class="phead__meta">{{ . }}</p>{{ end }}
+  {{- with .period }}<p class="label phead__period">{{ . }}</p>{{ end }}
+</header>

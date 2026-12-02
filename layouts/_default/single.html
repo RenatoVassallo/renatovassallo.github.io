@@ -1,14 +1,11 @@
 {{ define "main" }}
-<div class="container">
-  <article class="page">
-    <header class="section-head">
-      {{- if .Title }}<h1 class="section-head__title">{{ .Title }}</h1>{{ end }}
-      {{ partial "fan-divider.html" . }}
-      {{- with .Description }}<p class="hero__tagline" style="margin-top:var(--space-4);">{{ . }}</p>{{ end }}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <h1 class="phead__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
-    {{- with .Content }}
-    <div class="prose rich-text post-body">{{ . }}</div>
-    {{- end }}
-  </article>
+    {{- with .Content }}<article class="mod"><div class="prose">{{ . }}</div></article>{{ end }}
+  </div>
 </div>
 {{ end }}

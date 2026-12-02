@@ -1,0 +1,92 @@
+# HTML CV (/cv/). Source: the PDF CV dated 10 July 2026 (params.cvURL).
+# Publications and working papers are not repeated here: the CV page reads
+# them from content/research/, so the list has one source.
+# Dates: `start` and `end` (end may be "Present"); or `when` for free text.
+contact:
+  institution: "Institut d’Anàlisi Econòmica (IAE-CSIC)"
+  address: ["Campus UAB, 08193 Bellaterra", "Barcelona, Spain"]
+  email: "renato.vassallo@iae.csic.es"
+  web: "renatovassallo.github.io"
+
+fields: ["AI for Economics", "Forecasting & Nowcasting", "Natural Language Processing", "Econometrics", "Causal Inference", "Macroeconomic Policy", "Conflict"]
+
+education:
+  - institution: "Universitat Autònoma de Barcelona"
+    place: "Barcelona, Spain"
+    title: "M.Res. in Economic Analysis"
+    note: "PhD Track (IDEA Program)"
+    start: "2025"
+    end: "Present"
+  - institution: "Barcelona School of Economics"
+    place: "Barcelona, Spain"
+    title: "M.Sc. in Data Science for Decision Making"
+    start: "2022"
+    end: "2023"
+  - institution: "Pontifical Catholic University of Peru"
+    place: "Lima, Peru"
+    title: "M.A. in Economics"
+    start: "2018"
+    end: "2021"
+  - institution: "Universidad de Piura"
+    place: "Piura, Peru"
+    title: "B.A. in Economics"
+    start: "2012"
+    end: "2016"
+
+experience:
+  - institution: "Institute of Economic Analysis (IAE-CSIC)"
+    place: "Barcelona, Spain"
+    title: "Researcher, Momentum Programme"
+    start: "2024"
+    end: "Present"
+    text: "Project “AI in Prediction Policy Problems”: a four-year grant developing a policy-oriented tool that integrates ML-based forecasting with causal inference."
+  - institution: "International Monetary Fund"
+    place: "Washington, D.C."
+    title: "Research Consultant, Institute for Capacity Development"
+    when: "2025"
+    text: "Research on violence, conflict risk, and macroeconomic outcomes using NLP; built interpretable, news-based indicators to inform policy in fragile states."
+  - institution: "Fundació d’Economia Analítica (EconAI)"
+    place: "Barcelona, Spain"
+    title: "Data Scientist, EconAI Team"
+    start: "2023"
+    end: "2024"
+    text: "Built an LLM-based, semi-automated system for the German Government to nowcast and forecast global de-democratization events (coups, term-limit evasions)."
+  - institution: "Fiscal Council of Peru"
+    place: "Lima, Peru"
+    title: "Macroeconomics Specialist"
+    start: "2018"
+    end: "2022"
+    text: "Macroeconomic analysis of global and domestic trends: forecasting, risk assessment, and estimation of unobservable variables."
+
+teaching:
+  institution: "Barcelona School of Economics"
+  program: "MSc Data Science for Decision Making"
+  entries:
+    - title: "Instructor, Forecasting and Nowcasting with Text as Data"
+      when: "Apr–Jul 2025, 2026"
+    - title: "Teaching Assistant, Foundations of Econometrics"
+      when: "2023, 2024"
+    - title: "Teaching Assistant, Master’s Thesis"
+      when: "2026"
+
+talks:
+  - title: "Seminar on Newspaper Data and Crime"
+    host: "IDB & IMF"
+    place: "Washington, D.C."
+    when: "2026"
+    text: "Joint IDB–IMF seminar on using news data to build crime and insecurity indicators and assess their economic impact."
+  - title: "INFORM Warning Co-Design Workshop"
+    host: "JRC, European Commission"
+    place: "Ispra, Italy"
+    when: "2024"
+    text: "Presented the Conflict Forecast project on behalf of the EconAI team, to experts in early-warning systems and crisis anticipation."
+
+skills:
+  - label: "Languages"
+    text: "Spanish (native), English (fluent), Catalan (basic)"
+  - label: "Programming"
+    text: "Python, R, MATLAB, LaTeX"
+  - label: "Econometric software"
+    text: "Stata, EViews"
+  - label: "AI-assisted research"
+    text: "ChatGPT, Claude, local AI agents"

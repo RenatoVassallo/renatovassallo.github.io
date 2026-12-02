@@ -1,0 +1,25 @@
+{{- $p := . -}}
+{{- $bib := partial "bibtex.html" $p -}}
+{{- $status := partial "status.html" $p.Params.pubtype -}}
+{{- $links := $p.Params.links -}}
+<article class="paper" id="paper-{{ $p.File.ContentBaseName }}" data-themes="{{ delimit ($p.Params.themes | default slice) " " }}" data-status="{{ $p.Params.pubtype }}">
+  <p class="paper__year"><span class="sr-only">Year </span>{{ $p.Date.Format "2006" }}</p>
+  <p class="paper__status"><span class="badge{{ if eq $p.Params.pubtype "publication" }} badge--solid{{ end }}">{{ $status }}</span></p>
+  <div class="paper__main">
+    <h3 class="paper__title">
+      {{- with $links }}<a href="{{ (index . 0).url }}" rel="noopener">{{ $p.Title }}</a>{{ else }}{{ $p.Title }}{{ end -}}
+    </h3>
+    {{- with $p.Params.authors }}<p class="paper__authors">{{ . }}</p>{{ end }}
+    {{- with $p.Params.topics }}<p class="tag-row paper__topics">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</p>{{ end }}
+    <div class="paper__actions">
+      {{- range $links }}<a class="chip" href="{{ .url }}" rel="noopener">{{ .label }} {{ partial "icon.html" "ext" }}</a>{{ end }}
+      <button class="chip" type="button" data-copy-bib hidden>Copy BibTeX</button>
+      <span class="copy-status label" data-copy-status aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="paper__venue">{{ $p.Params.venue }}<span class="paper__date">{{ $p.Date.Format "Jan 2006" }}</span></p>
+  <details class="paper__bib">
+    <summary><span class="label">BibTeX</span></summary>
+    <pre data-bib>{{ $bib }}</pre>
+  </details>
+</article>

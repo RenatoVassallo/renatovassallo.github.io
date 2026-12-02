@@ -2,39 +2,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author | default site.Title }}">
 <link rel="canonical" href="{{ .Permalink }}">
-
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta name="twitter:card" content="summary">
-
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<script>
+  /* Theme before first paint; class "js" enables enhancements. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.remove("no-js"); d.classList.add("js");
+    try { var t = localStorage.getItem("rv-theme"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-{{- $tokens := resources.Get "css/tokens.css" -}}
-{{- $base := resources.Get "css/base.css" -}}
-{{- $components := resources.Get "css/components.css" -}}
-{{- $sections := resources.Get "css/sections.css" -}}
-{{- $chroma := resources.Get "css/chroma.css" -}}
-{{- $css := slice $tokens $base $components $sections $chroma | resources.Concat "css/site.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wdth,wght@0,75..100,300..700;1,75..100,300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+{{- $files := slice "tokens" "base" "layout" "components" "pages" "chroma" "print" -}}
+{{- $res := slice -}}
+{{- range $files }}{{ $res = $res | append (resources.Get (printf "css/%s.css" .)) }}{{ end -}}
+{{- $css := $res | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-
 {{- if or .Params.math site.Params.math }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}]});"></script>
+<script>window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: !window.__BUNDLE__ } };</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 {{- end }}
-
+{{- if .IsHome }}
+<script type="application/ld+json">
+{{- $same := slice -}}
+{{- with site.Params.social.github }}{{ $same = $same | append . }}{{ end -}}
+{{- with site.Params.social.linkedin }}{{ $same = $same | append . }}{{ end -}}
+{{- $person := dict "@type" "Person" "name" site.Params.author "url" site.BaseURL "description" site.Params.description "sameAs" $same "affiliation" (dict "@type" "Organization" "name" "Institute for Economic Analysis (IAE-CSIC)") -}}
+{{ dict "@context" "https://schema.org" "@type" "ProfilePage" "mainEntity" $person | jsonify | safeJS }}
+</script>
+{{- end }}
 {{- if hugo.IsProduction }}
 {{ template "_internal/google_analytics.html" . }}
 {{- end }}
-
-<link rel="icon" href="{{ "favicon.ico" | relURL }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">

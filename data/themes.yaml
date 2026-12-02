@@ -1,0 +1,16 @@
+# Research themes. Papers, software, posts and courses opt in with a
+# `themes: [key, ...]` front matter field. Order here is display order.
+# `figure` picks the schematic chart (layouts/partials/fig-<figure>.html);
+# every schematic is drawn from simulated data in data/figures/ and is labelled as such.
+- key: "macro"
+  title: "Shocks and dynamics in small open economies"
+  summary: "How external shocks, confidence and unobserved potential output move small open economies, studied with VAR models whose effects can change over time and across regimes."
+  figure: "irf"
+- key: "text"
+  title: "Text as data"
+  summary: "Newspaper text turned into measurable signals, from dictionaries and semantic similarity to zero-shot and few-shot transformer models."
+  figure: "similarity"
+- key: "warning"
+  title: "Forecasting and early warning"
+  summary: "Forecasts of rare and disruptive events, such as refugee flows and institutional crises, built from non-conventional data."
+  figure: "events"

@@ -1,5 +1,4 @@
-{{- /* Markdown entry point for the bilingual toggle; the markup, styles and
-       behaviour live in layouts/partials/language-toggle.html */ -}}
+{{- /* Markdown entry point for the bilingual toggle (layouts/partials/language-toggle.html). */ -}}
 {{- partial "language-toggle.html" (dict
       "default" (.Get "default" | default "en")
       "label"   (.Get "label"   | default "Read in")) -}}

@@ -1,9 +1,12 @@
-{{- with site.Data.affiliations -}}
-<div class="affiliations__grid">
+{{- /* Logo grid from data/affiliations.yaml. Logos rest in greyscale and return
+       to colour on hover or focus; they sit on a light plate in dark mode. */ -}}
+<ul class="logos">
   {{- range . }}
-  <a class="affiliations__logo" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}">
-    <img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy">
-  </a>
+  <li>
+    <a class="logos__cell" href="{{ .url }}" rel="noopener">
+      <span class="logos__plate"><img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy" decoding="async"></span>
+      <span class="logos__name">{{ .name }}</span>
+    </a>
+  </li>
   {{- end }}
-</div>
-{{- end -}}
+</ul>

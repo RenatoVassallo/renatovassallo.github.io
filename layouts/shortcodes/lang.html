@@ -1,5 +1,10 @@
+{{- /* One language panel of a bilingual page. Heading ids are prefixed with the
+       language code so both panels can carry the same headings. */ -}}
 {{- $code := .Get "code" | default (.Get "lang") | default "en" -}}
 {{- $active := .Get "active" | default "false" -}}
+{{- $html := .Inner | .Page.RenderString -}}
+{{- $html = replaceRE `(<h[1-6][^>]*\sid=")` (printf "${1}%s-" $code) $html -}}
+{{- $html = replaceRE `(class="h-anchor" href="#)` (printf "${1}%s-" $code) $html -}}
 <section class="bilingual-panel{{ if or (eq $active true) (eq $active "true") }} is-active{{ end }}" data-language-panel="{{ $code }}" lang="{{ $code }}">
-{{ .Inner | .Page.RenderString }}
+{{ $html | safeHTML }}
 </section>

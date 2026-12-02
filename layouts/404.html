@@ -1,10 +1,20 @@
+{{ define "bodyclass" }}page page--404{{ end }}
 {{ define "main" }}
-<div class="container">
-  <div class="page page-404">
-    <div class="page-404__fan" aria-hidden="true">{{ partial "fan.html" . }}</div>
-    <h1 class="page-404__title">This path wasn&rsquo;t forecast.</h1>
-    <p class="lead">The page you&rsquo;re looking for doesn&rsquo;t exist, or it may have moved.</p>
-    <p><a class="btn btn--primary" href="{{ "/" | relURL }}">Back home <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></p>
+<div class="wrap">
+  <div class="grid">
+    <section class="mod l-5 nf">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1 class="nf__title">This path wasn&rsquo;t forecast.</h1>
+      <p class="nf__lead">The page you&rsquo;re looking for doesn&rsquo;t exist, or it may have moved.</p>
+      <p class="btn-row"><a class="btn btn--primary" href="{{ "/" | relURL }}">Back home <span class="arr" aria-hidden="true">&rarr;</span></a></p>
+      <ul class="nf__links">
+        {{- range site.Menus.main }}<li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>{{ end }}
+      </ul>
+    </section>
+    <figure class="mod l-7 nf__fig" aria-label="Illustrative fan chart">
+      {{ partial "fig-fan.html" (dict "w" 560 "h" 420 "fs" 16 "k" 1.3) }}
+      <figcaption class="label">Illustrative, simulated: the same fan chart as on the home page</figcaption>
+    </figure>
   </div>
 </div>
 {{ end }}

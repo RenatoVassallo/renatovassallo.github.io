@@ -1,37 +1,47 @@
+{{ define "bodyclass" }}page page--about{{ end }}
 {{ define "main" }}
-<div class="container">
-  <div class="page about">
-    <header class="section-head">
-      <p class="kicker">About</p>
-      <h1 class="section-head__title">{{ .Title }}</h1>
-      {{ partial "fan-divider.html" . }}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      {{- with .Params.role }}<p class="label phead__eyebrow">{{ . }}</p>{{ end }}
+      <h1 class="phead__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
-
-    <section class="about-intro">
-      <aside class="about-intro__media">
-        {{- with .Params.portrait }}<img class="portrait img-portrait" src="{{ . | relURL }}" alt="{{ $.Title }}" width="220" height="220">{{ end }}
-        {{ partial "social.html" . }}
-        {{- with .Params.cv_pdf }}<a class="btn btn--primary about-cv" href="{{ . | relURL }}" target="_blank" rel="noopener">Download CV (PDF) <span aria-hidden="true">&#8599;</span></a>{{ end }}
-      </aside>
-      <div class="about-intro__bio prose rich-text">
-        {{- with .Params.role }}<p class="about-role kicker">{{ . }}</p>{{ end }}
-        {{ .Content }}
+    <aside class="mod l-4 profile" aria-label="Profile">
+      {{- with .Params.portrait }}
+      <div class="profile__photo"><img src="{{ . | relURL }}" alt="Portrait of {{ site.Params.author }}" width="985" height="985" loading="eager" decoding="async"></div>
+      {{- end }}
+      <dl class="profile__dl">
+        {{- with site.Params.social }}
+        {{- with .email }}<div><dt class="label">Email</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd></div>{{ end }}
+        {{- with .github }}<div><dt class="label">GitHub</dt><dd><a href="{{ . }}" rel="noopener">{{ replace . "https://" "" }}</a></dd></div>{{ end }}
+        {{- with .linkedin }}<div><dt class="label">LinkedIn</dt><dd><a href="{{ . }}" rel="noopener">{{ replace . "https://" "" }}</a></dd></div>{{ end }}
+        {{- end }}
+      </dl>
+      <p class="btn-row profile__cta">
+        <a class="btn btn--primary" href="{{ "/cv/" | relURL }}">Curriculum vitae <span class="arr" aria-hidden="true">&rarr;</span></a>
+        {{- with .Params.cv_pdf }}<a class="btn" href="{{ . | relURL }}">PDF</a>{{ end }}
+      </p>
+    </aside>
+    <div class="mod l-8 about-bio">
+      <div class="prose about-prose">{{ .Content }}</div>
+      {{- with .Params.interests }}
+      <div class="about-interests">
+        <h2 class="label">Research interests</h2>
+        <p class="chip-row">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</p>
       </div>
-    </section>
-
-    {{- with .Params.interests }}
-    <section class="tsection">
-      <header class="section-head section-head--sub"><h2 class="section-head__title">Research interests</h2></header>
-      <div class="tag-cluster">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>
-    </section>
-    {{- end }}
-
-    {{- if site.Data.affiliations }}
-    <section class="tsection">
-      <header class="section-head section-head--sub"><h2 class="section-head__title">Affiliations &amp; Collaborations</h2></header>
-      {{ partial "affiliations.html" . }}
-    </section>
-    {{- end }}
+      {{- end }}
+    </div>
   </div>
+
+  {{- with site.Data.affiliations }}
+  <section aria-labelledby="aff-h">
+    <header class="shead">
+      <h2 class="shead__title" id="aff-h">{{ site.Params.affiliationsTitle | default "Affiliations and collaborations" }}</h2>
+      <p class="shead__meta"><span>{{ len . }} institutions</span></p>
+    </header>
+    {{ partial "affiliations.html" . }}
+  </section>
+  {{- end }}
 </div>
 {{ end }}

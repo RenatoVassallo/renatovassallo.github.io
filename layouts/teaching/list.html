@@ -1,69 +1,61 @@
+{{ define "bodyclass" }}page page--teaching{{ end }}
 {{ define "main" }}
-<div class="container">
-  <div class="page">
-    <header class="section-head">
-      <p class="kicker">Teaching</p>
-      <h1 class="section-head__title">{{ .Title }}</h1>
-      {{ partial "fan-divider.html" . }}
-      {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+{{- $exp := .Params.teaching_experience -}}
+{{- $courses := 0 -}}{{- range $exp }}{{ $courses = add $courses (len .entries) }}{{ end -}}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <p class="label phead__eyebrow">Index · {{ $courses }} courses taught · {{ len .RegularPages }} sets of material</p>
+      <h1 class="phead__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
-
-    {{- with .Params.teaching_experience }}
-    <section class="tsection">
-      <header class="section-head section-head--sub">
-        <span class="section-head__count">01</span>
-        <h2 class="section-head__title">Recent Teaching Experience</h2>
-      </header>
-      <div class="exp">
-        {{- range . }}
-        <div class="exp-group">
-          <p class="exp-group__label kicker">{{ .title }}</p>
-          <ul class="exp-list">
-            {{- range .entries }}
-            <li class="exp-item">
-              <div class="exp-item__main">
-                <h3 class="exp-item__title">{{ .course }}</h3>
-                {{- with .program }}<p class="exp-item__meta">{{ . }}</p>{{ end }}
-                {{- with .faculty }}<p class="exp-item__faculty">Faculty: {{ . }}</p>{{ end }}
-              </div>
-              {{- with .periods }}<p class="exp-item__periods">{{ delimit . " · " }}</p>{{ end }}
-            </li>
-            {{- end }}
-          </ul>
-        </div>
-        {{- end }}
-      </div>
-    </section>
-    {{- end }}
-
-    {{- with .Pages }}
-    <section class="tsection">
-      <header class="section-head section-head--sub">
-        <span class="section-head__count">02</span>
-        <h2 class="section-head__title">Teaching Material</h2>
-      </header>
-      <div class="project-grid">
-        {{- range sort . "Weight" }}
-        {{- if ne .Params.open false }}
-        <a class="card card--link course-card" href="{{ .RelPermalink }}">
-          <p class="kicker">{{ with .Params.institution }}{{ . }}{{ end }}{{ with .Params.term }} &middot; {{ . }}{{ end }}</p>
-          <h3 class="course-card__title">{{ .Title }}</h3>
-          {{- with .Params.role }}<p class="course-card__role">{{ . }}</p>{{ end }}
-          {{- with .Params.summary }}<p class="course-card__summary">{{ . }}</p>{{ end }}
-          <span class="btn btn--text">{{ with .Params.cta_label }}{{ . }}{{ else }}Open course{{ end }} <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        {{- else }}
-        <div class="card course-card">
-          <p class="kicker">{{ with .Params.institution }}{{ . }}{{ end }}{{ with .Params.term }} &middot; {{ . }}{{ end }}</p>
-          <h3 class="course-card__title">{{ .Title }}</h3>
-          {{- with .Params.role }}<p class="course-card__role">{{ . }}</p>{{ end }}
-          {{- with .Params.summary }}<p class="course-card__summary">{{ . }}</p>{{ end }}
-        </div>
-        {{- end }}
-        {{- end }}
-      </div>
-    </section>
-    {{- end }}
   </div>
+
+  {{- with $exp }}
+  <section aria-labelledby="exp-h">
+    <header class="shead">
+      <h2 class="shead__title" id="exp-h">Teaching experience</h2>
+      <p class="shead__meta"><span>{{ $courses }} courses</span></p>
+    </header>
+    <div class="sched">
+      <div class="sched__head" aria-hidden="true"><span>Role</span><span>Course</span><span>Terms</span></div>
+      {{- range . }}
+      {{- $role := .title }}
+      {{- range .entries }}
+      <div class="sched__row">
+        <p class="sched__role label">{{ $role }}</p>
+        <div class="sched__main">
+          <h3 class="sched__title">{{ .course }}</h3>
+          {{- with .program }}<p class="sched__meta">{{ . }}</p>{{ end }}
+          {{- with .faculty }}<p class="sched__meta">Faculty: {{ . }}</p>{{ end }}
+        </div>
+        {{- with .periods }}<p class="sched__terms chip-row">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</p>{{ end }}
+      </div>
+      {{- end }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .RegularPages }}
+  <section aria-labelledby="mat-h">
+    <header class="shead">
+      <h2 class="shead__title" id="mat-h">Teaching material</h2>
+      <p class="shead__meta"><span>{{ len . }} items</span></p>
+    </header>
+    <div class="grid">
+      {{- range sort . "Weight" }}
+      {{- $open := ne .Params.open false }}
+      <article class="mod l-4 m-12 course{{ if $open }} course--open{{ end }}">
+        <p class="label course__meta">{{ with .Params.institution }}{{ . }}{{ end }}{{ with .Params.term }} · {{ . }}{{ end }}</p>
+        <h3 class="course__title">{{ if $open }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h3>
+        {{- with .Params.role }}<p class="course__role"><span class="badge">{{ . }}</span></p>{{ end }}
+        {{- with .Params.summary }}<p class="course__summary">{{ . }}</p>{{ end }}
+        {{- if $open }}<p class="course__cta"><a class="btn" href="{{ .RelPermalink }}">{{ with .Params.cta_label }}{{ . }}{{ else }}Open course{{ end }} <span class="arr" aria-hidden="true">&rarr;</span></a></p>{{ end }}
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
 </div>
 {{ end }}

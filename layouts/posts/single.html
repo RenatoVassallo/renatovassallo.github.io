@@ -1,34 +1,49 @@
+{{ define "bodyclass" }}page page--post{{ end }}
+{{ define "mainclass" }}post{{ end }}
 {{ define "main" }}
-<div class="container">
-  <article class="page post-single">
-    <nav class="breadcrumb"><a href="{{ "/posts/" | relURL }}">Writing</a> / <span aria-current="page">{{ .Title }}</span></nav>
-
-    <header class="post-header">
-      <h1 class="post-title">{{ .Title }}</h1>
-      {{- with .Description }}<p class="post-lead">{{ . }}</p>{{ end }}
-      <p class="post__meta">{{ .Date.Format "January 2, 2006" }} &middot; {{ .ReadingTime }} min read{{ with .Params.author }} &middot; {{ . }}{{ end }}</p>
-      {{- with .Params.tags }}<div class="post__tags">{{ range . }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>{{ end }}
+{{- $toc := .TableOfContents -}}
+{{- $hasToc := gt (len (findRE "<li>" $toc)) 1 -}}
+<div class="progress" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="grid">
+    <header class="phead post-head">
+      <p class="crumbs"><a href="{{ "/posts/" | relURL }}">Writing</a><span aria-hidden="true">/</span><span>{{ with .Params.categories }}{{ index . 0 }}{{ else }}Post{{ end }}</span></p>
+      <h1 class="phead__title post-head__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
+    <dl class="byline mod--flush">
+      <div><dt class="label">Published</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></dd></div>
+      <div><dt class="label">Reading time</dt><dd>{{ .ReadingTime }} min · {{ lang.FormatNumberCustom 0 .WordCount }} words</dd></div>
+      {{- with .Params.author }}<div><dt class="label">Author</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{- with .Params.tags }}<div class="byline__tags"><dt class="label">Tags</dt><dd class="tag-row">{{ range . }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</dd></div>{{ end }}
+    </dl>
+  </div>
 
-    <div class="post-layout">
-      <div class="prose rich-text post-body" data-bilingual-root>
+  <div class="grid post-grid tight">
+    <aside class="mod l-3 rail" aria-label="Table of contents">
+      <nav class="toc toc--rail" data-toc{{ if not $hasToc }} data-toc-auto{{ end }}>
+        <p class="label toc__title">On this page</p>
+        {{- if $hasToc }}{{ $toc }}{{ end }}
+      </nav>
+    </aside>
+    <article class="mod l-9 post-body">
+      {{- if $hasToc }}
+      <details class="toc toc--inline">
+        <summary class="label">On this page</summary>
+        {{ $toc }}
+      </details>
+      {{- end }}
+      <div class="prose" data-bilingual-root>
         {{ .Content }}
       </div>
-      {{- $toc := .TableOfContents }}
-      {{- if and $toc (gt (len $toc) 80) }}
-      <aside class="toc">
-        <p class="toc__title">On this page</p>
-        {{ $toc }}
-      </aside>
-      {{- end }}
-    </div>
+    </article>
+  </div>
 
-    <footer class="post-footer">
-      <nav class="post-nav">
-        <div>{{ with .PrevInSection }}<a class="post-nav__link" href="{{ .RelPermalink }}"><span class="post-nav__dir">&larr; Previous</span><span class="post-nav__ttl">{{ .Title }}</span></a>{{ end }}</div>
-        <div class="post-nav__right">{{ with .NextInSection }}<a class="post-nav__link" href="{{ .RelPermalink }}"><span class="post-nav__dir">Next &rarr;</span><span class="post-nav__ttl">{{ .Title }}</span></a>{{ end }}</div>
-      </nav>
-    </footer>
-  </article>
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="grid post-nav tight" aria-label="More writing">
+    <div class="mod l-6 m-6">{{ with .NextInSection }}<p class="label">Newer</p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+    <div class="mod l-6 m-6 post-nav__next">{{ with .PrevInSection }}<p class="label">Older</p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+  </nav>
+  {{- end }}
 </div>
 {{ end }}

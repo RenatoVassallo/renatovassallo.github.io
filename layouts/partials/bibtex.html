@@ -1,0 +1,32 @@
+{{- /* Returns a BibTeX entry generated from a research page's front matter.
+       Author order comes from `bibtex_authors` (assumed alphabetical; see notes). */ -}}
+{{- $p := . -}}
+{{- $authors := $p.Params.bibtex_authors | default (slice "Vassallo, Renato") -}}
+{{- $first := index (split (index $authors 0) ",") 0 -}}
+{{- $ascii := $first | lower | replaceRE "[{}]" "" -}}
+{{- range $pair := slice (slice "á" "a") (slice "é" "e") (slice "í" "i") (slice "ó" "o") (slice "ú" "u") (slice "ñ" "n") (slice "ü" "u") -}}
+  {{- $ascii = replace $ascii (index $pair 0) (index $pair 1) -}}
+{{- end -}}
+{{- $ascii = replaceRE "[^a-z]" "" $ascii -}}
+{{- $word := "" -}}
+{{- range split ($p.Title | lower) " " -}}
+  {{- $w := replaceRE "[^a-z]" "" . -}}
+  {{- if and (eq $word "") (gt (len $w) 3) (not (in (slice "with" "from" "that" "using" "after") $w)) }}{{ $word = $w }}{{ end -}}
+{{- end -}}
+{{- $year := $p.Params.year | default ($p.Date.Format "2006") -}}
+{{- $key := printf "%s%v%s" $ascii $year $word -}}
+{{- $url := "" -}}{{- $doi := "" -}}
+{{- with $p.Params.links }}{{ $url = (index . 0).url }}{{ end -}}
+{{- range $p.Params.links }}{{ if in .url "doi.org/" }}{{ $doi = index (split .url "doi.org/") 1 }}{{ end }}{{ end -}}
+{{- $lines := slice (printf "  author      = {%s}" (delimit $authors " and ")) (printf "  title       = {{%s}}" $p.Title) -}}
+{{- $type := "techreport" -}}
+{{- if eq $p.Params.pubtype "publication" -}}
+  {{- $type = "article" -}}
+  {{- $lines = $lines | append (printf "  journal     = {%s}" $p.Params.venue) -}}
+{{- else -}}
+  {{- $lines = $lines | append (printf "  institution = {%s}" ($p.Params.institution | default $p.Params.venue)) (printf "  type        = {Working Paper}") -}}
+{{- end -}}
+{{- $lines = $lines | append (printf "  year        = {%v}" $year) -}}
+{{- with $doi }}{{ $lines = $lines | append (printf "  doi         = {%s}" .) }}{{ end -}}
+{{- with $url }}{{ $lines = $lines | append (printf "  url         = {%s}" .) }}{{ end -}}
+{{- return printf "@%s{%s,\n%s\n}" $type $key (delimit $lines ",\n") -}}

@@ -9,6 +9,7 @@ term: "First edition, in progress"
 role: "Author"
 cta_label: "Open book"
 weight: 5
+themes: ["macro"]
 open: true   # set to false to hide the link on the Teaching page
 summary: "A graduate textbook on applied macroeconometrics, written in Quarto with Python. Free to read online, updated as chapters are finished."
 

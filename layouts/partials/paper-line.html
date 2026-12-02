@@ -1,0 +1,10 @@
+{{- /* Compact paper line for the home page. */ -}}
+{{- $p := . -}}
+<li class="pline">
+  <span class="pline__year">{{ $p.Date.Format "2006" }}</span>
+  <span class="pline__main">
+    <span class="badge{{ if eq $p.Params.pubtype "publication" }} badge--solid{{ end }}">{{ partial "status.html" $p.Params.pubtype }}</span>
+    <a class="pline__title" href="{{ with $p.Params.links }}{{ (index . 0).url }}{{ end }}" rel="noopener">{{ $p.Title }}</a>
+    <span class="pline__meta">{{ with $p.Params.authors }}{{ . }} {{ end }}<span class="mono">{{ $p.Params.venue }}</span></span>
+  </span>
+</li>

@@ -1,99 +1,143 @@
 /* ==========================================================================
-   tokens.css — design tokens (Phase 2 spec §2). Imported first.
-   Warm Editorial direction. All component CSS consumes these; no literal
-   colors or ad-hoc px elsewhere.
+   INSTRUMENT. Design tokens.
+   Layout idea: a 12-column modular grid on a light grey canvas; white modules
+   butt together along 1px hairlines, like the panels of a measuring
+   instrument. Black carries structure, cherry marks data, state and action.
+   Type: IBM Plex Sans (text, display, condensed labels via wdth) and
+   IBM Plex Mono (metadata, numbers, dates, code). Square corners, no shadows.
+   Contrast ratios (WCAG 2.x) are noted next to every text colour.
    ========================================================================== */
 :root {
-  /* 2.1 Color (light, default) */
-  --color-ink: #2a231d;
-  --color-muted: #6b5f52;
-  --color-faint: #8c7f6f;
-  --color-bg: #f6f0e6;
-  --color-surface: #fbf7f0;
-  --color-surface-2: #efe7d8;
-  --color-border: #e6dcca;
-  --color-border-strong: #d3bba9;
-  --color-accent: #b0472a;
-  --color-accent-hover: #97371f;
-  --color-accent-tint: #f0e0d6;
-  --color-gold: #9a7b2e;
-  --color-code-bg: #2c2620;
-  --color-code-fg: #f0e6d8;
-  --color-editor-bg: #1f1f1f;   /* VS Code "Dark Modern" editor background */
-  --color-editor-fg: #d4d4d4;
-  --color-link: var(--color-accent);
-  --color-link-hover: var(--color-accent-hover);
-  --color-focus: var(--color-accent);
-  --color-success: #5a7d43;
-  --color-pending: #a8917c;
+  color-scheme: light;
 
-  /* 2.2 Type */
-  --font-serif: "Spectral", Georgia, "Times New Roman", serif;
-  --font-sans: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* ---- colour: light (canonical) ---- */
+  --canvas:        #F2F2F2;   /* page ground */
+  --surface:       #FFFFFF;   /* modules */
+  --surface-2:     #F7F7F7;   /* table heads, hover rows, quiet fills */
+  --ink:           #0A0A0A;   /* text: 17.68 on canvas, 19.80 on surface */
+  --muted:         #5A5A5A;   /* secondary text: 6.16 canvas, 6.90 surface */
+  --rule:          #D0D0D0;   /* hairlines, decorative only */
+  --rule-strong:   #858585;   /* UI borders (1.4.11): 3.30 canvas, 3.69 surface */
+  --accent:        #C8102E;   /* marks, fills, rules, CTA: 5.26 canvas, 5.88 surface */
+  --accent-ink:    #990F2B;   /* accent as small text and links: 7.63 canvas, 8.54 surface */
+  --on-accent:     #FFFFFF;   /* text on accent fill: 5.88 */
+  --accent-wash:   #FBEDEF;   /* selected row or chip ground (decorative) */
+  --band:          #0A0A0A;   /* the one black band (footer) */
+  --on-band:       #F2F2F2;   /* 17.68 on band */
+  --on-band-muted: #9A9A9A;   /* 7.04 on band */
+  --accent-on-band:#FF4D5E;   /* 6.10 on band; never cherry text on black otherwise */
+  --code-bg:       #111111;
+  --code-fg:       #ECECEC;   /* 15.98 */
+  --code-muted:    #9A9A9A;   /* 6.71 */
+  --code-key:      #FF7A88;   /* 7.55 */
+  --code-str:      #F2B8C0;   /* 11.14 */
+  --code-num:      #FF9AA5;   /* 9.37 */
+  --code-rule:     #2A2A2A;
+  --plate:         #FFFFFF;   /* figure and logo plates stay light in both themes */
+  --focus:         #990F2B;
 
-  --fs-display: clamp(42px, 3.2vw + 1rem, 64px);
-  --fs-h1: clamp(32px, 2vw + 1rem, 46px);
-  --fs-h2: clamp(24px, 1vw + 1rem, 30px);
-  --fs-h3: 20px;
-  --fs-h4: 17px;
-  --fs-body-lg: 18px;
-  --fs-body: 16px;
-  --fs-small: 14px;
-  --fs-kicker: 12px;
-  --fs-code: 14px;
+  /* ---- chart colours (inline SVG reads these) ---- */
+  --chart-ink:     var(--ink);       /* observed series */
+  --chart-accent:  var(--accent);    /* the series that matters */
+  --chart-context: #8C8C8C;          /* comparison series: 3.36 on surface */
+  --chart-grid:    #E3E3E3;
+  --chart-axis:    var(--muted);
+  --chart-band-1:  0.30;             /* inner band opacity */
+  --chart-band-2:  0.17;
+  --chart-band-3:  0.08;             /* outer band opacity */
 
-  /* 2.3 Spacing (4-based) & layout */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
+  /* ---- type ---- */
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* fluid scale, 390 to 1320px viewport: 16px x 1.25 rising to 17px x 1.333 */
+  --step--2: 0.75rem;                                           /* 12px: mono labels */
+  --step--1: clamp(0.8125rem, 0.7863rem + 0.1075vw, 0.875rem);  /* 13 to 14 */
+  --step-0:  clamp(1rem, 0.9738rem + 0.1075vw, 1.0625rem);      /* 16 to 17 */
+  --step-1:  clamp(1.25rem, 1.1803rem + 0.2861vw, 1.4163rem);   /* 20 to 22.7 */
+  --step-2:  clamp(1.5625rem, 1.426rem + 0.5599vw, 1.8879rem);  /* 25 to 30.2 */
+  --step-3:  clamp(1.9531rem, 1.7168rem + 0.9695vw, 2.5166rem); /* 31 to 40 */
+  --step-4:  clamp(2.4414rem, 2.0584rem + 1.5712vw, 3.3547rem); /* 39 to 54 */
+  --step-5:  clamp(3.0518rem, 2.4563rem + 2.443vw, 4.4718rem);  /* 49 to 72 */
+  --step-6:  clamp(3.25rem, 2.6rem + 3.2vw, 5.75rem);           /* 52 to 92: the name only */
+  --lh-body: 1.55;
+  --lh-tight: 1.12;
   --measure: 68ch;
-  --container: 1080px;
-  --gutter: 24px;
+  --track-label: 0.06em;
 
-  /* 2.4 Radii · borders · elevation */
-  --r-sm: 4px;
-  --r-md: 6px;
-  --r-lg: 8px;
-  --r-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(42, 35, 29, 0.05);
-  --shadow-md: 0 8px 24px rgba(42, 35, 29, 0.08);
-  --shadow-lg: 0 16px 48px rgba(42, 35, 29, 0.10);
+  /* ---- space: 4px base, 8px rhythm ---- */
+  --s-1: 0.25rem;  --s-2: 0.5rem;  --s-3: 0.75rem; --s-4: 1rem;
+  --s-5: 1.5rem;   --s-6: 2rem;    --s-7: 3rem;    --s-8: 4rem;  --s-9: 6rem;
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);    /* page side gutter, never under 16px */
+  --pad: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);     /* module padding */
+  --gap-section: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
+  --max: 1320px;
+  --header-h: 56px;
+  --hair: 1px;
 
-  /* 2.6 Motion · transitions · z-index */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
-  --dur: 180ms;
+  /* ---- motion ---- */
+  --dur-instant: 100ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
   --dur-slow: 400ms;
-  --dur-fan: 1400ms;
-  --z-header: 100;
-  --z-overlay: 200;
-  --z-toast: 400;
+  --dur-draw: 1000ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
-@media (min-width: 1024px) {
-  :root { --gutter: 40px; }
+/* ---- dark: follows the system unless the reader chose light ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --canvas:        #0A0A0A;
+    --surface:       #161616;
+    --surface-2:     #1E1E1E;
+    --ink:           #F2F2F2;   /* 16.16 on surface */
+    --muted:         #A0A0A0;   /* 6.92 on surface */
+    --rule:          #2A2A2A;
+    --rule-strong:   #6E6E6E;   /* 3.55 on surface */
+    --accent:        #FF4D5E;   /* 5.58 on surface */
+    --accent-ink:    #FF7A88;   /* 7.23 on surface */
+    --on-accent:     #0A0A0A;   /* 6.10 on accent */
+    --accent-wash:   #2A1416;
+    --band:          #000000;
+    --on-band:       #F2F2F2;
+    --on-band-muted: #9A9A9A;
+    --accent-on-band:#FF4D5E;
+    --code-bg:       #0B0B0B;
+    --code-rule:     #262626;
+    --plate:         #F2F2F2;
+    --focus:         #FF7A88;
+    --chart-context: #7A7A7A;   /* 4.22 on surface */
+    --chart-grid:    #262626;
+    --chart-band-1:  0.36;
+    --chart-band-2:  0.21;
+    --chart-band-3:  0.10;
+  }
 }
-
-/* 2.7 Dark set (optional, default OFF — activated by [data-theme="dark"]) */
 :root[data-theme="dark"] {
-  --color-ink: #ece3d5;
-  --color-muted: #b3a894;
-  --color-faint: #8c7f6f;
-  --color-bg: #1c1814;
-  --color-surface: #241f19;
-  --color-surface-2: #2c2620;
-  --color-border: #3a3229;
-  --color-border-strong: #4a3f34;
-  --color-accent: #d0764f;
-  --color-accent-hover: #e08a63;
-  --color-accent-tint: #3a2b22;
-  --color-code-bg: #120f0c;
-  --color-code-fg: #f0e6d8;
+  color-scheme: dark;
+  --canvas:        #0A0A0A;
+  --surface:       #161616;
+  --surface-2:     #1E1E1E;
+  --ink:           #F2F2F2;
+  --muted:         #A0A0A0;
+  --rule:          #2A2A2A;
+  --rule-strong:   #6E6E6E;
+  --accent:        #FF4D5E;
+  --accent-ink:    #FF7A88;
+  --on-accent:     #0A0A0A;
+  --accent-wash:   #2A1416;
+  --band:          #000000;
+  --on-band:       #F2F2F2;
+  --on-band-muted: #9A9A9A;
+  --accent-on-band:#FF4D5E;
+  --code-bg:       #0B0B0B;
+  --code-rule:     #262626;
+  --plate:         #F2F2F2;
+  --focus:         #FF7A88;
+  --chart-context: #7A7A7A;
+  --chart-grid:    #262626;
+  --chart-band-1:  0.36;
+  --chart-band-2:  0.21;
+  --chart-band-3:  0.10;
 }

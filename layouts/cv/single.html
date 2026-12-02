@@ -1,0 +1,143 @@
+{{ define "bodyclass" }}page page--cv{{ end }}
+{{ define "mainclass" }}cv{{ end }}
+{{ define "main" }}
+{{- $cv := site.Data.cv -}}
+{{- $papers := (site.GetPage "/research").RegularPages.ByDate.Reverse -}}
+{{- $pubs := where $papers "Params.pubtype" "publication" -}}
+{{- $wps := where $papers "Params.pubtype" "working_paper" -}}
+{{- $pdf := site.Params.cvURL -}}
+{{- $size := "" -}}
+{{- with $pdf }}{{ $f := printf "static%s" . }}{{ if fileExists $f }}{{ $size = printf "%d KB" (int (math.Round (div (float (os.Stat $f).Size) 1024))) }}{{ end }}{{ end -}}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead cv-head l-8">
+      <p class="label phead__eyebrow">{{ .Title }}</p>
+      <h1 class="phead__title">{{ site.Params.author }}</h1>
+      {{- with $cv.contact }}
+      <address class="cv-head__contact">
+        <span>{{ .institution }}</span>
+        {{- range .address }}<span>{{ . }}</span>{{ end }}
+        <span class="mono"><a href="mailto:{{ .email }}">{{ .email }}</a></span>
+        <span class="mono"><a href="{{ "/" | absURL }}">{{ .web }}</a></span>
+      </address>
+      {{- end }}
+    </header>
+    {{- with $pdf }}
+    <aside class="mod l-4 cv-pdf" aria-label="PDF version">
+      <p class="label">PDF version</p>
+      <p class="cv-pdf__meta mono">{{ with site.Params.cvUpdated }}Updated {{ . }}{{ end }}{{ with $size }} · {{ . }}{{ end }}</p>
+      <p><a class="btn btn--primary" href="{{ . | relURL }}">Download CV (PDF{{ with $size }}, {{ . }}{{ end }})</a></p>
+      <p class="cv-pdf__note">Built from the same record as the PDF. Paper titles and links on this page come from the research index.</p>
+    </aside>
+    {{- end }}
+  </div>
+
+  <div class="sheet tight">
+    {{- with $cv.fields }}
+    <section class="sheet__sec" aria-labelledby="cv-fields">
+      <h2 class="sheet__label" id="cv-fields">Research fields</h2>
+      <div class="sheet__body"><p class="chip-row">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</p></div>
+    </section>
+    {{- end }}
+
+    {{- with $cv.education }}
+    <section class="sheet__sec" aria-labelledby="cv-edu">
+      <h2 class="sheet__label" id="cv-edu">Education</h2>
+      <ol class="sheet__body">
+        {{- range . }}
+        <li class="entry">
+          <p class="entry__when">{{ partial "cv-when.html" . }}</p>
+          <div class="entry__main">
+            <h3 class="entry__title">{{ .title }}{{ with .note }} <span class="entry__note">{{ . }}</span>{{ end }}</h3>
+            <p class="entry__org">{{ .institution }}<span class="entry__place">{{ .place }}</span></p>
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
+
+    {{- with $pubs }}
+    <section class="sheet__sec" aria-labelledby="cv-pub">
+      <h2 class="sheet__label" id="cv-pub">Publications <span class="sheet__sub">peer-reviewed</span></h2>
+      <ol class="sheet__body">
+        {{- range . }}{{ partial "cv-paper.html" . }}{{ end }}
+      </ol>
+    </section>
+    {{- end }}
+
+    {{- with $wps }}
+    <section class="sheet__sec" aria-labelledby="cv-wp">
+      <h2 class="sheet__label" id="cv-wp">Working papers</h2>
+      <ol class="sheet__body">
+        {{- range . }}{{ partial "cv-paper.html" . }}{{ end }}
+      </ol>
+    </section>
+    {{- end }}
+
+    {{- with $cv.experience }}
+    <section class="sheet__sec" aria-labelledby="cv-exp">
+      <h2 class="sheet__label" id="cv-exp">Professional experience</h2>
+      <ol class="sheet__body">
+        {{- range . }}
+        <li class="entry">
+          <p class="entry__when">{{ partial "cv-when.html" . }}</p>
+          <div class="entry__main">
+            <h3 class="entry__title">{{ .title }}</h3>
+            <p class="entry__org">{{ .institution }}<span class="entry__place">{{ .place }}</span></p>
+            {{- with .text }}<p class="entry__text">{{ . }}</p>{{ end }}
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
+
+    {{- with $cv.teaching }}
+    <section class="sheet__sec" aria-labelledby="cv-teach">
+      <h2 class="sheet__label" id="cv-teach">Teaching</h2>
+      <div class="sheet__body">
+        <p class="entry__org entry__org--lead">{{ .institution }}<span class="entry__place">{{ .program }}</span></p>
+        <ol>
+          {{- range .entries }}
+          <li class="entry">
+            <p class="entry__when">{{ .when }}</p>
+            <div class="entry__main"><h3 class="entry__title">{{ .title }}</h3></div>
+          </li>
+          {{- end }}
+        </ol>
+      </div>
+    </section>
+    {{- end }}
+
+    {{- with $cv.talks }}
+    <section class="sheet__sec" aria-labelledby="cv-talks">
+      <h2 class="sheet__label" id="cv-talks">Selected talks and workshops</h2>
+      <ol class="sheet__body">
+        {{- range . }}
+        <li class="entry">
+          <p class="entry__when">{{ .when }}</p>
+          <div class="entry__main">
+            <h3 class="entry__title">{{ .title }}</h3>
+            <p class="entry__org">{{ .host }}<span class="entry__place">{{ .place }}</span></p>
+            {{- with .text }}<p class="entry__text">{{ . }}</p>{{ end }}
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
+
+    {{- with $cv.skills }}
+    <section class="sheet__sec" aria-labelledby="cv-skills">
+      <h2 class="sheet__label" id="cv-skills">Skills and languages</h2>
+      <dl class="sheet__body skills">
+        {{- range . }}
+        <div class="entry"><dt class="entry__when">{{ .label }}</dt><dd class="entry__main">{{ .text }}</dd></div>
+        {{- end }}
+      </dl>
+    </section>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

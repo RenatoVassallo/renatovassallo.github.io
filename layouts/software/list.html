@@ -1,18 +1,46 @@
+{{ define "bodyclass" }}page page--software{{ end }}
 {{ define "main" }}
-<div class="container">
-  <div class="page">
-    <header class="section-head">
-      <p class="kicker">Software</p>
-      <h1 class="section-head__title">{{ .Title }}</h1>
-      {{ partial "fan-divider.html" . }}
-      {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+{{- $items := sort .RegularPages "Weight" -}}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <p class="label phead__eyebrow">Index · {{ len $items }} packages</p>
+      <h1 class="phead__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
-
-    <div class="project-grid">
-      {{- range sort .Pages "Weight" }}
-      {{ partial "project.html" . }}
+  </div>
+  <div class="grid">
+    {{- range $items }}
+    <article class="mod l-6 pkg" id="{{ .File.ContentBaseName }}">
+      <header class="pkg__head">
+        <h2 class="pkg__name">{{ .Title }}</h2>
+        <p class="pkg__badges">
+          {{- with .Params.language }}<span class="badge">{{ . }}</span>{{ end }}
+          {{- with .Params.status }}<span class="badge{{ if eq . "active" }} badge--solid{{ end }}">{{ . }}</span>{{ end }}
+        </p>
+      </header>
+      {{- with .Params.summary }}<p class="pkg__summary">{{ . }}</p>{{ end }}
+      {{- with .Params.description }}<p class="pkg__desc">{{ . }}</p>{{ end }}
+      {{- with .Params.topics }}<p class="tag-row">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</p>{{ end }}
+      {{- with .Params.install }}
+      <div class="code code--inline">
+        <div class="code__bar"><span>install</span><button class="copy-btn" type="button" data-copy-code hidden>Copy</button></div>
+        <pre><code>{{ . }}</code></pre>
+      </div>
       {{- end }}
-    </div>
+      {{- with .Params.links }}
+      <dl class="pkg__links">
+        {{- range . }}
+        {{- $u := urls.Parse .url }}
+        <div>
+          <dt class="label">{{ .label }}</dt>
+          <dd><a href="{{ .url }}" rel="noopener"><span class="mono">{{ $u.Host }}{{ $u.Path }}</span> {{ partial "icon.html" "ext" }}</a></dd>
+        </div>
+        {{- end }}
+      </dl>
+      {{- end }}
+    </article>
+    {{- end }}
   </div>
 </div>
 {{ end }}

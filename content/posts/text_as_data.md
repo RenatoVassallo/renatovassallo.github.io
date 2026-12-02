@@ -5,6 +5,7 @@ author: "Renato Vassallo"
 description: "3 Approaches from Simple to Smart"
 tags: ["NLP", "machine learning", "LLMs", "few-shot learning"]
 categories: ["AI & Economics"]
+themes: ["text"]
 draft: false
 math: true
 ---

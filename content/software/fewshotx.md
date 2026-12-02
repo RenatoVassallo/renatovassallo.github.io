@@ -5,6 +5,7 @@ description: "Designed for fast experimentation in low-data or domain-specific N
 language: "Python"
 status: "active"
 topics: ["NLP", "zero-shot", "few-shot", "transformers"]
+themes: ["text"]
 links:
   - label: "Tutorial"
     url: "https://github.com/RenatoVassallo/FewShotX/blob/main/tutorials/ZeroShot_Tutorial.ipynb"

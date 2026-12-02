@@ -15,6 +15,7 @@ enableRobotsTXT = true
   footerBio = "Economist at IAE-CSIC and PhD-track researcher in the IDEA program (UAB / Barcelona School of Economics)."
   affiliationsTitle = "Affiliations & collaborations"
   cvURL = "/pdf/cv/cv_jul26.pdf"
+  cvUpdated = "10 July 2026"   # shown next to the PDF download; matches the date printed on the PDF
 
   [params.social]
     github = "https://github.com/renatovassallo"
@@ -44,10 +45,19 @@ enableRobotsTXT = true
     name = "About"
     url = "/about/"
     weight = 5
+  [[menu.main]]
+    name = "CV"
+    url = "/cv/"
+    weight = 6
 
 [markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
   [markup.goldmark.renderer]
     unsafe = true
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
   [markup.goldmark.extensions.passthrough]
     enable = true
     [markup.goldmark.extensions.passthrough.delimiters]

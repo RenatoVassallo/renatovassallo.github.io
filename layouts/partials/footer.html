@@ -1,26 +1,42 @@
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div>
-      <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, home">
-        <span class="brand__mark" aria-hidden="true">RV</span>
-        <span class="brand__name">{{ site.Title }}</span>
-      </a>
-      <p class="site-footer__bio">{{ site.Params.footerBio | default site.Params.description }}</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, home">
+          <span class="brand__mark" aria-hidden="true">RV</span>
+          <span class="brand__name">{{ site.Title }}</span>
+        </a>
+        <p class="foot-bio">{{ site.Params.footerBio | default site.Params.description }}</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="label">Sections</p>
+        <ul class="foot-list">
+          {{- range site.Menus.main }}
+          <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+      <div>
+        <p class="label">Contact</p>
+        <ul class="foot-list">
+          {{- with site.Params.social }}
+          {{- with .email }}<li><a href="mailto:{{ . }}">Email</a></li>{{ end }}
+          {{- with .github }}<li><a href="{{ . }}" rel="noopener">GitHub</a></li>{{ end }}
+          {{- with .linkedin }}<li><a href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+          {{- with .scholar }}<li><a href="{{ . }}" rel="noopener">Google Scholar</a></li>{{ end }}
+          {{- with .orcid }}<li><a href="{{ . }}" rel="noopener">ORCID</a></li>{{ end }}
+          {{- end }}
+          {{- with site.Params.cvURL }}<li><a href="{{ . | relURL }}">CV (PDF)</a></li>{{ end }}
+        </ul>
+      </div>
+      <div>
+        <p class="label">Colophon</p>
+        <p class="foot-colophon">Set in IBM Plex Sans and IBM Plex Mono. Built with Hugo. Charts are inline SVG drawn from data files; the ones made from simulated data say so.</p>
+      </div>
     </div>
-    <div>
-      <p class="site-footer__title">Navigate</p>
-      <ul class="site-footer__links">
-        {{- range site.Menus.main }}
-        <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
-        {{- end }}
-      </ul>
-    </div>
-    <div>
-      <p class="site-footer__title">Elsewhere</p>
-      {{- partial "social.html" . -}}
-    </div>
-    <div class="site-footer__legal">
-      {{ with site.Copyright }}{{ . | safeHTML }}{{ else }}&copy; {{ now.Year }} {{ site.Title }}{{ end }}
+    <div class="foot-base">
+      <span>{{ with site.Copyright }}{{ . | safeHTML }}{{ else }}&copy; {{ now.Year }} {{ site.Title }}{{ end }}</span>
+      <span>Built {{ now.Format "2 Jan 2006" }}</span>
     </div>
   </div>
 </footer>

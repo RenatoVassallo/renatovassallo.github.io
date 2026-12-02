@@ -1,0 +1,31 @@
+{{- /* Schematic: event probability, alert threshold and events (data/figures/events.json). */ -}}
+{{- $d := site.Data.figures.events -}}
+{{- $W := 320.0 -}}{{- $H := 180.0 -}}{{- $fs := 11.0 -}}
+{{- $L := 30.0 -}}{{- $R := 64.0 -}}{{- $T := 12.0 -}}{{- $B := 26.0 -}}
+{{- $n := len $d.p -}}
+{{- $pw := sub (sub $W $L) $R -}}{{- $ph := sub (sub $H $T) $B -}}
+{{- $sx := div $pw (float (sub $n 1)) -}}{{- $sy := $ph -}}
+{{- $pts := slice -}}
+{{- range $i, $v := $d.p }}{{ $pts = $pts | append (printf "%.1f,%.1f" (add $L (mul (float $i) $sx)) (add $T (mul (sub 1.0 (float $v)) $sy))) }}{{ end -}}
+{{- $base := add $T $ph -}}
+{{- $thr := add $T (mul (sub 1.0 (float $d.threshold)) $sy) -}}
+<svg class="mini" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="Schematic: a simulated monthly event probability over {{ $n }} months with an alert threshold at {{ $d.threshold }}. The probability crosses the threshold in two episodes; simulated events occur during the second. Simulated.">
+  {{- range $v := slice 0.0 0.5 1.0 }}
+  {{- $y := add $T (mul (sub 1.0 $v) $sy) }}
+  <line class="{{ if eq $v 0.0 }}ch-zero{{ else }}ch-grid{{ end }}" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ $y }}" y2="{{ $y }}"/>
+  <text class="ch-tick" x="{{ sub $L 6 }}" y="{{ add $y 3.5 }}" text-anchor="end" style="font-size:{{ $fs }}px">{{ $v }}</text>
+  {{- end }}
+  {{- range $t := seq 0 12 48 }}
+  <text class="ch-tick" x="{{ add $L (mul (float $t) $sx) }}" y="{{ sub $H 8 }}" text-anchor="middle" style="font-size:{{ $fs }}px">{{ if eq $t 0 }}m=0{{ else }}{{ $t }}{{ end }}</text>
+  {{- end }}
+  <polygon class="ch-area" points="{{ $L }},{{ $base }} {{ delimit $pts " " }} {{ sub $W $R }},{{ $base }}"/>
+  <line class="ch-threshold" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ $thr }}" y2="{{ $thr }}"/>
+  <text class="ch-label" x="{{ sub $W (sub $R 6) }}" y="{{ add $thr 3.5 }}" style="font-size:{{ $fs }}px">Alert {{ $d.threshold }}</text>
+  <polyline class="ch-line ch-line--accent" points="{{ delimit $pts " " }}"/>
+  {{- range $d.events }}
+  <line class="ch-event" x1="{{ add $L (mul (float .) $sx) }}" x2="{{ add $L (mul (float .) $sx) }}" y1="{{ sub $base 10 }}" y2="{{ $base }}"/>
+  {{- end }}
+  {{- with $d.events }}
+  <text class="ch-label ch-label--ink" x="{{ sub $W (sub $R 6) }}" y="{{ sub $base 2 }}" style="font-size:{{ $fs }}px">Events</text>
+  {{- end }}
+</svg>

@@ -1,0 +1,81 @@
+{{- /* Fan chart drawn from data/figures/fan.json (tools/make_figures.py).
+       Call with dict: w, h (viewBox), fs (font size in user units), k (stroke
+       multiplier), cls (extra class), animate (bool).
+       Scales are computed here so the SVG is regenerated on every build and
+       coloured entirely by CSS tokens. */ -}}
+{{- $d := site.Data.figures.fan -}}
+{{- $W := float .w -}}{{- $H := float .h -}}{{- $fs := float .fs -}}{{- $k := float (.k | default 1) -}}
+{{- $L := mul $fs 3.2 -}}{{- $R := mul $fs 5.4 -}}{{- $T := mul $fs 2.2 -}}{{- $B := mul $fs 2.6 -}}
+{{- $hist := $d.history -}}{{- $f := $d.forecast -}}
+{{- $nh := len $hist -}}{{- $hz := int $d.horizon -}}
+{{- $x0 := float (sub 1 $nh) -}}{{- $x1 := float $hz -}}
+{{- $all := slice -}}{{- range $hist }}{{ $all = $all | append (float .) }}{{ end -}}
+{{- range $f.q05 }}{{ $all = $all | append (float .) }}{{ end -}}{{- range $f.q95 }}{{ $all = $all | append (float .) }}{{ end -}}
+{{- $sorted := sort $all -}}
+{{- $ymin := math.Floor (index $sorted 0) -}}{{- $ymax := math.Ceil (index $sorted (sub (len $sorted) 1)) -}}
+{{- $pw := sub (sub $W $L) $R -}}{{- $ph := sub (sub $H $T) $B -}}
+{{- $sx := div $pw (sub $x1 $x0) -}}{{- $sy := div $ph (sub $ymax $ymin) -}}
+{{- $last := float (index $hist (sub $nh 1)) -}}
+{{- /* point lists */ -}}
+{{- $histPts := slice -}}
+{{- range $i, $v := $hist }}{{ $histPts = $histPts | append (printf "%.1f,%.1f" (add $L (mul (sub (float (sub $i (sub $nh 1))) $x0) $sx)) (add $T (mul (sub $ymax (float $v)) $sy))) }}{{ end -}}
+{{- $q := dict -}}
+{{- range $key := slice "q05" "q15" "q25" "q50" "q75" "q85" "q95" -}}
+  {{- $pts := slice (printf "%.1f,%.1f" (add $L (mul (sub 0.0 $x0) $sx)) (add $T (mul (sub $ymax $last) $sy))) -}}
+  {{- $rev := slice -}}
+  {{- range $h, $v := index $f $key -}}
+    {{- $p := printf "%.1f,%.1f" (add $L (mul (sub (float (add $h 1)) $x0) $sx)) (add $T (mul (sub $ymax (float $v)) $sy)) -}}
+    {{- $pts = $pts | append $p -}}
+  {{- end -}}
+  {{- range $pts }}{{ $rev = (slice .) | append $rev }}{{ end -}}
+  {{- $q = merge $q (dict $key (dict "fwd" (delimit $pts " ") "rev" (delimit $rev " "))) -}}
+{{- end -}}
+{{- $endY := dict -}}
+{{- range $key := slice "q50" "q75" "q85" "q95" }}{{ $endY = merge $endY (dict $key (add $T (mul (sub $ymax (float (index (index $f $key) (sub $hz 1)))) $sy))) }}{{ end -}}
+{{- $xo := add $L (mul (sub 0.0 $x0) $sx) -}}
+{{- $xr := sub $W $R -}}
+{{- $minus := "−" -}}
+<svg class="fan {{ .cls }}{{ if .animate }} fan--animate{{ end }}" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="Fan chart of a simulated quarterly growth rate: {{ $nh }} quarters of history, then a median forecast for {{ $hz }} quarters with 50, 70 and 90 percent credible bands that widen with the horizon." style="--fs:{{ $fs }}px">
+  {{- /* forecast region */}}
+  <rect class="fan__region" x="{{ $xo }}" y="{{ $T }}" width="{{ sub $xr $xo }}" height="{{ $ph }}"/>
+  {{- /* horizontal gridlines and y labels */}}
+  <g class="fan__grid">
+  {{- range $v := seq (int $ymin) (int $ymax) }}
+    {{- $y := add $T (mul (sub $ymax (float $v)) $sy) }}
+    <line x1="{{ $L }}" x2="{{ $xr }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"{{ if eq $v 0 }} class="fan__zero" stroke-width="{{ mul $k 1.2 }}"{{ else }} stroke-width="{{ $k }}"{{ end }}/>
+    <text class="ch-tick" x="{{ sub $L (mul $fs 0.6) }}" y="{{ printf "%.1f" (add $y (mul $fs 0.35)) }}" text-anchor="end">{{ if lt $v 0 }}{{ $minus }}{{ math.Abs $v }}{{ else }}{{ $v }}{{ end }}</text>
+  {{- end }}
+  </g>
+  {{- /* x ticks every 4 quarters */}}
+  <g class="fan__xaxis">
+  {{- range $t := seq -20 4 12 }}
+    {{- $x := add $L (mul (sub (float $t) $x0) $sx) }}
+    <line x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ add $T $ph }}" y2="{{ add (add $T $ph) (mul $fs 0.45) }}" stroke-width="{{ $k }}"/>
+    {{- /* narrow charts label every 8 quarters so labels never collide */}}
+    {{- if or (ge $W 800) (eq (mod (add $t 24) 8) 0) }}
+    <text class="ch-tick" x="{{ printf "%.1f" $x }}" y="{{ add (add $T $ph) (mul $fs 1.7) }}" text-anchor="middle">{{ if eq $t 0 }}t{{ else if lt $t 0 }}t{{ $minus }}{{ math.Abs $t }}{{ else }}t+{{ $t }}{{ end }}</text>
+    {{- end }}
+  {{- end }}
+  </g>
+  {{- /* bands: outer to inner, with drawn edges */}}
+  <g class="fan__bands">
+    <polygon class="fan__band fan__band--90" points="{{ $q.q95.fwd }} {{ $q.q05.rev }}"/>
+    <polygon class="fan__band fan__band--70" points="{{ $q.q85.fwd }} {{ $q.q15.rev }}"/>
+    <polygon class="fan__band fan__band--50" points="{{ $q.q75.fwd }} {{ $q.q25.rev }}"/>
+    {{- range $key := slice "q05" "q95" }}<polyline class="fan__edge fan__edge--90" points="{{ (index $q $key).fwd }}" stroke-width="{{ $k }}"/>{{ end }}
+    {{- range $key := slice "q15" "q85" }}<polyline class="fan__edge fan__edge--70" points="{{ (index $q $key).fwd }}" stroke-width="{{ $k }}"/>{{ end }}
+    {{- range $key := slice "q25" "q75" }}<polyline class="fan__edge fan__edge--50" points="{{ (index $q $key).fwd }}" stroke-width="{{ $k }}"/>{{ end }}
+    <text class="ch-label ch-label--accent" x="{{ add $xr (mul $fs 0.6) }}" y="{{ printf "%.1f" (add $endY.q95 (mul $fs 0.35)) }}">90%</text>
+    <text class="ch-label ch-label--accent" x="{{ add $xr (mul $fs 0.6) }}" y="{{ printf "%.1f" (add $endY.q85 (mul $fs 0.35)) }}">70%</text>
+    <text class="ch-label ch-label--accent" x="{{ add $xr (mul $fs 0.6) }}" y="{{ printf "%.1f" (add $endY.q75 (mul $fs 0.35)) }}">50%</text>
+  </g>
+  {{- /* forecast origin */}}
+  <line class="fan__origin" x1="{{ $xo }}" x2="{{ $xo }}" y1="{{ sub $T (mul $fs 0.6) }}" y2="{{ add $T $ph }}" stroke-width="{{ $k }}"/>
+  <text class="ch-label" x="{{ add $xo (mul $fs 0.5) }}" y="{{ sub $T (mul $fs 0.6) }}">Forecast</text>
+  <text class="ch-label" x="{{ sub $xo (mul $fs 0.5) }}" y="{{ sub $T (mul $fs 0.6) }}" text-anchor="end">History</text>
+  {{- /* series */}}
+  <polyline class="fan__hist draw draw--hist" pathLength="1" points="{{ delimit $histPts " " }}" stroke-width="{{ mul $k 2 }}"/>
+  <polyline class="fan__median draw draw--med" pathLength="1" points="{{ $q.q50.fwd }}" stroke-width="{{ mul $k 2.6 }}"/>
+  <circle class="fan__dot" cx="{{ $xo }}" cy="{{ printf "%.1f" (add $T (mul (sub $ymax $last) $sy)) }}" r="{{ mul $k 3.5 }}"/>
+  <text class="ch-label ch-label--strong ch-label--accent fan__fade" x="{{ add $xr (mul $fs 0.6) }}" y="{{ printf "%.1f" (add $endY.q50 (mul $fs 0.35)) }}">Median</text>
+</svg>

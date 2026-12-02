@@ -1,0 +1,7 @@
+<li class="entry">
+  <p class="entry__when">{{ .Date.Format "2006" }}</p>
+  <div class="entry__main">
+    <h3 class="entry__title">{{ with .Params.links }}<a href="{{ (index . 0).url }}" rel="noopener">{{ end }}{{ .Title }}{{ with .Params.links }}</a>{{ end }}</h3>
+    <p class="entry__org">{{ .Params.authors | strings.TrimSuffix "." }}<span class="entry__place">{{ .Params.venue }}</span></p>
+  </div>
+</li>

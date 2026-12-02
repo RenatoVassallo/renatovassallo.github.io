@@ -5,6 +5,7 @@ description: "Impulse responses, variance decompositions, conditional forecastin
 language: "Python"
 status: "maintained"
 topics: ["Bayesian VAR", "forecasting", "time series", "impulse responses"]
+themes: ["macro"]
 links:
   - label: "Tutorials"
     url: "https://github.com/RenatoVassallo/MacroPy/blob/main/tutorials/"

@@ -1,9 +1,25 @@
-- date: "Jan 2026"
-  new: true
-  text: "New working paper: *Semantic Similarity Measures in Newspaper Text for Detecting and Predicting Disruptive Institutional Events*, with L. Mayoral, H. Mueller, C. Rauh, and M. Phillip. [Working Paper](https://bse.eu/research/working-papers/semantic-similarity-measures-in-newspaper-text-for-detecting-and-predicting-disruptive-institutional-events)."
-- date: "2025"
-  new: false
-  text: "Released a pre-publication version of [MacroPy](https://github.com/RenatoVassallo/MacroPy), a toolbox for macroeconometric analysis in Python. Install via .whl [here](https://github.com/RenatoVassallo/MacroPy/releases)."
-- date: "2025"
-  new: false
-  text: "New blog post: [Bayesian VARs in Python](/posts/bvar_tutorial/), a step-by-step tutorial from scratch and with `MacroPy`."
+# Home page data.
+# `current`: what I am working on now (the "Currently" block).
+# `log`: dated updates, newest first. `new: true` marks the latest entry.
+current:
+  - label: "Since 2024"
+    title: "AI in Prediction Policy Problems"
+    text: "Four-year grant at IAE-CSIC (MOMENTUM programme): a policy-oriented tool that integrates ML-based forecasting with causal inference."
+  - label: "In progress"
+    title: "Applied Macroeconometrics with Python"
+    text: "A graduate textbook, free to read online. Chapters are published as they are finished."
+    url: "/teaching/macroeconometrics-book/"
+  - label: "Since 2025"
+    title: "PhD track, IDEA programme"
+    text: "M.Res. in Economic Analysis at the Universitat Autònoma de Barcelona."
+
+log:
+  - date: "Jan 2026"
+    new: true
+    text: "New working paper: *Semantic Similarity Measures in Newspaper Text for Detecting and Predicting Disruptive Institutional Events*, with L. Mayoral, H. Mueller, C. Rauh, and M. Phillip. [Working Paper](https://bse.eu/research/working-papers/semantic-similarity-measures-in-newspaper-text-for-detecting-and-predicting-disruptive-institutional-events)."
+  - date: "2025"
+    new: false
+    text: "Released a pre-publication version of [MacroPy](https://github.com/RenatoVassallo/MacroPy), a toolbox for macroeconometric analysis in Python. Install via .whl [here](https://github.com/RenatoVassallo/MacroPy/releases)."
+  - date: "2025"
+    new: false
+    text: "New blog post: [Bayesian VARs in Python](/posts/bvar_tutorial/), a step-by-step tutorial from scratch and with `MacroPy`."

@@ -1,0 +1,9 @@
+{{- /* Material chips. Relative URLs resolve against the site root. */ -}}
+{{- with . }}
+<p class="chip-row">
+  {{- range . }}
+  {{- if .url }}<a class="chip" href="{{ cond (urls.Parse .url).IsAbs .url (.url | relURL) }}">{{ .label }}</a>
+  {{- else }}<span class="chip chip--muted">{{ .label }}</span>{{ end }}
+  {{- end }}
+</p>
+{{- end }}

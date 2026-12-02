@@ -5,6 +5,7 @@ author: "Renato Vassallo"
 description: "A Step-by-step Guide"
 tags: ["Macroeconometrics", "Time Series", "Impulse Response Functions", "Structural Analysis"]
 categories: ["Macroeconometrics"]
+themes: ["macro"]
 draft: false
 math: true
 ---

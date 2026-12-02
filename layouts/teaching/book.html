@@ -1,89 +1,86 @@
 {{- /* Bilingual book page (layout: "book").
-       Content comes from front matter, where every translatable field is a map
-       keyed by language code, e.g.  title: { en: "...", es: "..." }.
-       Each language is rendered into its own panel and switched client side by
-       the language-toggle partial. */ -}}
+       Every translatable field is a map keyed by language code, for example
+       title: { en: "...", es: "..." }. Each language renders into its own
+       panel, switched by the language toggle. */ -}}
+{{ define "bodyclass" }}page page--book{{ end }}
 {{ define "main" }}
 {{- $default := .Params.lang_default | default "en" -}}
 {{- $langs := .Params.languages | default (slice "en" "es") -}}
 {{- $b := .Params.book -}}
 {{- $readit := .Params.read_it -}}
 {{- $chapters := .Params.chapters -}}
-{{- /* First chapter number; 1 unless the front matter says otherwise.
-       isset, not default: Hugo's default treats 0 as unset. */ -}}
-{{- $start := 1 -}}
-{{- if isset .Params "chapter_start" }}{{ $start = .Params.chapter_start }}{{ end -}}
-<div class="container">
-  <article class="page course book" data-bilingual-root>
-    <nav class="breadcrumb"><a href="{{ "/teaching/" | relURL }}">Teaching</a> / <span aria-current="page">{{ .Title }}</span></nav>
-
-    {{ partial "language-toggle.html" (dict "default" $default "label" "Read in / Leer en") }}
-
-    {{- range $code := $langs }}
-    <section class="bilingual-panel{{ if eq $code $default }} is-active{{ end }}" data-language-panel="{{ $code }}" lang="{{ $code }}">
-
-      <header class="course-hero">
-        {{- with index $b.badges $code }}
-        <div class="badge-row">{{ range . }}<span class="badge">{{ . }}</span>{{ end }}</div>
-        {{- end }}
-        <h1 class="course-hero__title">{{ index $b.heading $code }}</h1>
-        {{- with index $b.meta $code }}<p class="course-hero__meta">{{ . }}</p>{{ end }}
-        {{- with index $b.period $code }}<p class="course-hero__period">{{ . }}</p>{{ end }}
-        {{- with index $b.intro $code }}<div class="prose rich-text course-hero__intro">{{ . | markdownify }}</div>{{ end }}
-      </header>
-
-      <div class="course-sections">
-        <section class="course-block">
-          <header class="section-head section-head--sub">
-            <span class="section-head__count">01</span>
-            <h2 class="section-head__title">{{ index $b.contents_title $code }}</h2>
-            {{- with index $b.contents_note $code }}<p class="section-head__note">{{ . }}</p>{{ end }}
-          </header>
-
-          <div class="materials">
-            {{- with $readit }}
-            <article class="material">
-              <div class="material__side"><span class="material__label">{{ index $b.read_label $code }}</span></div>
-              <div class="material__main">
-                <h3 class="material__title">{{ .title }}</h3>
-                {{- with index .description $code }}<p class="material__desc">{{ . }}</p>{{ end }}
-                {{- with .materials }}
-                <div class="material__chips">
-                  {{- range . }}
-                  {{- $label := index .label $code }}
-                  {{- if .url }}<a class="chip" href="{{ .url }}" target="_blank" rel="noopener">{{ $label }}</a>
-                  {{- else }}<span class="chip chip--muted">{{ $label }}</span>{{ end }}
-                  {{- end }}
-                </div>
-                {{- end }}
-              </div>
-            </article>
-            {{- end }}
-
-            {{- range $i, $ch := $chapters }}
-            <article class="material">
-              <div class="material__side"><span class="material__label">{{ index $b.chapter_label $code }} {{ printf "%02d" (add $i $start) }}</span></div>
-              <div class="material__main">
-                <h3 class="material__title">{{ index $ch.title $code }}</h3>
-                {{- with index $ch.topics $code }}<p class="material__desc">{{ delimit . " · " }}</p>{{ end }}
-                {{- with $ch.materials }}
-                <div class="material__chips">
-                  {{- range . }}
-                  {{- $label := index .label $code }}
-                  {{- if .url }}<a class="chip" href="{{ .url }}" target="_blank" rel="noopener">{{ $label }}</a>
-                  {{- else }}<span class="chip chip--muted">{{ $label }}</span>{{ end }}
-                  {{- end }}
-                </div>
-                {{- end }}
-              </div>
-            </article>
-            {{- end }}
-          </div>
-        </section>
+{{- /* isset, not default: default treats 0 as unset */ -}}
+{{- $start := 1 -}}{{- if isset .Params "chapter_start" }}{{ $start = .Params.chapter_start }}{{ end -}}
+{{- $readable := 0 -}}
+{{- range $chapters }}{{ $has := false }}{{ range .materials }}{{ if .url }}{{ $has = true }}{{ end }}{{ end }}{{ if $has }}{{ $readable = add $readable 1 }}{{ end }}{{ end -}}
+{{- $total := len $chapters -}}
+{{- $ui := dict
+    "en" (dict "chapters" "Chapters" "readable" "Readable now" "prep" "In preparation" "lang" "Text language" "langval" "Spanish" "progress" "Chapters readable" "teaching" "Teaching")
+    "es" (dict "chapters" "Capítulos" "readable" "Disponibles" "prep" "En preparación" "lang" "Idioma del texto" "langval" "Español" "progress" "Capítulos disponibles" "teaching" "Docencia") -}}
+<div class="wrap" data-bilingual-root>
+  <div class="book-toggle">{{ partial "language-toggle.html" (dict "default" $default "label" "Read in / Leer en") }}</div>
+  {{- range $code := $langs }}
+  {{- $t := index $ui $code }}
+  <section class="bilingual-panel{{ if eq $code $default }} is-active{{ end }}" data-language-panel="{{ $code }}" lang="{{ $code }}">
+    <div class="grid">
+      {{ partial "course-head.html" (dict "page" $ "title" (index $b.heading $code) "badges" (index $b.badges $code) "meta" (index $b.meta $code) "period" (index $b.period $code)) }}
+      <dl class="readout mod--flush">
+        <div><dt class="label">{{ $t.chapters }}</dt><dd class="readout__n">{{ $total }}</dd></div>
+        <div><dt class="label">{{ $t.readable }}</dt><dd class="readout__n">{{ $readable }}</dd></div>
+        <div><dt class="label">{{ $t.prep }}</dt><dd class="readout__n">{{ sub $total $readable }}</dd></div>
+        <div><dt class="label">{{ $t.lang }}</dt><dd class="readout__n readout__n--text">{{ $t.langval }}</dd></div>
+      </dl>
+      <div class="mod mod--flush progress-mod">
+        <p class="label progress-mod__label">{{ $t.progress }}: {{ $readable }} / {{ $total }}</p>
+        <ol class="meter" aria-hidden="true">
+          {{- range $i, $ch := $chapters }}{{ $has := false }}{{ range $ch.materials }}{{ if .url }}{{ $has = true }}{{ end }}{{ end }}
+          <li class="meter__cell{{ if $has }} is-on{{ end }}"><span>{{ printf "%02d" (add $i $start) }}</span></li>
+          {{- end }}
+        </ol>
       </div>
+      <div class="mod l-8">
+        {{- with index $b.intro $code }}<div class="prose">{{ . | markdownify }}</div>{{ end }}
+      </div>
+      {{- with $readit }}
+      <aside class="mod l-4 readit">
+        <p class="label">{{ index $b.read_label $code }}</p>
+        <h2 class="readit__title">{{ .title }}</h2>
+        {{- with index .description $code }}<p class="readit__desc">{{ . }}</p>{{ end }}
+        <ul class="readit__links">
+          {{- range $j, $m := .materials }}{{ with $m }}
+          <li><a class="btn{{ if eq $j 0 }} btn--primary{{ end }}" href="{{ .url }}" rel="noopener">{{ index .label $code }} <span class="arr" aria-hidden="true">&rarr;</span></a></li>
+          {{- end }}{{ end }}
+        </ul>
+      </aside>
+      {{- end }}
+    </div>
 
+    <section class="book-contents" aria-labelledby="toc-h-{{ $code }}">
+      <header class="shead">
+        <h2 class="shead__title" id="toc-h-{{ $code }}">{{ index $b.contents_title $code }}</h2>
+        <p class="shead__meta"><span>{{ $total }} {{ lower $t.chapters }}</span>{{ with index $b.contents_note $code }}<span>{{ . }}</span>{{ end }}</p>
+      </header>
+      <ol class="grid chapters">
+        {{- range $i, $ch := $chapters }}
+        {{- $has := false }}{{ range $ch.materials }}{{ if .url }}{{ $has = true }}{{ end }}{{ end }}
+        <li class="mod l-3 m-6 chapter{{ if $has }} chapter--ready{{ end }}">
+          <p class="chapter__n"><span class="sr-only">{{ index $b.chapter_label $code }} </span>{{ printf "%02d" (add $i $start) }}</p>
+          <h3 class="chapter__title">{{ index $ch.title $code }}</h3>
+          {{- with index $ch.topics $code }}<ul class="chapter__topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+          {{- with $ch.materials }}
+          <p class="chip-row chapter__chips">
+            {{- range . }}
+            {{- $label := index .label $code }}
+            {{- if .url }}<a class="chip chip--accent" href="{{ .url }}" rel="noopener">{{ $label }} <span aria-hidden="true">&rarr;</span></a>
+            {{- else }}<span class="chip chip--muted">{{ $label }}</span>{{ end }}
+            {{- end }}
+          </p>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ol>
     </section>
-    {{- end }}
-  </article>
+  </section>
+  {{- end }}
 </div>
 {{ end }}

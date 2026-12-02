@@ -1,39 +1,87 @@
+{{ define "bodyclass" }}page page--research{{ end }}
+{{ define "mainclass" }}research{{ end }}
 {{ define "main" }}
-<div class="container">
-  <div class="page">
-    <header class="section-head">
-      <p class="kicker">Research</p>
-      <h1 class="section-head__title">{{ .Title }}</h1>
-      {{ partial "fan-divider.html" . }}
-      {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+{{- $papers := .RegularPages.ByDate.Reverse -}}
+{{- $n := len $papers -}}
+{{- $pubs := where $papers "Params.pubtype" "publication" -}}
+{{- $wps := where $papers "Params.pubtype" "working_paper" -}}
+{{- $years := slice -}}{{- range $papers }}{{ $years = $years | append (int (.Date.Format "2006")) }}{{ end -}}
+{{- $years = sort $years -}}
+{{- $themes := site.Data.themes -}}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <p class="label phead__eyebrow">Index · {{ $n }} papers</p>
+      <h1 class="phead__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
+    </header>
+    <dl class="readout mod--flush">
+      <div><dt class="label">Papers</dt><dd class="readout__n">{{ $n }}</dd></div>
+      <div><dt class="label">Published</dt><dd class="readout__n">{{ len $pubs }}</dd></div>
+      <div><dt class="label">Working papers</dt><dd class="readout__n">{{ len $wps }}</dd></div>
+      <div><dt class="label">Years</dt><dd class="readout__n">{{ index $years 0 }}<span class="muted">–</span>{{ index $years (sub (len $years) 1) }}</dd></div>
+    </dl>
+  </div>
+
+  {{- with $themes }}
+  <section aria-labelledby="themes-h">
+    <header class="shead">
+      <h2 class="shead__title" id="themes-h">Themes</h2>
+      <p class="shead__meta"><span>{{ len . }} themes</span><span>a paper can sit in more than one</span></p>
+    </header>
+    <div class="grid">
+      {{- range . }}{{ partial "theme-module.html" (dict "theme" . "cls" "l-4 m-12" "list" true "anchor" true) }}{{ end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section aria-labelledby="papers-h" class="papers" data-filter-root>
+    <header class="shead">
+      <h2 class="shead__title" id="papers-h">Papers</h2>
+      <p class="shead__meta"><span data-filter-count aria-live="polite">{{ $n }} papers, newest first</span></p>
     </header>
 
-    {{- $papers := where .Pages "Params.pubtype" "working_paper" }}
-    {{- $pubs := where .Pages "Params.pubtype" "publication" }}
+    <form class="filters" aria-label="Filter papers" data-filters>
+      <fieldset class="filters__group">
+        <legend class="label">Theme</legend>
+        <div class="chip-row">
+          <input class="sr-only" type="radio" name="theme" id="ft-all" value="all" checked>
+          <label class="chip" for="ft-all">All <span class="chip__n">{{ $n }}</span></label>
+          {{- range $themes }}
+          {{- $k := .key }}
+          <input class="sr-only" type="radio" name="theme" id="ft-{{ $k }}" value="{{ $k }}">
+          <label class="chip" for="ft-{{ $k }}">{{ .title }} <span class="chip__n">{{ len (where $papers "Params.themes" "intersect" (slice $k)) }}</span></label>
+          {{- end }}
+        </div>
+      </fieldset>
+      <fieldset class="filters__group">
+        <legend class="label">Status</legend>
+        <div class="chip-row">
+          <input class="sr-only" type="radio" name="status" id="fs-all" value="all" checked>
+          <label class="chip" for="fs-all">All <span class="chip__n">{{ $n }}</span></label>
+          {{- range $s := slice "publication" "working_paper" }}
+          <input class="sr-only" type="radio" name="status" id="fs-{{ $s }}" value="{{ $s }}">
+          <label class="chip" for="fs-{{ $s }}">{{ partial "status.html" $s }} <span class="chip__n">{{ len (where $papers "Params.pubtype" $s) }}</span></label>
+          {{- end }}
+        </div>
+      </fieldset>
+    </form>
+    <style>
+      {{- range $themes }}
+      .papers:has(#ft-{{ .key }}:checked) .paper:not([data-themes~="{{ .key }}"]) { display: none; }
+      {{- end }}
+      {{- range $s := slice "publication" "working_paper" }}
+      .papers:has(#fs-{{ $s }}:checked) .paper:not([data-status="{{ $s }}"]) { display: none; }
+      {{- end }}
+    </style>
 
-    {{- with $pubs }}
-    <section class="pub-group">
-      <header class="section-head section-head--sub">
-        <span class="section-head__count">01</span>
-        <h2 class="section-head__title">Publications</h2>
-      </header>
-      <div class="pub-list">
-        {{- range .ByDate.Reverse }}{{ partial "pub.html" . }}{{ end }}
+    <div class="ptable">
+      <div class="ptable__head" aria-hidden="true">
+        <span>Year</span><span>Status</span><span>Title, authors, links</span><span>Venue</span>
       </div>
-    </section>
-    {{- end }}
-
-    {{- with $papers }}
-    <section class="pub-group">
-      <header class="section-head section-head--sub">
-        <span class="section-head__count">{{ if $pubs }}02{{ else }}01{{ end }}</span>
-        <h2 class="section-head__title">Working Papers</h2>
-      </header>
-      <div class="pub-list">
-        {{- range .ByDate.Reverse }}{{ partial "pub.html" . }}{{ end }}
-      </div>
-    </section>
-    {{- end }}
-  </div>
+      {{- range $papers }}{{ partial "paper-row.html" . }}{{ end }}
+      <p class="ptable__empty" data-filter-empty hidden>No paper matches both filters. Choose another theme or status.</p>
+    </div>
+  </section>
 </div>
 {{ end }}
