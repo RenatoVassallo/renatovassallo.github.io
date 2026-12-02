@@ -14,8 +14,8 @@ enableRobotsTXT = true
   description = "Economist working at the frontier of causal inference, machine learning, and macroeconometric forecasting."
   footerBio = "Economist at IAE-CSIC and PhD-track researcher in the IDEA program (UAB / Barcelona School of Economics)."
   affiliationsTitle = "Affiliations & collaborations"
-  cvURL = "/pdf/cv/cv_jul26.pdf"
-  cvUpdated = "10 July 2026"   # shown next to the PDF download; matches the date printed on the PDF
+  cvURL = "/pdf/cv/renato-vassallo-cv.pdf"   # printed from /cv/ by tools/make_cv_pdf.sh
+  cvUpdated = "10 July 2026"   # date of the CV record (data/cv.yaml); printed on the PDF and shown by the download
 
   [params.social]
     github = "https://github.com/renatovassallo"

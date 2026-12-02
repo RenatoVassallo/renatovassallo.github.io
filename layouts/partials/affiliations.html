@@ -1,11 +1,16 @@
-{{- /* Logo grid from data/affiliations.yaml. Logos rest in greyscale and return
-       to colour on hover or focus; they sit on a light plate in dark mode. */ -}}
+{{- /* Logo wall from data/affiliations.yaml. The files in static/images/logos are
+       cleaned by tools/clean_logos.py (white removed, trimmed), so they sit
+       directly on the page ground. They rest in one ink colour and return to
+       their own colours on hover (light theme). Height is scaled by aspect
+       ratio so wide and square logos carry similar visual weight. */ -}}
 <ul class="logos">
   {{- range . }}
+  {{- $k := 1.0 }}
+  {{- with imageConfig (printf "static%s" .logo) }}{{ $k = math.Pow (div (float .Width) (float .Height)) -0.45 }}{{ end }}
+  {{- with .scale }}{{ $k = mul $k (float .) }}{{ end }}
   <li>
-    <a class="logos__cell" href="{{ .url }}" rel="noopener">
-      <span class="logos__plate"><img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy" decoding="async"></span>
-      <span class="logos__name">{{ .name }}</span>
+    <a class="logos__cell" href="{{ .url }}" rel="noopener" title="{{ .name }}">
+      <img src="{{ .logo | relURL }}" alt="{{ .name }}" style="--k:{{ printf "%.3f" $k }}" loading="lazy" decoding="async">
     </a>
   </li>
   {{- end }}

@@ -3,7 +3,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, home">
-          <span class="brand__mark" aria-hidden="true">RV</span>
+          {{ partial "mark.html" . }}
           <span class="brand__name">{{ site.Title }}</span>
         </a>
         <p class="foot-bio">{{ site.Params.footerBio | default site.Params.description }}</p>
@@ -31,7 +31,7 @@
       </div>
       <div>
         <p class="label">Colophon</p>
-        <p class="foot-colophon">Set in IBM Plex Sans and IBM Plex Mono. Built with Hugo. Charts are inline SVG drawn from data files; the ones made from simulated data say so.</p>
+        <p class="foot-colophon">Set in IBM Plex Sans and IBM Plex Mono. Built with Hugo. Charts are inline SVG drawn from data files; the ones made from simulated data say so. The cone after the name has {{ site.Data.figures.cone.n }} rays, one at each equal-probability quantile of a normal distribution.</p>
       </div>
     </div>
     <div class="foot-base">

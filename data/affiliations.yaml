@@ -1,24 +1,32 @@
+# Affiliation logos. `logo` files are cleaned by tools/clean_logos.py (originals
+# live in static/images/logos/src/). Optional `scale` tunes the optical size of
+# one logo against the others (1 is the default).
 - name: "IAE-CSIC"
   url: "https://www.iae.csic.es/"
   logo: "/images/logos/iae.png"
+  scale: 1.3
 - name: "MOMENTUM"
   url: "https://momentum.csic.es"
   logo: "/images/logos/momentum.png"
 - name: "IDEA"
   url: "https://www.uabidea.eu/home"
   logo: "/images/logos/idea.png"
+  scale: 1.12
 - name: "Barcelona School of Economics"
   url: "https://bse.eu/"
   logo: "/images/logos/bse_logo.png"
+  scale: 1.08
 - name: "EconAI"
   url: "https://econai.org/"
   logo: "/images/logos/econai.png"
+  scale: 0.74
 - name: "IMF"
   url: "https://www.imf.org/en/Home"
   logo: "/images/logos/imf_logo.png"
 - name: "German Federal Foreign Office"
   url: "https://www.auswaertiges-amt.de/en"
   logo: "/images/logos/gffo.png"
+  scale: 1.45
 - name: "UNHCR"
   url: "https://www.unhcr.org/"
   logo: "/images/logos/unhcr.png"

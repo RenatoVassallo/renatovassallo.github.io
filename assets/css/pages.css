@@ -186,6 +186,8 @@
 .about-interests .label { margin-bottom: var(--s-3); }
 
 /* ---------- CV data sheet ---------- */
+.print-only { display: none; }
+.cv-head .cone { display: none; } /* the point and cone appear on the printed CV only */
 .cv-head__contact { margin-top: var(--s-4); font-style: normal; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); color: var(--muted); font-size: var(--step--1); }
 .cv-head__contact a { color: var(--ink); }
 .cv-pdf { display: flex; flex-direction: column; gap: var(--s-3); background: var(--surface-2); }

@@ -12,7 +12,8 @@
   <div class="grid">
     <header class="phead cv-head l-8">
       <p class="label phead__eyebrow">{{ .Title }}</p>
-      <h1 class="phead__title">{{ site.Params.author }}</h1>
+      {{- $words := split site.Params.author " " }}{{ $n := len $words }}
+      <h1 class="phead__title cv-head__name">{{ delimit (first (sub $n 1) $words) " " }} <span class="hero__last">{{ index $words (sub $n 1) }}{{ partial "cone.html" . }}</span></h1>
       {{- with $cv.contact }}
       <address class="cv-head__contact">
         <span>{{ .institution }}</span>
@@ -27,7 +28,7 @@
       <p class="label">PDF version</p>
       <p class="cv-pdf__meta mono">{{ with site.Params.cvUpdated }}Updated {{ . }}{{ end }}{{ with $size }} · {{ . }}{{ end }}</p>
       <p><a class="btn btn--primary" href="{{ . | relURL }}">Download CV (PDF{{ with $size }}, {{ . }}{{ end }})</a></p>
-      <p class="cv-pdf__note">Built from the same record as the PDF. Paper titles and links on this page come from the research index.</p>
+      <p class="cv-pdf__note">The PDF is printed from this page, so both always carry the same record. Papers come from the research index.</p>
     </aside>
     {{- end }}
   </div>
@@ -139,5 +140,6 @@
     </section>
     {{- end }}
   </div>
+  <p class="cv-foot print-only">{{ with site.Params.cvUpdated }}Last updated {{ . }}{{ end }}<span>{{ "/cv/" | absURL | strings.TrimPrefix "https://" }}</span></p>
 </div>
 {{ end }}

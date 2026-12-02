@@ -108,12 +108,11 @@ main > .wrap > .tight { margin-top: var(--s-5); }
   font-weight: 600; letter-spacing: -0.01em;
   flex: none;
 }
-.brand__mark {
-  display: grid; place-items: center;
-  width: 32px; height: 32px;
-  background: var(--ink); color: var(--surface);
-  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
-}
+.brand__mark { width: 32px; height: 32px; flex: none; }
+.mark__ground { fill: var(--band); }
+.mark__rays { fill: none; stroke: var(--on-band); stroke-width: 1.6; }
+.mark__median { fill: none; stroke: var(--accent-on-band); stroke-width: 2.2; }
+.mark__point { fill: var(--accent-on-band); }
 .brand__name { font-size: 1rem; }
 .nav { display: flex; align-items: stretch; gap: var(--s-2); }
 .nav__list { display: none; list-style: none; align-items: stretch; }
@@ -195,7 +194,10 @@ main > .wrap > .tight { margin-top: var(--s-5); }
 .site-footer a:hover { color: var(--accent-on-band); text-decoration-color: currentColor; }
 .site-footer .label { color: var(--on-band-muted); }
 .site-footer .brand { color: var(--on-band); }
-.site-footer .brand__mark { background: var(--on-band); color: var(--band); }
+.site-footer .mark__ground { fill: var(--on-band); }
+.site-footer .mark__rays { stroke: var(--band); }
+.site-footer .mark__median { stroke: var(--accent); }
+.site-footer .mark__point { fill: var(--accent); }
 .foot-grid {
   display: grid; gap: var(--s-6) var(--s-5);
   grid-template-columns: repeat(2, minmax(0, 1fr));

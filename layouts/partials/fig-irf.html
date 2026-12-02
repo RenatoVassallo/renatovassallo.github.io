@@ -1,27 +1,42 @@
-{{- /* Schematic: impulse responses under two hypothetical regimes (data/figures/irf.json). */ -}}
+{{- /* Schematic: an impulse response with 68 and 90 percent credible bands,
+       drawn from data/figures/irf.json (tools/make_irf.py, simulated data). */ -}}
 {{- $d := site.Data.figures.irf -}}
 {{- $W := 320.0 -}}{{- $H := 180.0 -}}{{- $fs := 11.0 -}}
-{{- $L := 30.0 -}}{{- $R := 64.0 -}}{{- $T := 12.0 -}}{{- $B := 26.0 -}}
-{{- $n := len $d.a -}}{{- $hz := float (sub $n 1) -}}
-{{- $ymax := 1.0 -}}{{- $ymin := 0.0 -}}
+{{- $L := 40.0 -}}{{- $R := 10.0 -}}{{- $T := 10.0 -}}{{- $B := 26.0 -}}
+{{- $n := sub (len $d.h) 1 -}}
+{{- $ymin := float $d.ymin -}}{{- $ymax := float $d.ymax -}}
 {{- $pw := sub (sub $W $L) $R -}}{{- $ph := sub (sub $H $T) $B -}}
-{{- $sx := div $pw $hz -}}{{- $sy := div $ph (sub $ymax $ymin) -}}
-{{- $pa := slice -}}{{- $pb := slice -}}
-{{- range $i, $v := $d.a }}{{ $pa = $pa | append (printf "%.1f,%.1f" (add $L (mul (float $i) $sx)) (add $T (mul (sub $ymax (float $v)) $sy))) }}{{ end -}}
-{{- range $i, $v := $d.b }}{{ $pb = $pb | append (printf "%.1f,%.1f" (add $L (mul (float $i) $sx)) (add $T (mul (sub $ymax (float $v)) $sy))) }}{{ end -}}
-{{- $ya := add $T (mul (sub $ymax (float (index $d.a (sub $n 1)))) $sy) -}}
-{{- $yb := add $T (mul (sub $ymax (float (index $d.b (sub $n 1)))) $sy) -}}
-<svg class="mini" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="Schematic: two impulse responses to the same shock. Under regime A the response builds for two periods and decays slowly; under regime B it decays to zero within about six periods. Simulated.">
-  {{- range $v := slice 0.0 0.5 1.0 }}
-  {{- $y := add $T (mul (sub $ymax $v) $sy) }}
-  <line class="{{ if eq $v 0.0 }}ch-zero{{ else }}ch-grid{{ end }}" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ $y }}" y2="{{ $y }}"/>
-  <text class="ch-tick" x="{{ sub $L 6 }}" y="{{ add $y 3.5 }}" text-anchor="end" style="font-size:{{ $fs }}px">{{ $v }}</text>
+{{- $sx := div $pw (float $n) -}}{{- $sy := div $ph (sub $ymax $ymin) -}}
+{{- $up90 := slice }}{{ $lo90 := slice }}{{ $up68 := slice }}{{ $lo68 := slice }}{{ $mid := slice -}}
+{{- range $i := seq 0 $n -}}
+  {{- $x := add $L (mul (float $i) $sx) -}}
+  {{- $up90 = $up90 | append (printf "%.1f,%.1f" $x (add $T (mul (sub $ymax (float (index $d.q95 $i))) $sy))) -}}
+  {{- $up68 = $up68 | append (printf "%.1f,%.1f" $x (add $T (mul (sub $ymax (float (index $d.q84 $i))) $sy))) -}}
+  {{- $mid = $mid | append (printf "%.1f,%.1f" $x (add $T (mul (sub $ymax (float (index $d.q50 $i))) $sy))) -}}
+{{- end -}}
+{{- range $i := seq $n -1 0 -}}
+  {{- $x := add $L (mul (float $i) $sx) -}}
+  {{- $lo90 = $lo90 | append (printf "%.1f,%.1f" $x (add $T (mul (sub $ymax (float (index $d.q05 $i))) $sy))) -}}
+  {{- $lo68 = $lo68 | append (printf "%.1f,%.1f" $x (add $T (mul (sub $ymax (float (index $d.q16 $i))) $sy))) -}}
+{{- end -}}
+<svg class="mini" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="Schematic: response of output growth to a policy-rate shock over {{ $n }} quarters. The posterior median falls for two quarters, then returns to zero by about quarter nine; 68 and 90 percent credible bands surround it. Simulated.">
+  {{- range $d.yticks }}
+  {{- $y := add $T (mul (sub $ymax (float .)) $sy) }}
+  <line class="{{ if eq (float .) 0.0 }}ch-zero{{ else }}ch-grid{{ end }}" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"/>
+  <text class="ch-tick" x="{{ sub $L 6 }}" y="{{ printf "%.1f" (add $y 3.5) }}" text-anchor="end" style="font-size:{{ $fs }}px">{{ replace (printf "%.2f" (float .)) "-" "−" }}</text>
   {{- end }}
-  {{- range $t := seq 0 4 16 }}
-  <text class="ch-tick" x="{{ add $L (mul (float $t) $sx) }}" y="{{ sub $H 8 }}" text-anchor="middle" style="font-size:{{ $fs }}px">{{ if eq $t 0 }}h=0{{ else }}{{ $t }}{{ end }}</text>
+  {{- range $d.xticks }}
+  <text class="ch-tick" x="{{ printf "%.1f" (add $L (mul (float .) $sx)) }}" y="{{ sub $H 8 }}" text-anchor="{{ if eq (int .) 0 }}start{{ else if eq (int .) $n }}end{{ else }}middle{{ end }}" style="font-size:{{ $fs }}px">{{ if eq (int .) 0 }}h=0{{ else }}{{ . }}{{ end }}</text>
   {{- end }}
-  <polyline class="ch-line ch-line--context" points="{{ delimit $pb " " }}"/>
-  <polyline class="ch-line ch-line--accent" points="{{ delimit $pa " " }}"/>
-  <text class="ch-label ch-label--accent" x="{{ sub $W (sub $R 6) }}" y="{{ add $ya 3.5 }}" style="font-size:{{ $fs }}px">Regime A</text>
-  <text class="ch-label" x="{{ add $L (mul 2.4 $sx) }}" y="{{ add $T (mul (sub $ymax 0.2) $sy) }}" style="font-size:{{ $fs }}px">Regime B</text>
+  <polygon class="ch-band ch-band--outer" points="{{ delimit $up90 " " }} {{ delimit $lo90 " " }}"/>
+  <polygon class="ch-band ch-band--inner" points="{{ delimit $up68 " " }} {{ delimit $lo68 " " }}"/>
+  <polyline class="ch-edge" points="{{ delimit $up90 " " }}"/>
+  <polyline class="ch-edge" points="{{ delimit (collections.Reverse $lo90) " " }}"/>
+  <polyline class="ch-line ch-line--accent" points="{{ delimit $mid " " }}"/>
+  {{- range $d.labels }}
+  {{- $tx := add $L (mul (float .h) $sx) }}{{ $ty := add $T (mul (sub $ymax (float .v)) $sy) }}
+  {{- $lx := add $L (mul (float .lh) $sx) }}{{ $ly := add $T (mul (sub $ymax (float .lv)) $sy) }}
+  <line class="ch-leader" x1="{{ printf "%.1f" (add $tx 3) }}" y1="{{ printf "%.1f" $ty }}" x2="{{ printf "%.1f" (sub $lx 5) }}" y2="{{ printf "%.1f" (sub $ly 3.5) }}"/>
+  <text class="ch-label{{ if in .cls "mark" }} ch-label--accent ch-label--strong{{ end }}" x="{{ printf "%.1f" $lx }}" y="{{ printf "%.1f" $ly }}" style="font-size:{{ $fs }}px">{{ .text }}</text>
+  {{- end }}
 </svg>

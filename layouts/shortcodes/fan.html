@@ -1,0 +1,8 @@
+{{- /* Fan chart (density forecast) for use inside posts and pages:
+         {{< fan caption="What the chart shows." >}}
+       Drawn from data/figures/fan.json, which is simulated; say so in the caption
+       unless you replace that file with real model output. */ -}}
+<figure class="plate plate--fan">
+  {{ partial "fig-fan.html" (dict "w" 760 "h" 380 "fs" 13 "k" 1) }}
+  <figcaption>{{ with .Get "caption" }}{{ . | markdownify }}{{ else }}Illustrative, simulated: median forecast with 50, 70 and 90 percent credible bands.{{ end }}</figcaption>
+</figure>

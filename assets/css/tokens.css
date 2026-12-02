@@ -35,6 +35,9 @@
   --code-rule:     #2A2A2A;
   --plate:         #FFFFFF;   /* figure and logo plates stay light in both themes */
   --focus:         #990F2B;
+  --logo-filter:       brightness(0);            /* logos rest as one-ink marks */
+  --logo-filter-hover: none;                     /* and return to their own colours */
+  --logo-rest:         0.78;
 
   /* ---- chart colours (inline SVG reads these) ---- */
   --chart-ink:     var(--ink);       /* observed series */
@@ -107,6 +110,9 @@
     --code-rule:     #262626;
     --plate:         #F2F2F2;
     --focus:         #FF7A88;
+    --logo-filter:       brightness(0) invert(1);  /* dark ink would vanish: white marks */
+    --logo-filter-hover: brightness(0) invert(1);
+    --logo-rest:         0.72;
     --chart-context: #7A7A7A;   /* 4.22 on surface */
     --chart-grid:    #262626;
     --chart-band-1:  0.36;
@@ -135,6 +141,9 @@
   --code-rule:     #262626;
   --plate:         #F2F2F2;
   --focus:         #FF7A88;
+  --logo-filter:       brightness(0) invert(1);
+  --logo-filter-hover: brightness(0) invert(1);
+  --logo-rest:         0.72;
   --chart-context: #7A7A7A;
   --chart-grid:    #262626;
   --chart-band-1:  0.36;
