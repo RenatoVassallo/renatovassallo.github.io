@@ -18,7 +18,6 @@
   .cv-pdf { display: none; }
   .sheet__label, h2, h3 { break-after: avoid; }
   .print-only { display: block; }
-  .cone__ray { animation: none !important; stroke-dasharray: none !important; }
 }
 
 /* ---------- the CV as a document ----------
@@ -36,17 +35,10 @@
   .page--cv .wrap { padding: 0; }
   .page--cv .grid { display: block; border: 0; }
   .page--cv .cv-head {
-    position: relative; overflow: clip;
     padding: 0 0 3.2mm; border: 0; border-bottom: 1.4pt solid var(--ink);
   }
   .page--cv .phead__eyebrow { margin: 0 0 1.6mm; font-size: 7pt; color: var(--accent-ink); }
   .page--cv .cv-head__name { font-size: 27pt; line-height: 1.12; letter-spacing: -0.03em; }
-  /* the cone, flattened to a slender beam that stays inside the name's line */
-  .page--cv .cv-head .cone { display: inline-block; }
-  .page--cv .cone__rays { transform: translateY(-50%) scaleY(0.1); }
-  .page--cv .cone__ray { stroke-width: 0.5; }
-  .page--cv .cone__ray:nth-child(even) { display: none; }
-  .page--cv .cone__ray--median { stroke-width: 1.2; }
   .page--cv .cv-head__contact {
     position: relative; margin-top: 2.4mm; gap: 0.4mm 0;
     font-size: 8pt; color: var(--muted);

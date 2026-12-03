@@ -12,8 +12,7 @@
   <div class="grid">
     <header class="phead cv-head l-8">
       <p class="label phead__eyebrow">{{ .Title }}</p>
-      {{- $words := split site.Params.author " " }}{{ $n := len $words }}
-      <h1 class="phead__title cv-head__name">{{ delimit (first (sub $n 1) $words) " " }} <span class="hero__last">{{ index $words (sub $n 1) }}{{ partial "cone.html" . }}</span></h1>
+      <h1 class="phead__title cv-head__name">{{ site.Params.author }}</h1>
       {{- with $cv.contact }}
       <address class="cv-head__contact">
         <span>{{ .institution }}</span>

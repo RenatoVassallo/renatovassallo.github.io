@@ -172,7 +172,7 @@
 
 /* ---------- about ---------- */
 .profile { display: flex; flex-direction: column; gap: var(--s-4); }
-.profile__photo { background: var(--plate); border: var(--hair) solid var(--rule); }
+.profile__photo { width: 60%; background: var(--plate); border: var(--hair) solid var(--rule); }
 .profile__photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); }
 @media (prefers-reduced-motion: no-preference) { .profile__photo img { transition: filter var(--dur-slow) var(--ease-standard); } }
 .profile__photo:hover img { filter: none; }
@@ -187,7 +187,6 @@
 
 /* ---------- CV data sheet ---------- */
 .print-only { display: none; }
-.cv-head .cone { display: none; } /* the point and cone appear on the printed CV only */
 .cv-head__contact { margin-top: var(--s-4); font-style: normal; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); color: var(--muted); font-size: var(--step--1); }
 .cv-head__contact a { color: var(--ink); }
 .cv-pdf { display: flex; flex-direction: column; gap: var(--s-3); background: var(--surface-2); }

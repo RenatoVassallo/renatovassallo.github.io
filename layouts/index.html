@@ -5,26 +5,36 @@
 {{- $upd := site.Data.updates -}}
 <div class="wrap">
 
-  {{- /* 1. Identity. The name ends in a point; the cone of rays leaves it. */}}
-  {{- $name := .Params.heroName | default site.Title }}
-  {{- $words := split $name " " }}
-  {{- $n := len $words }}
+  {{- /* 1. Identity: name, position, statement, fields and contact, the way a
+         faculty page opens. Current work sits beside it. */}}
   <div class="grid">
-    <section class="mod hero" aria-label="Introduction">
+    <section class="mod hero l-8" aria-label="Introduction">
       {{- with .Params.kicker }}<p class="label hero__kicker">{{ . }}</p>{{ end }}
-      <h1 class="hero__name">{{ delimit (first (sub $n 1) $words) " " }} <span class="hero__last">{{ index $words (sub $n 1) }}{{ partial "cone.html" . }}</span></h1>
+      <h1 class="hero__name">{{ .Params.heroName | default site.Title }}</h1>
       {{- with .Params.tagline }}<p class="hero__tagline">{{ . }}</p>{{ end }}
       {{- with .Content }}<div class="hero__intro">{{ . }}</div>{{ end }}
+      <dl class="hero__facts">
+        {{- with site.Data.cv.fields }}
+        <div><dt class="label">Research fields</dt><dd>{{ delimit . " · " }}</dd></div>
+        {{- end }}
+        {{- with site.Params.social }}
+        <div><dt class="label">Contact</dt>
+          <dd class="hero__links">
+            {{- with .email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+            {{- with .scholar }}<a href="{{ . }}" rel="noopener">Google Scholar</a>{{ end }}
+            {{- with .github }}<a href="{{ . }}" rel="noopener">GitHub</a>{{ end }}
+            {{- with .linkedin }}<a href="{{ . }}" rel="noopener">LinkedIn</a>{{ end }}
+          </dd>
+        </div>
+        {{- end }}
+      </dl>
       <div class="btn-row hero__cta">
         <a class="btn btn--primary" href="{{ "/research/" | relURL }}">Research <span class="arr" aria-hidden="true">&rarr;</span></a>
         <a class="btn" href="{{ "/cv/" | relURL }}">Curriculum vitae</a>
-        {{- with site.Params.social.email }}<a class="btn" href="mailto:{{ . }}">Email</a>{{ end }}
       </div>
     </section>
-
-    {{- /* 2. Current work, as a strip under the identity */}}
     {{- with $upd.current }}
-    <section class="mod now" aria-labelledby="now-h">
+    <section class="mod now l-4" aria-labelledby="now-h">
       <div class="now__head">
         <h2 class="now__title" id="now-h">Currently</h2>
         <span class="label">{{ len . }} {{ cond (eq (len .) 1) "item" "items" }}</span>

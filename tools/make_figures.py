@@ -10,7 +10,6 @@ carries a caption that says so.
 
 Files written:
   fan.json         density forecast from a Bayesian VAR(2) fitted to simulated data
-  cone.json        rays of the brand graphic, at equal-probability normal quantiles
 (irf.json, the impulse response with credible bands, comes from tools/make_irf.py)
   similarity.json  cosine similarity between simulated periods of text embeddings
   events.json      simulated event probability, alert threshold and events
@@ -186,35 +185,6 @@ def fan(seed=20261202):
     }
 
 
-# ---------------------------------------------------------------- 2. the cone (brand graphic)
-def cone(n=49, spread_deg=16, length=1500, gap=26):
-    """Rays of the cone drawn after the name on the home page.
-
-    Ray i sits at the i/(n+1) quantile of a normal distribution, so the rays
-    are evenly spaced in probability and bunch around the median, the way the
-    quantiles of a forecast density do. `spread_deg` is the angle of the 5 and
-    95 percent rays. Coordinates are pixels from the origin; y grows downward.
-    """
-    from statistics import NormalDist
-    nd = NormalDist()
-    k = spread_deg / nd.inv_cdf(0.95)
-    rays = []
-    for i in range(1, n + 1):
-        p = i / (n + 1)
-        z = nd.inv_cdf(p)
-        a = math.radians(z * k)
-        band = "50" if 0.25 <= p <= 0.75 else "70" if 0.15 <= p <= 0.85 else "90" if 0.05 <= p <= 0.95 else "tail"
-        rays.append({
-            "p": round(p, 3), "band": "median" if i == (n + 1) // 2 else band,
-            "x1": round(gap * math.cos(a), 1), "y1": round(gap * math.sin(a), 1),
-            "x2": round(length * math.cos(a), 1), "y2": round(length * math.sin(a), 1),
-            "d": round(abs(z), 2),
-        })
-    half = max(abs(r["y2"]) for r in rays)
-    return {"note": "Brand graphic, not a chart. Rays at equal-probability normal quantiles.",
-            "n": n, "length": length, "half": math.ceil(half) + 4, "rays": rays}
-
-
 # ---------------------------------------------------------------- 3. similarity
 def similarity(seed=7):
     rng = random.Random(seed)
@@ -261,7 +231,7 @@ def events(seed=11):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("fan", fan), ("cone", cone), ("similarity", similarity), ("events", events)):
+    for name, fn in (("fan", fan), ("similarity", similarity), ("events", events)):
         path = os.path.join(OUT, name + ".json")
         with open(path, "w") as fh:
             json.dump(fn(), fh, separators=(",", ":"))

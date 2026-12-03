@@ -20,7 +20,7 @@
       </dl>
       <p class="btn-row profile__cta">
         <a class="btn btn--primary" href="{{ "/cv/" | relURL }}">Curriculum vitae <span class="arr" aria-hidden="true">&rarr;</span></a>
-        {{- with .Params.cv_pdf }}<a class="btn" href="{{ . | relURL }}">PDF</a>{{ end }}
+        {{- with (site.Params.cvURL | default .Params.cv_pdf) }}<a class="btn" href="{{ . | relURL }}">PDF</a>{{ end }}
       </p>
     </aside>
     <div class="mod l-8 about-bio">
