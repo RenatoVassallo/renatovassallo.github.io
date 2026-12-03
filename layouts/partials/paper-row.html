@@ -13,13 +13,18 @@
     {{- with $p.Params.topics }}<p class="tag-row paper__topics">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</p>{{ end }}
     <div class="paper__actions">
       {{- range $links }}<a class="chip" href="{{ .url }}" rel="noopener">{{ .label }} {{ partial "icon.html" "ext" }}</a>{{ end }}
+      {{- if $p.Params.bibtex_authors }}
       <button class="chip" type="button" data-copy-bib hidden>Copy BibTeX</button>
       <span class="copy-status label" data-copy-status aria-live="polite"></span>
+      {{- end }}
     </div>
   </div>
   <p class="paper__venue">{{ $p.Params.venue }}<span class="paper__date">{{ $p.Date.Format "Jan 2006" }}</span></p>
+  {{- /* shown only when the paper declares its author order (bibtex_authors) */}}
+  {{- if $p.Params.bibtex_authors }}
   <details class="paper__bib">
     <summary><span class="label">BibTeX</span></summary>
     <pre data-bib>{{ $bib }}</pre>
   </details>
+  {{- end }}
 </article>

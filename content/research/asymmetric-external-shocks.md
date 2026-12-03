@@ -7,8 +7,9 @@ venue: "Fiscal Council of Peru"
 authors: "With William Sánchez."
 topics: ["macroeconometrics", "nonlinear models", "Threshold VAR"]
 themes: ["macro"]   # keys defined in data/themes.yaml
-# BibTeX author order is ASSUMED alphabetical by surname; check against the paper.
-bibtex_authors: ["Sánchez, William", "Vassallo, Renato"]
+# BibTeX is hidden for this paper until the author order is confirmed.
+# To show it, remove the leading "# " from the next line and put the authors in the paper's order.
+# bibtex_authors: ["Sánchez, William", "Vassallo, Renato"]
 selected: true   # shown under Selected papers on the home page
 links:
   - label: "Working Paper"

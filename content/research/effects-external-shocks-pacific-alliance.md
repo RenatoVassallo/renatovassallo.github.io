@@ -7,8 +7,8 @@ venue: "Economic Modelling"
 authors: "With Gabriel Rodríguez and Paul Castillo."
 topics: ["macroeconometrics", "external shocks", "time series"]
 themes: ["macro"]   # keys defined in data/themes.yaml
-# BibTeX author order is ASSUMED alphabetical by surname; check against the paper.
-bibtex_authors: ["Castillo, Paul", "Rodríguez, Gabriel", "Vassallo, Renato"]
+# BibTeX author order as recorded in the DOI metadata (Crossref), checked 2026-12-03.
+bibtex_authors: ["Rodríguez, Gabriel", "Vassallo, Renato", "Castillo B., Paul"]
 selected: true   # shown under Selected papers on the home page
 links:
   - label: "Published Paper"

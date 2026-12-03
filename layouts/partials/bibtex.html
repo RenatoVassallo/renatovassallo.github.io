@@ -1,5 +1,5 @@
 {{- /* Returns a BibTeX entry generated from a research page's front matter.
-       Author order comes from `bibtex_authors` (assumed alphabetical; see notes). */ -}}
+       Author order comes from `bibtex_authors`; papers without that field show no BibTeX. */ -}}
 {{- $p := . -}}
 {{- $authors := $p.Params.bibtex_authors | default (slice "Vassallo, Renato") -}}
 {{- $first := index (split (index $authors 0) ",") 0 -}}
