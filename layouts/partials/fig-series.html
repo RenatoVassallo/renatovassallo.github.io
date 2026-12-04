@@ -7,7 +7,10 @@
        Chart fields: x (labels), xticks (indices), y [min max], lines [{cls label step
        segments[[i y]...]}], bands [{cls label step segments[[i lo hi]...]}], points [{i y lo hi
        band text}] (band: the whisker's label in tooltips), notes [{i y text}], vlines [{i text}], xtip (tooltip titles), zero (bool), aria;
-       points may carry cls (circle) and lcls (label). Values outside y are clipped;
+       points may carry cls (circle) and lcls (label). Optional strip {frac lim label
+       keys[{key label}] bars[{i n total parts[{key v}] items[{label v}]}]}: a lower panel
+       on the same x axis with stacked bars (positive parts up, negative down, a tick at
+       the total); the upper plot keeps 1 - frac of the height. Values outside y are clipped;
        the page states them in words. Text in the data comes in the page language
        (site_export.py writes one file per language); tick numbers take the i18n
        decimal separator, and data-i18n hands series.js its strings. */ -}}
@@ -18,6 +21,9 @@
 {{- $y0 := float (index $d.y 0) -}}{{- $y1 := float (index $d.y 1) -}}
 {{- $pw := sub (sub $W $L) $R -}}{{- $ph := sub (sub $H $T) $B -}}
 {{- $sx := div $pw (float (math.Max 1 (sub $n 1))) -}}
+{{- $ph0 := $ph -}}{{/* the full plot height: x axis, cross-hair and vlines span it */}}
+{{- $sT := 0.0 }}{{ $sH := 0.0 -}}
+{{- with $d.strip }}{{ $gapS := mul $fs 2.4 }}{{ $sH = mul $ph0 (float .frac) }}{{ $ph = sub (sub $ph0 $sH) $gapS }}{{ $sT = add (add $T $ph) $gapS }}{{ end -}}
 {{- $sy := div $ph (sub $y1 $y0) -}}
 {{- $span := sub $y1 $y0 -}}
 {{- $st := 2.0 -}}{{- if le $span 3.0 }}{{ $st = 0.5 }}{{ else if le $span 9.0 }}{{ $st = 1.0 }}{{ end -}}
@@ -39,8 +45,8 @@
   {{- range $i := $d.xticks }}
     {{- $x := add $L (mul (float $i) $sx) }}
     {{- $lab := index $d.x (int $i) }}
-    <line x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ add $T $ph }}" y2="{{ add (add $T $ph) (mul $fs 0.4) }}"/>
-    <text class="ch-tick" x="{{ printf "%.1f" $x }}" y="{{ add (add $T $ph) (mul $fs 1.6) }}" text-anchor="middle">{{ if strings.HasSuffix $lab "Q1" }}{{ substr $lab 0 4 }}{{ else }}{{ $lab }}{{ end }}</text>
+    <line x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ add $T $ph0 }}" y2="{{ add (add $T $ph0) (mul $fs 0.4) }}"/>
+    <text class="ch-tick" x="{{ printf "%.1f" $x }}" y="{{ add (add $T $ph0) (mul $fs 1.6) }}" text-anchor="middle">{{ if strings.HasSuffix $lab "Q1" }}{{ substr $lab 0 4 }}{{ else }}{{ $lab }}{{ end }}</text>
   {{- end }}
   </g>
   {{- range $b := $d.bands }}{{ range $seg := $b.segments }}
@@ -60,9 +66,38 @@
     {{- end }}
   <polygon class="ch-band {{ $b.cls }}" points="{{ delimit $up " " }} {{ delimit $dn " " }}"/>
   {{- end }}{{ end }}
+  {{- with $d.strip }}
+    {{- $lim := float .lim }}{{ $z := add $sT (div $sH 2) }}{{ $ss := div (div $sH 2) $lim }}
+    {{- $bw := math.Min (mul $sx 5) (mul $fs 1.2) }}
+  <g class="series__strip">
+    <text class="ch-tick strip__label" x="{{ $L }}" y="{{ printf "%.1f" (sub $sT (mul $fs 0.7)) }}">{{ .label }}</text>
+    {{- range $k := slice 1.0 0.0 -1.0 }}
+    {{- $yy := sub $z (mul (mul $k $lim) $ss) }}
+    <line class="{{ if eq $k 0.0 }}series__zero{{ else }}strip__grid{{ end }}" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $yy }}" y2="{{ printf "%.1f" $yy }}"/>
+    <text class="ch-tick" x="{{ sub $L (mul $fs 0.5) }}" y="{{ printf "%.1f" (add $yy (mul $fs 0.35)) }}" text-anchor="end">{{ if lt $k 0.0 }}{{ $minus }}{{ else if gt $k 0.0 }}+{{ end }}{{ partial "num.html" (dict "v" (mul (math.Abs $k) $lim) "f" (cond (lt $lim 1.0) "%.2f" "%.1f")) }}</text>
+    {{- end }}
+    {{- range $b := .bars }}
+      {{- $x := sub (add $L (mul (float $b.i) $sx)) (div $bw 2) }}{{ $up := 0.0 }}{{ $dn := 0.0 }}
+    <g class="strip__bar"><title>{{ range $j, $it := $b.items }}{{ if $j }}&#10;{{ end }}{{ $it.label }}: {{ partial "num.html" (dict "v" $it.v "f" "%+.2f" "m" true) }}{{ end }}</title>
+      {{- range $p := $b.parts }}
+        {{- $v := float $p.v }}
+        {{- if gt $v 0.0 }}{{ $top := sub $z (mul (math.Min $lim (add $up $v)) $ss) }}{{ $bot := sub $z (mul (math.Min $lim $up) $ss) }}
+      <rect class="strip-seg strip-seg--{{ $p.key }}" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" $top }}" width="{{ printf "%.1f" $bw }}" height="{{ printf "%.1f" (math.Max 0.5 (sub $bot $top)) }}"/>
+        {{- $up = add $up $v }}
+        {{- else }}{{ $top := add $z (mul (math.Min $lim $dn) $ss) }}{{ $bot := add $z (mul (math.Min $lim (sub $dn $v)) $ss) }}
+      <rect class="strip-seg strip-seg--{{ $p.key }}" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" $top }}" width="{{ printf "%.1f" $bw }}" height="{{ printf "%.1f" (math.Max 0.5 (sub $bot $top)) }}"/>
+        {{- $dn = sub $dn $v }}
+        {{- end }}
+      {{- end }}
+      {{- $yt := sub $z (mul (math.Max (mul -1 $lim) (math.Min $lim (float $b.total))) $ss) }}
+      <line class="strip__total" x1="{{ printf "%.1f" (sub $x 2) }}" x2="{{ printf "%.1f" (add (add $x $bw) 2) }}" y1="{{ printf "%.1f" $yt }}" y2="{{ printf "%.1f" $yt }}"/>
+    </g>
+    {{- end }}
+  </g>
+  {{- end }}
   {{- range $v := $d.vlines }}
     {{- $x := add $L (mul (float $v.i) $sx) }}
-  <line class="series__vline" x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ $T }}" y2="{{ add $T $ph }}"/>
+  <line class="series__vline" x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ $T }}" y2="{{ add $T $ph0 }}"/>
   <text class="series__vlabel" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub $T (mul $fs 0.4)) }}" text-anchor="{{ if ge (int $v.i) (sub $n 1) }}end{{ else }}middle{{ end }}">{{ $v.text }}</text>
   {{- end }}
   {{- range $line := $d.lines }}{{ range $seg := $line.segments }}
@@ -106,6 +141,11 @@
 {{- if gt (len $named) 1 }}
 <ul class="legend">
   {{- range $named }}<li><span class="legend__sw legend__sw--{{ replace .cls "ch-line--" "" }}" aria-hidden="true"></span>{{ .label }}</li>{{ end }}
+</ul>
+{{- end }}
+{{- with $d.strip }}
+<ul class="legend legend--strip" aria-label="{{ .label }}">
+  {{- range .keys }}<li><span class="legend__sq strip-sq--{{ .key }}" aria-hidden="true"></span>{{ .label }}</li>{{ end }}
 </ul>
 {{- end }}
 </div>

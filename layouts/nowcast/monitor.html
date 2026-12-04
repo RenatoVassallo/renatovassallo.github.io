@@ -38,12 +38,19 @@
       <h2 class="shead__title" id="quarter-h">{{ T "nc_quarter_h" }}</h2>
       <p class="shead__meta"><span>{{ $n.quarter }}</span><span>{{ T "nc_weekly_readings" (dict "n" (len $d.path)) }}</span><span>{{ T "nc_n_moves" (dict "n" (len $d.ledger)) }}</span></p>
     </header>
+    {{- /* moves read left to right in time, like the chart's numbered markers:
+           earlier moves in the first column, the last two as cards, newest last */ -}}
+    {{- $moves := sort $d.ledger "to" "asc" -}}
+    {{- $nm := len $moves }}{{ $ne := int (math.Max 0 (sub $nm 2)) -}}
     <div class="grid">
-      <figure class="mod l-8 nc-fig">
+      <figure class="mod l-12 nc-fig">
         <p class="label">{{ T "nc_fig_path" }}</p>
-        {{ partial "fig-series.html" (dict "d" $d.charts.path "w" 760 "h" 440 "fs" 13) }}
-        <figcaption>{{ T "nc_fig_path_caption" (dict "prev" $prevq "q" $n.quarter) }}</figcaption>
+        {{ partial "fig-series.html" (dict "d" $d.charts.path "w" 1120 "h" (cond (isset $d.charts.path "strip") 600 440) "fs" 13) }}
+        <figcaption>{{ T "nc_fig_path_caption" (dict "prev" $prevq "q" $n.quarter) }}{{ with $d.charts.path.strip }} {{ T "nc_strip_caption" }}{{ end }}</figcaption>
       </figure>
+    </div>
+    <h3 class="label nc-moves-h">{{ T "nc_what_moved" }}</h3>
+    <div class="grid nc-moves-row">
       <div class="mod l-4 nc-moves">
         {{- with $d.change }}
         <div class="nc-since">
@@ -52,30 +59,56 @@
           <p class="nc-note">{{ if .releases }}{{ T "nc_releases_reached" (dict "n" (len .releases)) }}{{ else }}{{ T "nc_no_release" }}{{ end }}</p>
         </div>
         {{- end }}
-        <p class="label">{{ T "nc_what_moved" }}</p>
-        <ol class="moves">
-          {{- range sort $d.ledger "to" "desc" }}
+        {{- with first $ne $moves }}
+        <p class="label">{{ T "nc_earlier_moves" }}</p>
+        <ol class="moves moves--compact">
+          {{- range . }}
           <li class="move">
-            <div class="move__head">
-              <span class="move__n" aria-label="{{ T "nc_move_aria" (dict "n" .n) }}">{{ .n }}</span>
-              <span class="mono move__when">{{ partial "date.html" (dict "t" .from "f" "day") }} → {{ partial "date.html" (dict "t" .to "f" "day") }}</span>
-              <span class="mono move__delta {{ if lt .delta 0.0 }}is-down{{ else }}is-up{{ end }}">{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }}</span>
-            </div>
-            <ul class="move__parts">
-              {{- range .parts }}
-              <li>
-                <span class="move__who">{{ .label }}</span>
-                <span class="move__bar {{ if lt .value 0.0 }}is-down{{ end }}" style="--w:{{ math.Min 100 (mul (math.Abs .value) 100) }}%"></span>
-                <span class="mono">{{ partial "num.html" (dict "v" .value "f" "%+.2f" "m" true) }}</span>
-              </li>
-              {{- end }}
-            </ul>
-            {{- with .releases }}<p class="move__rel"><span class="label">{{ T "nc_released" }}</span> {{ range $i, $r := . }}{{ if $i }}, {{ end }}{{ $r.label }} <span class="mono">{{ $r.period }}</span>{{ end }}</p>{{ end }}
+            <span class="move__n" aria-label="{{ T "nc_move_aria" (dict "n" .n) }}">{{ .n }}</span>
+            <span class="mono move__when">{{ partial "date.html" (dict "t" .to "f" "day") }}</span>
+            <span class="move__top">{{ with .news }}{{ (index . 0).label }}{{ else }}{{ with .parts }}{{ (index . 0).label }}{{ end }}{{ end }}</span>
+            <span class="mono move__delta {{ if lt .delta 0.0 }}is-down{{ else }}is-up{{ end }}">{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }}</span>
           </li>
           {{- end }}
         </ol>
-        <p class="nc-note">{{ T "nc_moves_note" }}</p>
+        {{- end }}
+        <p class="nc-note">{{ if and $moves (index (last 1 $moves) 0).news }}{{ T "nc_news_note" }}{{ else }}{{ T "nc_moves_note" }}{{ end }}</p>
       </div>
+      {{- range last 2 $moves }}
+      <article class="mod l-4 move move-card" aria-label="{{ T "nc_move_aria" (dict "n" .n) }}">
+        <div class="move__head">
+          <span class="move__n" aria-hidden="true">{{ .n }}</span>
+          <span class="mono move__when">{{ partial "date.html" (dict "t" .from "f" "day") }} → {{ partial "date.html" (dict "t" .to "f" "day") }}</span>
+          <span class="mono move__delta {{ if lt .delta 0.0 }}is-down{{ else }}is-up{{ end }}">{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }}</span>
+        </div>
+        {{- if .news }}
+        <p class="label">{{ T "nc_by_release" }}</p>
+        <ul class="move__parts">
+          {{- range .news }}
+          <li class="{{ if eq .kind "model" }}is-model{{ end }}"{{ with .items }} title="{{ range $j, $it := . }}{{ if $j }}; {{ end }}{{ $it.label }} {{ partial "num.html" (dict "v" $it.value "f" "%+.2f" "m" true) }}{{ end }}"{{ end }}>
+            <span class="move__who">{{ .label }}{{ with .period }}<small>{{ . }}</small>{{ end }}</span>
+            <span class="move__dbar"><span class="move__bar move__bar--{{ .key }} {{ if lt .value 0.0 }}is-neg{{ else }}is-pos{{ end }}" style="--w:{{ .w }}%"></span></span>
+            <span class="mono">{{ partial "num.html" (dict "v" .value "f" "%+.2f" "m" true) }}</span>
+          </li>
+          {{- end }}
+        </ul>
+        {{- with .parts }}
+        <p class="move__models"><span class="label">{{ T "nc_by_model" }}</span> {{ range $j, $p := . }}{{ if $j }} · {{ end }}{{ $p.label }} <span class="mono">{{ partial "num.html" (dict "v" $p.value "f" "%+.2f" "m" true) }}</span>{{ end }}</p>
+        {{- end }}
+        {{- else }}
+        <ul class="move__parts">
+          {{- range .parts }}
+          <li>
+            <span class="move__who">{{ .label }}</span>
+            <span class="move__bar {{ if lt .value 0.0 }}is-down{{ end }}" style="--w:{{ math.Min 100 (mul (math.Abs .value) 100) }}%"></span>
+            <span class="mono">{{ partial "num.html" (dict "v" .value "f" "%+.2f" "m" true) }}</span>
+          </li>
+          {{- end }}
+        </ul>
+        {{- with .releases }}<p class="move__rel"><span class="label">{{ T "nc_released" }}</span> {{ range $i, $r := . }}{{ if $i }}, {{ end }}{{ $r.label }} <span class="mono">{{ $r.period }}</span>{{ end }}</p>{{ end }}
+        {{- end }}
+      </article>
+      {{- end }}
     </div>
   </section>
 

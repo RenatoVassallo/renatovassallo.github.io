@@ -90,16 +90,49 @@
     return out;
   }
 
+  /* the lower panel: stacked bars per weekly change (positive parts up, negative
+     down) and a tick at the total; mirrors partials/fig-series.html */
+  function strip(sp, a, b, X, sx, sT, sH, x0, x1, fs, t) {
+    function f(v) { return v.toFixed(1); }
+    var lim = +sp.lim, z = sT + sH / 2, ss = (sH / 2) / lim, bw = Math.min(sx * 5, fs * 1.2);
+    var o = ['<g class="series__strip"><text class="ch-tick strip__label" x="' + x0 + '" y="' + f(sT - fs * 0.7) + '">' + esc(sp.label) + "</text>"];
+    [1, 0, -1].forEach(function (k) {
+      var y = z - k * lim * ss;
+      o.push('<line class="' + (k ? "strip__grid" : "series__zero") + '" x1="' + x0 + '" x2="' + x1 + '" y1="' + f(y) + '" y2="' + f(y) + '"/>' +
+        '<text class="ch-tick" x="' + f(x0 - fs * 0.5) + '" y="' + f(y + fs * 0.35) + '" text-anchor="end">' +
+        (k > 0 ? "+" : "") + num(k * lim, lim < 1 ? 2 : 1, t) + "</text>");
+    });
+    (sp.bars || []).forEach(function (bar) {
+      if (bar.i < a || bar.i > b) return;
+      var x = X(bar.i) - bw / 2, up = 0, dn = 0;
+      o.push('<g class="strip__bar">');
+      bar.parts.forEach(function (p) {
+        var v = +p.v, top, bot;
+        if (v > 0) { top = z - Math.min(lim, up + v) * ss; bot = z - Math.min(lim, up) * ss; up += v; }
+        else { top = z + Math.min(lim, dn) * ss; bot = z + Math.min(lim, dn - v) * ss; dn -= v; }
+        o.push('<rect class="strip-seg strip-seg--' + esc(p.key) + '" x="' + f(x) + '" y="' + f(top) +
+          '" width="' + f(bw) + '" height="' + f(Math.max(0.5, bot - top)) + '"/>');
+      });
+      var yt = z - Math.max(-lim, Math.min(lim, +bar.total)) * ss;
+      o.push('<line class="strip__total" x1="' + f(x - 2) + '" x2="' + f(x + bw + 2) + '" y1="' + f(yt) + '" y2="' + f(yt) + '"/></g>');
+    });
+    o.push("</g>");
+    return o.join("");
+  }
+
   function render(box) {
     var st = box._series, d = st.d, a = st.a, b = st.b;
     var W = st.w, H = st.h, fs = st.fs;
     var L = fs * 3.2, R = fs * 1.2, T = fs * 1.4, B = fs * 2.4, pw = W - L - R, ph = H - T - B;
+    /* optional lower panel (d.strip): the path keeps the top, the strip the bottom */
+    var ph0 = ph, sT = 0, sH = 0;
+    if (d.strip) { sH = ph0 * d.strip.frac; ph = ph0 - sH - fs * 2.4; sT = T + ph + fs * 2.4; }
     var sx = pw / Math.max(1, b - a);
     var yr = yRange(st), y0 = yr[0], y1 = yr[1], sy = ph / (y1 - y0);
     function X(i) { return L + (i - a) * sx; }
     function Y(v) { return T + (y1 - Math.max(y0, Math.min(y1, v))) * sy; }
     function f(v) { return v.toFixed(1); }
-    st.geo = { L: L, T: T, pw: pw, ph: ph, sx: sx, X: X, Y: Y, W: W };
+    st.geo = { L: L, T: T, pw: pw, ph: ph0, sx: sx, X: X, Y: Y, W: W };
 
     var o = ['<svg class="series series--live" viewBox="0 0 ' + W + " " + H +
       '" role="img" tabindex="0" aria-label="' + esc(d.aria) +
@@ -115,9 +148,9 @@
     }
     o.push('</g><g class="series__xaxis">');
     ticks(st).forEach(function (t) {
-      o.push('<line x1="' + f(X(t.i)) + '" x2="' + f(X(t.i)) + '" y1="' + (T + ph) + '" y2="' +
-        f(T + ph + fs * 0.4) + '"/><text class="ch-tick" x="' + f(X(t.i)) + '" y="' +
-        f(T + ph + fs * 1.6) + '" text-anchor="middle">' + esc(t.label) + "</text>");
+      o.push('<line x1="' + f(X(t.i)) + '" x2="' + f(X(t.i)) + '" y1="' + (T + ph0) + '" y2="' +
+        f(T + ph0 + fs * 0.4) + '"/><text class="ch-tick" x="' + f(X(t.i)) + '" y="' +
+        f(T + ph0 + fs * 1.6) + '" text-anchor="middle">' + esc(t.label) + "</text>");
     });
     o.push("</g>");
     (d.bands || []).forEach(function (bd) {
@@ -134,9 +167,10 @@
         if (up.length > 1) o.push('<polygon class="ch-band ' + bd.cls + '" points="' + up.join(" ") + " " + dn.join(" ") + '"/>');
       });
     });
+    if (d.strip) o.push(strip(d.strip, a, b, X, sx, sT, sH, L, W - R, fs, st.t));
     (d.vlines || []).forEach(function (v) {
       if (v.i < a || v.i > b) return;
-      o.push('<line class="series__vline" x1="' + f(X(v.i)) + '" x2="' + f(X(v.i)) + '" y1="' + T + '" y2="' + (T + ph) +
+      o.push('<line class="series__vline" x1="' + f(X(v.i)) + '" x2="' + f(X(v.i)) + '" y1="' + T + '" y2="' + (T + ph0) +
         '"/><text class="series__vlabel" x="' + f(X(v.i)) + '" y="' + f(T - fs * 0.4) + '" text-anchor="' +
         (v.i >= b ? "end" : "middle") + '">' + esc(v.text) + "</text>");
     });
@@ -175,10 +209,10 @@
         '" r="5"/><text class="ch-label ' + esc(pt.lcls || "ch-label--accent ch-label--strong") + '" x="' +
         f(x - fs * 0.8) + '" y="' + f(y + fs * (0.35 + (+pt.dy || 0))) + '" text-anchor="end">' + esc(pt.text) + "</text>");
     });
-    o.push('<line class="series__cross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph) + '" visibility="hidden"/>');
+    o.push('<line class="series__cross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph0) + '" visibility="hidden"/>');
     o.push('<g class="series__dots"></g>');
-    o.push('<rect class="series__sel" x="0" y="' + T + '" width="0" height="' + ph + '" visibility="hidden"/>');
-    o.push('<rect class="series__hit" x="' + f(L - sx / 2) + '" y="' + T + '" width="' + f(pw + sx) + '" height="' + ph + '"/>');
+    o.push('<rect class="series__sel" x="0" y="' + T + '" width="0" height="' + ph0 + '" visibility="hidden"/>');
+    o.push('<rect class="series__hit" x="' + f(L - sx / 2) + '" y="' + T + '" width="' + f(pw + sx) + '" height="' + ph0 + '"/>');
     o.push("</svg>");
 
     var old = box.querySelector("svg.series");
@@ -229,6 +263,13 @@
     });
     (d.notes || []).forEach(function (nt) {
       if (nt.i === i) rows.push('<li class="series-tip__note"><span class="move__n">' + nt.n + "</span>" + esc(nt.text) + "</li>");
+    });
+    ((d.strip && d.strip.bars) || []).forEach(function (bar) {
+      if (bar.i !== i) return;
+      bar.items.forEach(function (it) {
+        rows.push('<li class="series-tip__news"><span class="legend__sq strip-sq--' + esc(it.key) + '"></span>' +
+          esc(it.label) + "<b>" + (it.v > 0 ? "+" : "") + num(it.v, 2, t) + "</b></li>");
+      });
     });
     st.svg.querySelector(".series__dots").innerHTML = dots.join("");
     var tip = st.tip;

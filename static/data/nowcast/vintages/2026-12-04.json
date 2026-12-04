@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-04",
- "run_id": "2026-12-04__183126",
- "code_version": "d14951e+dirty.dbf6841b",
+ "run_id": "2026-12-04__191904",
+ "code_version": "04d6f1e+dirty.31fd1b76",
  "evaluation": "pseudo_real_time_final_vintage",
  "target": "Real GDP, year-on-year growth (%), seasonally adjusted (BCRP PN02538AQ)",
  "nowcast": {
@@ -101,6 +101,38 @@
      "weight": 0.333
     }
    ],
+   "news": [
+    {
+     "kind": "release",
+     "unit": "cement",
+     "key": "inei_flash",
+     "label": "Cement consumption (INEI flash)",
+     "period": "Sep 2026",
+     "date": "2026-11-01",
+     "value": 0.328,
+     "w": 100.0
+    },
+    {
+     "kind": "release",
+     "unit": "electricity",
+     "key": "inei_flash",
+     "label": "Electricity output (INEI flash)",
+     "period": "Sep 2026",
+     "date": "2026-11-01",
+     "value": 0.138,
+     "w": 42.2
+    },
+    {
+     "kind": "model",
+     "unit": "(re-estimation)",
+     "key": "reest",
+     "label": "Re-estimation of the models",
+     "period": null,
+     "date": null,
+     "value": -0.062,
+     "w": 18.8
+    }
+   ],
    "releases": [
     {
      "series": "inei_flash",
@@ -126,6 +158,102 @@
      "member_from": 4.004,
      "member_to": 3.688,
      "weight": 0.333
+    }
+   ],
+   "news": [
+    {
+     "kind": "release",
+     "unit": "exp_sec3m",
+     "key": "surveys",
+     "label": "Sector expectations, 3 months",
+     "period": "Oct 2026",
+     "date": "2026-11-07",
+     "value": -0.081,
+     "w": 100.0
+    },
+    {
+     "kind": "release",
+     "unit": "exp_eco3m",
+     "key": "surveys",
+     "label": "Economy expectations, 3 months",
+     "period": "Oct 2026",
+     "date": "2026-11-07",
+     "value": -0.07,
+     "w": 87.0
+    },
+    {
+     "kind": "release",
+     "unit": "exp_ven",
+     "key": "surveys",
+     "label": "Sales",
+     "period": "Oct 2026",
+     "date": "2026-11-07",
+     "value": 0.029,
+     "w": 35.4
+    },
+    {
+     "kind": "release",
+     "unit": "imp_ins",
+     "key": "other",
+     "label": "Intermediate goods imports",
+     "period": "Sep 2026",
+     "date": "2026-11-09",
+     "value": 0.021,
+     "w": 25.9
+    },
+    {
+     "kind": "release",
+     "unit": "tot",
+     "key": "other",
+     "label": "Terms of trade",
+     "period": "Sep 2026",
+     "date": "2026-11-09",
+     "value": 0.018,
+     "w": 22.3
+    },
+    {
+     "kind": "release",
+     "unit": "imp_bc",
+     "key": "other",
+     "label": "Consumer goods imports",
+     "period": "Sep 2026",
+     "date": "2026-11-09",
+     "value": -0.016,
+     "w": 20.4
+    },
+    {
+     "kind": "release",
+     "unit": "exp_act",
+     "key": "surveys",
+     "label": "Current business conditions",
+     "period": "Oct 2026",
+     "date": "2026-11-07",
+     "value": -0.014,
+     "w": 17.0
+    },
+    {
+     "kind": "smaller",
+     "unit": "smaller",
+     "key": "other",
+     "label": "Smaller effects (3)",
+     "period": null,
+     "date": null,
+     "value": 0.005,
+     "items": [
+      {
+       "label": "Capital goods imports",
+       "value": -0.009
+      },
+      {
+       "label": "Purchase orders",
+       "value": 0.008
+      },
+      {
+       "label": "Re-estimation of the models",
+       "value": 0.006
+      }
+     ],
+     "w": 6.2
     }
    ],
    "releases": [
@@ -183,6 +311,18 @@
      "member_from": 4.301,
      "member_to": 3.408,
      "weight": 0.333
+    }
+   ],
+   "news": [
+    {
+     "kind": "release",
+     "unit": "gdp_m",
+     "key": "gdp_m",
+     "label": "Monthly GDP",
+     "period": "Sep 2026",
+     "date": "2026-11-20",
+     "value": -0.592,
+     "w": 100.0
     }
    ],
    "releases": [
@@ -246,6 +386,38 @@
      "member_from": 3.408,
      "member_to": 3.86,
      "weight": 0.333
+    }
+   ],
+   "news": [
+    {
+     "kind": "release",
+     "unit": "electricity",
+     "key": "inei_flash",
+     "label": "Electricity output (INEI flash)",
+     "period": "Oct 2026",
+     "date": "2026-12-02",
+     "value": 0.059,
+     "w": 100.0
+    },
+    {
+     "kind": "release",
+     "unit": "cement",
+     "key": "inei_flash",
+     "label": "Cement consumption (INEI flash)",
+     "period": "Oct 2026",
+     "date": "2026-12-02",
+     "value": 0.022,
+     "w": 37.3
+    },
+    {
+     "kind": "model",
+     "unit": "(re-estimation)",
+     "key": "reest",
+     "label": "Re-estimation of the models",
+     "period": null,
+     "date": null,
+     "value": -0.042,
+     "w": 70.3
     }
    ],
    "releases": [
@@ -1916,7 +2088,7 @@
    "error": -0.239
   },
   {
-   "run": "2026-12-04__183126",
+   "run": "2026-12-04__191904",
    "as_of": "2026-12-04",
    "quarter": "2026Q4",
    "days_to_publication": 78,
@@ -3757,10 +3929,10 @@
    }
   ],
   "seconds": {
-   "fit": 10.8,
-   "realtime": 58.9
+   "fit": 23.5,
+   "realtime": 166.4
   },
-  "run_id": "2026-12-04__183126"
+  "run_id": "2026-12-04__185406"
  },
  "next_update": "2026-12-08",
  "charts": {
@@ -7835,7 +8007,175 @@
     }
    ],
    "unit": "%",
-   "aria": "The whole 2026Q3 nowcast cycle and its outcome, then the 2026Q4 nowcast so far with real-time 30%, 60% and 90% bands, and today's value carried ahead until GDP is published."
+   "aria": "The whole 2026Q3 nowcast cycle and its outcome, then the 2026Q4 nowcast so far with real-time 30%, 60% and 90% bands, and today's value carried ahead until GDP is published. Below the path, each weekly change is split into the data releases that caused it and the re-estimation of the models.",
+   "strip": {
+    "frac": 0.3,
+    "lim": 0.75,
+    "label": "Weekly change, by release (pp)",
+    "keys": [
+     {
+      "key": "gdp_m",
+      "label": "Monthly GDP"
+     },
+     {
+      "key": "inei_flash",
+      "label": "INEI flash"
+     },
+     {
+      "key": "surveys",
+      "label": "Business surveys"
+     },
+     {
+      "key": "other",
+      "label": "Other indicators"
+     },
+     {
+      "key": "reest",
+      "label": "Re-estimation"
+     }
+    ],
+    "bars": [
+     {
+      "i": 149,
+      "n": 1,
+      "total": 0.405,
+      "parts": [
+       {
+        "key": "inei_flash",
+        "v": 0.466
+       },
+       {
+        "key": "reest",
+        "v": -0.062
+       }
+      ],
+      "items": [
+       {
+        "label": "Cement consumption (INEI flash)",
+        "v": 0.328,
+        "key": "inei_flash"
+       },
+       {
+        "label": "Electricity output (INEI flash)",
+        "v": 0.138,
+        "key": "inei_flash"
+       },
+       {
+        "label": "Re-estimation of the models",
+        "v": -0.062,
+        "key": "reest"
+       }
+      ]
+     },
+     {
+      "i": 156,
+      "n": 2,
+      "total": -0.109,
+      "parts": [
+       {
+        "key": "surveys",
+        "v": -0.136
+       },
+       {
+        "key": "other",
+        "v": 0.028
+       }
+      ],
+      "items": [
+       {
+        "label": "Sector expectations, 3 months",
+        "v": -0.081,
+        "key": "surveys"
+       },
+       {
+        "label": "Economy expectations, 3 months",
+        "v": -0.07,
+        "key": "surveys"
+       },
+       {
+        "label": "Sales",
+        "v": 0.029,
+        "key": "surveys"
+       },
+       {
+        "label": "Intermediate goods imports",
+        "v": 0.021,
+        "key": "other"
+       },
+       {
+        "label": "Terms of trade",
+        "v": 0.018,
+        "key": "other"
+       },
+       {
+        "label": "Consumer goods imports",
+        "v": -0.016,
+        "key": "other"
+       },
+       {
+        "label": "Current business conditions",
+        "v": -0.014,
+        "key": "surveys"
+       },
+       {
+        "label": "Smaller effects (3)",
+        "v": 0.005,
+        "key": "other"
+       }
+      ]
+     },
+     {
+      "i": 163,
+      "n": 3,
+      "total": -0.594,
+      "parts": [
+       {
+        "key": "gdp_m",
+        "v": -0.592
+       }
+      ],
+      "items": [
+       {
+        "label": "Monthly GDP",
+        "v": -0.592,
+        "key": "gdp_m"
+       }
+      ]
+     },
+     {
+      "i": 177,
+      "n": 4,
+      "total": 0.04,
+      "parts": [
+       {
+        "key": "inei_flash",
+        "v": 0.081
+       },
+       {
+        "key": "reest",
+        "v": -0.042
+       }
+      ],
+      "items": [
+       {
+        "label": "Electricity output (INEI flash)",
+        "v": 0.059,
+        "key": "inei_flash"
+       },
+       {
+        "label": "Cement consumption (INEI flash)",
+        "v": 0.022,
+        "key": "inei_flash"
+       },
+       {
+        "label": "Re-estimation of the models",
+        "v": -0.042,
+        "key": "reest"
+       }
+      ]
+     }
+    ]
+   }
   },
   "gdp": {
    "x": [
