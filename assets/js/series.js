@@ -44,8 +44,14 @@
   function yRange(st) {
     var d = st.d, a = st.a, b = st.b, vals = [], i;
     if (!st.zoomed) return [+d.y[0], +d.y[1]];
-    st.lk.lines.forEach(function (s) { for (i = a; i <= b; i++) if (s.at[i] != null) vals.push(s.at[i]); });
-    st.lk.bands.forEach(function (s) { for (i = a; i <= b; i++) if (s.at[i]) vals.push(s.at[i][0], s.at[i][1]); });
+    /* quarters flagged off scale (COVID) stay clipped in wide windows, so a 10-year
+       view is not flattened by one quarter; zoom in close to see them whole */
+    var skip = {};
+    if (b - a + 1 > 12) (d.offscale || []).forEach(function (o) {
+      var k = d.x.indexOf(o.quarter); if (k >= 0) skip[k] = true;
+    });
+    st.lk.lines.forEach(function (s) { for (i = a; i <= b; i++) if (s.at[i] != null && !skip[i]) vals.push(s.at[i]); });
+    st.lk.bands.forEach(function (s) { for (i = a; i <= b; i++) if (s.at[i] && !skip[i]) vals.push(s.at[i][0], s.at[i][1]); });
     (d.points || []).forEach(function (p) {
       if (p.i >= a && p.i <= b) { vals.push(p.y); if (p.lo != null) vals.push(p.lo, p.hi); }
     });
@@ -85,7 +91,7 @@
       ' Use the arrow keys to read values." style="--fs:' + fs + 'px">'];
     var step = niceStep(y1 - y0), v;
     o.push('<g class="series__grid">');
-    for (v = y0; v <= y1 + 1e-9; v += step) {
+    for (v = Math.ceil(y0 / step - 1e-9) * step; v <= y1 + 1e-9; v += step) {
       o.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f(Y(v)) + '" y2="' + f(Y(v)) + '"' +
         (d.zero && Math.abs(v) < 1e-9 ? ' class="series__zero"' : "") + "/>");
       o.push('<text class="ch-tick" x="' + f(L - fs * 0.5) + '" y="' + f(Y(v) + fs * 0.35) +
@@ -289,8 +295,8 @@
     st.presets = isQuarterly(st.d) && n >= 24;
     if (st.presets) {
       html.push('<button type="button" data-range="all">All</button>');
+      if (n > 45) html.push('<button type="button" data-range="' + Math.max(0, n - 41) + '">10y</button>');
       html.push('<button type="button" data-range="' + Math.max(0, n - 21) + '">5y</button>');
-      html.push('<button type="button" data-range="' + Math.max(0, n - 9) + '">2y</button>');
     }
     html.push('<button type="button" data-range="reset" hidden>Reset zoom</button>');
     var bar = document.createElement("div");

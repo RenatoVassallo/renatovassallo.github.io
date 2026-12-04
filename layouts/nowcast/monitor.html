@@ -170,7 +170,7 @@
       <figure class="mod l-6 nc-fig">
         <p class="label">Output gap, % of potential</p>
         {{ partial "fig-series.html" (dict "d" $d.charts.gap "w" 640 "h" 320 "fs" 13) }}
-        <figcaption>Smoothed gap since 2016 and, at the end, the gap implied by the nowcast.{{ with $d.charts.gap.offscale }} Off scale:{{ range . }} {{ .quarter }} ({{ replace (printf "%.1f" .value) "-" $minus }}){{ end }}.{{ end }}</figcaption>
+        <figcaption>Smoothed gap since {{ substr (index $d.charts.gap.x 0) 0 4 }} and, at the end, the gap implied by the nowcast.{{ with $d.charts.gap.offscale }} Off scale:{{ range . }} {{ .quarter }} ({{ replace (printf "%.1f" .value) "-" $minus }}){{ end }}.{{ end }}</figcaption>
       </figure>
       <figure class="mod l-6 nc-fig">
         <p class="label">Potential growth, % y/y</p>
