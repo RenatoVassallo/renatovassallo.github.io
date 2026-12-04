@@ -202,11 +202,11 @@
 .strip-seg { stroke: var(--surface); stroke-width: 0.75; }
 .strip-seg--gdp_m, .strip-sq--gdp_m { fill: var(--chart-ink); background: var(--chart-ink); }
 .strip-seg--inei_flash, .strip-sq--inei_flash { fill: var(--chart-accent); background: var(--chart-accent); }
-.strip-seg--surveys { fill: var(--chart-accent); fill-opacity: 0.4; }
-.strip-sq--surveys { background: color-mix(in srgb, var(--chart-accent) 40%, var(--surface)); }
+.strip-seg--surveys { fill: var(--chart-accent); fill-opacity: var(--strip-soft-accent); }
+.strip-sq--surveys { background: color-mix(in srgb, var(--chart-accent) calc(var(--strip-soft-accent) * 100%), var(--surface)); }
 .strip-seg--other, .strip-sq--other { fill: var(--chart-context); background: var(--chart-context); }
-.strip-seg--reest { fill: var(--chart-context); fill-opacity: 0.35; }
-.strip-sq--reest { background: color-mix(in srgb, var(--chart-context) 35%, var(--surface)); }
+.strip-seg--reest { fill: var(--chart-context); fill-opacity: var(--strip-soft-grey); }
+.strip-sq--reest { background: color-mix(in srgb, var(--chart-context) calc(var(--strip-soft-grey) * 100%), var(--surface)); }
 .strip__grid { stroke: var(--chart-grid); stroke-dasharray: 2 3; }
 .strip__total { stroke: var(--ink); stroke-width: 1.6; }
 .series .strip__label { text-anchor: start; font-size: calc(var(--fs, 13px) * 0.82); }
@@ -221,9 +221,9 @@
 .move__who small { display: block; color: var(--muted); font-family: var(--font-mono); font-size: var(--step--2); }
 .move__bar--gdp_m { background: var(--chart-ink); }
 .move__bar--inei_flash { background: var(--chart-accent); }
-.move__bar--surveys { background: color-mix(in srgb, var(--chart-accent) 40%, var(--surface)); }
+.move__bar--surveys { background: color-mix(in srgb, var(--chart-accent) calc(var(--strip-soft-accent) * 100%), var(--surface)); }
 .move__bar--other { background: var(--chart-context); }
-.move__bar--reest { background: color-mix(in srgb, var(--chart-context) 35%, var(--surface)); }
+.move__bar--reest { background: color-mix(in srgb, var(--chart-context) calc(var(--strip-soft-grey) * 100%), var(--surface)); }
 /* diverging bar: zero in the middle, negative to the left, positive to the right */
 .move__dbar { position: relative; block-size: 8px; }
 .move__dbar::before { content: ""; position: absolute; inset-block: -3px; inset-inline-start: 50%; border-left: 1px solid var(--rule-strong); }
@@ -265,3 +265,31 @@
   .nc-cal li > span:nth-child(2) { min-width: 0; }
   .move-card .move__parts li { grid-template-columns: minmax(0, 1fr) 5rem 3rem; }
 }
+
+/* the two soft stacks of the strip need more ink on a dark surface */
+:root { --strip-soft-accent: 0.4; --strip-soft-grey: 0.35; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --strip-soft-accent: 0.6; --strip-soft-grey: 0.75; } }
+:root[data-theme="dark"] { --strip-soft-accent: 0.6; --strip-soft-grey: 0.75; }
+
+/* the page name is one long word: it scales with the screen instead of breaking */
+.page--nowcast .phead__title { font-size: min(var(--step-5), 9.4vw); overflow-wrap: normal; }
+
+/* landing-page module (layouts/index.html, section 3b) */
+.nf-home { display: flex; flex-direction: column; gap: var(--s-3); }
+.nf-home__lead { font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.3; }
+.nf-home__text { color: var(--muted); font-size: var(--step--1); line-height: 1.5; }
+.nf-home__nums {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--hair) solid var(--rule); margin-top: var(--s-2);
+}
+.nf-home__nums > div {
+  display: flex; flex-direction: column-reverse; gap: var(--s-1);
+  padding: var(--s-3) 0; border-bottom: var(--hair) solid var(--rule);
+}
+.nf-home__nums > div:nth-child(odd) { padding-right: var(--s-3); border-right: var(--hair) solid var(--rule); }
+.nf-home__nums > div:nth-child(even) { padding-left: var(--s-3); }
+.nf-home__nums dd { font-family: var(--font-mono); font-size: var(--step-2); font-weight: 500; line-height: 1.15; }
+.nf-home__nums .nf-home__date { font-size: var(--step-1); line-height: 1.4; }
+.nf-home__nums dt { font-size: 0.6875rem; }
+.nf-home__cta { margin-top: auto; padding-top: var(--s-3); align-items: center; }
+.nf-home__next { color: var(--muted); }

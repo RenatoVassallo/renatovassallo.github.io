@@ -57,10 +57,6 @@ enableRobotsTXT = true
       url = "/research/"
       weight = 1
     [[languages.en.menus.main]]
-      name = "Nowcast"
-      url = "/nowcast/"
-      weight = 2
-    [[languages.en.menus.main]]
       name = "Software"
       url = "/software/"
       weight = 2
@@ -93,10 +89,6 @@ enableRobotsTXT = true
       name = "Investigación"
       url = "/research/"
       weight = 1
-    [[languages.es.menus.main]]
-      name = "Nowcast"
-      url = "/es/nowcast/"
-      weight = 2
     [[languages.es.menus.main]]
       name = "Software"
       url = "/software/"

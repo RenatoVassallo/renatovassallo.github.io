@@ -5,7 +5,7 @@
   <div class="grid">
     <header class="phead">
       {{- partial "nc-lang.html" . }}
-      <p class="crumbs"><a href="{{ "/nowcast/" | relLangURL }}">Nowcast</a><span aria-hidden="true">/</span><span>{{ T "nc_archive" }}</span></p>
+      <p class="crumbs"><a href="{{ "/nowcast/" | relLangURL }}">NowForecasting</a><span aria-hidden="true">/</span><span>{{ T "nc_archive" }}</span></p>
       <h1 class="phead__title">{{ .Title }}</h1>
       {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>

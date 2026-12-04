@@ -13,7 +13,7 @@
   <div class="grid">
     <header class="phead post-head">
       {{- partial "nc-lang.html" . }}
-      <p class="crumbs"><a href="{{ "/nowcast/" | relLangURL }}">Nowcast</a><span aria-hidden="true">/</span><a href="{{ "/nowcast/bulletins/" | relLangURL }}">{{ T "nc_bulletins_h" }}</a></p>
+      <p class="crumbs"><a href="{{ "/nowcast/" | relLangURL }}">NowForecasting</a><span aria-hidden="true">/</span><a href="{{ "/nowcast/bulletins/" | relLangURL }}">{{ T "nc_bulletins_h" }}</a></p>
       <h1 class="phead__title post-head__title">{{ .Title }}</h1>
       {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>

@@ -65,6 +65,46 @@
   </section>
   {{- end }}
 
+  {{- /* 3b. NowForecasting: the live product, with its current numbers
+         (data/nowcast/peru.json, written by NowForecasting products/site_export.py) */}}
+  {{- with site.Data.nowcast.peru }}
+  {{- $n := .nowcast }}{{ $lvl := int ($n.level | default 60) }}
+  {{- $nc := site.GetPage "/nowcast" }}
+  <section aria-labelledby="nf-h">
+    <header class="shead">
+      <h2 class="shead__title" id="nf-h">NowForecasting</h2>
+      <p class="shead__meta"><span>Peru</span><span>updated {{ partial "date.html" (dict "t" .as_of) }}</span><a href="{{ $nc.RelPermalink }}">Open the monitor &rarr;</a></p>
+    </header>
+    <div class="grid">
+      <section class="mod l-5 nf-home" aria-label="Current nowcast">
+        <p class="nf-home__lead">{{ $nc.Description }}.</p>
+        <p class="nf-home__text">An equal-weight ensemble of a dynamic factor model, a Bayesian VAR and a sectoral bridge, updated twice a month as the data arrive. Every move of the nowcast is split exactly into the releases that caused it.</p>
+        <dl class="nf-home__nums">
+          <div><dt class="label">Nowcast {{ $n.quarter }}, % y/y</dt><dd class="nc-accent">{{ partial "num.html" (dict "v" $n.value) }}</dd></div>
+          <div><dt class="label">{{ $lvl }}% band</dt><dd>{{ partial "num.html" (dict "v" (index $n (printf "lo%d" $lvl)) "f" "%.1f") }}<span class="muted" aria-hidden="true">–</span><span class="sr-only"> to </span>{{ partial "num.html" (dict "v" (index $n (printf "hi%d" $lvl)) "f" "%.1f") }}</dd></div>
+          {{- with .change }}
+          <div><dt class="label">Since {{ partial "date.html" (dict "t" .from "f" "day") }}, pp</dt><dd>{{ if eq .delta 0.0 }}0.00{{ else }}{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }}{{ end }}</dd></div>
+          {{- end }}
+          <div><dt class="label">GDP release</dt><dd class="nf-home__date">{{ partial "date.html" (dict "t" $n.publication_date "f" "day") }}</dd></div>
+        </dl>
+        <div class="btn-row nf-home__cta">
+          <a class="btn btn--primary" href="{{ $nc.RelPermalink }}">NowForecasting <span class="arr" aria-hidden="true">&rarr;</span></a>
+          {{- with .next_update }}<span class="label nf-home__next">Next update {{ partial "date.html" (dict "t" .) }}</span>{{ end }}
+        </div>
+      </section>
+      <figure class="mod l-7 nc-fig nf-home__fig">
+        <p class="label">Real GDP growth and the {{ $n.quarter }} nowcast, % y/y</p>
+        {{- /* the nowcast label sits above the line here (dy, in font units): the last quarters run just under it */}}
+        {{- $pts := slice }}{{ range .charts.gdp.points }}{{ $pts = $pts | append (merge . (dict "dy" -1.3)) }}{{ end }}
+        {{ partial "fig-series.html" (dict "d" (merge .charts.gdp (dict "points" $pts)) "w" 640 "h" 300 "fs" 13) }}
+        <figcaption>Last twelve published quarters (BCRP, seasonally adjusted) and today's nowcast with its {{ $lvl }}% band.</figcaption>
+      </figure>
+    </div>
+  </section>
+  {{- $sjs := resources.Get "js/series.js" | minify | fingerprint }}
+  <script defer src="{{ $sjs.RelPermalink }}" integrity="{{ $sjs.Data.Integrity }}"></script>
+  {{- end }}
+
   {{- /* 4. Selected papers and updates */}}
   {{- $selected := where $research "Params.selected" true }}
   <div class="grid">
