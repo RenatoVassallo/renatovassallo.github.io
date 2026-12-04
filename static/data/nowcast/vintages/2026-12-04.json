@@ -544,6 +544,7 @@
    "type": "Ensemble",
    "description": "Combines the models with weights learned from their past errors at the same point of the quarter.",
    "role": "headline",
+   "family": "blend",
    "nowcast": 2.957,
    "weight": null,
    "in_ensemble": true,
@@ -558,6 +559,7 @@
    "type": "Bridge regression",
    "description": "GDP on the quarter average of monthly GDP, business expectations and cement. Fires once the first month of monthly GDP is out.",
    "role": "member",
+   "family": "signals",
    "nowcast": null,
    "weight": 0.0,
    "in_ensemble": true,
@@ -572,6 +574,7 @@
    "type": "Mixed-frequency (MIDAS)",
    "description": "One mixed-data-sampling regression per leading indicator, pooled. Uses every month as soon as it is out.",
    "role": "member",
+   "family": "signals",
    "nowcast": 2.874,
    "weight": 0.5,
    "in_ensemble": true,
@@ -581,25 +584,12 @@
    "best": false
   },
   {
-   "id": "RW",
-   "name": "Random walk",
-   "type": "Naive",
-   "description": "The last published quarter, carried forward.",
-   "role": "member",
-   "nowcast": 3.041,
-   "weight": 0.5,
-   "in_ensemble": true,
-   "rmse": 1.262,
-   "rel_rw": 1.0,
-   "coverage": 1.0,
-   "best": false
-  },
-  {
    "id": "Bridge (INEI flash, sectoral)",
    "name": "Bridge (INEI flash, sectoral)",
    "type": "Flash bridge, by sector",
    "description": "Non-primary GDP from INEI's early electricity and cement readings, out about three weeks before monthly GDP; primary GDP from its own dynamics; recombined with sector shares. In 2026 the flash has run ahead of GDP: it over-predicted all three quarters, by 0.6 to 0.8 pp just before publication.",
    "role": "challenger",
+   "family": "signals",
    "nowcast": 3.86,
    "weight": null,
    "in_ensemble": false,
@@ -609,11 +599,27 @@
    "best": false
   },
   {
+   "id": "RW",
+   "name": "Random walk",
+   "type": "Naive",
+   "description": "The last published quarter, carried forward.",
+   "role": "member",
+   "family": "memory",
+   "nowcast": 3.041,
+   "weight": 0.5,
+   "in_ensemble": true,
+   "rmse": 1.262,
+   "rel_rw": 1.0,
+   "coverage": 1.0,
+   "best": false
+  },
+  {
    "id": "M-AR",
    "name": "AR, monthly GDP",
    "type": "Monthly autoregression",
    "description": "Forecasts the missing months of monthly GDP from its own past and averages them to the quarter. No indicators: the bar any indicator has to clear.",
    "role": "reference",
+   "family": "memory",
    "nowcast": 3.032,
    "weight": null,
    "in_ensemble": false,
@@ -628,6 +634,7 @@
    "type": "Autoregression",
    "description": "Quarterly GDP growth on its own past. Reference only.",
    "role": "reference",
+   "family": "memory",
    "nowcast": 3.414,
    "weight": null,
    "in_ensemble": false,
@@ -637,14 +644,48 @@
    "best": false
   }
  ],
+ "families": [
+  {
+   "id": "blend",
+   "name": "Blend",
+   "tagline": "Combinations of the models below, weighted by how each has done at this point of past quarters.",
+   "n": 1
+  },
+  {
+   "id": "signals",
+   "name": "Signals",
+   "tagline": "Regressions on a few named indicators: every move traces back to a specific release.",
+   "n": 3
+  },
+  {
+   "id": "systems",
+   "name": "Systems",
+   "tagline": "Joint models of many series at once (factor models, Bayesian VARs), read through the news each release brings.",
+   "pending": "In evaluation, not yet on the scoreboard: a dynamic factor model (failed its pre-registered entry test in December 2026; a re-specification is being tested) and a monthly Bayesian VAR.",
+   "n": 0
+  },
+  {
+   "id": "learners",
+   "name": "Learners",
+   "tagline": "Machine learning: flexible, regularised fits, explained feature by feature.",
+   "pending": "Planned: penalised regressions and gradient boosting, with Shapley attributions of each move.",
+   "n": 0
+  },
+  {
+   "id": "memory",
+   "name": "Memory",
+   "tagline": "GDP's own past and nothing else: the bars every indicator has to clear.",
+   "n": 3
+  }
+ ],
  "accuracy": [
   {
    "days_to_publication": 120,
    "Adaptive-IC": 1.474,
    "Bridge(leaders)": null,
    "P-MIDAS(leaders)": 1.504,
-   "RW": 2.015,
    "Bridge (INEI flash, sectoral)": 1.771,
+   "RW": 2.015,
    "M-AR": 1.889,
    "Q-AR": 1.727
   },
@@ -653,8 +694,8 @@
    "Adaptive-IC": 1.499,
    "Bridge(leaders)": null,
    "P-MIDAS(leaders)": 1.608,
-   "RW": 2.015,
    "Bridge (INEI flash, sectoral)": 1.51,
+   "RW": 2.015,
    "M-AR": 1.889,
    "Q-AR": 1.727
   },
@@ -663,8 +704,8 @@
    "Adaptive-IC": 1.21,
    "Bridge(leaders)": null,
    "P-MIDAS(leaders)": 1.318,
-   "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 1.395,
+   "RW": 1.254,
    "M-AR": 1.557,
    "Q-AR": 1.383
   },
@@ -673,8 +714,8 @@
    "Adaptive-IC": 1.216,
    "Bridge(leaders)": null,
    "P-MIDAS(leaders)": 1.324,
-   "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 1.244,
+   "RW": 1.254,
    "M-AR": 1.557,
    "Q-AR": 1.383
   },
@@ -683,8 +724,8 @@
    "Adaptive-IC": 0.887,
    "Bridge(leaders)": 0.981,
    "P-MIDAS(leaders)": 1.07,
-   "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.928,
+   "RW": 1.254,
    "M-AR": 1.208,
    "Q-AR": 1.383
   },
@@ -693,8 +734,8 @@
    "Adaptive-IC": 0.8,
    "Bridge(leaders)": 1.001,
    "P-MIDAS(leaders)": 1.016,
-   "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.734,
+   "RW": 1.254,
    "M-AR": 0.963,
    "Q-AR": 1.383
   },
@@ -703,8 +744,8 @@
    "Adaptive-IC": 0.613,
    "Bridge(leaders)": 0.612,
    "P-MIDAS(leaders)": 0.932,
-   "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.508,
+   "RW": 1.254,
    "M-AR": 0.585,
    "Q-AR": 1.383
   },
@@ -713,8 +754,8 @@
    "Adaptive-IC": 0.613,
    "Bridge(leaders)": 0.612,
    "P-MIDAS(leaders)": 0.932,
-   "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.363,
+   "RW": 1.254,
    "M-AR": 0.585,
    "Q-AR": 1.383
   },
@@ -723,8 +764,8 @@
    "Adaptive-IC": 0.613,
    "Bridge(leaders)": 0.612,
    "P-MIDAS(leaders)": 0.932,
-   "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.363,
+   "RW": 1.254,
    "M-AR": 0.585,
    "Q-AR": 1.383
   }
@@ -3650,50 +3691,6 @@
      ]
     },
     {
-     "cls": "ch-line--muted",
-     "label": "Random walk",
-     "segments": [
-      [
-       [
-        0,
-        2.015
-       ],
-       [
-        1,
-        2.015
-       ],
-       [
-        2,
-        1.254
-       ],
-       [
-        3,
-        1.254
-       ],
-       [
-        4,
-        1.254
-       ],
-       [
-        5,
-        1.254
-       ],
-       [
-        6,
-        1.254
-       ],
-       [
-        7,
-        1.254
-       ],
-       [
-        8,
-        1.254
-       ]
-      ]
-     ]
-    },
-    {
      "cls": "ch-line--alt",
      "label": "Bridge (INEI flash, sectoral)",
      "segments": [
@@ -3733,6 +3730,50 @@
        [
         8,
         0.363
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--muted",
+     "label": "Random walk",
+     "segments": [
+      [
+       [
+        0,
+        2.015
+       ],
+       [
+        1,
+        2.015
+       ],
+       [
+        2,
+        1.254
+       ],
+       [
+        3,
+        1.254
+       ],
+       [
+        4,
+        1.254
+       ],
+       [
+        5,
+        1.254
+       ],
+       [
+        6,
+        1.254
+       ],
+       [
+        7,
+        1.254
+       ],
+       [
+        8,
+        1.254
        ]
       ]
      ]

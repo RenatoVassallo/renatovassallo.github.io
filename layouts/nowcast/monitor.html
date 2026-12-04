@@ -118,15 +118,20 @@
   <section aria-labelledby="models-h">
     <header class="shead">
       <h2 class="shead__title" id="models-h">Models</h2>
-      <p class="shead__meta"><span>{{ len $d.models }} models</span><span>back-test: last 10 years, COVID excluded</span></p>
+      <p class="shead__meta"><span>{{ len $d.models }} models</span><span>{{ len (where $d.families "n" "ge" 1) }} families</span><span>back-test: last 10 years, COVID excluded</span></p>
     </header>
     <div class="grid">
       <div class="mod--flush l-12">
         <div class="table-scroll nc-models">
           <table>
             <thead><tr><th scope="col">Model</th><th scope="col">Nowcast now</th><th scope="col">Weight now</th><th scope="col">RMSE</th><th scope="col">vs random walk</th><th scope="col">Fires</th></tr></thead>
-            <tbody>
-              {{- range $d.models }}
+            {{- range $f := $d.families }}
+            <tbody class="nc-fam nc-fam--{{ $f.id }}">
+              <tr class="nc-fam__head"><th scope="rowgroup" colspan="6"><span class="nc-fam__name">{{ $f.name }}</span><span class="nc-fam__tag">{{ $f.tagline }}</span></th></tr>
+              {{- if lt $f.n 1 }}
+              <tr class="nc-fam__pending"><td colspan="6">{{ $f.pending }}</td></tr>
+              {{- end }}
+              {{- range where $d.models "family" $f.id }}
               <tr class="{{ if .best }}is-best{{ end }} nc-row--{{ .role }}">
                 <td class="nc-models__name"><strong>{{ .name }}</strong> <span class="badge">{{ .type }}</span><br><span class="nc-desc">{{ .description }}</span></td>
                 <td>{{ with .nowcast }}{{ printf "%.2f" . }}{{ else }}<span class="muted">not yet</span>{{ end }}</td>
@@ -137,6 +142,7 @@
               </tr>
               {{- end }}
             </tbody>
+            {{- end }}
           </table>
         </div>
       </div>

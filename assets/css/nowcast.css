@@ -161,3 +161,10 @@
 .series__vlabel { font-family: var(--font-mono); font-size: calc(var(--fs, 13px) * 0.82); fill: var(--muted); letter-spacing: var(--track-label); text-transform: uppercase; }
 .series-tip__band--rt50, .series-tip__band--fan50 { opacity: 0.42; }
 .series-tip__band--fan68 { opacity: 0.14; }
+
+/* model families: one tbody per family, a quiet header row */
+.nc-models .nc-fam__head th { padding-block: var(--s-4) var(--s-2); border-bottom: var(--hair) solid var(--rule-strong); background: none; text-align: left; white-space: normal; }
+.nc-models tbody.nc-fam:first-of-type .nc-fam__head th { padding-top: var(--s-2); }
+.nc-fam__name { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink); margin-right: var(--s-3); }
+.nc-fam__tag { font-family: var(--font-sans); font-size: var(--step--1); color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: normal; }
+.nc-models .nc-fam__pending td { color: var(--muted); font-family: var(--font-sans); font-size: var(--step--1); white-space: normal; font-style: italic; }
