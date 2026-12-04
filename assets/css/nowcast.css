@@ -168,3 +168,21 @@
 .nc-fam__name { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink); margin-right: var(--s-3); }
 .nc-fam__tag { font-family: var(--font-sans); font-size: var(--step--1); color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: normal; }
 .nc-models .nc-fam__pending td { color: var(--muted); font-family: var(--font-sans); font-size: var(--step--1); white-space: normal; font-style: italic; }
+
+/* more challengers and references in the accuracy chart */
+.series .ch-line--alt3 { stroke: var(--chart-context); stroke-width: 1.6; stroke-dasharray: 9 3; }
+.legend__sw--alt3 { border-top: 1.6px dashed var(--chart-context); }
+.series .ch-line--ref2 { stroke: var(--chart-ink); stroke-width: 1.1; stroke-dasharray: 6 2 1 2; }
+.legend__sw--ref2 { border-top: 1.4px dashed var(--chart-ink); }
+
+/* the previous quarter's whole cycle, in greys, behind the current one */
+.series .ch-band--prev68 { fill: var(--chart-context); fill-opacity: var(--chart-band-3); }
+.series .ch-band--prev50 { fill: var(--chart-context); fill-opacity: var(--chart-band-2); }
+.series .ch-line--prev { stroke: var(--chart-context); stroke-width: 1.8; }
+.legend__sw--prev { border-top: 1.8px solid var(--chart-context); }
+.series .series__point--prev { fill: var(--chart-context); stroke: var(--surface, #fff); }
+.series .ch-label--prev { fill: var(--muted); font-weight: 500; }
+.series-tip__band--prev68, .series-tip__band--prev50 { background: var(--chart-context); }
+.series-tip__band--prev68 { opacity: 0.18; }
+.series-tip__band--prev50 { opacity: 0.32; }
+.series-tip__pt--prev { background: var(--chart-context); }

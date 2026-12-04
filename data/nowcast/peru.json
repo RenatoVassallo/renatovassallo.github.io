@@ -284,6 +284,66 @@
    "hi68": 2.957
   },
   {
+   "date": "2026-12-05",
+   "days_to_publication": -77,
+   "rmse_profile": 1.216,
+   "scale": 0.0,
+   "lo50": 2.957,
+   "hi50": 2.957,
+   "lo68": 2.957,
+   "hi68": 2.957
+  },
+  {
+   "date": "2026-12-06",
+   "days_to_publication": -76,
+   "rmse_profile": 1.216,
+   "scale": 0.0,
+   "lo50": 2.957,
+   "hi50": 2.957,
+   "lo68": 2.957,
+   "hi68": 2.957
+  },
+  {
+   "date": "2026-12-07",
+   "days_to_publication": -75,
+   "rmse_profile": 1.216,
+   "scale": 0.0,
+   "lo50": 2.957,
+   "hi50": 2.957,
+   "lo68": 2.957,
+   "hi68": 2.957
+  },
+  {
+   "date": "2026-12-08",
+   "days_to_publication": -74,
+   "rmse_profile": 1.194,
+   "scale": 0.189,
+   "lo50": 2.839,
+   "hi50": 3.134,
+   "lo68": 2.783,
+   "hi68": 3.219
+  },
+  {
+   "date": "2026-12-09",
+   "days_to_publication": -73,
+   "rmse_profile": 1.172,
+   "scale": 0.266,
+   "lo50": 2.791,
+   "hi50": 3.207,
+   "lo68": 2.712,
+   "hi68": 3.325
+  },
+  {
+   "date": "2026-12-10",
+   "days_to_publication": -72,
+   "rmse_profile": 1.15,
+   "scale": 0.325,
+   "lo50": 2.755,
+   "hi50": 3.261,
+   "lo68": 2.659,
+   "hi68": 3.406
+  },
+  {
    "date": "2026-12-11",
    "days_to_publication": -71,
    "rmse_profile": 1.128,
@@ -292,6 +352,66 @@
    "hi50": 3.307,
    "lo68": 2.614,
    "hi68": 3.473
+  },
+  {
+   "date": "2026-12-12",
+   "days_to_publication": -70,
+   "rmse_profile": 1.106,
+   "scale": 0.415,
+   "lo50": 2.698,
+   "hi50": 3.346,
+   "lo68": 2.575,
+   "hi68": 3.531
+  },
+  {
+   "date": "2026-12-13",
+   "days_to_publication": -69,
+   "rmse_profile": 1.084,
+   "scale": 0.453,
+   "lo50": 2.675,
+   "hi50": 3.381,
+   "lo68": 2.541,
+   "hi68": 3.583
+  },
+  {
+   "date": "2026-12-14",
+   "days_to_publication": -68,
+   "rmse_profile": 1.063,
+   "scale": 0.486,
+   "lo50": 2.654,
+   "hi50": 3.413,
+   "lo68": 2.51,
+   "hi68": 3.629
+  },
+  {
+   "date": "2026-12-15",
+   "days_to_publication": -67,
+   "rmse_profile": 1.041,
+   "scale": 0.518,
+   "lo50": 2.634,
+   "hi50": 3.442,
+   "lo68": 2.481,
+   "hi68": 3.672
+  },
+  {
+   "date": "2026-12-16",
+   "days_to_publication": -66,
+   "rmse_profile": 1.019,
+   "scale": 0.546,
+   "lo50": 2.616,
+   "hi50": 3.469,
+   "lo68": 2.455,
+   "hi68": 3.712
+  },
+  {
+   "date": "2026-12-17",
+   "days_to_publication": -65,
+   "rmse_profile": 0.997,
+   "scale": 0.573,
+   "lo50": 2.6,
+   "hi50": 3.494,
+   "lo68": 2.43,
+   "hi68": 3.749
   },
   {
    "date": "2026-12-18",
@@ -304,6 +424,66 @@
    "hi68": 3.784
   },
   {
+   "date": "2026-12-19",
+   "days_to_publication": -63,
+   "rmse_profile": 0.953,
+   "scale": 0.621,
+   "lo50": 2.569,
+   "hi50": 3.54,
+   "lo68": 2.385,
+   "hi68": 3.816
+  },
+  {
+   "date": "2026-12-20",
+   "days_to_publication": -62,
+   "rmse_profile": 0.931,
+   "scale": 0.643,
+   "lo50": 2.556,
+   "hi50": 3.56,
+   "lo68": 2.365,
+   "hi68": 3.847
+  },
+  {
+   "date": "2026-12-21",
+   "days_to_publication": -61,
+   "rmse_profile": 0.909,
+   "scale": 0.664,
+   "lo50": 2.543,
+   "hi50": 3.58,
+   "lo68": 2.346,
+   "hi68": 3.875
+  },
+  {
+   "date": "2026-12-22",
+   "days_to_publication": -60,
+   "rmse_profile": 0.887,
+   "scale": 0.684,
+   "lo50": 2.53,
+   "hi50": 3.598,
+   "lo68": 2.328,
+   "hi68": 3.903
+  },
+  {
+   "date": "2026-12-23",
+   "days_to_publication": -59,
+   "rmse_profile": 0.881,
+   "scale": 0.689,
+   "lo50": 2.527,
+   "hi50": 3.603,
+   "lo68": 2.323,
+   "hi68": 3.91
+  },
+  {
+   "date": "2026-12-24",
+   "days_to_publication": -58,
+   "rmse_profile": 0.875,
+   "scale": 0.694,
+   "lo50": 2.524,
+   "hi50": 3.608,
+   "lo68": 2.318,
+   "hi68": 3.916
+  },
+  {
    "date": "2026-12-25",
    "days_to_publication": -57,
    "rmse_profile": 0.87,
@@ -312,6 +492,66 @@
    "hi50": 3.612,
    "lo68": 2.314,
    "hi68": 3.923
+  },
+  {
+   "date": "2026-12-26",
+   "days_to_publication": -56,
+   "rmse_profile": 0.864,
+   "scale": 0.704,
+   "lo50": 2.518,
+   "hi50": 3.617,
+   "lo68": 2.31,
+   "hi68": 3.93
+  },
+  {
+   "date": "2026-12-27",
+   "days_to_publication": -55,
+   "rmse_profile": 0.858,
+   "scale": 0.709,
+   "lo50": 2.515,
+   "hi50": 3.621,
+   "lo68": 2.305,
+   "hi68": 3.936
+  },
+  {
+   "date": "2026-12-28",
+   "days_to_publication": -54,
+   "rmse_profile": 0.852,
+   "scale": 0.713,
+   "lo50": 2.512,
+   "hi50": 3.626,
+   "lo68": 2.301,
+   "hi68": 3.943
+  },
+  {
+   "date": "2026-12-29",
+   "days_to_publication": -53,
+   "rmse_profile": 0.847,
+   "scale": 0.718,
+   "lo50": 2.509,
+   "hi50": 3.63,
+   "lo68": 2.297,
+   "hi68": 3.949
+  },
+  {
+   "date": "2026-12-30",
+   "days_to_publication": -52,
+   "rmse_profile": 0.841,
+   "scale": 0.723,
+   "lo50": 2.506,
+   "hi50": 3.634,
+   "lo68": 2.292,
+   "hi68": 3.956
+  },
+  {
+   "date": "2026-12-31",
+   "days_to_publication": -51,
+   "rmse_profile": 0.835,
+   "scale": 0.727,
+   "lo50": 2.503,
+   "hi50": 3.639,
+   "lo68": 2.288,
+   "hi68": 3.962
   },
   {
    "date": "2027-01-01",
@@ -324,6 +564,66 @@
    "hi68": 3.968
   },
   {
+   "date": "2027-01-02",
+   "days_to_publication": -49,
+   "rmse_profile": 0.823,
+   "scale": 0.736,
+   "lo50": 2.498,
+   "hi50": 3.647,
+   "lo68": 2.28,
+   "hi68": 3.974
+  },
+  {
+   "date": "2027-01-03",
+   "days_to_publication": -48,
+   "rmse_profile": 0.818,
+   "scale": 0.74,
+   "lo50": 2.495,
+   "hi50": 3.651,
+   "lo68": 2.276,
+   "hi68": 3.98
+  },
+  {
+   "date": "2027-01-04",
+   "days_to_publication": -47,
+   "rmse_profile": 0.812,
+   "scale": 0.745,
+   "lo50": 2.493,
+   "hi50": 3.655,
+   "lo68": 2.272,
+   "hi68": 3.986
+  },
+  {
+   "date": "2027-01-05",
+   "days_to_publication": -46,
+   "rmse_profile": 0.806,
+   "scale": 0.749,
+   "lo50": 2.49,
+   "hi50": 3.659,
+   "lo68": 2.268,
+   "hi68": 3.992
+  },
+  {
+   "date": "2027-01-06",
+   "days_to_publication": -45,
+   "rmse_profile": 0.8,
+   "scale": 0.753,
+   "lo50": 2.487,
+   "hi50": 3.663,
+   "lo68": 2.264,
+   "hi68": 3.998
+  },
+  {
+   "date": "2027-01-07",
+   "days_to_publication": -44,
+   "rmse_profile": 0.788,
+   "scale": 0.762,
+   "lo50": 2.482,
+   "hi50": 3.671,
+   "lo68": 2.256,
+   "hi68": 4.01
+  },
+  {
    "date": "2027-01-08",
    "days_to_publication": -43,
    "rmse_profile": 0.775,
@@ -332,6 +632,66 @@
    "hi50": 3.679,
    "lo68": 2.248,
    "hi68": 4.022
+  },
+  {
+   "date": "2027-01-09",
+   "days_to_publication": -42,
+   "rmse_profile": 0.763,
+   "scale": 0.779,
+   "lo50": 2.471,
+   "hi50": 3.687,
+   "lo68": 2.241,
+   "hi68": 4.033
+  },
+  {
+   "date": "2027-01-10",
+   "days_to_publication": -41,
+   "rmse_profile": 0.75,
+   "scale": 0.787,
+   "lo50": 2.466,
+   "hi50": 3.695,
+   "lo68": 2.233,
+   "hi68": 4.045
+  },
+  {
+   "date": "2027-01-11",
+   "days_to_publication": -40,
+   "rmse_profile": 0.738,
+   "scale": 0.795,
+   "lo50": 2.461,
+   "hi50": 3.702,
+   "lo68": 2.226,
+   "hi68": 4.056
+  },
+  {
+   "date": "2027-01-12",
+   "days_to_publication": -39,
+   "rmse_profile": 0.725,
+   "scale": 0.803,
+   "lo50": 2.456,
+   "hi50": 3.71,
+   "lo68": 2.219,
+   "hi68": 4.066
+  },
+  {
+   "date": "2027-01-13",
+   "days_to_publication": -38,
+   "rmse_profile": 0.713,
+   "scale": 0.81,
+   "lo50": 2.452,
+   "hi50": 3.717,
+   "lo68": 2.212,
+   "hi68": 4.077
+  },
+  {
+   "date": "2027-01-14",
+   "days_to_publication": -37,
+   "rmse_profile": 0.7,
+   "scale": 0.817,
+   "lo50": 2.447,
+   "hi50": 3.723,
+   "lo68": 2.205,
+   "hi68": 4.087
   },
   {
    "date": "2027-01-15",
@@ -344,8 +704,128 @@
    "hi68": 4.097
   },
   {
+   "date": "2027-01-16",
+   "days_to_publication": -35,
+   "rmse_profile": 0.676,
+   "scale": 0.832,
+   "lo50": 2.438,
+   "hi50": 3.737,
+   "lo68": 2.192,
+   "hi68": 4.106
+  },
+  {
+   "date": "2027-01-17",
+   "days_to_publication": -34,
+   "rmse_profile": 0.663,
+   "scale": 0.838,
+   "lo50": 2.434,
+   "hi50": 3.743,
+   "lo68": 2.186,
+   "hi68": 4.116
+  },
+  {
+   "date": "2027-01-18",
+   "days_to_publication": -33,
+   "rmse_profile": 0.651,
+   "scale": 0.845,
+   "lo50": 2.43,
+   "hi50": 3.749,
+   "lo68": 2.18,
+   "hi68": 4.125
+  },
+  {
+   "date": "2027-01-19",
+   "days_to_publication": -32,
+   "rmse_profile": 0.638,
+   "scale": 0.851,
+   "lo50": 2.426,
+   "hi50": 3.755,
+   "lo68": 2.174,
+   "hi68": 4.134
+  },
+  {
+   "date": "2027-01-20",
+   "days_to_publication": -31,
+   "rmse_profile": 0.626,
+   "scale": 0.858,
+   "lo50": 2.422,
+   "hi50": 3.761,
+   "lo68": 2.168,
+   "hi68": 4.142
+  },
+  {
+   "date": "2027-01-21",
+   "days_to_publication": -30,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
    "date": "2027-01-22",
    "days_to_publication": -29,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-01-23",
+   "days_to_publication": -28,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-01-24",
+   "days_to_publication": -27,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-01-25",
+   "days_to_publication": -26,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-01-26",
+   "days_to_publication": -25,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-01-27",
+   "days_to_publication": -24,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-01-28",
+   "days_to_publication": -23,
    "rmse_profile": 0.613,
    "scale": 0.864,
    "lo50": 2.418,
@@ -364,6 +844,66 @@
    "hi68": 4.151
   },
   {
+   "date": "2027-01-30",
+   "days_to_publication": -21,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-01-31",
+   "days_to_publication": -20,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-01",
+   "days_to_publication": -19,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-02",
+   "days_to_publication": -18,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-03",
+   "days_to_publication": -17,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-04",
+   "days_to_publication": -16,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
    "date": "2027-02-05",
    "days_to_publication": -15,
    "rmse_profile": 0.613,
@@ -374,8 +914,128 @@
    "hi68": 4.151
   },
   {
+   "date": "2027-02-06",
+   "days_to_publication": -14,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-07",
+   "days_to_publication": -13,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-08",
+   "days_to_publication": -12,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-09",
+   "days_to_publication": -11,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-10",
+   "days_to_publication": -10,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-11",
+   "days_to_publication": -9,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
    "date": "2027-02-12",
    "days_to_publication": -8,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-13",
+   "days_to_publication": -7,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-14",
+   "days_to_publication": -6,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-15",
+   "days_to_publication": -5,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-16",
+   "days_to_publication": -4,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-17",
+   "days_to_publication": -3,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-18",
+   "days_to_publication": -2,
    "rmse_profile": 0.613,
    "scale": 0.864,
    "lo50": 2.418,
@@ -404,6 +1064,121 @@
    "hi68": 4.339
   }
  ],
+ "previous": {
+  "quarter": "2026Q3",
+  "publication_date": "2026-11-20",
+  "outcome": 3.041,
+  "path": [
+   {
+    "date": "2026-07-23",
+    "days_to_publication": -120,
+    "value": 3.73,
+    "info_index": 0.489,
+    "band": {
+     "lo50": 2.825,
+     "hi50": 4.829,
+     "lo68": 2.395,
+     "hi68": 5.349
+    }
+   },
+   {
+    "date": "2026-08-07",
+    "days_to_publication": -105,
+    "value": 4.133,
+    "info_index": 0.541,
+    "band": {
+     "lo50": 3.486,
+     "hi50": 5.073,
+     "lo68": 3.179,
+     "hi68": 5.519
+    }
+   },
+   {
+    "date": "2026-08-22",
+    "days_to_publication": -90,
+    "value": 3.27,
+    "info_index": 0.632,
+    "band": {
+     "lo50": 2.623,
+     "hi50": 4.21,
+     "lo68": 2.316,
+     "hi68": 4.655
+    }
+   },
+   {
+    "date": "2026-09-06",
+    "days_to_publication": -75,
+    "value": 3.27,
+    "info_index": 0.664,
+    "band": {
+     "lo50": 2.623,
+     "hi50": 4.21,
+     "lo68": 2.316,
+     "hi68": 4.655
+    }
+   },
+   {
+    "date": "2026-09-21",
+    "days_to_publication": -60,
+    "value": 3.371,
+    "info_index": 0.774,
+    "band": {
+     "lo50": 2.84,
+     "hi50": 3.699,
+     "lo68": 2.588,
+     "hi68": 3.855
+    }
+   },
+   {
+    "date": "2026-10-06",
+    "days_to_publication": -45,
+    "value": 3.371,
+    "info_index": 0.807,
+    "band": {
+     "lo50": 2.84,
+     "hi50": 3.699,
+     "lo68": 2.588,
+     "hi68": 3.855
+    }
+   },
+   {
+    "date": "2026-10-21",
+    "days_to_publication": -30,
+    "value": 3.321,
+    "info_index": 0.917,
+    "band": {
+     "lo50": 2.791,
+     "hi50": 3.65,
+     "lo68": 2.539,
+     "hi68": 3.806
+    }
+   },
+   {
+    "date": "2026-11-05",
+    "days_to_publication": -15,
+    "value": 3.321,
+    "info_index": 0.927,
+    "band": {
+     "lo50": 2.791,
+     "hi50": 3.65,
+     "lo68": 2.539,
+     "hi68": 3.806
+    }
+   },
+   {
+    "date": "2026-11-19",
+    "days_to_publication": -1,
+    "value": 3.321,
+    "info_index": 0.96,
+    "band": {
+     "lo50": 2.791,
+     "hi50": 3.65,
+     "lo68": 2.539,
+     "hi68": 3.806
+    }
+   }
+  ]
+ },
  "clock": {
   "months": [
    "Oct",
@@ -2640,76 +3415,1017 @@
  "charts": {
   "path": {
    "x": [
+    "23 Jul",
+    "24 Jul",
+    "25 Jul",
+    "26 Jul",
+    "27 Jul",
+    "28 Jul",
+    "29 Jul",
+    "30 Jul",
+    "31 Jul",
+    "1 Aug",
+    "2 Aug",
+    "3 Aug",
+    "4 Aug",
+    "5 Aug",
+    "6 Aug",
+    "7 Aug",
+    "8 Aug",
+    "9 Aug",
+    "10 Aug",
+    "11 Aug",
+    "12 Aug",
+    "13 Aug",
+    "14 Aug",
+    "15 Aug",
+    "16 Aug",
+    "17 Aug",
+    "18 Aug",
+    "19 Aug",
+    "20 Aug",
+    "21 Aug",
+    "22 Aug",
+    "23 Aug",
+    "24 Aug",
+    "25 Aug",
+    "26 Aug",
+    "27 Aug",
+    "28 Aug",
+    "29 Aug",
+    "30 Aug",
+    "31 Aug",
+    "1 Sep",
+    "2 Sep",
+    "3 Sep",
+    "4 Sep",
+    "5 Sep",
+    "6 Sep",
+    "7 Sep",
+    "8 Sep",
+    "9 Sep",
+    "10 Sep",
+    "11 Sep",
+    "12 Sep",
+    "13 Sep",
+    "14 Sep",
+    "15 Sep",
+    "16 Sep",
+    "17 Sep",
+    "18 Sep",
+    "19 Sep",
+    "20 Sep",
+    "21 Sep",
+    "22 Sep",
+    "23 Sep",
+    "24 Sep",
+    "25 Sep",
+    "26 Sep",
+    "27 Sep",
+    "28 Sep",
+    "29 Sep",
+    "30 Sep",
+    "1 Oct",
+    "2 Oct",
+    "3 Oct",
+    "4 Oct",
+    "5 Oct",
+    "6 Oct",
+    "7 Oct",
+    "8 Oct",
+    "9 Oct",
+    "10 Oct",
+    "11 Oct",
+    "12 Oct",
+    "13 Oct",
+    "14 Oct",
+    "15 Oct",
+    "16 Oct",
+    "17 Oct",
+    "18 Oct",
+    "19 Oct",
+    "20 Oct",
+    "21 Oct",
+    "22 Oct",
     "23 Oct",
+    "24 Oct",
+    "25 Oct",
+    "26 Oct",
+    "27 Oct",
+    "28 Oct",
+    "29 Oct",
     "30 Oct",
+    "31 Oct",
+    "1 Nov",
+    "2 Nov",
+    "3 Nov",
+    "4 Nov",
+    "5 Nov",
     "6 Nov",
+    "7 Nov",
+    "8 Nov",
+    "9 Nov",
+    "10 Nov",
+    "11 Nov",
+    "12 Nov",
     "13 Nov",
+    "14 Nov",
+    "15 Nov",
+    "16 Nov",
+    "17 Nov",
+    "18 Nov",
+    "19 Nov",
     "20 Nov",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "23 Oct",
+    "24 Oct",
+    "25 Oct",
+    "26 Oct",
+    "27 Oct",
+    "28 Oct",
+    "29 Oct",
+    "30 Oct",
+    "31 Oct",
+    "1 Nov",
+    "2 Nov",
+    "3 Nov",
+    "4 Nov",
+    "5 Nov",
+    "6 Nov",
+    "7 Nov",
+    "8 Nov",
+    "9 Nov",
+    "10 Nov",
+    "11 Nov",
+    "12 Nov",
+    "13 Nov",
+    "14 Nov",
+    "15 Nov",
+    "16 Nov",
+    "17 Nov",
+    "18 Nov",
+    "19 Nov",
+    "20 Nov",
+    "21 Nov",
+    "22 Nov",
+    "23 Nov",
+    "24 Nov",
+    "25 Nov",
+    "26 Nov",
     "27 Nov",
+    "28 Nov",
+    "29 Nov",
+    "30 Nov",
+    "1 Dec",
+    "2 Dec",
+    "3 Dec",
     "4 Dec",
+    "5 Dec",
+    "6 Dec",
+    "7 Dec",
+    "8 Dec",
+    "9 Dec",
+    "10 Dec",
     "11 Dec",
+    "12 Dec",
+    "13 Dec",
+    "14 Dec",
+    "15 Dec",
+    "16 Dec",
+    "17 Dec",
     "18 Dec",
+    "19 Dec",
+    "20 Dec",
+    "21 Dec",
+    "22 Dec",
+    "23 Dec",
+    "24 Dec",
     "25 Dec",
+    "26 Dec",
+    "27 Dec",
+    "28 Dec",
+    "29 Dec",
+    "30 Dec",
+    "31 Dec",
     "1 Jan",
+    "2 Jan",
+    "3 Jan",
+    "4 Jan",
+    "5 Jan",
+    "6 Jan",
+    "7 Jan",
     "8 Jan",
+    "9 Jan",
+    "10 Jan",
+    "11 Jan",
+    "12 Jan",
+    "13 Jan",
+    "14 Jan",
     "15 Jan",
+    "16 Jan",
+    "17 Jan",
+    "18 Jan",
+    "19 Jan",
+    "20 Jan",
+    "21 Jan",
     "22 Jan",
+    "23 Jan",
+    "24 Jan",
+    "25 Jan",
+    "26 Jan",
+    "27 Jan",
+    "28 Jan",
     "29 Jan",
+    "30 Jan",
+    "31 Jan",
+    "1 Feb",
+    "2 Feb",
+    "3 Feb",
+    "4 Feb",
     "5 Feb",
+    "6 Feb",
+    "7 Feb",
+    "8 Feb",
+    "9 Feb",
+    "10 Feb",
+    "11 Feb",
     "12 Feb",
+    "13 Feb",
+    "14 Feb",
+    "15 Feb",
+    "16 Feb",
+    "17 Feb",
+    "18 Feb",
     "19 Feb",
     "20 Feb"
    ],
+   "xtip": [
+    "2026Q3 · 23 Jul 2026 · 120 days before GDP",
+    "2026Q3 · 24 Jul 2026 · 119 days before GDP",
+    "2026Q3 · 25 Jul 2026 · 118 days before GDP",
+    "2026Q3 · 26 Jul 2026 · 117 days before GDP",
+    "2026Q3 · 27 Jul 2026 · 116 days before GDP",
+    "2026Q3 · 28 Jul 2026 · 115 days before GDP",
+    "2026Q3 · 29 Jul 2026 · 114 days before GDP",
+    "2026Q3 · 30 Jul 2026 · 113 days before GDP",
+    "2026Q3 · 31 Jul 2026 · 112 days before GDP",
+    "2026Q3 · 1 Aug 2026 · 111 days before GDP",
+    "2026Q3 · 2 Aug 2026 · 110 days before GDP",
+    "2026Q3 · 3 Aug 2026 · 109 days before GDP",
+    "2026Q3 · 4 Aug 2026 · 108 days before GDP",
+    "2026Q3 · 5 Aug 2026 · 107 days before GDP",
+    "2026Q3 · 6 Aug 2026 · 106 days before GDP",
+    "2026Q3 · 7 Aug 2026 · 105 days before GDP",
+    "2026Q3 · 8 Aug 2026 · 104 days before GDP",
+    "2026Q3 · 9 Aug 2026 · 103 days before GDP",
+    "2026Q3 · 10 Aug 2026 · 102 days before GDP",
+    "2026Q3 · 11 Aug 2026 · 101 days before GDP",
+    "2026Q3 · 12 Aug 2026 · 100 days before GDP",
+    "2026Q3 · 13 Aug 2026 · 99 days before GDP",
+    "2026Q3 · 14 Aug 2026 · 98 days before GDP",
+    "2026Q3 · 15 Aug 2026 · 97 days before GDP",
+    "2026Q3 · 16 Aug 2026 · 96 days before GDP",
+    "2026Q3 · 17 Aug 2026 · 95 days before GDP",
+    "2026Q3 · 18 Aug 2026 · 94 days before GDP",
+    "2026Q3 · 19 Aug 2026 · 93 days before GDP",
+    "2026Q3 · 20 Aug 2026 · 92 days before GDP",
+    "2026Q3 · 21 Aug 2026 · 91 days before GDP",
+    "2026Q3 · 22 Aug 2026 · 90 days before GDP",
+    "2026Q3 · 23 Aug 2026 · 89 days before GDP",
+    "2026Q3 · 24 Aug 2026 · 88 days before GDP",
+    "2026Q3 · 25 Aug 2026 · 87 days before GDP",
+    "2026Q3 · 26 Aug 2026 · 86 days before GDP",
+    "2026Q3 · 27 Aug 2026 · 85 days before GDP",
+    "2026Q3 · 28 Aug 2026 · 84 days before GDP",
+    "2026Q3 · 29 Aug 2026 · 83 days before GDP",
+    "2026Q3 · 30 Aug 2026 · 82 days before GDP",
+    "2026Q3 · 31 Aug 2026 · 81 days before GDP",
+    "2026Q3 · 1 Sep 2026 · 80 days before GDP",
+    "2026Q3 · 2 Sep 2026 · 79 days before GDP",
+    "2026Q3 · 3 Sep 2026 · 78 days before GDP",
+    "2026Q3 · 4 Sep 2026 · 77 days before GDP",
+    "2026Q3 · 5 Sep 2026 · 76 days before GDP",
+    "2026Q3 · 6 Sep 2026 · 75 days before GDP",
+    "2026Q3 · 7 Sep 2026 · 74 days before GDP",
+    "2026Q3 · 8 Sep 2026 · 73 days before GDP",
+    "2026Q3 · 9 Sep 2026 · 72 days before GDP",
+    "2026Q3 · 10 Sep 2026 · 71 days before GDP",
+    "2026Q3 · 11 Sep 2026 · 70 days before GDP",
+    "2026Q3 · 12 Sep 2026 · 69 days before GDP",
+    "2026Q3 · 13 Sep 2026 · 68 days before GDP",
+    "2026Q3 · 14 Sep 2026 · 67 days before GDP",
+    "2026Q3 · 15 Sep 2026 · 66 days before GDP",
+    "2026Q3 · 16 Sep 2026 · 65 days before GDP",
+    "2026Q3 · 17 Sep 2026 · 64 days before GDP",
+    "2026Q3 · 18 Sep 2026 · 63 days before GDP",
+    "2026Q3 · 19 Sep 2026 · 62 days before GDP",
+    "2026Q3 · 20 Sep 2026 · 61 days before GDP",
+    "2026Q3 · 21 Sep 2026 · 60 days before GDP",
+    "2026Q3 · 22 Sep 2026 · 59 days before GDP",
+    "2026Q3 · 23 Sep 2026 · 58 days before GDP",
+    "2026Q3 · 24 Sep 2026 · 57 days before GDP",
+    "2026Q3 · 25 Sep 2026 · 56 days before GDP",
+    "2026Q3 · 26 Sep 2026 · 55 days before GDP",
+    "2026Q3 · 27 Sep 2026 · 54 days before GDP",
+    "2026Q3 · 28 Sep 2026 · 53 days before GDP",
+    "2026Q3 · 29 Sep 2026 · 52 days before GDP",
+    "2026Q3 · 30 Sep 2026 · 51 days before GDP",
+    "2026Q3 · 1 Oct 2026 · 50 days before GDP",
+    "2026Q3 · 2 Oct 2026 · 49 days before GDP",
+    "2026Q3 · 3 Oct 2026 · 48 days before GDP",
+    "2026Q3 · 4 Oct 2026 · 47 days before GDP",
+    "2026Q3 · 5 Oct 2026 · 46 days before GDP",
+    "2026Q3 · 6 Oct 2026 · 45 days before GDP",
+    "2026Q3 · 7 Oct 2026 · 44 days before GDP",
+    "2026Q3 · 8 Oct 2026 · 43 days before GDP",
+    "2026Q3 · 9 Oct 2026 · 42 days before GDP",
+    "2026Q3 · 10 Oct 2026 · 41 days before GDP",
+    "2026Q3 · 11 Oct 2026 · 40 days before GDP",
+    "2026Q3 · 12 Oct 2026 · 39 days before GDP",
+    "2026Q3 · 13 Oct 2026 · 38 days before GDP",
+    "2026Q3 · 14 Oct 2026 · 37 days before GDP",
+    "2026Q3 · 15 Oct 2026 · 36 days before GDP",
+    "2026Q3 · 16 Oct 2026 · 35 days before GDP",
+    "2026Q3 · 17 Oct 2026 · 34 days before GDP",
+    "2026Q3 · 18 Oct 2026 · 33 days before GDP",
+    "2026Q3 · 19 Oct 2026 · 32 days before GDP",
+    "2026Q3 · 20 Oct 2026 · 31 days before GDP",
+    "2026Q3 · 21 Oct 2026 · 30 days before GDP",
+    "2026Q3 · 22 Oct 2026 · 29 days before GDP",
+    "2026Q3 · 23 Oct 2026 · 28 days before GDP",
+    "2026Q3 · 24 Oct 2026 · 27 days before GDP",
+    "2026Q3 · 25 Oct 2026 · 26 days before GDP",
+    "2026Q3 · 26 Oct 2026 · 25 days before GDP",
+    "2026Q3 · 27 Oct 2026 · 24 days before GDP",
+    "2026Q3 · 28 Oct 2026 · 23 days before GDP",
+    "2026Q3 · 29 Oct 2026 · 22 days before GDP",
+    "2026Q3 · 30 Oct 2026 · 21 days before GDP",
+    "2026Q3 · 31 Oct 2026 · 20 days before GDP",
+    "2026Q3 · 1 Nov 2026 · 19 days before GDP",
+    "2026Q3 · 2 Nov 2026 · 18 days before GDP",
+    "2026Q3 · 3 Nov 2026 · 17 days before GDP",
+    "2026Q3 · 4 Nov 2026 · 16 days before GDP",
+    "2026Q3 · 5 Nov 2026 · 15 days before GDP",
+    "2026Q3 · 6 Nov 2026 · 14 days before GDP",
+    "2026Q3 · 7 Nov 2026 · 13 days before GDP",
+    "2026Q3 · 8 Nov 2026 · 12 days before GDP",
+    "2026Q3 · 9 Nov 2026 · 11 days before GDP",
+    "2026Q3 · 10 Nov 2026 · 10 days before GDP",
+    "2026Q3 · 11 Nov 2026 · 9 days before GDP",
+    "2026Q3 · 12 Nov 2026 · 8 days before GDP",
+    "2026Q3 · 13 Nov 2026 · 7 days before GDP",
+    "2026Q3 · 14 Nov 2026 · 6 days before GDP",
+    "2026Q3 · 15 Nov 2026 · 5 days before GDP",
+    "2026Q3 · 16 Nov 2026 · 4 days before GDP",
+    "2026Q3 · 17 Nov 2026 · 3 days before GDP",
+    "2026Q3 · 18 Nov 2026 · 2 days before GDP",
+    "2026Q3 · 19 Nov 2026 · 1 days before GDP",
+    "2026Q3 · 20 Nov 2026 · GDP out",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "2026Q4 · 23 Oct 2026 · 120 days before GDP",
+    "2026Q4 · 24 Oct 2026 · 119 days before GDP",
+    "2026Q4 · 25 Oct 2026 · 118 days before GDP",
+    "2026Q4 · 26 Oct 2026 · 117 days before GDP",
+    "2026Q4 · 27 Oct 2026 · 116 days before GDP",
+    "2026Q4 · 28 Oct 2026 · 115 days before GDP",
+    "2026Q4 · 29 Oct 2026 · 114 days before GDP",
+    "2026Q4 · 30 Oct 2026 · 113 days before GDP",
+    "2026Q4 · 31 Oct 2026 · 112 days before GDP",
+    "2026Q4 · 1 Nov 2026 · 111 days before GDP",
+    "2026Q4 · 2 Nov 2026 · 110 days before GDP",
+    "2026Q4 · 3 Nov 2026 · 109 days before GDP",
+    "2026Q4 · 4 Nov 2026 · 108 days before GDP",
+    "2026Q4 · 5 Nov 2026 · 107 days before GDP",
+    "2026Q4 · 6 Nov 2026 · 106 days before GDP",
+    "2026Q4 · 7 Nov 2026 · 105 days before GDP",
+    "2026Q4 · 8 Nov 2026 · 104 days before GDP",
+    "2026Q4 · 9 Nov 2026 · 103 days before GDP",
+    "2026Q4 · 10 Nov 2026 · 102 days before GDP",
+    "2026Q4 · 11 Nov 2026 · 101 days before GDP",
+    "2026Q4 · 12 Nov 2026 · 100 days before GDP",
+    "2026Q4 · 13 Nov 2026 · 99 days before GDP",
+    "2026Q4 · 14 Nov 2026 · 98 days before GDP",
+    "2026Q4 · 15 Nov 2026 · 97 days before GDP",
+    "2026Q4 · 16 Nov 2026 · 96 days before GDP",
+    "2026Q4 · 17 Nov 2026 · 95 days before GDP",
+    "2026Q4 · 18 Nov 2026 · 94 days before GDP",
+    "2026Q4 · 19 Nov 2026 · 93 days before GDP",
+    "2026Q4 · 20 Nov 2026 · 92 days before GDP",
+    "2026Q4 · 21 Nov 2026 · 91 days before GDP",
+    "2026Q4 · 22 Nov 2026 · 90 days before GDP",
+    "2026Q4 · 23 Nov 2026 · 89 days before GDP",
+    "2026Q4 · 24 Nov 2026 · 88 days before GDP",
+    "2026Q4 · 25 Nov 2026 · 87 days before GDP",
+    "2026Q4 · 26 Nov 2026 · 86 days before GDP",
+    "2026Q4 · 27 Nov 2026 · 85 days before GDP",
+    "2026Q4 · 28 Nov 2026 · 84 days before GDP",
+    "2026Q4 · 29 Nov 2026 · 83 days before GDP",
+    "2026Q4 · 30 Nov 2026 · 82 days before GDP",
+    "2026Q4 · 1 Dec 2026 · 81 days before GDP",
+    "2026Q4 · 2 Dec 2026 · 80 days before GDP",
+    "2026Q4 · 3 Dec 2026 · 79 days before GDP",
+    "2026Q4 · 4 Dec 2026 · 78 days before GDP",
+    "2026Q4 · 5 Dec 2026 · 77 days before GDP",
+    "2026Q4 · 6 Dec 2026 · 76 days before GDP",
+    "2026Q4 · 7 Dec 2026 · 75 days before GDP",
+    "2026Q4 · 8 Dec 2026 · 74 days before GDP",
+    "2026Q4 · 9 Dec 2026 · 73 days before GDP",
+    "2026Q4 · 10 Dec 2026 · 72 days before GDP",
+    "2026Q4 · 11 Dec 2026 · 71 days before GDP",
+    "2026Q4 · 12 Dec 2026 · 70 days before GDP",
+    "2026Q4 · 13 Dec 2026 · 69 days before GDP",
+    "2026Q4 · 14 Dec 2026 · 68 days before GDP",
+    "2026Q4 · 15 Dec 2026 · 67 days before GDP",
+    "2026Q4 · 16 Dec 2026 · 66 days before GDP",
+    "2026Q4 · 17 Dec 2026 · 65 days before GDP",
+    "2026Q4 · 18 Dec 2026 · 64 days before GDP",
+    "2026Q4 · 19 Dec 2026 · 63 days before GDP",
+    "2026Q4 · 20 Dec 2026 · 62 days before GDP",
+    "2026Q4 · 21 Dec 2026 · 61 days before GDP",
+    "2026Q4 · 22 Dec 2026 · 60 days before GDP",
+    "2026Q4 · 23 Dec 2026 · 59 days before GDP",
+    "2026Q4 · 24 Dec 2026 · 58 days before GDP",
+    "2026Q4 · 25 Dec 2026 · 57 days before GDP",
+    "2026Q4 · 26 Dec 2026 · 56 days before GDP",
+    "2026Q4 · 27 Dec 2026 · 55 days before GDP",
+    "2026Q4 · 28 Dec 2026 · 54 days before GDP",
+    "2026Q4 · 29 Dec 2026 · 53 days before GDP",
+    "2026Q4 · 30 Dec 2026 · 52 days before GDP",
+    "2026Q4 · 31 Dec 2026 · 51 days before GDP",
+    "2026Q4 · 1 Jan 2027 · 50 days before GDP",
+    "2026Q4 · 2 Jan 2027 · 49 days before GDP",
+    "2026Q4 · 3 Jan 2027 · 48 days before GDP",
+    "2026Q4 · 4 Jan 2027 · 47 days before GDP",
+    "2026Q4 · 5 Jan 2027 · 46 days before GDP",
+    "2026Q4 · 6 Jan 2027 · 45 days before GDP",
+    "2026Q4 · 7 Jan 2027 · 44 days before GDP",
+    "2026Q4 · 8 Jan 2027 · 43 days before GDP",
+    "2026Q4 · 9 Jan 2027 · 42 days before GDP",
+    "2026Q4 · 10 Jan 2027 · 41 days before GDP",
+    "2026Q4 · 11 Jan 2027 · 40 days before GDP",
+    "2026Q4 · 12 Jan 2027 · 39 days before GDP",
+    "2026Q4 · 13 Jan 2027 · 38 days before GDP",
+    "2026Q4 · 14 Jan 2027 · 37 days before GDP",
+    "2026Q4 · 15 Jan 2027 · 36 days before GDP",
+    "2026Q4 · 16 Jan 2027 · 35 days before GDP",
+    "2026Q4 · 17 Jan 2027 · 34 days before GDP",
+    "2026Q4 · 18 Jan 2027 · 33 days before GDP",
+    "2026Q4 · 19 Jan 2027 · 32 days before GDP",
+    "2026Q4 · 20 Jan 2027 · 31 days before GDP",
+    "2026Q4 · 21 Jan 2027 · 30 days before GDP",
+    "2026Q4 · 22 Jan 2027 · 29 days before GDP",
+    "2026Q4 · 23 Jan 2027 · 28 days before GDP",
+    "2026Q4 · 24 Jan 2027 · 27 days before GDP",
+    "2026Q4 · 25 Jan 2027 · 26 days before GDP",
+    "2026Q4 · 26 Jan 2027 · 25 days before GDP",
+    "2026Q4 · 27 Jan 2027 · 24 days before GDP",
+    "2026Q4 · 28 Jan 2027 · 23 days before GDP",
+    "2026Q4 · 29 Jan 2027 · 22 days before GDP",
+    "2026Q4 · 30 Jan 2027 · 21 days before GDP",
+    "2026Q4 · 31 Jan 2027 · 20 days before GDP",
+    "2026Q4 · 1 Feb 2027 · 19 days before GDP",
+    "2026Q4 · 2 Feb 2027 · 18 days before GDP",
+    "2026Q4 · 3 Feb 2027 · 17 days before GDP",
+    "2026Q4 · 4 Feb 2027 · 16 days before GDP",
+    "2026Q4 · 5 Feb 2027 · 15 days before GDP",
+    "2026Q4 · 6 Feb 2027 · 14 days before GDP",
+    "2026Q4 · 7 Feb 2027 · 13 days before GDP",
+    "2026Q4 · 8 Feb 2027 · 12 days before GDP",
+    "2026Q4 · 9 Feb 2027 · 11 days before GDP",
+    "2026Q4 · 10 Feb 2027 · 10 days before GDP",
+    "2026Q4 · 11 Feb 2027 · 9 days before GDP",
+    "2026Q4 · 12 Feb 2027 · 8 days before GDP",
+    "2026Q4 · 13 Feb 2027 · 7 days before GDP",
+    "2026Q4 · 14 Feb 2027 · 6 days before GDP",
+    "2026Q4 · 15 Feb 2027 · 5 days before GDP",
+    "2026Q4 · 16 Feb 2027 · 4 days before GDP",
+    "2026Q4 · 17 Feb 2027 · 3 days before GDP",
+    "2026Q4 · 18 Feb 2027 · 2 days before GDP",
+    "2026Q4 · 19 Feb 2027 · 1 days before GDP",
+    "2026Q4 · 20 Feb 2027 · GDP out"
+   ],
    "xticks": [
     0,
-    2,
-    4,
-    6,
-    8,
-    10,
-    12,
-    14,
-    16,
-    18
+    60,
+    120,
+    195,
+    255
    ],
    "y": [
     1.0,
-    5.5
+    6.5
    ],
    "lines": [
     {
-     "cls": "ch-line--accent",
-     "label": "Adaptive ensemble",
-     "step": true,
+     "cls": "ch-line--prev",
+     "label": "2026Q3 ensemble",
      "segments": [
       [
        [
         0,
-        3.389
+        3.73
        ],
        [
         1,
-        3.389
+        3.73
        ],
        [
         2,
-        3.389
+        3.73
        ],
        [
         3,
-        2.85
+        3.73
        ],
        [
         4,
-        2.957
+        3.73
        ],
        [
         5,
-        2.957
+        3.73
        ],
        [
         6,
-        2.957
+        3.73
+       ],
+       [
+        7,
+        3.73
+       ],
+       [
+        8,
+        3.73
+       ],
+       [
+        9,
+        3.73
+       ],
+       [
+        10,
+        3.73
+       ],
+       [
+        11,
+        3.73
+       ],
+       [
+        12,
+        3.73
+       ],
+       [
+        13,
+        3.73
+       ],
+       [
+        14,
+        3.73
+       ],
+       [
+        15,
+        4.133
+       ],
+       [
+        16,
+        4.133
+       ],
+       [
+        17,
+        4.133
+       ],
+       [
+        18,
+        4.133
+       ],
+       [
+        19,
+        4.133
+       ],
+       [
+        20,
+        4.133
+       ],
+       [
+        21,
+        4.133
+       ],
+       [
+        22,
+        4.133
+       ],
+       [
+        23,
+        4.133
+       ],
+       [
+        24,
+        4.133
+       ],
+       [
+        25,
+        4.133
+       ],
+       [
+        26,
+        4.133
+       ],
+       [
+        27,
+        4.133
+       ],
+       [
+        28,
+        4.133
+       ],
+       [
+        29,
+        4.133
+       ],
+       [
+        30,
+        3.27
+       ],
+       [
+        31,
+        3.27
+       ],
+       [
+        32,
+        3.27
+       ],
+       [
+        33,
+        3.27
+       ],
+       [
+        34,
+        3.27
+       ],
+       [
+        35,
+        3.27
+       ],
+       [
+        36,
+        3.27
+       ],
+       [
+        37,
+        3.27
+       ],
+       [
+        38,
+        3.27
+       ],
+       [
+        39,
+        3.27
+       ],
+       [
+        40,
+        3.27
+       ],
+       [
+        41,
+        3.27
+       ],
+       [
+        42,
+        3.27
+       ],
+       [
+        43,
+        3.27
+       ],
+       [
+        44,
+        3.27
+       ],
+       [
+        45,
+        3.27
+       ],
+       [
+        46,
+        3.27
+       ],
+       [
+        47,
+        3.27
+       ],
+       [
+        48,
+        3.27
+       ],
+       [
+        49,
+        3.27
+       ],
+       [
+        50,
+        3.27
+       ],
+       [
+        51,
+        3.27
+       ],
+       [
+        52,
+        3.27
+       ],
+       [
+        53,
+        3.27
+       ],
+       [
+        54,
+        3.27
+       ],
+       [
+        55,
+        3.27
+       ],
+       [
+        56,
+        3.27
+       ],
+       [
+        57,
+        3.27
+       ],
+       [
+        58,
+        3.27
+       ],
+       [
+        59,
+        3.27
+       ],
+       [
+        60,
+        3.371
+       ],
+       [
+        61,
+        3.371
+       ],
+       [
+        62,
+        3.371
+       ],
+       [
+        63,
+        3.371
+       ],
+       [
+        64,
+        3.371
+       ],
+       [
+        65,
+        3.371
+       ],
+       [
+        66,
+        3.371
+       ],
+       [
+        67,
+        3.371
+       ],
+       [
+        68,
+        3.371
+       ],
+       [
+        69,
+        3.371
+       ],
+       [
+        70,
+        3.371
+       ],
+       [
+        71,
+        3.371
+       ],
+       [
+        72,
+        3.371
+       ],
+       [
+        73,
+        3.371
+       ],
+       [
+        74,
+        3.371
+       ],
+       [
+        75,
+        3.371
+       ],
+       [
+        76,
+        3.371
+       ],
+       [
+        77,
+        3.371
+       ],
+       [
+        78,
+        3.371
+       ],
+       [
+        79,
+        3.371
+       ],
+       [
+        80,
+        3.371
+       ],
+       [
+        81,
+        3.371
+       ],
+       [
+        82,
+        3.371
+       ],
+       [
+        83,
+        3.371
+       ],
+       [
+        84,
+        3.371
+       ],
+       [
+        85,
+        3.371
+       ],
+       [
+        86,
+        3.371
+       ],
+       [
+        87,
+        3.371
+       ],
+       [
+        88,
+        3.371
+       ],
+       [
+        89,
+        3.371
+       ],
+       [
+        90,
+        3.321
+       ],
+       [
+        91,
+        3.321
+       ],
+       [
+        92,
+        3.321
+       ],
+       [
+        93,
+        3.321
+       ],
+       [
+        94,
+        3.321
+       ],
+       [
+        95,
+        3.321
+       ],
+       [
+        96,
+        3.321
+       ],
+       [
+        97,
+        3.321
+       ],
+       [
+        98,
+        3.321
+       ],
+       [
+        99,
+        3.321
+       ],
+       [
+        100,
+        3.321
+       ],
+       [
+        101,
+        3.321
+       ],
+       [
+        102,
+        3.321
+       ],
+       [
+        103,
+        3.321
+       ],
+       [
+        104,
+        3.321
+       ],
+       [
+        105,
+        3.321
+       ],
+       [
+        106,
+        3.321
+       ],
+       [
+        107,
+        3.321
+       ],
+       [
+        108,
+        3.321
+       ],
+       [
+        109,
+        3.321
+       ],
+       [
+        110,
+        3.321
+       ],
+       [
+        111,
+        3.321
+       ],
+       [
+        112,
+        3.321
+       ],
+       [
+        113,
+        3.321
+       ],
+       [
+        114,
+        3.321
+       ],
+       [
+        115,
+        3.321
+       ],
+       [
+        116,
+        3.321
+       ],
+       [
+        117,
+        3.321
+       ],
+       [
+        118,
+        3.321
+       ],
+       [
+        119,
+        3.321
        ]
       ]
      ]
@@ -2717,35 +4433,178 @@
     {
      "cls": "ch-line--context",
      "label": "P-MIDAS (leaders)",
-     "step": true,
      "segments": [
       [
        [
-        0,
+        135,
         3.914
        ],
        [
-        1,
+        136,
         3.914
        ],
        [
-        2,
+        137,
         3.914
        ],
        [
-        3,
+        138,
+        3.914
+       ],
+       [
+        139,
+        3.914
+       ],
+       [
+        140,
+        3.914
+       ],
+       [
+        141,
+        3.914
+       ],
+       [
+        142,
+        3.914
+       ],
+       [
+        143,
+        3.914
+       ],
+       [
+        144,
+        3.914
+       ],
+       [
+        145,
+        3.914
+       ],
+       [
+        146,
+        3.914
+       ],
+       [
+        147,
+        3.914
+       ],
+       [
+        148,
+        3.914
+       ],
+       [
+        149,
+        3.914
+       ],
+       [
+        150,
+        3.914
+       ],
+       [
+        151,
+        3.914
+       ],
+       [
+        152,
+        3.914
+       ],
+       [
+        153,
+        3.914
+       ],
+       [
+        154,
+        3.914
+       ],
+       [
+        155,
+        3.914
+       ],
+       [
+        156,
         2.837
        ],
        [
-        4,
+        157,
+        2.837
+       ],
+       [
+        158,
+        2.837
+       ],
+       [
+        159,
+        2.837
+       ],
+       [
+        160,
+        2.837
+       ],
+       [
+        161,
+        2.837
+       ],
+       [
+        162,
+        2.837
+       ],
+       [
+        163,
         2.874
        ],
        [
-        5,
+        164,
         2.874
        ],
        [
-        6,
+        165,
+        2.874
+       ],
+       [
+        166,
+        2.874
+       ],
+       [
+        167,
+        2.874
+       ],
+       [
+        168,
+        2.874
+       ],
+       [
+        169,
+        2.874
+       ],
+       [
+        170,
+        2.874
+       ],
+       [
+        171,
+        2.874
+       ],
+       [
+        172,
+        2.874
+       ],
+       [
+        173,
+        2.874
+       ],
+       [
+        174,
+        2.874
+       ],
+       [
+        175,
+        2.874
+       ],
+       [
+        176,
+        2.874
+       ],
+       [
+        177,
         2.874
        ]
       ]
@@ -2754,36 +4613,359 @@
     {
      "cls": "ch-line--muted",
      "label": "Random walk",
-     "step": true,
      "segments": [
       [
        [
-        0,
+        135,
         2.864
        ],
        [
-        1,
+        136,
         2.864
        ],
        [
-        2,
+        137,
         2.864
        ],
        [
-        3,
+        138,
         2.864
        ],
        [
-        4,
+        139,
+        2.864
+       ],
+       [
+        140,
+        2.864
+       ],
+       [
+        141,
+        2.864
+       ],
+       [
+        142,
+        2.864
+       ],
+       [
+        143,
+        2.864
+       ],
+       [
+        144,
+        2.864
+       ],
+       [
+        145,
+        2.864
+       ],
+       [
+        146,
+        2.864
+       ],
+       [
+        147,
+        2.864
+       ],
+       [
+        148,
+        2.864
+       ],
+       [
+        149,
+        2.864
+       ],
+       [
+        150,
+        2.864
+       ],
+       [
+        151,
+        2.864
+       ],
+       [
+        152,
+        2.864
+       ],
+       [
+        153,
+        2.864
+       ],
+       [
+        154,
+        2.864
+       ],
+       [
+        155,
+        2.864
+       ],
+       [
+        156,
+        2.864
+       ],
+       [
+        157,
+        2.864
+       ],
+       [
+        158,
+        2.864
+       ],
+       [
+        159,
+        2.864
+       ],
+       [
+        160,
+        2.864
+       ],
+       [
+        161,
+        2.864
+       ],
+       [
+        162,
+        2.864
+       ],
+       [
+        163,
         3.041
        ],
        [
-        5,
+        164,
         3.041
        ],
        [
-        6,
+        165,
         3.041
+       ],
+       [
+        166,
+        3.041
+       ],
+       [
+        167,
+        3.041
+       ],
+       [
+        168,
+        3.041
+       ],
+       [
+        169,
+        3.041
+       ],
+       [
+        170,
+        3.041
+       ],
+       [
+        171,
+        3.041
+       ],
+       [
+        172,
+        3.041
+       ],
+       [
+        173,
+        3.041
+       ],
+       [
+        174,
+        3.041
+       ],
+       [
+        175,
+        3.041
+       ],
+       [
+        176,
+        3.041
+       ],
+       [
+        177,
+        3.041
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--accent",
+     "label": "2026Q4 ensemble",
+     "segments": [
+      [
+       [
+        135,
+        3.389
+       ],
+       [
+        136,
+        3.389
+       ],
+       [
+        137,
+        3.389
+       ],
+       [
+        138,
+        3.389
+       ],
+       [
+        139,
+        3.389
+       ],
+       [
+        140,
+        3.389
+       ],
+       [
+        141,
+        3.389
+       ],
+       [
+        142,
+        3.389
+       ],
+       [
+        143,
+        3.389
+       ],
+       [
+        144,
+        3.389
+       ],
+       [
+        145,
+        3.389
+       ],
+       [
+        146,
+        3.389
+       ],
+       [
+        147,
+        3.389
+       ],
+       [
+        148,
+        3.389
+       ],
+       [
+        149,
+        3.389
+       ],
+       [
+        150,
+        3.389
+       ],
+       [
+        151,
+        3.389
+       ],
+       [
+        152,
+        3.389
+       ],
+       [
+        153,
+        3.389
+       ],
+       [
+        154,
+        3.389
+       ],
+       [
+        155,
+        3.389
+       ],
+       [
+        156,
+        2.85
+       ],
+       [
+        157,
+        2.85
+       ],
+       [
+        158,
+        2.85
+       ],
+       [
+        159,
+        2.85
+       ],
+       [
+        160,
+        2.85
+       ],
+       [
+        161,
+        2.85
+       ],
+       [
+        162,
+        2.85
+       ],
+       [
+        163,
+        2.957
+       ],
+       [
+        164,
+        2.957
+       ],
+       [
+        165,
+        2.957
+       ],
+       [
+        166,
+        2.957
+       ],
+       [
+        167,
+        2.957
+       ],
+       [
+        168,
+        2.957
+       ],
+       [
+        169,
+        2.957
+       ],
+       [
+        170,
+        2.957
+       ],
+       [
+        171,
+        2.957
+       ],
+       [
+        172,
+        2.957
+       ],
+       [
+        173,
+        2.957
+       ],
+       [
+        174,
+        2.957
+       ],
+       [
+        175,
+        2.957
+       ],
+       [
+        176,
+        2.957
+       ],
+       [
+        177,
+        2.957
        ]
       ]
      ]
@@ -2794,55 +4976,319 @@
      "segments": [
       [
        [
-        6,
+        177,
         2.957
        ],
        [
-        7,
+        178,
         2.957
        ],
        [
-        8,
+        179,
         2.957
        ],
        [
-        9,
+        180,
         2.957
        ],
        [
-        10,
+        181,
         2.957
        ],
        [
-        11,
+        182,
         2.957
        ],
        [
-        12,
+        183,
         2.957
        ],
        [
-        13,
+        184,
         2.957
        ],
        [
-        14,
+        185,
         2.957
        ],
        [
-        15,
+        186,
         2.957
        ],
        [
-        16,
+        187,
         2.957
        ],
        [
-        17,
+        188,
         2.957
        ],
        [
-        18,
+        189,
+        2.957
+       ],
+       [
+        190,
+        2.957
+       ],
+       [
+        191,
+        2.957
+       ],
+       [
+        192,
+        2.957
+       ],
+       [
+        193,
+        2.957
+       ],
+       [
+        194,
+        2.957
+       ],
+       [
+        195,
+        2.957
+       ],
+       [
+        196,
+        2.957
+       ],
+       [
+        197,
+        2.957
+       ],
+       [
+        198,
+        2.957
+       ],
+       [
+        199,
+        2.957
+       ],
+       [
+        200,
+        2.957
+       ],
+       [
+        201,
+        2.957
+       ],
+       [
+        202,
+        2.957
+       ],
+       [
+        203,
+        2.957
+       ],
+       [
+        204,
+        2.957
+       ],
+       [
+        205,
+        2.957
+       ],
+       [
+        206,
+        2.957
+       ],
+       [
+        207,
+        2.957
+       ],
+       [
+        208,
+        2.957
+       ],
+       [
+        209,
+        2.957
+       ],
+       [
+        210,
+        2.957
+       ],
+       [
+        211,
+        2.957
+       ],
+       [
+        212,
+        2.957
+       ],
+       [
+        213,
+        2.957
+       ],
+       [
+        214,
+        2.957
+       ],
+       [
+        215,
+        2.957
+       ],
+       [
+        216,
+        2.957
+       ],
+       [
+        217,
+        2.957
+       ],
+       [
+        218,
+        2.957
+       ],
+       [
+        219,
+        2.957
+       ],
+       [
+        220,
+        2.957
+       ],
+       [
+        221,
+        2.957
+       ],
+       [
+        222,
+        2.957
+       ],
+       [
+        223,
+        2.957
+       ],
+       [
+        224,
+        2.957
+       ],
+       [
+        225,
+        2.957
+       ],
+       [
+        226,
+        2.957
+       ],
+       [
+        227,
+        2.957
+       ],
+       [
+        228,
+        2.957
+       ],
+       [
+        229,
+        2.957
+       ],
+       [
+        230,
+        2.957
+       ],
+       [
+        231,
+        2.957
+       ],
+       [
+        232,
+        2.957
+       ],
+       [
+        233,
+        2.957
+       ],
+       [
+        234,
+        2.957
+       ],
+       [
+        235,
+        2.957
+       ],
+       [
+        236,
+        2.957
+       ],
+       [
+        237,
+        2.957
+       ],
+       [
+        238,
+        2.957
+       ],
+       [
+        239,
+        2.957
+       ],
+       [
+        240,
+        2.957
+       ],
+       [
+        241,
+        2.957
+       ],
+       [
+        242,
+        2.957
+       ],
+       [
+        243,
+        2.957
+       ],
+       [
+        244,
+        2.957
+       ],
+       [
+        245,
+        2.957
+       ],
+       [
+        246,
+        2.957
+       ],
+       [
+        247,
+        2.957
+       ],
+       [
+        248,
+        2.957
+       ],
+       [
+        249,
+        2.957
+       ],
+       [
+        250,
+        2.957
+       ],
+       [
+        251,
+        2.957
+       ],
+       [
+        252,
+        2.957
+       ],
+       [
+        253,
+        2.957
+       ],
+       [
+        254,
+        2.957
+       ],
+       [
+        255,
         2.957
        ]
       ]
@@ -2851,43 +5297,1440 @@
    ],
    "bands": [
     {
-     "cls": "ch-band--rt68",
-     "label": "68% band",
+     "cls": "ch-band--prev68",
+     "label": "2026Q3: 68% band",
      "step": true,
      "segments": [
       [
        [
         0,
-        2.096,
-        5.006
+        2.395,
+        5.349
        ],
        [
         1,
+        2.395,
+        5.349
+       ],
+       [
+        2,
+        2.395,
+        5.349
+       ],
+       [
+        3,
+        2.395,
+        5.349
+       ],
+       [
+        4,
+        2.395,
+        5.349
+       ],
+       [
+        5,
+        2.395,
+        5.349
+       ],
+       [
+        6,
+        2.395,
+        5.349
+       ],
+       [
+        7,
+        2.395,
+        5.349
+       ],
+       [
+        8,
+        2.395,
+        5.349
+       ],
+       [
+        9,
+        2.395,
+        5.349
+       ],
+       [
+        10,
+        2.395,
+        5.349
+       ],
+       [
+        11,
+        2.395,
+        5.349
+       ],
+       [
+        12,
+        2.395,
+        5.349
+       ],
+       [
+        13,
+        2.395,
+        5.349
+       ],
+       [
+        14,
+        2.395,
+        5.349
+       ],
+       [
+        15,
+        3.179,
+        5.519
+       ],
+       [
+        16,
+        3.179,
+        5.519
+       ],
+       [
+        17,
+        3.179,
+        5.519
+       ],
+       [
+        18,
+        3.179,
+        5.519
+       ],
+       [
+        19,
+        3.179,
+        5.519
+       ],
+       [
+        20,
+        3.179,
+        5.519
+       ],
+       [
+        21,
+        3.179,
+        5.519
+       ],
+       [
+        22,
+        3.179,
+        5.519
+       ],
+       [
+        23,
+        3.179,
+        5.519
+       ],
+       [
+        24,
+        3.179,
+        5.519
+       ],
+       [
+        25,
+        3.179,
+        5.519
+       ],
+       [
+        26,
+        3.179,
+        5.519
+       ],
+       [
+        27,
+        3.179,
+        5.519
+       ],
+       [
+        28,
+        3.179,
+        5.519
+       ],
+       [
+        29,
+        3.179,
+        5.519
+       ],
+       [
+        30,
+        2.316,
+        4.655
+       ],
+       [
+        31,
+        2.316,
+        4.655
+       ],
+       [
+        32,
+        2.316,
+        4.655
+       ],
+       [
+        33,
+        2.316,
+        4.655
+       ],
+       [
+        34,
+        2.316,
+        4.655
+       ],
+       [
+        35,
+        2.316,
+        4.655
+       ],
+       [
+        36,
+        2.316,
+        4.655
+       ],
+       [
+        37,
+        2.316,
+        4.655
+       ],
+       [
+        38,
+        2.316,
+        4.655
+       ],
+       [
+        39,
+        2.316,
+        4.655
+       ],
+       [
+        40,
+        2.316,
+        4.655
+       ],
+       [
+        41,
+        2.316,
+        4.655
+       ],
+       [
+        42,
+        2.316,
+        4.655
+       ],
+       [
+        43,
+        2.316,
+        4.655
+       ],
+       [
+        44,
+        2.316,
+        4.655
+       ],
+       [
+        45,
+        2.316,
+        4.655
+       ],
+       [
+        46,
+        2.316,
+        4.655
+       ],
+       [
+        47,
+        2.316,
+        4.655
+       ],
+       [
+        48,
+        2.316,
+        4.655
+       ],
+       [
+        49,
+        2.316,
+        4.655
+       ],
+       [
+        50,
+        2.316,
+        4.655
+       ],
+       [
+        51,
+        2.316,
+        4.655
+       ],
+       [
+        52,
+        2.316,
+        4.655
+       ],
+       [
+        53,
+        2.316,
+        4.655
+       ],
+       [
+        54,
+        2.316,
+        4.655
+       ],
+       [
+        55,
+        2.316,
+        4.655
+       ],
+       [
+        56,
+        2.316,
+        4.655
+       ],
+       [
+        57,
+        2.316,
+        4.655
+       ],
+       [
+        58,
+        2.316,
+        4.655
+       ],
+       [
+        59,
+        2.316,
+        4.655
+       ],
+       [
+        60,
+        2.588,
+        3.855
+       ],
+       [
+        61,
+        2.588,
+        3.855
+       ],
+       [
+        62,
+        2.588,
+        3.855
+       ],
+       [
+        63,
+        2.588,
+        3.855
+       ],
+       [
+        64,
+        2.588,
+        3.855
+       ],
+       [
+        65,
+        2.588,
+        3.855
+       ],
+       [
+        66,
+        2.588,
+        3.855
+       ],
+       [
+        67,
+        2.588,
+        3.855
+       ],
+       [
+        68,
+        2.588,
+        3.855
+       ],
+       [
+        69,
+        2.588,
+        3.855
+       ],
+       [
+        70,
+        2.588,
+        3.855
+       ],
+       [
+        71,
+        2.588,
+        3.855
+       ],
+       [
+        72,
+        2.588,
+        3.855
+       ],
+       [
+        73,
+        2.588,
+        3.855
+       ],
+       [
+        74,
+        2.588,
+        3.855
+       ],
+       [
+        75,
+        2.588,
+        3.855
+       ],
+       [
+        76,
+        2.588,
+        3.855
+       ],
+       [
+        77,
+        2.588,
+        3.855
+       ],
+       [
+        78,
+        2.588,
+        3.855
+       ],
+       [
+        79,
+        2.588,
+        3.855
+       ],
+       [
+        80,
+        2.588,
+        3.855
+       ],
+       [
+        81,
+        2.588,
+        3.855
+       ],
+       [
+        82,
+        2.588,
+        3.855
+       ],
+       [
+        83,
+        2.588,
+        3.855
+       ],
+       [
+        84,
+        2.588,
+        3.855
+       ],
+       [
+        85,
+        2.588,
+        3.855
+       ],
+       [
+        86,
+        2.588,
+        3.855
+       ],
+       [
+        87,
+        2.588,
+        3.855
+       ],
+       [
+        88,
+        2.588,
+        3.855
+       ],
+       [
+        89,
+        2.588,
+        3.855
+       ],
+       [
+        90,
+        2.539,
+        3.806
+       ],
+       [
+        91,
+        2.539,
+        3.806
+       ],
+       [
+        92,
+        2.539,
+        3.806
+       ],
+       [
+        93,
+        2.539,
+        3.806
+       ],
+       [
+        94,
+        2.539,
+        3.806
+       ],
+       [
+        95,
+        2.539,
+        3.806
+       ],
+       [
+        96,
+        2.539,
+        3.806
+       ],
+       [
+        97,
+        2.539,
+        3.806
+       ],
+       [
+        98,
+        2.539,
+        3.806
+       ],
+       [
+        99,
+        2.539,
+        3.806
+       ],
+       [
+        100,
+        2.539,
+        3.806
+       ],
+       [
+        101,
+        2.539,
+        3.806
+       ],
+       [
+        102,
+        2.539,
+        3.806
+       ],
+       [
+        103,
+        2.539,
+        3.806
+       ],
+       [
+        104,
+        2.539,
+        3.806
+       ],
+       [
+        105,
+        2.539,
+        3.806
+       ],
+       [
+        106,
+        2.539,
+        3.806
+       ],
+       [
+        107,
+        2.539,
+        3.806
+       ],
+       [
+        108,
+        2.539,
+        3.806
+       ],
+       [
+        109,
+        2.539,
+        3.806
+       ],
+       [
+        110,
+        2.539,
+        3.806
+       ],
+       [
+        111,
+        2.539,
+        3.806
+       ],
+       [
+        112,
+        2.539,
+        3.806
+       ],
+       [
+        113,
+        2.539,
+        3.806
+       ],
+       [
+        114,
+        2.539,
+        3.806
+       ],
+       [
+        115,
+        2.539,
+        3.806
+       ],
+       [
+        116,
+        2.539,
+        3.806
+       ],
+       [
+        117,
+        2.539,
+        3.806
+       ],
+       [
+        118,
+        2.539,
+        3.806
+       ],
+       [
+        119,
+        2.539,
+        3.806
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--prev50",
+     "label": "2026Q3: 50% band",
+     "step": true,
+     "segments": [
+      [
+       [
+        0,
+        2.825,
+        4.829
+       ],
+       [
+        1,
+        2.825,
+        4.829
+       ],
+       [
+        2,
+        2.825,
+        4.829
+       ],
+       [
+        3,
+        2.825,
+        4.829
+       ],
+       [
+        4,
+        2.825,
+        4.829
+       ],
+       [
+        5,
+        2.825,
+        4.829
+       ],
+       [
+        6,
+        2.825,
+        4.829
+       ],
+       [
+        7,
+        2.825,
+        4.829
+       ],
+       [
+        8,
+        2.825,
+        4.829
+       ],
+       [
+        9,
+        2.825,
+        4.829
+       ],
+       [
+        10,
+        2.825,
+        4.829
+       ],
+       [
+        11,
+        2.825,
+        4.829
+       ],
+       [
+        12,
+        2.825,
+        4.829
+       ],
+       [
+        13,
+        2.825,
+        4.829
+       ],
+       [
+        14,
+        2.825,
+        4.829
+       ],
+       [
+        15,
+        3.486,
+        5.073
+       ],
+       [
+        16,
+        3.486,
+        5.073
+       ],
+       [
+        17,
+        3.486,
+        5.073
+       ],
+       [
+        18,
+        3.486,
+        5.073
+       ],
+       [
+        19,
+        3.486,
+        5.073
+       ],
+       [
+        20,
+        3.486,
+        5.073
+       ],
+       [
+        21,
+        3.486,
+        5.073
+       ],
+       [
+        22,
+        3.486,
+        5.073
+       ],
+       [
+        23,
+        3.486,
+        5.073
+       ],
+       [
+        24,
+        3.486,
+        5.073
+       ],
+       [
+        25,
+        3.486,
+        5.073
+       ],
+       [
+        26,
+        3.486,
+        5.073
+       ],
+       [
+        27,
+        3.486,
+        5.073
+       ],
+       [
+        28,
+        3.486,
+        5.073
+       ],
+       [
+        29,
+        3.486,
+        5.073
+       ],
+       [
+        30,
+        2.623,
+        4.21
+       ],
+       [
+        31,
+        2.623,
+        4.21
+       ],
+       [
+        32,
+        2.623,
+        4.21
+       ],
+       [
+        33,
+        2.623,
+        4.21
+       ],
+       [
+        34,
+        2.623,
+        4.21
+       ],
+       [
+        35,
+        2.623,
+        4.21
+       ],
+       [
+        36,
+        2.623,
+        4.21
+       ],
+       [
+        37,
+        2.623,
+        4.21
+       ],
+       [
+        38,
+        2.623,
+        4.21
+       ],
+       [
+        39,
+        2.623,
+        4.21
+       ],
+       [
+        40,
+        2.623,
+        4.21
+       ],
+       [
+        41,
+        2.623,
+        4.21
+       ],
+       [
+        42,
+        2.623,
+        4.21
+       ],
+       [
+        43,
+        2.623,
+        4.21
+       ],
+       [
+        44,
+        2.623,
+        4.21
+       ],
+       [
+        45,
+        2.623,
+        4.21
+       ],
+       [
+        46,
+        2.623,
+        4.21
+       ],
+       [
+        47,
+        2.623,
+        4.21
+       ],
+       [
+        48,
+        2.623,
+        4.21
+       ],
+       [
+        49,
+        2.623,
+        4.21
+       ],
+       [
+        50,
+        2.623,
+        4.21
+       ],
+       [
+        51,
+        2.623,
+        4.21
+       ],
+       [
+        52,
+        2.623,
+        4.21
+       ],
+       [
+        53,
+        2.623,
+        4.21
+       ],
+       [
+        54,
+        2.623,
+        4.21
+       ],
+       [
+        55,
+        2.623,
+        4.21
+       ],
+       [
+        56,
+        2.623,
+        4.21
+       ],
+       [
+        57,
+        2.623,
+        4.21
+       ],
+       [
+        58,
+        2.623,
+        4.21
+       ],
+       [
+        59,
+        2.623,
+        4.21
+       ],
+       [
+        60,
+        2.84,
+        3.699
+       ],
+       [
+        61,
+        2.84,
+        3.699
+       ],
+       [
+        62,
+        2.84,
+        3.699
+       ],
+       [
+        63,
+        2.84,
+        3.699
+       ],
+       [
+        64,
+        2.84,
+        3.699
+       ],
+       [
+        65,
+        2.84,
+        3.699
+       ],
+       [
+        66,
+        2.84,
+        3.699
+       ],
+       [
+        67,
+        2.84,
+        3.699
+       ],
+       [
+        68,
+        2.84,
+        3.699
+       ],
+       [
+        69,
+        2.84,
+        3.699
+       ],
+       [
+        70,
+        2.84,
+        3.699
+       ],
+       [
+        71,
+        2.84,
+        3.699
+       ],
+       [
+        72,
+        2.84,
+        3.699
+       ],
+       [
+        73,
+        2.84,
+        3.699
+       ],
+       [
+        74,
+        2.84,
+        3.699
+       ],
+       [
+        75,
+        2.84,
+        3.699
+       ],
+       [
+        76,
+        2.84,
+        3.699
+       ],
+       [
+        77,
+        2.84,
+        3.699
+       ],
+       [
+        78,
+        2.84,
+        3.699
+       ],
+       [
+        79,
+        2.84,
+        3.699
+       ],
+       [
+        80,
+        2.84,
+        3.699
+       ],
+       [
+        81,
+        2.84,
+        3.699
+       ],
+       [
+        82,
+        2.84,
+        3.699
+       ],
+       [
+        83,
+        2.84,
+        3.699
+       ],
+       [
+        84,
+        2.84,
+        3.699
+       ],
+       [
+        85,
+        2.84,
+        3.699
+       ],
+       [
+        86,
+        2.84,
+        3.699
+       ],
+       [
+        87,
+        2.84,
+        3.699
+       ],
+       [
+        88,
+        2.84,
+        3.699
+       ],
+       [
+        89,
+        2.84,
+        3.699
+       ],
+       [
+        90,
+        2.791,
+        3.65
+       ],
+       [
+        91,
+        2.791,
+        3.65
+       ],
+       [
+        92,
+        2.791,
+        3.65
+       ],
+       [
+        93,
+        2.791,
+        3.65
+       ],
+       [
+        94,
+        2.791,
+        3.65
+       ],
+       [
+        95,
+        2.791,
+        3.65
+       ],
+       [
+        96,
+        2.791,
+        3.65
+       ],
+       [
+        97,
+        2.791,
+        3.65
+       ],
+       [
+        98,
+        2.791,
+        3.65
+       ],
+       [
+        99,
+        2.791,
+        3.65
+       ],
+       [
+        100,
+        2.791,
+        3.65
+       ],
+       [
+        101,
+        2.791,
+        3.65
+       ],
+       [
+        102,
+        2.791,
+        3.65
+       ],
+       [
+        103,
+        2.791,
+        3.65
+       ],
+       [
+        104,
+        2.791,
+        3.65
+       ],
+       [
+        105,
+        2.791,
+        3.65
+       ],
+       [
+        106,
+        2.791,
+        3.65
+       ],
+       [
+        107,
+        2.791,
+        3.65
+       ],
+       [
+        108,
+        2.791,
+        3.65
+       ],
+       [
+        109,
+        2.791,
+        3.65
+       ],
+       [
+        110,
+        2.791,
+        3.65
+       ],
+       [
+        111,
+        2.791,
+        3.65
+       ],
+       [
+        112,
+        2.791,
+        3.65
+       ],
+       [
+        113,
+        2.791,
+        3.65
+       ],
+       [
+        114,
+        2.791,
+        3.65
+       ],
+       [
+        115,
+        2.791,
+        3.65
+       ],
+       [
+        116,
+        2.791,
+        3.65
+       ],
+       [
+        117,
+        2.791,
+        3.65
+       ],
+       [
+        118,
+        2.791,
+        3.65
+       ],
+       [
+        119,
+        2.791,
+        3.65
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--rt68",
+     "label": "68% band",
+     "segments": [
+      [
+       [
+        135,
         2.096,
         5.006
        ],
        [
-        2,
+        136,
+        2.096,
+        5.006
+       ],
+       [
+        137,
+        2.096,
+        5.006
+       ],
+       [
+        138,
+        2.096,
+        5.006
+       ],
+       [
+        139,
+        2.096,
+        5.006
+       ],
+       [
+        140,
+        2.096,
+        5.006
+       ],
+       [
+        141,
+        2.096,
+        5.006
+       ],
+       [
+        142,
+        2.096,
+        5.006
+       ],
+       [
+        143,
+        2.096,
+        5.006
+       ],
+       [
+        144,
+        2.096,
+        5.006
+       ],
+       [
+        145,
+        2.096,
+        5.006
+       ],
+       [
+        146,
+        2.096,
+        5.006
+       ],
+       [
+        147,
+        2.096,
+        5.006
+       ],
+       [
+        148,
+        2.096,
+        5.006
+       ],
+       [
+        149,
         2.469,
         4.771
        ],
        [
-        3,
+        150,
+        2.469,
+        4.771
+       ],
+       [
+        151,
+        2.469,
+        4.771
+       ],
+       [
+        152,
+        2.469,
+        4.771
+       ],
+       [
+        153,
+        2.469,
+        4.771
+       ],
+       [
+        154,
+        2.469,
+        4.771
+       ],
+       [
+        155,
+        2.469,
+        4.771
+       ],
+       [
+        156,
         1.93,
         4.232
        ],
        [
-        4,
+        157,
+        1.93,
+        4.232
+       ],
+       [
+        158,
+        1.93,
+        4.232
+       ],
+       [
+        159,
+        1.93,
+        4.232
+       ],
+       [
+        160,
+        1.93,
+        4.232
+       ],
+       [
+        161,
+        1.93,
+        4.232
+       ],
+       [
+        162,
+        1.93,
+        4.232
+       ],
+       [
+        163,
         2.037,
         4.339
        ],
        [
-        5,
+        164,
         2.037,
         4.339
        ],
        [
-        6,
+        165,
+        2.037,
+        4.339
+       ],
+       [
+        166,
+        2.037,
+        4.339
+       ],
+       [
+        167,
+        2.037,
+        4.339
+       ],
+       [
+        168,
+        2.037,
+        4.339
+       ],
+       [
+        169,
+        2.037,
+        4.339
+       ],
+       [
+        170,
+        2.037,
+        4.339
+       ],
+       [
+        171,
+        2.037,
+        4.339
+       ],
+       [
+        172,
+        2.037,
+        4.339
+       ],
+       [
+        173,
+        2.037,
+        4.339
+       ],
+       [
+        174,
+        2.037,
+        4.339
+       ],
+       [
+        175,
+        2.037,
+        4.339
+       ],
+       [
+        176,
+        2.037,
+        4.339
+       ],
+       [
+        177,
         2.037,
         4.339
        ]
@@ -2897,41 +6740,220 @@
     {
      "cls": "ch-band--rt50",
      "label": "50% band",
-     "step": true,
      "segments": [
       [
        [
-        0,
+        135,
         2.512,
         4.486
        ],
        [
-        1,
+        136,
         2.512,
         4.486
        ],
        [
-        2,
+        137,
+        2.512,
+        4.486
+       ],
+       [
+        138,
+        2.512,
+        4.486
+       ],
+       [
+        139,
+        2.512,
+        4.486
+       ],
+       [
+        140,
+        2.512,
+        4.486
+       ],
+       [
+        141,
+        2.512,
+        4.486
+       ],
+       [
+        142,
+        2.512,
+        4.486
+       ],
+       [
+        143,
+        2.512,
+        4.486
+       ],
+       [
+        144,
+        2.512,
+        4.486
+       ],
+       [
+        145,
+        2.512,
+        4.486
+       ],
+       [
+        146,
+        2.512,
+        4.486
+       ],
+       [
+        147,
+        2.512,
+        4.486
+       ],
+       [
+        148,
+        2.512,
+        4.486
+       ],
+       [
+        149,
         2.765,
         4.326
        ],
        [
-        3,
+        150,
+        2.765,
+        4.326
+       ],
+       [
+        151,
+        2.765,
+        4.326
+       ],
+       [
+        152,
+        2.765,
+        4.326
+       ],
+       [
+        153,
+        2.765,
+        4.326
+       ],
+       [
+        154,
+        2.765,
+        4.326
+       ],
+       [
+        155,
+        2.765,
+        4.326
+       ],
+       [
+        156,
         2.226,
         3.787
        ],
        [
-        4,
+        157,
+        2.226,
+        3.787
+       ],
+       [
+        158,
+        2.226,
+        3.787
+       ],
+       [
+        159,
+        2.226,
+        3.787
+       ],
+       [
+        160,
+        2.226,
+        3.787
+       ],
+       [
+        161,
+        2.226,
+        3.787
+       ],
+       [
+        162,
+        2.226,
+        3.787
+       ],
+       [
+        163,
         2.333,
         3.894
        ],
        [
-        5,
+        164,
         2.333,
         3.894
        ],
        [
-        6,
+        165,
+        2.333,
+        3.894
+       ],
+       [
+        166,
+        2.333,
+        3.894
+       ],
+       [
+        167,
+        2.333,
+        3.894
+       ],
+       [
+        168,
+        2.333,
+        3.894
+       ],
+       [
+        169,
+        2.333,
+        3.894
+       ],
+       [
+        170,
+        2.333,
+        3.894
+       ],
+       [
+        171,
+        2.333,
+        3.894
+       ],
+       [
+        172,
+        2.333,
+        3.894
+       ],
+       [
+        173,
+        2.333,
+        3.894
+       ],
+       [
+        174,
+        2.333,
+        3.894
+       ],
+       [
+        175,
+        2.333,
+        3.894
+       ],
+       [
+        176,
+        2.333,
+        3.894
+       ],
+       [
+        177,
         2.333,
         3.894
        ]
@@ -2944,67 +6966,397 @@
      "segments": [
       [
        [
-        6,
+        177,
         2.957,
         2.957
        ],
        [
-        7,
+        178,
+        2.957,
+        2.957
+       ],
+       [
+        179,
+        2.957,
+        2.957
+       ],
+       [
+        180,
+        2.957,
+        2.957
+       ],
+       [
+        181,
+        2.783,
+        3.219
+       ],
+       [
+        182,
+        2.712,
+        3.325
+       ],
+       [
+        183,
+        2.659,
+        3.406
+       ],
+       [
+        184,
         2.614,
         3.473
        ],
        [
-        8,
+        185,
+        2.575,
+        3.531
+       ],
+       [
+        186,
+        2.541,
+        3.583
+       ],
+       [
+        187,
+        2.51,
+        3.629
+       ],
+       [
+        188,
+        2.481,
+        3.672
+       ],
+       [
+        189,
+        2.455,
+        3.712
+       ],
+       [
+        190,
+        2.43,
+        3.749
+       ],
+       [
+        191,
         2.407,
         3.784
        ],
        [
-        9,
+        192,
+        2.385,
+        3.816
+       ],
+       [
+        193,
+        2.365,
+        3.847
+       ],
+       [
+        194,
+        2.346,
+        3.875
+       ],
+       [
+        195,
+        2.328,
+        3.903
+       ],
+       [
+        196,
+        2.323,
+        3.91
+       ],
+       [
+        197,
+        2.318,
+        3.916
+       ],
+       [
+        198,
         2.314,
         3.923
        ],
        [
-        10,
+        199,
+        2.31,
+        3.93
+       ],
+       [
+        200,
+        2.305,
+        3.936
+       ],
+       [
+        201,
+        2.301,
+        3.943
+       ],
+       [
+        202,
+        2.297,
+        3.949
+       ],
+       [
+        203,
+        2.292,
+        3.956
+       ],
+       [
+        204,
+        2.288,
+        3.962
+       ],
+       [
+        205,
         2.284,
         3.968
        ],
        [
-        11,
+        206,
+        2.28,
+        3.974
+       ],
+       [
+        207,
+        2.276,
+        3.98
+       ],
+       [
+        208,
+        2.272,
+        3.986
+       ],
+       [
+        209,
+        2.268,
+        3.992
+       ],
+       [
+        210,
+        2.264,
+        3.998
+       ],
+       [
+        211,
+        2.256,
+        4.01
+       ],
+       [
+        212,
         2.248,
         4.022
        ],
        [
-        12,
+        213,
+        2.241,
+        4.033
+       ],
+       [
+        214,
+        2.233,
+        4.045
+       ],
+       [
+        215,
+        2.226,
+        4.056
+       ],
+       [
+        216,
+        2.219,
+        4.066
+       ],
+       [
+        217,
+        2.212,
+        4.077
+       ],
+       [
+        218,
+        2.205,
+        4.087
+       ],
+       [
+        219,
         2.198,
         4.097
        ],
        [
-        13,
+        220,
+        2.192,
+        4.106
+       ],
+       [
+        221,
+        2.186,
+        4.116
+       ],
+       [
+        222,
+        2.18,
+        4.125
+       ],
+       [
+        223,
+        2.174,
+        4.134
+       ],
+       [
+        224,
+        2.168,
+        4.142
+       ],
+       [
+        225,
         2.163,
         4.151
        ],
        [
-        14,
+        226,
         2.163,
         4.151
        ],
        [
-        15,
+        227,
         2.163,
         4.151
        ],
        [
-        16,
+        228,
         2.163,
         4.151
        ],
        [
-        17,
+        229,
         2.163,
         4.151
        ],
        [
-        18,
+        230,
+        2.163,
+        4.151
+       ],
+       [
+        231,
+        2.163,
+        4.151
+       ],
+       [
+        232,
+        2.163,
+        4.151
+       ],
+       [
+        233,
+        2.163,
+        4.151
+       ],
+       [
+        234,
+        2.163,
+        4.151
+       ],
+       [
+        235,
+        2.163,
+        4.151
+       ],
+       [
+        236,
+        2.163,
+        4.151
+       ],
+       [
+        237,
+        2.163,
+        4.151
+       ],
+       [
+        238,
+        2.163,
+        4.151
+       ],
+       [
+        239,
+        2.163,
+        4.151
+       ],
+       [
+        240,
+        2.163,
+        4.151
+       ],
+       [
+        241,
+        2.163,
+        4.151
+       ],
+       [
+        242,
+        2.163,
+        4.151
+       ],
+       [
+        243,
+        2.163,
+        4.151
+       ],
+       [
+        244,
+        2.163,
+        4.151
+       ],
+       [
+        245,
+        2.163,
+        4.151
+       ],
+       [
+        246,
+        2.163,
+        4.151
+       ],
+       [
+        247,
+        2.163,
+        4.151
+       ],
+       [
+        248,
+        2.163,
+        4.151
+       ],
+       [
+        249,
+        2.163,
+        4.151
+       ],
+       [
+        250,
+        2.163,
+        4.151
+       ],
+       [
+        251,
+        2.163,
+        4.151
+       ],
+       [
+        252,
+        2.163,
+        4.151
+       ],
+       [
+        253,
+        2.163,
+        4.151
+       ],
+       [
+        254,
+        2.163,
+        4.151
+       ],
+       [
+        255,
         2.037,
         4.339
        ]
@@ -3017,67 +7369,397 @@
      "segments": [
       [
        [
-        6,
+        177,
         2.957,
         2.957
        ],
        [
-        7,
+        178,
+        2.957,
+        2.957
+       ],
+       [
+        179,
+        2.957,
+        2.957
+       ],
+       [
+        180,
+        2.957,
+        2.957
+       ],
+       [
+        181,
+        2.839,
+        3.134
+       ],
+       [
+        182,
+        2.791,
+        3.207
+       ],
+       [
+        183,
+        2.755,
+        3.261
+       ],
+       [
+        184,
         2.724,
         3.307
        ],
        [
-        8,
+        185,
+        2.698,
+        3.346
+       ],
+       [
+        186,
+        2.675,
+        3.381
+       ],
+       [
+        187,
+        2.654,
+        3.413
+       ],
+       [
+        188,
+        2.634,
+        3.442
+       ],
+       [
+        189,
+        2.616,
+        3.469
+       ],
+       [
+        190,
+        2.6,
+        3.494
+       ],
+       [
+        191,
         2.584,
         3.518
        ],
        [
-        9,
+        192,
+        2.569,
+        3.54
+       ],
+       [
+        193,
+        2.556,
+        3.56
+       ],
+       [
+        194,
+        2.543,
+        3.58
+       ],
+       [
+        195,
+        2.53,
+        3.598
+       ],
+       [
+        196,
+        2.527,
+        3.603
+       ],
+       [
+        197,
+        2.524,
+        3.608
+       ],
+       [
+        198,
         2.521,
         3.612
        ],
        [
-        10,
+        199,
+        2.518,
+        3.617
+       ],
+       [
+        200,
+        2.515,
+        3.621
+       ],
+       [
+        201,
+        2.512,
+        3.626
+       ],
+       [
+        202,
+        2.509,
+        3.63
+       ],
+       [
+        203,
+        2.506,
+        3.634
+       ],
+       [
+        204,
+        2.503,
+        3.639
+       ],
+       [
+        205,
         2.501,
         3.643
        ],
        [
-        11,
+        206,
+        2.498,
+        3.647
+       ],
+       [
+        207,
+        2.495,
+        3.651
+       ],
+       [
+        208,
+        2.493,
+        3.655
+       ],
+       [
+        209,
+        2.49,
+        3.659
+       ],
+       [
+        210,
+        2.487,
+        3.663
+       ],
+       [
+        211,
+        2.482,
+        3.671
+       ],
+       [
+        212,
         2.476,
         3.679
        ],
        [
-        12,
+        213,
+        2.471,
+        3.687
+       ],
+       [
+        214,
+        2.466,
+        3.695
+       ],
+       [
+        215,
+        2.461,
+        3.702
+       ],
+       [
+        216,
+        2.456,
+        3.71
+       ],
+       [
+        217,
+        2.452,
+        3.717
+       ],
+       [
+        218,
+        2.447,
+        3.723
+       ],
+       [
+        219,
         2.443,
         3.73
        ],
        [
-        13,
+        220,
+        2.438,
+        3.737
+       ],
+       [
+        221,
+        2.434,
+        3.743
+       ],
+       [
+        222,
+        2.43,
+        3.749
+       ],
+       [
+        223,
+        2.426,
+        3.755
+       ],
+       [
+        224,
+        2.422,
+        3.761
+       ],
+       [
+        225,
         2.418,
         3.767
        ],
        [
-        14,
+        226,
         2.418,
         3.767
        ],
        [
-        15,
+        227,
         2.418,
         3.767
        ],
        [
-        16,
+        228,
         2.418,
         3.767
        ],
        [
-        17,
+        229,
         2.418,
         3.767
        ],
        [
-        18,
+        230,
+        2.418,
+        3.767
+       ],
+       [
+        231,
+        2.418,
+        3.767
+       ],
+       [
+        232,
+        2.418,
+        3.767
+       ],
+       [
+        233,
+        2.418,
+        3.767
+       ],
+       [
+        234,
+        2.418,
+        3.767
+       ],
+       [
+        235,
+        2.418,
+        3.767
+       ],
+       [
+        236,
+        2.418,
+        3.767
+       ],
+       [
+        237,
+        2.418,
+        3.767
+       ],
+       [
+        238,
+        2.418,
+        3.767
+       ],
+       [
+        239,
+        2.418,
+        3.767
+       ],
+       [
+        240,
+        2.418,
+        3.767
+       ],
+       [
+        241,
+        2.418,
+        3.767
+       ],
+       [
+        242,
+        2.418,
+        3.767
+       ],
+       [
+        243,
+        2.418,
+        3.767
+       ],
+       [
+        244,
+        2.418,
+        3.767
+       ],
+       [
+        245,
+        2.418,
+        3.767
+       ],
+       [
+        246,
+        2.418,
+        3.767
+       ],
+       [
+        247,
+        2.418,
+        3.767
+       ],
+       [
+        248,
+        2.418,
+        3.767
+       ],
+       [
+        249,
+        2.418,
+        3.767
+       ],
+       [
+        250,
+        2.418,
+        3.767
+       ],
+       [
+        251,
+        2.418,
+        3.767
+       ],
+       [
+        252,
+        2.418,
+        3.767
+       ],
+       [
+        253,
+        2.418,
+        3.767
+       ],
+       [
+        254,
+        2.418,
+        3.767
+       ],
+       [
+        255,
         2.333,
         3.895
        ]
@@ -3087,30 +7769,44 @@
    ],
    "notes": [
     {
-     "i": 3,
+     "i": 156,
      "y": 2.85,
      "n": 1,
      "text": "surveys Oct −0.54"
     },
     {
-     "i": 4,
+     "i": 163,
      "y": 2.957,
      "n": 2,
      "text": "monthly GDP Sep, cement Sep, quarterly GDP Q3 +0.11"
     }
    ],
+   "points": [
+    {
+     "i": 120,
+     "y": 3.041,
+     "cls": "series__point--prev",
+     "lcls": "ch-label--prev",
+     "dy": 1.3,
+     "text": "2026Q3 out 3.04"
+    }
+   ],
    "vlines": [
     {
-     "i": 6,
+     "i": 120,
+     "text": "2026Q3 out"
+    },
+    {
+     "i": 177,
      "text": "today"
     },
     {
-     "i": 18,
-     "text": "GDP out"
+     "i": 255,
+     "text": "2026Q4 out"
     }
    ],
    "unit": "%",
-   "aria": "Weekly path of the nowcast of GDP growth for 2026Q4 with real-time 50% and 68% bands, member models, and the range the nowcast can still move through until GDP is published."
+   "aria": "The whole 2026Q3 nowcast cycle and its outcome, then the 2026Q4 nowcast so far with real-time 50% and 68% bands, member models and the range the nowcast can still move through until GDP is published."
   },
   "gdp": {
    "x": [

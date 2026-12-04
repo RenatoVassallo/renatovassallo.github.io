@@ -155,8 +155,9 @@
           '<line class="series__whisker" x1="' + f(x - 6) + '" x2="' + f(x + 6) + '" y1="' + f(ylo) + '" y2="' + f(ylo) + '"/>' +
           '<line class="series__whisker" x1="' + f(x - 6) + '" x2="' + f(x + 6) + '" y1="' + f(yhi) + '" y2="' + f(yhi) + '"/>');
       }
-      o.push('<circle class="series__point" cx="' + f(x) + '" cy="' + f(y) + '" r="5"/><text class="ch-label ch-label--accent ch-label--strong" x="' +
-        f(x - fs * 0.8) + '" y="' + f(y + fs * 0.35) + '" text-anchor="end">' + esc(pt.text) + "</text>");
+      o.push('<circle class="series__point' + (pt.cls ? " " + esc(pt.cls) : "") + '" cx="' + f(x) + '" cy="' + f(y) +
+        '" r="5"/><text class="ch-label ' + esc(pt.lcls || "ch-label--accent ch-label--strong") + '" x="' +
+        f(x - fs * 0.8) + '" y="' + f(y + fs * (0.35 + (+pt.dy || 0))) + '" text-anchor="end">' + esc(pt.text) + "</text>");
     });
     o.push('<line class="series__cross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph) + '" visibility="hidden"/>');
     o.push('<g class="series__dots"></g>');
@@ -205,7 +206,8 @@
     });
     (d.points || []).forEach(function (p) {
       if (p.i !== i) return;
-      rows.push('<li><span class="series-tip__pt"></span>' + (p.lo != null ? "estimate" : "value") + "<b>" + num(p.y) + unit + "</b></li>");
+      rows.push('<li><span class="series-tip__pt' + (p.cls ? " series-tip__pt--prev" : "") + '"></span>' +
+        esc(p.text && p.cls ? p.text.replace(/ [\u2212\-]?[\d.]+$/, "") : (p.lo != null ? "estimate" : "value")) + "<b>" + num(p.y) + unit + "</b></li>");
       if (p.lo != null) rows.push("<li><span class=\"series-tip__band\"></span>68% band<b>" + num(p.lo) + " to " + num(p.hi) + unit + "</b></li>");
     });
     (d.notes || []).forEach(function (nt) {
@@ -213,7 +215,7 @@
     });
     st.svg.querySelector(".series__dots").innerHTML = dots.join("");
     var tip = st.tip;
-    tip.innerHTML = '<p class="series-tip__x">' + esc(d.x[i]) + "</p><ul>" + rows.join("") + "</ul>";
+    tip.innerHTML = '<p class="series-tip__x">' + esc((d.xtip && d.xtip[i]) || d.x[i]) + "</p><ul>" + rows.join("") + "</ul>";
     tip.hidden = false;
     var br = box.getBoundingClientRect(), sr = st.svg.getBoundingClientRect();
     var px = sr.left - br.left + x * (sr.width / g.W);

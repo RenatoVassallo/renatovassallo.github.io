@@ -6,7 +6,8 @@
        Call: partial "fig-series.html" (dict "d" $chart "w" 760 "h" 320 "fs" 13)
        Chart fields: x (labels), xticks (indices), y [min max], lines [{cls label step
        segments[[i y]...]}], bands [{cls label step segments[[i lo hi]...]}], points [{i y lo hi
-       text}], notes [{i y text}], vlines [{i text}], zero (bool), aria. Values outside y are clipped;
+       text}], notes [{i y text}], vlines [{i text}], xtip (tooltip titles), zero (bool), aria;
+       points may carry cls (circle) and lcls (label). Values outside y are clipped;
        the page states them in words. */ -}}
 {{- $d := .d -}}
 {{- $W := float (.w | default 760) -}}{{- $H := float (.h | default 320) -}}{{- $fs := float (.fs | default 13) -}}
@@ -94,8 +95,8 @@
   <line class="series__whisker" x1="{{ printf "%.1f" (sub $x 6) }}" x2="{{ printf "%.1f" (add $x 6) }}" y1="{{ printf "%.1f" $ylo }}" y2="{{ printf "%.1f" $ylo }}"/>
   <line class="series__whisker" x1="{{ printf "%.1f" (sub $x 6) }}" x2="{{ printf "%.1f" (add $x 6) }}" y1="{{ printf "%.1f" $yhi }}" y2="{{ printf "%.1f" $yhi }}"/>
     {{- end }}
-  <circle class="series__point" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="5"/>
-  <text class="ch-label ch-label--accent ch-label--strong" x="{{ printf "%.1f" (sub $x (mul $fs 0.8)) }}" y="{{ printf "%.1f" (add $y (mul $fs 0.35)) }}" text-anchor="end">{{ $pt.text }}</text>
+  <circle class="series__point{{ with $pt.cls }} {{ . }}{{ end }}" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="5"/>
+  <text class="ch-label {{ $pt.lcls | default "ch-label--accent ch-label--strong" }}" x="{{ printf "%.1f" (sub $x (mul $fs 0.8)) }}" y="{{ printf "%.1f" (add $y (mul $fs (add 0.35 (float ($pt.dy | default 0))))) }}" text-anchor="end">{{ $pt.text }}</text>
   {{- end }}
 </svg>
 {{- $named := where $d.lines "label" "!=" nil -}}

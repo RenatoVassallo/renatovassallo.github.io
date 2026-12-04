@@ -37,9 +37,9 @@
     </header>
     <div class="grid">
       <figure class="mod l-8 nc-fig">
-        <p class="label">Nowcast path, % y/y</p>
+        <p class="label">Nowcast, last cycle and this one, % y/y</p>
         {{ partial "fig-series.html" (dict "d" $d.charts.path "w" 760 "h" 440 "fs" 13) }}
-        <figcaption>Weekly readings of the {{ $n.quarter }} nowcast. The ensemble moves only when its inputs do; each numbered marker is a move, explained under "What moved it". Shaded around the path: the 50% and 68% bands for GDP growth as they stood each week, narrowing as data arrived. To the right of today, the fan shows how far the nowcast itself can still move before GDP is out: it opens until, on publication day, the nowcast becomes the outcome and the fan reaches today's band. It stays flat over the last month, when no leading indicator is left to arrive.</figcaption>
+        <figcaption>Two nowcast cycles in sequence, each the 120 days before its GDP release. In grey, the whole {{ with $d.previous }}{{ .quarter }}{{ end }} cycle with its real-time 50% and 68% bands, ending at the published outcome. In colour, {{ $n.quarter }} so far, its bands as they stood each week, narrowing as data arrived; each numbered marker is a move, explained under "What moved it". Right of today, the fan shows how far the nowcast itself can still move before GDP is out: it opens until, on publication day, the nowcast becomes the outcome and the fan reaches today's band. In calendar time the two cycles overlap by about four weeks, so they are drawn one after the other.</figcaption>
       </figure>
       <div class="mod l-4 nc-moves">
         {{- with $d.change }}
