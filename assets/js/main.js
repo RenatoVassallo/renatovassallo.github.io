@@ -11,6 +11,24 @@
   var docEl = document.documentElement;
   var mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   var live; // one polite live region for copy confirmations
+  /* UI strings: English here; a translated page (Hugo i18n, layouts/_default/baseof.html)
+     hands its own in <body data-ui>. */
+  var UI = {
+    theme_dark: "Switch to dark theme", theme_light: "Switch to light theme",
+    copy: "Copy", copied: "Copied", code_copied: "Code copied to clipboard",
+    copy_blocked: "Copy blocked by the browser. The code is selected; press Control or Command plus C."
+  };
+  var uiRead = false;
+  function ui(key) {
+    if (!uiRead && document.body) {
+      uiRead = true;
+      try {
+        var u = JSON.parse(document.body.getAttribute("data-ui") || "null");
+        if (u) for (var k in UI) if (typeof u[k] === "string") UI[k] = u[k];
+      } catch (e) { /* keep English */ }
+    }
+    return UI[key];
+  }
 
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ } }
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
@@ -42,10 +60,10 @@
     return mqDark && mqDark.matches ? "dark" : "light";
   }
   function syncThemeButtons() {
-    var next = effectiveTheme() === "dark" ? "light" : "dark";
+    var label = ui(effectiveTheme() === "dark" ? "theme_light" : "theme_dark");
     [].forEach.call(document.querySelectorAll("[data-theme-toggle]"), function (b) {
-      b.setAttribute("aria-label", "Switch to " + next + " theme");
-      b.setAttribute("title", "Switch to " + next + " theme");
+      b.setAttribute("aria-label", label);
+      b.setAttribute("title", label);
     });
   }
 
@@ -223,13 +241,13 @@
         var code = block && block.querySelector("pre");
         if (!code) return;
         copyText(code.textContent.replace(/\n$/, "")).then(function () {
-          codeBtn.textContent = "Copied";
+          codeBtn.textContent = ui("copied");
           codeBtn.setAttribute("data-state", "done");
-          announce("Code copied to clipboard");
-          setTimeout(function () { codeBtn.textContent = "Copy"; codeBtn.removeAttribute("data-state"); }, 1600);
+          announce(ui("code_copied"));
+          setTimeout(function () { codeBtn.textContent = ui("copy"); codeBtn.removeAttribute("data-state"); }, 1600);
         }, function () {
           selectContents(code);
-          announce("Copy blocked by the browser. The code is selected; press Control or Command plus C.");
+          announce(ui("copy_blocked"));
         });
         return;
       }

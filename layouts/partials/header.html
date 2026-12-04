@@ -1,29 +1,29 @@
 {{- $cur := .RelPermalink -}}
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}, home">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ T "ui_home" (dict "site" site.Title) }}">
       <span class="brand__mark" aria-hidden="true">RV</span>
       <span class="brand__name">{{ site.Title }}</span>
     </a>
-    <nav class="nav" aria-label="Primary">
+    <nav class="nav" aria-label="{{ T "ui_nav_primary" }}">
       <ul class="nav__list">
         {{- range site.Menus.main }}
-        {{- $u := .URL | relLangURL }}
+        {{- $u := .URL | relURL }}
         <li><a href="{{ $u }}"{{ if eq $cur $u }} aria-current="page"{{ else if and (ne $u "/") (hasPrefix $cur $u) }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
         {{- end }}
       </ul>
-      <button class="tool-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
+      <button class="tool-btn theme-btn" type="button" data-theme-toggle aria-label="{{ T "ui_theme_dark" }}">
         {{- partial "icon.html" "moon" -}}{{- partial "icon.html" "sun" -}}
       </button>
       <button class="tool-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
-        {{- partial "icon.html" "menu" }}<span>Menu</span>
+        {{- partial "icon.html" "menu" }}<span>{{ T "ui_menu" }}</span>
       </button>
     </nav>
   </div>
   <div class="nav__panel" id="site-menu" data-menu-panel hidden>
     <ul>
       {{- range site.Menus.main }}
-      {{- $u := .URL | relLangURL }}
+      {{- $u := .URL | relURL }}
       <li><a href="{{ $u }}"{{ if eq $cur $u }} aria-current="page"{{ else if and (ne $u "/") (hasPrefix $cur $u) }} aria-current="true"{{ end }}>{{ .Name }} <span class="label" aria-hidden="true">&rarr;</span></a></li>
       {{- end }}
     </ul>

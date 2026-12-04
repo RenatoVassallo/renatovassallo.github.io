@@ -1,0 +1,8 @@
+{{- /* A date in the page language, from the i18n month tables (never the machine
+       or Go locale). Call: partial "date.html" (dict "t" .Date "f" "date")
+       f: day ("4 Dec"), date ("4 Dec 2026", the default), long ("4 December 2026";
+       Spanish "4 de diciembre de 2026"). t: a time or an ISO date string. */ -}}
+{{- $t := time.AsTime .t -}}
+{{- $m := int $t.Month -}}
+{{- $ctx := dict "d" $t.Day "y" $t.Year "b" (T (printf "month_short_%d" $m)) "B" (T (printf "month_long_%d" $m)) -}}
+{{- return T (printf "date_%s" (.f | default "date")) $ctx -}}

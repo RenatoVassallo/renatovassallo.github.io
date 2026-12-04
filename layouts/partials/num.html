@@ -1,0 +1,8 @@
+{{- /* A number for display, in the page language.
+       Call: partial "num.html" (dict "v" 2.957 "f" "%+.2f" "m" true)
+       f is a printf format (default "%.2f"); m swaps "-" for U+2212. The decimal
+       separator comes from i18n (decimal_sep): "2.96" in English, "2,96" in Spanish.
+       Data files (JSON, CSV) always keep the decimal point. */ -}}
+{{- $s := printf (.f | default "%.2f") .v -}}
+{{- if .m }}{{ $s = replace $s "-" "−" }}{{ end -}}
+{{- return replace $s "." (T "decimal_sep") -}}

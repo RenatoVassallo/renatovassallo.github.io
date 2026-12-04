@@ -1,5 +1,9 @@
 baseURL = "https://renatovassallo.github.io/"
-languageCode = "en-us"
+# Multilingual only for the nowcast section: English at the root (URLs unchanged),
+# Spanish under /es/ for the pages that have a .es.md translation (content/nowcast/).
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+disableDefaultLanguageRedirect = true
 title = "Renato Vassallo"
 copyright = "&copy; 2026 Renato Vassallo"
 enableRobotsTXT = true
@@ -24,36 +28,6 @@ enableRobotsTXT = true
     # scholar = ""
     # orcid = ""
 
-[menu]
-  [[menu.main]]
-    name = "Research"
-    url = "/research/"
-    weight = 1
-  [[menu.main]]
-    name = "Nowcast"
-    url = "/nowcast/"
-    weight = 2
-  [[menu.main]]
-    name = "Software"
-    url = "/software/"
-    weight = 2
-  [[menu.main]]
-    name = "Teaching"
-    url = "/teaching/"
-    weight = 3
-  [[menu.main]]
-    name = "Writing"
-    url = "/posts/"
-    weight = 4
-  [[menu.main]]
-    name = "About"
-    url = "/about/"
-    weight = 5
-  [[menu.main]]
-    name = "CV"
-    url = "/cv/"
-    weight = 6
-
 [markup]
   [markup.tableOfContents]
     startLevel = 2
@@ -72,3 +46,83 @@ enableRobotsTXT = true
     style = "github"
     lineNos = false
     tabWidth = 4
+
+[languages]
+  [languages.en]
+    languageCode = "en-us"
+    languageName = "English"
+    weight = 1
+    [[languages.en.menus.main]]
+      name = "Research"
+      url = "/research/"
+      weight = 1
+    [[languages.en.menus.main]]
+      name = "Nowcast"
+      url = "/nowcast/"
+      weight = 2
+    [[languages.en.menus.main]]
+      name = "Software"
+      url = "/software/"
+      weight = 2
+    [[languages.en.menus.main]]
+      name = "Teaching"
+      url = "/teaching/"
+      weight = 3
+    [[languages.en.menus.main]]
+      name = "Writing"
+      url = "/posts/"
+      weight = 4
+    [[languages.en.menus.main]]
+      name = "About"
+      url = "/about/"
+      weight = 5
+    [[languages.en.menus.main]]
+      name = "CV"
+      url = "/cv/"
+      weight = 6
+
+  # Spanish: the nowcast section only; the menu links to the English pages for the rest
+  [languages.es]
+    languageCode = "es-PE"
+    languageName = "Español"
+    weight = 2
+    [languages.es.params]
+      description = "Economista que trabaja en la frontera de la inferencia causal, el aprendizaje automático y el pronóstico macroeconométrico."
+      footerBio = "Economista en el IAE-CSIC e investigador en el programa de doctorado IDEA (UAB / Barcelona School of Economics)."
+    [[languages.es.menus.main]]
+      name = "Investigación"
+      url = "/research/"
+      weight = 1
+    [[languages.es.menus.main]]
+      name = "Nowcast"
+      url = "/es/nowcast/"
+      weight = 2
+    [[languages.es.menus.main]]
+      name = "Software"
+      url = "/software/"
+      weight = 2
+    [[languages.es.menus.main]]
+      name = "Docencia"
+      url = "/teaching/"
+      weight = 3
+    [[languages.es.menus.main]]
+      name = "Escritos"
+      url = "/posts/"
+      weight = 4
+    [[languages.es.menus.main]]
+      name = "Sobre mí"
+      url = "/about/"
+      weight = 5
+    [[languages.es.menus.main]]
+      name = "CV"
+      url = "/cv/"
+      weight = 6
+
+# Spanish has no home, taxonomy or 404 pages of its own: only translated sections render
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "never"
+  [cascade.target]
+    lang = "es"
+    kind = "{home,taxonomy,term,404}"

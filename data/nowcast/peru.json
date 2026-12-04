@@ -1,102 +1,206 @@
 {
  "as_of": "2026-12-04",
- "run_id": "2026-12-04__171348",
- "code_version": "07e02bc+dirty.369309a7",
+ "run_id": "2026-12-04__183126",
+ "code_version": "d14951e+dirty.dbf6841b",
  "evaluation": "pseudo_real_time_final_vintage",
  "target": "Real GDP, year-on-year growth (%), seasonally adjusted (BCRP PN02538AQ)",
  "nowcast": {
   "quarter": "2026Q4",
-  "value": 2.96,
-  "lo68": 2.04,
-  "hi68": 4.34,
-  "lo50": 2.33,
-  "hi50": 3.89,
-  "skew": "upside",
+  "value": 3.19,
+  "level": 60,
+  "lo30": 2.8,
+  "hi30": 3.54,
+  "lo60": 2.35,
+  "hi60": 3.97,
+  "lo90": 1.54,
+  "hi90": 4.71,
+  "skew": "downside",
   "days_to_publication": 78,
   "publication_date": "2027-02-20",
   "information_index": 0.649,
-  "model": "Adaptive ensemble"
+  "model": "Ensemble"
  },
  "change": {
   "from": "2026-11-20",
   "to": "2026-12-04",
-  "before": 2.957,
-  "after": 2.957,
-  "delta": 0.0,
-  "parts": [],
-  "releases": []
+  "before": 3.148,
+  "after": 3.188,
+  "delta": 0.04,
+  "parts": [
+   {
+    "kind": "data",
+    "model": "DFM (m/m)",
+    "label": "DFM (m/m)",
+    "value": -0.022,
+    "member_from": 3.253,
+    "member_to": 3.186,
+    "weight": 0.333
+   },
+   {
+    "kind": "data",
+    "model": "BVAR (monthly)",
+    "label": "BVAR (monthly)",
+    "value": -0.089,
+    "member_from": 2.783,
+    "member_to": 2.517,
+    "weight": 0.333
+   },
+   {
+    "kind": "data",
+    "model": "Bridge (INEI flash, sectoral)",
+    "label": "Bridge (INEI flash, sectoral)",
+    "value": 0.151,
+    "member_from": 3.408,
+    "member_to": 3.86,
+    "weight": 0.333
+   }
+  ],
+  "releases": [
+   {
+    "series": "inei_flash",
+    "label": "INEI flash",
+    "period": "Oct 2026",
+    "date": "2026-12-02"
+   }
+  ]
  },
  "ledger": [
   {
    "n": 1,
-   "from": "2026-11-06",
-   "to": "2026-11-13",
-   "before": 3.389,
-   "after": 2.85,
-   "delta": -0.539,
+   "from": "2026-10-30",
+   "to": "2026-11-06",
+   "before": 3.446,
+   "after": 3.851,
+   "delta": 0.405,
    "parts": [
     {
      "kind": "data",
-     "model": "P-MIDAS(leaders)",
-     "label": "P-MIDAS (leaders)",
-     "value": -0.538,
-     "member_from": 3.914,
-     "member_to": 2.837,
-     "weight": 0.5
+     "model": "DFM (m/m)",
+     "label": "DFM (m/m)",
+     "value": 0.035,
+     "member_from": 3.899,
+     "member_to": 4.004,
+     "weight": 0.333
+    },
+    {
+     "kind": "data",
+     "model": "BVAR (monthly)",
+     "label": "BVAR (monthly)",
+     "value": 0.158,
+     "member_from": 2.774,
+     "member_to": 3.247,
+     "weight": 0.333
+    },
+    {
+     "kind": "data",
+     "model": "Bridge (INEI flash, sectoral)",
+     "label": "Bridge (INEI flash, sectoral)",
+     "value": 0.212,
+     "member_from": 3.663,
+     "member_to": 4.301,
+     "weight": 0.333
     }
    ],
    "releases": [
     {
-     "series": "exp_sec3m",
-     "label": "Sector outlook (3m)",
-     "period": "Oct 2026",
-     "date": "2026-11-07"
-    },
-    {
-     "series": "exp_eco3m",
-     "label": "Economy outlook (3m)",
-     "period": "Oct 2026",
-     "date": "2026-11-07"
+     "series": "inei_flash",
+     "label": "INEI flash",
+     "period": "Sep 2026",
+     "date": "2026-11-01"
     }
    ]
   },
   {
    "n": 2,
-   "from": "2026-11-13",
-   "to": "2026-11-20",
-   "before": 2.85,
-   "after": 2.957,
-   "delta": 0.107,
+   "from": "2026-11-06",
+   "to": "2026-11-13",
+   "before": 3.851,
+   "after": 3.742,
+   "delta": -0.109,
    "parts": [
     {
      "kind": "data",
-     "model": "RW",
-     "label": "Random walk",
-     "value": 0.089,
-     "member_from": 2.864,
-     "member_to": 3.041,
-     "weight": 0.5
-    },
-    {
-     "kind": "data",
-     "model": "P-MIDAS(leaders)",
-     "label": "P-MIDAS (leaders)",
-     "value": 0.018,
-     "member_from": 2.837,
-     "member_to": 2.874,
-     "weight": 0.5
+     "model": "DFM (m/m)",
+     "label": "DFM (m/m)",
+     "value": -0.105,
+     "member_from": 4.004,
+     "member_to": 3.688,
+     "weight": 0.333
     }
    ],
    "releases": [
     {
-     "series": "g_pbim_yoy",
-     "label": "Monthly GDP",
-     "period": "Sep 2026",
-     "date": "2026-11-20"
+     "series": "surveys",
+     "label": "Business surveys",
+     "period": "Oct 2026",
+     "date": "2026-11-07"
     },
     {
-     "series": "cem",
-     "label": "Cement",
+     "series": "imports",
+     "label": "Imports",
+     "period": "Sep 2026",
+     "date": "2026-11-09"
+    },
+    {
+     "series": "tot",
+     "label": "Terms of trade",
+     "period": "Sep 2026",
+     "date": "2026-11-09"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "from": "2026-11-13",
+   "to": "2026-11-20",
+   "before": 3.742,
+   "after": 3.148,
+   "delta": -0.594,
+   "parts": [
+    {
+     "kind": "data",
+     "model": "DFM (m/m)",
+     "label": "DFM (m/m)",
+     "value": -0.145,
+     "member_from": 3.688,
+     "member_to": 3.253,
+     "weight": 0.333
+    },
+    {
+     "kind": "data",
+     "model": "BVAR (monthly)",
+     "label": "BVAR (monthly)",
+     "value": -0.151,
+     "member_from": 3.237,
+     "member_to": 2.783,
+     "weight": 0.333
+    },
+    {
+     "kind": "data",
+     "model": "Bridge (INEI flash, sectoral)",
+     "label": "Bridge (INEI flash, sectoral)",
+     "value": -0.297,
+     "member_from": 4.301,
+     "member_to": 3.408,
+     "weight": 0.333
+    }
+   ],
+   "releases": [
+    {
+     "series": "us_ip",
+     "label": "US industrial production",
+     "period": "Oct 2026",
+     "date": "2026-11-15"
+    },
+    {
+     "series": "pub_inv",
+     "label": "Public investment",
+     "period": "Oct 2026",
+     "date": "2026-11-17"
+    },
+    {
+     "series": "gdp_m",
+     "label": "Monthly GDP",
      "period": "Sep 2026",
      "date": "2026-11-20"
     },
@@ -107,168 +211,234 @@
      "date": "2026-11-20"
     }
    ]
+  },
+  {
+   "n": 4,
+   "from": "2026-11-27",
+   "to": "2026-12-04",
+   "before": 3.148,
+   "after": 3.188,
+   "delta": 0.04,
+   "parts": [
+    {
+     "kind": "data",
+     "model": "DFM (m/m)",
+     "label": "DFM (m/m)",
+     "value": -0.022,
+     "member_from": 3.253,
+     "member_to": 3.186,
+     "weight": 0.333
+    },
+    {
+     "kind": "data",
+     "model": "BVAR (monthly)",
+     "label": "BVAR (monthly)",
+     "value": -0.089,
+     "member_from": 2.783,
+     "member_to": 2.517,
+     "weight": 0.333
+    },
+    {
+     "kind": "data",
+     "model": "Bridge (INEI flash, sectoral)",
+     "label": "Bridge (INEI flash, sectoral)",
+     "value": 0.151,
+     "member_from": 3.408,
+     "member_to": 3.86,
+     "weight": 0.333
+    }
+   ],
+   "releases": [
+    {
+     "series": "inei_flash",
+     "label": "INEI flash",
+     "period": "Oct 2026",
+     "date": "2026-12-02"
+    }
+   ]
   }
  ],
  "path": [
   {
    "date": "2026-10-23",
-   "value": 3.389,
+   "value": 3.446,
    "info_index": 0.489,
    "members": {
-    "Adaptive-IC": 3.389,
-    "P-MIDAS(leaders)": 3.914,
-    "Q-AR": 3.558,
+    "Ensemble": 3.446,
     "RW": 2.864,
     "M-AR": 3.315,
-    "Bridge (INEI flash, sectoral)": 3.663
+    "Bridge (INEI flash, sectoral)": 3.663,
+    "DFM (m/m)": 3.899,
+    "BVAR (monthly)": 2.774
    },
    "weights": {
-    "RW": 0.5,
-    "P-MIDAS(leaders)": 0.5
+    "DFM (m/m)": 0.333,
+    "BVAR (monthly)": 0.333,
+    "Bridge (INEI flash, sectoral)": 0.333
    },
    "band": {
-    "lo50": 2.512,
-    "hi50": 4.486,
-    "lo68": 2.096,
-    "hi68": 5.006
+    "lo30": 2.976,
+    "hi30": 3.823,
+    "lo60": 2.42,
+    "hi60": 4.268,
+    "lo90": 1.44,
+    "hi90": 5.053
    }
   },
   {
    "date": "2026-10-30",
-   "value": 3.389,
+   "value": 3.446,
    "info_index": 0.499,
    "members": {
-    "Adaptive-IC": 3.389,
-    "P-MIDAS(leaders)": 3.914,
-    "Q-AR": 3.558,
+    "Ensemble": 3.446,
     "RW": 2.864,
     "M-AR": 3.315,
-    "Bridge (INEI flash, sectoral)": 3.663
+    "Bridge (INEI flash, sectoral)": 3.663,
+    "DFM (m/m)": 3.899,
+    "BVAR (monthly)": 2.774
    },
    "weights": {
-    "RW": 0.5,
-    "P-MIDAS(leaders)": 0.5
+    "DFM (m/m)": 0.333,
+    "BVAR (monthly)": 0.333,
+    "Bridge (INEI flash, sectoral)": 0.333
    },
    "band": {
-    "lo50": 2.512,
-    "hi50": 4.486,
-    "lo68": 2.096,
-    "hi68": 5.006
+    "lo30": 2.976,
+    "hi30": 3.823,
+    "lo60": 2.42,
+    "hi60": 4.268,
+    "lo90": 1.44,
+    "hi90": 5.053
    }
   },
   {
    "date": "2026-11-06",
-   "value": 3.389,
+   "value": 3.851,
    "info_index": 0.516,
    "members": {
-    "Adaptive-IC": 3.389,
-    "P-MIDAS(leaders)": 3.914,
-    "Q-AR": 3.558,
+    "Ensemble": 3.851,
     "RW": 2.864,
     "M-AR": 3.315,
-    "Bridge (INEI flash, sectoral)": 4.301
+    "Bridge (INEI flash, sectoral)": 4.301,
+    "DFM (m/m)": 4.004,
+    "BVAR (monthly)": 3.247
    },
    "weights": {
-    "RW": 0.5,
-    "P-MIDAS(leaders)": 0.5
+    "DFM (m/m)": 0.333,
+    "BVAR (monthly)": 0.333,
+    "Bridge (INEI flash, sectoral)": 0.333
    },
    "band": {
-    "lo50": 2.765,
-    "hi50": 4.326,
-    "lo68": 2.469,
-    "hi68": 4.771
+    "lo30": 3.465,
+    "hi30": 4.208,
+    "lo60": 3.008,
+    "hi60": 4.632,
+    "lo90": 2.204,
+    "hi90": 5.377
    }
   },
   {
    "date": "2026-11-13",
-   "value": 2.85,
+   "value": 3.742,
    "info_index": 0.576,
    "members": {
-    "Adaptive-IC": 2.85,
-    "P-MIDAS(leaders)": 2.837,
-    "Q-AR": 3.558,
+    "Ensemble": 3.742,
     "RW": 2.864,
     "M-AR": 3.315,
-    "Bridge (INEI flash, sectoral)": 4.301
+    "Bridge (INEI flash, sectoral)": 4.301,
+    "DFM (m/m)": 3.688,
+    "BVAR (monthly)": 3.237
    },
    "weights": {
-    "RW": 0.5,
-    "P-MIDAS(leaders)": 0.5
+    "DFM (m/m)": 0.333,
+    "BVAR (monthly)": 0.333,
+    "Bridge (INEI flash, sectoral)": 0.333
    },
    "band": {
-    "lo50": 2.226,
-    "hi50": 3.787,
-    "lo68": 1.93,
-    "hi68": 4.232
+    "lo30": 3.356,
+    "hi30": 4.099,
+    "lo60": 2.899,
+    "hi60": 4.523,
+    "lo90": 2.095,
+    "hi90": 5.268
    }
   },
   {
    "date": "2026-11-20",
-   "value": 2.957,
+   "value": 3.148,
    "info_index": 0.627,
    "members": {
-    "Adaptive-IC": 2.957,
-    "P-MIDAS(leaders)": 2.874,
-    "Q-AR": 3.414,
+    "Ensemble": 3.148,
     "RW": 3.041,
     "M-AR": 3.032,
-    "Bridge (INEI flash, sectoral)": 3.408
+    "Bridge (INEI flash, sectoral)": 3.408,
+    "DFM (m/m)": 3.253,
+    "BVAR (monthly)": 2.783
    },
    "weights": {
-    "RW": 0.5,
-    "P-MIDAS(leaders)": 0.5
+    "DFM (m/m)": 0.333,
+    "BVAR (monthly)": 0.333,
+    "Bridge (INEI flash, sectoral)": 0.333
    },
    "band": {
-    "lo50": 2.333,
-    "hi50": 3.894,
-    "lo68": 2.037,
-    "hi68": 4.339
+    "lo30": 2.762,
+    "hi30": 3.505,
+    "lo60": 2.305,
+    "hi60": 3.929,
+    "lo90": 1.501,
+    "hi90": 4.674
    }
   },
   {
    "date": "2026-11-27",
-   "value": 2.957,
+   "value": 3.148,
    "info_index": 0.637,
    "members": {
-    "Adaptive-IC": 2.957,
-    "P-MIDAS(leaders)": 2.874,
-    "Q-AR": 3.414,
+    "Ensemble": 3.148,
     "RW": 3.041,
     "M-AR": 3.032,
-    "Bridge (INEI flash, sectoral)": 3.408
+    "Bridge (INEI flash, sectoral)": 3.408,
+    "DFM (m/m)": 3.253,
+    "BVAR (monthly)": 2.783
    },
    "weights": {
-    "RW": 0.5,
-    "P-MIDAS(leaders)": 0.5
+    "DFM (m/m)": 0.333,
+    "BVAR (monthly)": 0.333,
+    "Bridge (INEI flash, sectoral)": 0.333
    },
    "band": {
-    "lo50": 2.333,
-    "hi50": 3.894,
-    "lo68": 2.037,
-    "hi68": 4.339
+    "lo30": 2.762,
+    "hi30": 3.505,
+    "lo60": 2.305,
+    "hi60": 3.929,
+    "lo90": 1.501,
+    "hi90": 4.674
    }
   },
   {
    "date": "2026-12-04",
-   "value": 2.957,
+   "value": 3.188,
    "info_index": 0.649,
    "members": {
-    "Adaptive-IC": 2.957,
-    "P-MIDAS(leaders)": 2.874,
-    "Q-AR": 3.414,
+    "Ensemble": 3.188,
     "RW": 3.041,
     "M-AR": 3.032,
-    "Bridge (INEI flash, sectoral)": 3.86
+    "Bridge (INEI flash, sectoral)": 3.86,
+    "DFM (m/m)": 3.186,
+    "BVAR (monthly)": 2.517
    },
    "weights": {
-    "RW": 0.5,
-    "P-MIDAS(leaders)": 0.5
+    "DFM (m/m)": 0.333,
+    "BVAR (monthly)": 0.333,
+    "Bridge (INEI flash, sectoral)": 0.333
    },
    "band": {
-    "lo50": 2.333,
-    "hi50": 3.894,
-    "lo68": 2.037,
-    "hi68": 4.339
+    "lo30": 2.802,
+    "hi30": 3.545,
+    "lo60": 2.345,
+    "hi60": 3.969,
+    "lo90": 1.541,
+    "hi90": 4.714
    }
   }
  ],
@@ -276,792 +446,950 @@
   {
    "date": "2026-12-04",
    "days_to_publication": -78,
-   "rmse_profile": 1.216,
+   "rmse_profile": 0.968,
    "scale": 0.0,
-   "lo50": 2.957,
-   "hi50": 2.957,
-   "lo68": 2.957,
-   "hi68": 2.957
+   "lo30": 3.188,
+   "hi30": 3.188,
+   "lo60": 3.188,
+   "hi60": 3.188,
+   "lo90": 3.188,
+   "hi90": 3.188
   },
   {
    "date": "2026-12-05",
    "days_to_publication": -77,
-   "rmse_profile": 1.216,
-   "scale": 0.0,
-   "lo50": 2.957,
-   "hi50": 2.957,
-   "lo68": 2.957,
-   "hi68": 2.957
+   "rmse_profile": 0.959,
+   "scale": 0.141,
+   "lo30": 3.133,
+   "hi30": 3.238,
+   "lo60": 3.069,
+   "hi60": 3.298,
+   "lo90": 2.956,
+   "hi90": 3.403
   },
   {
    "date": "2026-12-06",
    "days_to_publication": -76,
-   "rmse_profile": 1.216,
-   "scale": 0.0,
-   "lo50": 2.957,
-   "hi50": 2.957,
-   "lo68": 2.957,
-   "hi68": 2.957
+   "rmse_profile": 0.949,
+   "scale": 0.199,
+   "lo30": 3.111,
+   "hi30": 3.259,
+   "lo60": 3.02,
+   "hi60": 3.343,
+   "lo90": 2.86,
+   "hi90": 3.491
   },
   {
    "date": "2026-12-07",
    "days_to_publication": -75,
-   "rmse_profile": 1.216,
-   "scale": 0.0,
-   "lo50": 2.957,
-   "hi50": 2.957,
-   "lo68": 2.957,
-   "hi68": 2.957
+   "rmse_profile": 0.939,
+   "scale": 0.243,
+   "lo30": 3.094,
+   "hi30": 3.275,
+   "lo60": 2.983,
+   "hi60": 3.377,
+   "lo90": 2.788,
+   "hi90": 3.558
   },
   {
    "date": "2026-12-08",
    "days_to_publication": -74,
-   "rmse_profile": 1.194,
-   "scale": 0.189,
-   "lo50": 2.839,
-   "hi50": 3.134,
-   "lo68": 2.783,
-   "hi68": 3.219
+   "rmse_profile": 0.926,
+   "scale": 0.292,
+   "lo30": 3.075,
+   "hi30": 3.292,
+   "lo60": 2.941,
+   "hi60": 3.416,
+   "lo90": 2.706,
+   "hi90": 3.634
   },
   {
    "date": "2026-12-09",
    "days_to_publication": -73,
-   "rmse_profile": 1.172,
-   "scale": 0.266,
-   "lo50": 2.791,
-   "hi50": 3.207,
-   "lo68": 2.712,
-   "hi68": 3.325
+   "rmse_profile": 0.913,
+   "scale": 0.334,
+   "lo30": 3.059,
+   "hi30": 3.307,
+   "lo60": 2.906,
+   "hi60": 3.449,
+   "lo90": 2.638,
+   "hi90": 3.697
   },
   {
    "date": "2026-12-10",
    "days_to_publication": -72,
-   "rmse_profile": 1.15,
-   "scale": 0.325,
-   "lo50": 2.755,
-   "hi50": 3.261,
-   "lo68": 2.659,
-   "hi68": 3.406
+   "rmse_profile": 0.899,
+   "scale": 0.371,
+   "lo30": 3.045,
+   "hi30": 3.32,
+   "lo60": 2.875,
+   "hi60": 3.477,
+   "lo90": 2.577,
+   "hi90": 3.753
   },
   {
    "date": "2026-12-11",
    "days_to_publication": -71,
-   "rmse_profile": 1.128,
-   "scale": 0.373,
-   "lo50": 2.724,
-   "hi50": 3.307,
-   "lo68": 2.614,
-   "hi68": 3.473
+   "rmse_profile": 0.886,
+   "scale": 0.403,
+   "lo30": 3.032,
+   "hi30": 3.332,
+   "lo60": 2.848,
+   "hi60": 3.503,
+   "lo90": 2.523,
+   "hi90": 3.803
   },
   {
    "date": "2026-12-12",
    "days_to_publication": -70,
-   "rmse_profile": 1.106,
-   "scale": 0.415,
-   "lo50": 2.698,
-   "hi50": 3.346,
-   "lo68": 2.575,
-   "hi68": 3.531
+   "rmse_profile": 0.873,
+   "scale": 0.433,
+   "lo30": 3.021,
+   "hi30": 3.343,
+   "lo60": 2.823,
+   "hi60": 3.526,
+   "lo90": 2.474,
+   "hi90": 3.849
   },
   {
    "date": "2026-12-13",
    "days_to_publication": -69,
-   "rmse_profile": 1.084,
-   "scale": 0.453,
-   "lo50": 2.675,
-   "hi50": 3.381,
-   "lo68": 2.541,
-   "hi68": 3.583
+   "rmse_profile": 0.859,
+   "scale": 0.461,
+   "lo30": 3.01,
+   "hi30": 3.353,
+   "lo60": 2.799,
+   "hi60": 3.548,
+   "lo90": 2.429,
+   "hi90": 3.891
   },
   {
    "date": "2026-12-14",
    "days_to_publication": -68,
-   "rmse_profile": 1.063,
+   "rmse_profile": 0.846,
    "scale": 0.486,
-   "lo50": 2.654,
-   "hi50": 3.413,
-   "lo68": 2.51,
-   "hi68": 3.629
+   "lo30": 3.0,
+   "hi30": 3.362,
+   "lo60": 2.778,
+   "hi60": 3.568,
+   "lo90": 2.387,
+   "hi90": 3.93
   },
   {
    "date": "2026-12-15",
    "days_to_publication": -67,
-   "rmse_profile": 1.041,
-   "scale": 0.518,
-   "lo50": 2.634,
-   "hi50": 3.442,
-   "lo68": 2.481,
-   "hi68": 3.672
+   "rmse_profile": 0.833,
+   "scale": 0.51,
+   "lo30": 2.991,
+   "hi30": 3.37,
+   "lo60": 2.758,
+   "hi60": 3.586,
+   "lo90": 2.347,
+   "hi90": 3.967
   },
   {
    "date": "2026-12-16",
    "days_to_publication": -66,
-   "rmse_profile": 1.019,
-   "scale": 0.546,
-   "lo50": 2.616,
-   "hi50": 3.469,
-   "lo68": 2.455,
-   "hi68": 3.712
+   "rmse_profile": 0.819,
+   "scale": 0.533,
+   "lo30": 2.982,
+   "hi30": 3.378,
+   "lo60": 2.739,
+   "hi60": 3.604,
+   "lo90": 2.31,
+   "hi90": 4.001
   },
   {
    "date": "2026-12-17",
    "days_to_publication": -65,
-   "rmse_profile": 0.997,
-   "scale": 0.573,
-   "lo50": 2.6,
-   "hi50": 3.494,
-   "lo68": 2.43,
-   "hi68": 3.749
+   "rmse_profile": 0.806,
+   "scale": 0.554,
+   "lo30": 2.974,
+   "hi30": 3.386,
+   "lo60": 2.721,
+   "hi60": 3.62,
+   "lo90": 2.275,
+   "hi90": 4.033
   },
   {
    "date": "2026-12-18",
    "days_to_publication": -64,
-   "rmse_profile": 0.975,
-   "scale": 0.598,
-   "lo50": 2.584,
-   "hi50": 3.518,
-   "lo68": 2.407,
-   "hi68": 3.784
+   "rmse_profile": 0.793,
+   "scale": 0.574,
+   "lo30": 2.966,
+   "hi30": 3.393,
+   "lo60": 2.704,
+   "hi60": 3.636,
+   "lo90": 2.242,
+   "hi90": 4.064
   },
   {
    "date": "2026-12-19",
    "days_to_publication": -63,
-   "rmse_profile": 0.953,
-   "scale": 0.621,
-   "lo50": 2.569,
-   "hi50": 3.54,
-   "lo68": 2.385,
-   "hi68": 3.816
+   "rmse_profile": 0.779,
+   "scale": 0.593,
+   "lo30": 2.959,
+   "hi30": 3.4,
+   "lo60": 2.688,
+   "hi60": 3.651,
+   "lo90": 2.21,
+   "hi90": 4.093
   },
   {
    "date": "2026-12-20",
    "days_to_publication": -62,
-   "rmse_profile": 0.931,
-   "scale": 0.643,
-   "lo50": 2.556,
-   "hi50": 3.56,
-   "lo68": 2.365,
-   "hi68": 3.847
+   "rmse_profile": 0.766,
+   "scale": 0.612,
+   "lo30": 2.952,
+   "hi30": 3.406,
+   "lo60": 2.672,
+   "hi60": 3.665,
+   "lo90": 2.18,
+   "hi90": 4.121
   },
   {
    "date": "2026-12-21",
    "days_to_publication": -61,
-   "rmse_profile": 0.909,
-   "scale": 0.664,
-   "lo50": 2.543,
-   "hi50": 3.58,
-   "lo68": 2.346,
-   "hi68": 3.875
+   "rmse_profile": 0.753,
+   "scale": 0.629,
+   "lo30": 2.945,
+   "hi30": 3.413,
+   "lo60": 2.658,
+   "hi60": 3.679,
+   "lo90": 2.152,
+   "hi90": 4.148
   },
   {
    "date": "2026-12-22",
    "days_to_publication": -60,
-   "rmse_profile": 0.887,
-   "scale": 0.684,
-   "lo50": 2.53,
-   "hi50": 3.598,
-   "lo68": 2.328,
-   "hi68": 3.903
+   "rmse_profile": 0.739,
+   "scale": 0.646,
+   "lo30": 2.939,
+   "hi30": 3.419,
+   "lo60": 2.644,
+   "hi60": 3.692,
+   "lo90": 2.124,
+   "hi90": 4.173
   },
   {
    "date": "2026-12-23",
    "days_to_publication": -59,
-   "rmse_profile": 0.881,
-   "scale": 0.689,
-   "lo50": 2.527,
-   "hi50": 3.603,
-   "lo68": 2.323,
-   "hi68": 3.91
+   "rmse_profile": 0.728,
+   "scale": 0.659,
+   "lo30": 2.933,
+   "hi30": 3.423,
+   "lo60": 2.632,
+   "hi60": 3.702,
+   "lo90": 2.102,
+   "hi90": 4.194
   },
   {
    "date": "2026-12-24",
    "days_to_publication": -58,
-   "rmse_profile": 0.875,
-   "scale": 0.694,
-   "lo50": 2.524,
-   "hi50": 3.608,
-   "lo68": 2.318,
-   "hi68": 3.916
+   "rmse_profile": 0.717,
+   "scale": 0.672,
+   "lo30": 2.928,
+   "hi30": 3.428,
+   "lo60": 2.621,
+   "hi60": 3.713,
+   "lo90": 2.081,
+   "hi90": 4.213
   },
   {
    "date": "2026-12-25",
    "days_to_publication": -57,
-   "rmse_profile": 0.87,
-   "scale": 0.699,
-   "lo50": 2.521,
-   "hi50": 3.612,
-   "lo68": 2.314,
-   "hi68": 3.923
+   "rmse_profile": 0.706,
+   "scale": 0.685,
+   "lo30": 2.924,
+   "hi30": 3.433,
+   "lo60": 2.611,
+   "hi60": 3.722,
+   "lo90": 2.06,
+   "hi90": 4.233
   },
   {
    "date": "2026-12-26",
    "days_to_publication": -56,
-   "rmse_profile": 0.864,
-   "scale": 0.704,
-   "lo50": 2.518,
-   "hi50": 3.617,
-   "lo68": 2.31,
-   "hi68": 3.93
+   "rmse_profile": 0.694,
+   "scale": 0.697,
+   "lo30": 2.919,
+   "hi30": 3.437,
+   "lo60": 2.6,
+   "hi60": 3.732,
+   "lo90": 2.04,
+   "hi90": 4.251
   },
   {
    "date": "2026-12-27",
    "days_to_publication": -55,
-   "rmse_profile": 0.858,
+   "rmse_profile": 0.683,
    "scale": 0.709,
-   "lo50": 2.515,
-   "hi50": 3.621,
-   "lo68": 2.305,
-   "hi68": 3.936
+   "lo30": 2.914,
+   "hi30": 3.441,
+   "lo60": 2.591,
+   "hi60": 3.741,
+   "lo90": 2.02,
+   "hi90": 4.269
   },
   {
    "date": "2026-12-28",
    "days_to_publication": -54,
-   "rmse_profile": 0.852,
-   "scale": 0.713,
-   "lo50": 2.512,
-   "hi50": 3.626,
-   "lo68": 2.301,
-   "hi68": 3.943
+   "rmse_profile": 0.672,
+   "scale": 0.72,
+   "lo30": 2.91,
+   "hi30": 3.445,
+   "lo60": 2.581,
+   "hi60": 3.75,
+   "lo90": 2.002,
+   "hi90": 4.286
   },
   {
    "date": "2026-12-29",
    "days_to_publication": -53,
-   "rmse_profile": 0.847,
-   "scale": 0.718,
-   "lo50": 2.509,
-   "hi50": 3.63,
-   "lo68": 2.297,
-   "hi68": 3.949
+   "rmse_profile": 0.661,
+   "scale": 0.731,
+   "lo30": 2.906,
+   "hi30": 3.449,
+   "lo60": 2.572,
+   "hi60": 3.758,
+   "lo90": 1.984,
+   "hi90": 4.303
   },
   {
    "date": "2026-12-30",
    "days_to_publication": -52,
-   "rmse_profile": 0.841,
-   "scale": 0.723,
-   "lo50": 2.506,
-   "hi50": 3.634,
-   "lo68": 2.292,
-   "hi68": 3.956
+   "rmse_profile": 0.65,
+   "scale": 0.742,
+   "lo30": 2.902,
+   "hi30": 3.453,
+   "lo60": 2.563,
+   "hi60": 3.767,
+   "lo90": 1.966,
+   "hi90": 4.319
   },
   {
    "date": "2026-12-31",
    "days_to_publication": -51,
-   "rmse_profile": 0.835,
-   "scale": 0.727,
-   "lo50": 2.503,
-   "hi50": 3.639,
-   "lo68": 2.288,
-   "hi68": 3.962
+   "rmse_profile": 0.638,
+   "scale": 0.752,
+   "lo30": 2.898,
+   "hi30": 3.457,
+   "lo60": 2.554,
+   "hi60": 3.775,
+   "lo90": 1.949,
+   "hi90": 4.335
   },
   {
    "date": "2027-01-01",
    "days_to_publication": -50,
-   "rmse_profile": 0.829,
-   "scale": 0.732,
-   "lo50": 2.501,
-   "hi50": 3.643,
-   "lo68": 2.284,
-   "hi68": 3.968
+   "rmse_profile": 0.627,
+   "scale": 0.762,
+   "lo30": 2.894,
+   "hi30": 3.46,
+   "lo60": 2.546,
+   "hi60": 3.783,
+   "lo90": 1.933,
+   "hi90": 4.35
   },
   {
    "date": "2027-01-02",
    "days_to_publication": -49,
-   "rmse_profile": 0.823,
-   "scale": 0.736,
-   "lo50": 2.498,
-   "hi50": 3.647,
-   "lo68": 2.28,
-   "hi68": 3.974
+   "rmse_profile": 0.616,
+   "scale": 0.772,
+   "lo30": 2.89,
+   "hi30": 3.464,
+   "lo60": 2.537,
+   "hi60": 3.79,
+   "lo90": 1.917,
+   "hi90": 4.365
   },
   {
    "date": "2027-01-03",
    "days_to_publication": -48,
-   "rmse_profile": 0.818,
-   "scale": 0.74,
-   "lo50": 2.495,
-   "hi50": 3.651,
-   "lo68": 2.276,
-   "hi68": 3.98
+   "rmse_profile": 0.605,
+   "scale": 0.781,
+   "lo30": 2.886,
+   "hi30": 3.467,
+   "lo60": 2.529,
+   "hi60": 3.798,
+   "lo90": 1.901,
+   "hi90": 4.38
   },
   {
    "date": "2027-01-04",
    "days_to_publication": -47,
-   "rmse_profile": 0.812,
-   "scale": 0.745,
-   "lo50": 2.493,
-   "hi50": 3.655,
-   "lo68": 2.272,
-   "hi68": 3.986
+   "rmse_profile": 0.593,
+   "scale": 0.79,
+   "lo30": 2.883,
+   "hi30": 3.47,
+   "lo60": 2.522,
+   "hi60": 3.805,
+   "lo90": 1.886,
+   "hi90": 4.394
   },
   {
    "date": "2027-01-05",
    "days_to_publication": -46,
-   "rmse_profile": 0.806,
-   "scale": 0.749,
-   "lo50": 2.49,
-   "hi50": 3.659,
-   "lo68": 2.268,
-   "hi68": 3.992
+   "rmse_profile": 0.582,
+   "scale": 0.799,
+   "lo30": 2.879,
+   "hi30": 3.473,
+   "lo60": 2.514,
+   "hi60": 3.812,
+   "lo90": 1.871,
+   "hi90": 4.407
   },
   {
    "date": "2027-01-06",
    "days_to_publication": -45,
-   "rmse_profile": 0.8,
-   "scale": 0.753,
-   "lo50": 2.487,
-   "hi50": 3.663,
-   "lo68": 2.264,
-   "hi68": 3.998
+   "rmse_profile": 0.571,
+   "scale": 0.808,
+   "lo30": 2.876,
+   "hi30": 3.477,
+   "lo60": 2.507,
+   "hi60": 3.818,
+   "lo90": 1.857,
+   "hi90": 4.42
   },
   {
    "date": "2027-01-07",
    "days_to_publication": -44,
-   "rmse_profile": 0.788,
-   "scale": 0.762,
-   "lo50": 2.482,
-   "hi50": 3.671,
-   "lo68": 2.256,
-   "hi68": 4.01
+   "rmse_profile": 0.563,
+   "scale": 0.814,
+   "lo30": 2.874,
+   "hi30": 3.479,
+   "lo60": 2.502,
+   "hi60": 3.823,
+   "lo90": 1.847,
+   "hi90": 4.43
   },
   {
    "date": "2027-01-08",
    "days_to_publication": -43,
-   "rmse_profile": 0.775,
-   "scale": 0.77,
-   "lo50": 2.476,
-   "hi50": 3.679,
-   "lo68": 2.248,
-   "hi68": 4.022
+   "rmse_profile": 0.555,
+   "scale": 0.82,
+   "lo30": 2.871,
+   "hi30": 3.481,
+   "lo60": 2.497,
+   "hi60": 3.828,
+   "lo90": 1.837,
+   "hi90": 4.439
   },
   {
    "date": "2027-01-09",
    "days_to_publication": -42,
-   "rmse_profile": 0.763,
-   "scale": 0.779,
-   "lo50": 2.471,
-   "hi50": 3.687,
-   "lo68": 2.241,
-   "hi68": 4.033
+   "rmse_profile": 0.546,
+   "scale": 0.826,
+   "lo30": 2.869,
+   "hi30": 3.483,
+   "lo60": 2.492,
+   "hi60": 3.832,
+   "lo90": 1.828,
+   "hi90": 4.447
   },
   {
    "date": "2027-01-10",
    "days_to_publication": -41,
-   "rmse_profile": 0.75,
-   "scale": 0.787,
-   "lo50": 2.466,
-   "hi50": 3.695,
-   "lo68": 2.233,
-   "hi68": 4.045
+   "rmse_profile": 0.538,
+   "scale": 0.831,
+   "lo30": 2.867,
+   "hi30": 3.485,
+   "lo60": 2.487,
+   "hi60": 3.837,
+   "lo90": 1.818,
+   "hi90": 4.456
   },
   {
    "date": "2027-01-11",
    "days_to_publication": -40,
-   "rmse_profile": 0.738,
-   "scale": 0.795,
-   "lo50": 2.461,
-   "hi50": 3.702,
-   "lo68": 2.226,
-   "hi68": 4.056
+   "rmse_profile": 0.53,
+   "scale": 0.837,
+   "lo30": 2.865,
+   "hi30": 3.487,
+   "lo60": 2.482,
+   "hi60": 3.841,
+   "lo90": 1.809,
+   "hi90": 4.465
   },
   {
    "date": "2027-01-12",
    "days_to_publication": -39,
-   "rmse_profile": 0.725,
-   "scale": 0.803,
-   "lo50": 2.456,
-   "hi50": 3.71,
-   "lo68": 2.219,
-   "hi68": 4.066
+   "rmse_profile": 0.522,
+   "scale": 0.842,
+   "lo30": 2.863,
+   "hi30": 3.489,
+   "lo60": 2.478,
+   "hi60": 3.845,
+   "lo90": 1.8,
+   "hi90": 4.473
   },
   {
    "date": "2027-01-13",
    "days_to_publication": -38,
-   "rmse_profile": 0.713,
-   "scale": 0.81,
-   "lo50": 2.452,
-   "hi50": 3.717,
-   "lo68": 2.212,
-   "hi68": 4.077
+   "rmse_profile": 0.514,
+   "scale": 0.848,
+   "lo30": 2.861,
+   "hi30": 3.491,
+   "lo60": 2.473,
+   "hi60": 3.85,
+   "lo90": 1.792,
+   "hi90": 4.481
   },
   {
    "date": "2027-01-14",
    "days_to_publication": -37,
-   "rmse_profile": 0.7,
-   "scale": 0.817,
-   "lo50": 2.447,
-   "hi50": 3.723,
-   "lo68": 2.205,
-   "hi68": 4.087
+   "rmse_profile": 0.506,
+   "scale": 0.853,
+   "lo30": 2.859,
+   "hi30": 3.493,
+   "lo60": 2.469,
+   "hi60": 3.854,
+   "lo90": 1.783,
+   "hi90": 4.489
   },
   {
    "date": "2027-01-15",
    "days_to_publication": -36,
-   "rmse_profile": 0.688,
-   "scale": 0.825,
-   "lo50": 2.443,
-   "hi50": 3.73,
-   "lo68": 2.198,
-   "hi68": 4.097
+   "rmse_profile": 0.498,
+   "scale": 0.858,
+   "lo30": 2.857,
+   "hi30": 3.494,
+   "lo60": 2.465,
+   "hi60": 3.858,
+   "lo90": 1.775,
+   "hi90": 4.497
   },
   {
    "date": "2027-01-16",
    "days_to_publication": -35,
-   "rmse_profile": 0.676,
-   "scale": 0.832,
-   "lo50": 2.438,
-   "hi50": 3.737,
-   "lo68": 2.192,
-   "hi68": 4.106
+   "rmse_profile": 0.489,
+   "scale": 0.863,
+   "lo30": 2.855,
+   "hi30": 3.496,
+   "lo60": 2.46,
+   "hi60": 3.861,
+   "lo90": 1.766,
+   "hi90": 4.504
   },
   {
    "date": "2027-01-17",
    "days_to_publication": -34,
-   "rmse_profile": 0.663,
-   "scale": 0.838,
-   "lo50": 2.434,
-   "hi50": 3.743,
-   "lo68": 2.186,
-   "hi68": 4.116
+   "rmse_profile": 0.481,
+   "scale": 0.868,
+   "lo30": 2.853,
+   "hi30": 3.498,
+   "lo60": 2.456,
+   "hi60": 3.865,
+   "lo90": 1.758,
+   "hi90": 4.512
   },
   {
    "date": "2027-01-18",
    "days_to_publication": -33,
-   "rmse_profile": 0.651,
-   "scale": 0.845,
-   "lo50": 2.43,
-   "hi50": 3.749,
-   "lo68": 2.18,
-   "hi68": 4.125
+   "rmse_profile": 0.473,
+   "scale": 0.872,
+   "lo30": 2.851,
+   "hi30": 3.5,
+   "lo60": 2.452,
+   "hi60": 3.869,
+   "lo90": 1.75,
+   "hi90": 4.519
   },
   {
    "date": "2027-01-19",
    "days_to_publication": -32,
-   "rmse_profile": 0.638,
-   "scale": 0.851,
-   "lo50": 2.426,
-   "hi50": 3.755,
-   "lo68": 2.174,
-   "hi68": 4.134
+   "rmse_profile": 0.465,
+   "scale": 0.877,
+   "lo30": 2.849,
+   "hi30": 3.501,
+   "lo60": 2.448,
+   "hi60": 3.873,
+   "lo90": 1.743,
+   "hi90": 4.526
   },
   {
    "date": "2027-01-20",
    "days_to_publication": -31,
-   "rmse_profile": 0.626,
-   "scale": 0.858,
-   "lo50": 2.422,
-   "hi50": 3.761,
-   "lo68": 2.168,
-   "hi68": 4.142
+   "rmse_profile": 0.457,
+   "scale": 0.882,
+   "lo30": 2.848,
+   "hi30": 3.503,
+   "lo60": 2.445,
+   "hi60": 3.876,
+   "lo90": 1.735,
+   "hi90": 4.533
   },
   {
    "date": "2027-01-21",
    "days_to_publication": -30,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.449,
+   "scale": 0.886,
+   "lo30": 2.846,
+   "hi30": 3.505,
+   "lo60": 2.441,
+   "hi60": 3.88,
+   "lo90": 1.728,
+   "hi90": 4.54
   },
   {
    "date": "2027-01-22",
    "days_to_publication": -29,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.441,
+   "scale": 0.89,
+   "lo30": 2.844,
+   "hi30": 3.506,
+   "lo60": 2.438,
+   "hi60": 3.883,
+   "lo90": 1.721,
+   "hi90": 4.546
   },
   {
    "date": "2027-01-23",
    "days_to_publication": -28,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.434,
+   "scale": 0.894,
+   "lo30": 2.843,
+   "hi30": 3.507,
+   "lo60": 2.434,
+   "hi60": 3.886,
+   "lo90": 1.715,
+   "hi90": 4.552
   },
   {
    "date": "2027-01-24",
    "days_to_publication": -27,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.427,
+   "scale": 0.898,
+   "lo30": 2.841,
+   "hi30": 3.509,
+   "lo60": 2.431,
+   "hi60": 3.889,
+   "lo90": 1.709,
+   "hi90": 4.557
   },
   {
    "date": "2027-01-25",
    "days_to_publication": -26,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.419,
+   "scale": 0.901,
+   "lo30": 2.84,
+   "hi30": 3.51,
+   "lo60": 2.428,
+   "hi60": 3.891,
+   "lo90": 1.703,
+   "hi90": 4.563
   },
   {
    "date": "2027-01-26",
    "days_to_publication": -25,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.412,
+   "scale": 0.905,
+   "lo30": 2.839,
+   "hi30": 3.511,
+   "lo60": 2.425,
+   "hi60": 3.894,
+   "lo90": 1.697,
+   "hi90": 4.569
   },
   {
    "date": "2027-01-27",
    "days_to_publication": -24,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.405,
+   "scale": 0.908,
+   "lo30": 2.837,
+   "hi30": 3.513,
+   "lo60": 2.422,
+   "hi60": 3.897,
+   "lo90": 1.691,
+   "hi90": 4.574
   },
   {
    "date": "2027-01-28",
    "days_to_publication": -23,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.398,
+   "scale": 0.912,
+   "lo30": 2.836,
+   "hi30": 3.514,
+   "lo60": 2.419,
+   "hi60": 3.9,
+   "lo90": 1.686,
+   "hi90": 4.579
   },
   {
    "date": "2027-01-29",
    "days_to_publication": -22,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.39,
+   "scale": 0.915,
+   "lo30": 2.835,
+   "hi30": 3.515,
+   "lo60": 2.416,
+   "hi60": 3.902,
+   "lo90": 1.68,
+   "hi90": 4.584
   },
   {
    "date": "2027-01-30",
    "days_to_publication": -21,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.383,
+   "scale": 0.918,
+   "lo30": 2.833,
+   "hi30": 3.516,
+   "lo60": 2.414,
+   "hi60": 3.905,
+   "lo90": 1.675,
+   "hi90": 4.589
   },
   {
    "date": "2027-01-31",
    "days_to_publication": -20,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.376,
+   "scale": 0.922,
+   "lo30": 2.832,
+   "hi30": 3.517,
+   "lo60": 2.411,
+   "hi60": 3.907,
+   "lo90": 1.669,
+   "hi90": 4.594
   },
   {
    "date": "2027-02-01",
    "days_to_publication": -19,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.368,
+   "scale": 0.925,
+   "lo30": 2.831,
+   "hi30": 3.518,
+   "lo60": 2.408,
+   "hi60": 3.91,
+   "lo90": 1.664,
+   "hi90": 4.599
   },
   {
    "date": "2027-02-02",
    "days_to_publication": -18,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.361,
+   "scale": 0.928,
+   "lo30": 2.83,
+   "hi30": 3.519,
+   "lo60": 2.406,
+   "hi60": 3.912,
+   "lo90": 1.659,
+   "hi90": 4.604
   },
   {
    "date": "2027-02-03",
    "days_to_publication": -17,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.354,
+   "scale": 0.931,
+   "lo30": 2.829,
+   "hi30": 3.521,
+   "lo60": 2.403,
+   "hi60": 3.915,
+   "lo90": 1.654,
+   "hi90": 4.608
   },
   {
    "date": "2027-02-04",
    "days_to_publication": -16,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.346,
+   "scale": 0.934,
+   "lo30": 2.827,
+   "hi30": 3.522,
+   "lo60": 2.401,
+   "hi60": 3.917,
+   "lo90": 1.649,
+   "hi90": 4.613
   },
   {
    "date": "2027-02-05",
    "days_to_publication": -15,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-06",
    "days_to_publication": -14,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-07",
    "days_to_publication": -13,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-08",
    "days_to_publication": -12,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-09",
    "days_to_publication": -11,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-10",
    "days_to_publication": -10,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-11",
    "days_to_publication": -9,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-12",
    "days_to_publication": -8,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-13",
    "days_to_publication": -7,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-14",
    "days_to_publication": -6,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-15",
    "days_to_publication": -5,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-16",
    "days_to_publication": -4,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-17",
    "days_to_publication": -3,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-18",
    "days_to_publication": -2,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-19",
    "days_to_publication": -1,
-   "rmse_profile": 0.613,
-   "scale": 0.864,
-   "lo50": 2.418,
-   "hi50": 3.767,
-   "lo68": 2.163,
-   "hi68": 4.151
+   "rmse_profile": 0.339,
+   "scale": 0.937,
+   "lo30": 2.826,
+   "hi30": 3.523,
+   "lo60": 2.398,
+   "hi60": 3.919,
+   "lo90": 1.645,
+   "hi90": 4.617
   },
   {
    "date": "2027-02-20",
    "days_to_publication": 0,
    "rmse_profile": 0.0,
    "scale": 1.0,
-   "lo50": 2.333,
-   "hi50": 3.895,
-   "lo68": 2.037,
-   "hi68": 4.339
+   "lo30": 2.802,
+   "hi30": 3.545,
+   "lo60": 2.345,
+   "hi60": 3.969,
+   "lo90": 1.54,
+   "hi90": 4.714
   }
  ],
  "previous": {
@@ -1072,109 +1400,127 @@
    {
     "date": "2026-07-23",
     "days_to_publication": -120,
-    "value": 3.73,
+    "value": 3.485,
     "info_index": 0.489,
     "band": {
-     "lo50": 2.825,
-     "hi50": 4.829,
-     "lo68": 2.395,
-     "hi68": 5.349
+     "lo30": 3.005,
+     "hi30": 3.865,
+     "lo60": 2.437,
+     "hi60": 4.315,
+     "lo90": 1.436,
+     "hi90": 5.107
     }
    },
    {
     "date": "2026-08-07",
     "days_to_publication": -105,
-    "value": 4.133,
+    "value": 3.946,
     "info_index": 0.541,
     "band": {
-     "lo50": 3.486,
-     "hi50": 5.073,
-     "lo68": 3.179,
-     "hi68": 5.519
+     "lo30": 3.548,
+     "hi30": 4.304,
+     "lo60": 3.078,
+     "hi60": 4.728,
+     "lo90": 2.25,
+     "hi90": 5.474
     }
    },
    {
     "date": "2026-08-22",
     "days_to_publication": -90,
-    "value": 3.27,
+    "value": 2.971,
     "info_index": 0.632,
     "band": {
-     "lo50": 2.623,
-     "hi50": 4.21,
-     "lo68": 2.316,
-     "hi68": 4.655
+     "lo30": 2.573,
+     "hi30": 3.329,
+     "lo60": 2.103,
+     "hi60": 3.753,
+     "lo90": 1.274,
+     "hi90": 4.499
     }
    },
    {
     "date": "2026-09-06",
     "days_to_publication": -75,
-    "value": 3.27,
+    "value": 3.105,
     "info_index": 0.664,
     "band": {
-     "lo50": 2.623,
-     "hi50": 4.21,
-     "lo68": 2.316,
-     "hi68": 4.655
+     "lo30": 2.708,
+     "hi30": 3.463,
+     "lo60": 2.237,
+     "hi60": 3.887,
+     "lo90": 1.409,
+     "hi90": 4.634
     }
    },
    {
     "date": "2026-09-21",
     "days_to_publication": -60,
-    "value": 3.371,
+    "value": 3.449,
     "info_index": 0.774,
     "band": {
-     "lo50": 2.84,
-     "hi50": 3.699,
-     "lo68": 2.588,
-     "hi68": 3.855
+     "lo30": 3.325,
+     "hi30": 3.615,
+     "lo60": 3.178,
+     "hi60": 3.812,
+     "lo90": 2.919,
+     "hi90": 4.159
     }
    },
    {
     "date": "2026-10-06",
     "days_to_publication": -45,
-    "value": 3.371,
+    "value": 3.425,
     "info_index": 0.807,
     "band": {
-     "lo50": 2.84,
-     "hi50": 3.699,
-     "lo68": 2.588,
-     "hi68": 3.855
+     "lo30": 3.301,
+     "hi30": 3.592,
+     "lo60": 3.154,
+     "hi60": 3.789,
+     "lo90": 2.895,
+     "hi90": 4.136
     }
    },
    {
     "date": "2026-10-21",
     "days_to_publication": -30,
-    "value": 3.321,
+    "value": 3.145,
     "info_index": 0.917,
     "band": {
-     "lo50": 2.791,
-     "hi50": 3.65,
-     "lo68": 2.539,
-     "hi68": 3.806
+     "lo30": 3.021,
+     "hi30": 3.312,
+     "lo60": 2.874,
+     "hi60": 3.509,
+     "lo90": 2.615,
+     "hi90": 3.855
     }
    },
    {
     "date": "2026-11-05",
     "days_to_publication": -15,
-    "value": 3.321,
+    "value": 3.415,
     "info_index": 0.927,
     "band": {
-     "lo50": 2.791,
-     "hi50": 3.65,
-     "lo68": 2.539,
-     "hi68": 3.806
+     "lo30": 3.291,
+     "hi30": 3.581,
+     "lo60": 3.143,
+     "hi60": 3.778,
+     "lo90": 2.884,
+     "hi90": 4.125
     }
    },
    {
     "date": "2026-11-19",
     "days_to_publication": -1,
-    "value": 3.321,
+    "value": 3.416,
     "info_index": 0.96,
     "band": {
-     "lo50": 2.791,
-     "hi50": 3.65,
-     "lo68": 2.539,
-     "hi68": 3.806
+     "lo30": 3.292,
+     "hi30": 3.582,
+     "lo60": 3.145,
+     "hi60": 3.779,
+     "lo90": 2.886,
+     "hi90": 4.126
     }
    }
   ]
@@ -1187,7 +1533,7 @@
   ],
   "rows": [
    {
-    "series": "g_pbim_yoy",
+    "series": "gdp_m",
     "label": "Monthly GDP",
     "delay_days": 51,
     "cells": [
@@ -1210,8 +1556,31 @@
     "n_in": 0
    },
    {
-    "series": "exp_sec3m",
-    "label": "Sector outlook (3m)",
+    "series": "inei_flash",
+    "label": "INEI flash",
+    "delay_days": 32,
+    "cells": [
+     {
+      "month": "Oct",
+      "in": true,
+      "date": "2026-12-02"
+     },
+     {
+      "month": "Nov",
+      "in": false,
+      "date": "2027-01-01"
+     },
+     {
+      "month": "Dec",
+      "in": false,
+      "date": "2027-02-01"
+     }
+    ],
+    "n_in": 1
+   },
+   {
+    "series": "surveys",
+    "label": "Business surveys",
     "delay_days": 7,
     "cells": [
      {
@@ -1233,47 +1602,93 @@
     "n_in": 1
    },
    {
-    "series": "exp_eco3m",
-    "label": "Economy outlook (3m)",
-    "delay_days": 7,
+    "series": "imports",
+    "label": "Imports",
+    "delay_days": 40,
     "cells": [
      {
       "month": "Oct",
-      "in": true,
-      "date": "2026-11-07"
+      "in": false,
+      "date": "2026-12-10"
      },
      {
       "month": "Nov",
       "in": false,
-      "date": "2026-12-07"
+      "date": "2027-01-09"
      },
      {
       "month": "Dec",
       "in": false,
-      "date": "2027-01-07"
+      "date": "2027-02-09"
+     }
+    ],
+    "n_in": 0
+   },
+   {
+    "series": "pub_inv",
+    "label": "Public investment",
+    "delay_days": 17,
+    "cells": [
+     {
+      "month": "Oct",
+      "in": true,
+      "date": "2026-11-17"
+     },
+     {
+      "month": "Nov",
+      "in": false,
+      "date": "2026-12-17"
+     },
+     {
+      "month": "Dec",
+      "in": false,
+      "date": "2027-01-17"
      }
     ],
     "n_in": 1
    },
    {
-    "series": "cem",
-    "label": "Cement",
-    "delay_days": 51,
+    "series": "us_ip",
+    "label": "US industrial production",
+    "delay_days": 15,
     "cells": [
      {
       "month": "Oct",
-      "in": false,
-      "date": "2026-12-21"
+      "in": true,
+      "date": "2026-11-15"
      },
      {
       "month": "Nov",
       "in": false,
-      "date": "2027-01-20"
+      "date": "2026-12-15"
      },
      {
       "month": "Dec",
       "in": false,
-      "date": "2027-02-20"
+      "date": "2027-01-15"
+     }
+    ],
+    "n_in": 1
+   },
+   {
+    "series": "tot",
+    "label": "Terms of trade",
+    "delay_days": 40,
+    "cells": [
+     {
+      "month": "Oct",
+      "in": false,
+      "date": "2026-12-10"
+     },
+     {
+      "month": "Nov",
+      "in": false,
+      "date": "2027-01-09"
+     },
+     {
+      "month": "Dec",
+      "in": false,
+      "date": "2027-02-09"
      }
     ],
     "n_in": 0
@@ -1282,79 +1697,76 @@
   "upcoming": [
    {
     "date": "2026-12-07",
-    "label": "Sector outlook (3m)",
+    "label": "Business surveys",
     "period": "Nov 2026"
    },
    {
-    "date": "2026-12-07",
-    "label": "Economy outlook (3m)",
+    "date": "2026-12-10",
+    "label": "Imports",
+    "period": "Oct 2026"
+   },
+   {
+    "date": "2026-12-10",
+    "label": "Terms of trade",
+    "period": "Oct 2026"
+   },
+   {
+    "date": "2026-12-15",
+    "label": "US industrial production",
+    "period": "Nov 2026"
+   },
+   {
+    "date": "2026-12-17",
+    "label": "Public investment",
     "period": "Nov 2026"
    },
    {
     "date": "2026-12-21",
     "label": "Monthly GDP",
     "period": "Oct 2026"
-   },
-   {
-    "date": "2026-12-21",
-    "label": "Cement",
-    "period": "Oct 2026"
-   },
-   {
-    "date": "2027-01-07",
-    "label": "Sector outlook (3m)",
-    "period": "Dec 2026"
-   },
-   {
-    "date": "2027-01-07",
-    "label": "Economy outlook (3m)",
-    "period": "Dec 2026"
    }
   ]
  },
  "models": [
   {
-   "id": "Adaptive-IC",
-   "name": "Adaptive ensemble",
-   "type": "Ensemble",
-   "description": "Combines the models with weights learned from their past errors at the same point of the quarter.",
+   "id": "Ensemble",
+   "name": "Ensemble",
+   "type": "Equal-weight average",
+   "description": "The plain mean of the dynamic factor model, the Bayesian VAR and the sectoral flash bridge. In real-time tests, weights estimated from past errors did not beat equal ones (the forecast-combination puzzle), so none are estimated.",
    "role": "headline",
-   "family": "blend",
-   "nowcast": 2.957,
+   "nowcast": 3.188,
    "weight": null,
    "in_ensemble": true,
-   "rmse": 0.695,
-   "rel_rw": 0.551,
+   "rmse": 0.814,
+   "rel_rw": 0.559,
    "coverage": 1.0,
    "best": true
   },
   {
-   "id": "Bridge(leaders)",
-   "name": "Bridge (leaders)",
-   "type": "Bridge regression",
-   "description": "GDP on the quarter average of monthly GDP, business expectations and cement. Fires once the first month of monthly GDP is out.",
+   "id": "DFM (m/m)",
+   "name": "DFM (m/m)",
+   "type": "Dynamic factor model",
+   "description": "Three factors (global, hard data, surveys) behind monthly GDP, the INEI flash, imports, public investment, US industry and five business surveys, in month-on-month terms; monthly levels are averaged to the quarter. Seasonal factors re-estimated with each release. Strongest early in the quarter.",
    "role": "member",
-   "family": "signals",
-   "nowcast": null,
-   "weight": 0.0,
+   "nowcast": 3.186,
+   "weight": 0.333,
    "in_ensemble": true,
-   "rmse": 0.775,
-   "rel_rw": 0.615,
-   "coverage": 0.517,
+   "rmse": 0.878,
+   "rel_rw": 0.602,
+   "coverage": 1.0,
    "best": false
   },
   {
-   "id": "P-MIDAS(leaders)",
-   "name": "P-MIDAS (leaders)",
-   "type": "Mixed-frequency (MIDAS)",
-   "description": "One mixed-data-sampling regression per leading indicator, pooled. Uses every month as soon as it is out.",
+   "id": "BVAR (monthly)",
+   "name": "BVAR (monthly)",
+   "type": "Bayesian VAR",
+   "description": "Nine monthly series in levels with a Minnesota prior and COVID volatility scaling; the missing months are forecast conditional on everything already released. Reads the INEI flash strongly. Seasonal factors re-estimated with each release.",
    "role": "member",
-   "family": "signals",
-   "nowcast": 2.874,
-   "weight": 0.5,
+   "nowcast": 2.517,
+   "weight": 0.333,
    "in_ensemble": true,
-   "rmse": 0.969,
-   "rel_rw": 0.768,
+   "rmse": 0.946,
+   "rel_rw": 0.649,
    "coverage": 1.0,
    "best": false
   },
@@ -1363,28 +1775,12 @@
    "name": "Bridge (INEI flash, sectoral)",
    "type": "Flash bridge, by sector",
    "description": "Non-primary GDP from INEI's early electricity and cement readings, out about three weeks before monthly GDP; primary GDP from its own dynamics; recombined with sector shares. In 2026 the flash has run ahead of GDP: it over-predicted all three quarters, by 0.6 to 0.8 pp just before publication.",
-   "role": "challenger",
-   "family": "signals",
-   "nowcast": 3.86,
-   "weight": null,
-   "in_ensemble": false,
-   "rmse": 0.573,
-   "rel_rw": 0.454,
-   "coverage": 1.0,
-   "best": false
-  },
-  {
-   "id": "RW",
-   "name": "Random walk",
-   "type": "Naive",
-   "description": "The last published quarter, carried forward.",
    "role": "member",
-   "family": "memory",
-   "nowcast": 3.041,
-   "weight": 0.5,
+   "nowcast": 3.86,
+   "weight": 0.333,
    "in_ensemble": true,
-   "rmse": 1.262,
-   "rel_rw": 1.0,
+   "rmse": 1.097,
+   "rel_rw": 0.753,
    "coverage": 1.0,
    "best": false
   },
@@ -1394,155 +1790,110 @@
    "type": "Monthly autoregression",
    "description": "Forecasts the missing months of monthly GDP from its own past and averages them to the quarter. No indicators: the bar any indicator has to clear.",
    "role": "reference",
-   "family": "memory",
    "nowcast": 3.032,
    "weight": null,
    "in_ensemble": false,
-   "rmse": 0.741,
-   "rel_rw": 0.587,
+   "rmse": 1.308,
+   "rel_rw": 0.897,
    "coverage": 1.0,
    "best": false
   },
   {
-   "id": "Q-AR",
-   "name": "AR(1), quarterly",
-   "type": "Autoregression",
-   "description": "Quarterly GDP growth on its own past. Reference only.",
+   "id": "RW",
+   "name": "Random walk",
+   "type": "Naive",
+   "description": "The last published quarter, carried forward.",
    "role": "reference",
-   "family": "memory",
-   "nowcast": 3.414,
+   "nowcast": 3.041,
    "weight": null,
    "in_ensemble": false,
-   "rmse": 1.386,
-   "rel_rw": 1.098,
+   "rmse": 1.458,
+   "rel_rw": 1.0,
    "coverage": 1.0,
    "best": false
-  }
- ],
- "families": [
-  {
-   "id": "blend",
-   "name": "Blend",
-   "tagline": "Combinations of the models below, weighted by how each has done at this point of past quarters.",
-   "n": 1
-  },
-  {
-   "id": "signals",
-   "name": "Signals",
-   "tagline": "Regressions on a few named indicators: every move traces back to a specific release.",
-   "n": 3
-  },
-  {
-   "id": "systems",
-   "name": "Systems",
-   "tagline": "Joint models of many series at once (factor models, Bayesian VARs), read through the news each release brings.",
-   "pending": "In evaluation, not yet on the scoreboard: a dynamic factor model (failed its pre-registered entry test in December 2026; a re-specification is being tested) and a monthly Bayesian VAR.",
-   "n": 0
-  },
-  {
-   "id": "learners",
-   "name": "Learners",
-   "tagline": "Machine learning: flexible, regularised fits, explained feature by feature.",
-   "pending": "Planned: penalised regressions and gradient boosting, with Shapley attributions of each move.",
-   "n": 0
-  },
-  {
-   "id": "memory",
-   "name": "Memory",
-   "tagline": "GDP's own past and nothing else: the bars every indicator has to clear.",
-   "n": 3
   }
  ],
  "accuracy": [
   {
    "days_to_publication": 120,
-   "Adaptive-IC": 1.474,
-   "Bridge(leaders)": null,
-   "P-MIDAS(leaders)": 1.504,
+   "Ensemble": 1.168,
+   "DFM (m/m)": 1.16,
+   "BVAR (monthly)": 1.43,
    "Bridge (INEI flash, sectoral)": 1.771,
-   "RW": 2.015,
    "M-AR": 1.889,
-   "Q-AR": 1.727
+   "RW": 2.015
   },
   {
    "days_to_publication": 105,
-   "Adaptive-IC": 1.499,
-   "Bridge(leaders)": null,
-   "P-MIDAS(leaders)": 1.608,
+   "Ensemble": 1.114,
+   "DFM (m/m)": 1.16,
+   "BVAR (monthly)": 1.271,
    "Bridge (INEI flash, sectoral)": 1.51,
-   "RW": 2.015,
    "M-AR": 1.889,
-   "Q-AR": 1.727
+   "RW": 2.015
   },
   {
    "days_to_publication": 90,
-   "Adaptive-IC": 1.21,
-   "Bridge(leaders)": null,
-   "P-MIDAS(leaders)": 1.318,
+   "Ensemble": 1.084,
+   "DFM (m/m)": 1.135,
+   "BVAR (monthly)": 1.238,
    "Bridge (INEI flash, sectoral)": 1.395,
-   "RW": 1.254,
    "M-AR": 1.557,
-   "Q-AR": 1.383
+   "RW": 1.254
   },
   {
    "days_to_publication": 75,
-   "Adaptive-IC": 1.216,
-   "Bridge(leaders)": null,
-   "P-MIDAS(leaders)": 1.324,
+   "Ensemble": 0.939,
+   "DFM (m/m)": 1.103,
+   "BVAR (monthly)": 1.063,
    "Bridge (INEI flash, sectoral)": 1.244,
-   "RW": 1.254,
    "M-AR": 1.557,
-   "Q-AR": 1.383
+   "RW": 1.254
   },
   {
    "days_to_publication": 60,
-   "Adaptive-IC": 0.887,
-   "Bridge(leaders)": 0.981,
-   "P-MIDAS(leaders)": 1.07,
+   "Ensemble": 0.739,
+   "DFM (m/m)": 0.869,
+   "BVAR (monthly)": 0.898,
    "Bridge (INEI flash, sectoral)": 0.928,
-   "RW": 1.254,
    "M-AR": 1.208,
-   "Q-AR": 1.383
+   "RW": 1.254
   },
   {
    "days_to_publication": 45,
-   "Adaptive-IC": 0.8,
-   "Bridge(leaders)": 1.001,
-   "P-MIDAS(leaders)": 1.016,
+   "Ensemble": 0.571,
+   "DFM (m/m)": 0.677,
+   "BVAR (monthly)": 0.636,
    "Bridge (INEI flash, sectoral)": 0.734,
-   "RW": 1.254,
    "M-AR": 0.963,
-   "Q-AR": 1.383
+   "RW": 1.254
   },
   {
    "days_to_publication": 30,
-   "Adaptive-IC": 0.613,
-   "Bridge(leaders)": 0.612,
-   "P-MIDAS(leaders)": 0.932,
+   "Ensemble": 0.449,
+   "DFM (m/m)": 0.436,
+   "BVAR (monthly)": 0.502,
    "Bridge (INEI flash, sectoral)": 0.508,
-   "RW": 1.254,
    "M-AR": 0.585,
-   "Q-AR": 1.383
+   "RW": 1.254
   },
   {
    "days_to_publication": 15,
-   "Adaptive-IC": 0.613,
-   "Bridge(leaders)": 0.612,
-   "P-MIDAS(leaders)": 0.932,
+   "Ensemble": 0.339,
+   "DFM (m/m)": 0.412,
+   "BVAR (monthly)": 0.363,
    "Bridge (INEI flash, sectoral)": 0.363,
-   "RW": 1.254,
    "M-AR": 0.585,
-   "Q-AR": 1.383
+   "RW": 1.254
   },
   {
    "days_to_publication": 1,
-   "Adaptive-IC": 0.613,
-   "Bridge(leaders)": 0.612,
-   "P-MIDAS(leaders)": 0.932,
+   "Ensemble": 0.339,
+   "DFM (m/m)": 0.413,
+   "BVAR (monthly)": 0.365,
    "Bridge (INEI flash, sectoral)": 0.363,
-   "RW": 1.254,
    "M-AR": 0.585,
-   "Q-AR": 1.383
+   "RW": 1.254
   }
  ],
  "record": [
@@ -1565,11 +1916,11 @@
    "error": -0.239
   },
   {
-   "run": "2026-12-04__171348",
+   "run": "2026-12-04__183126",
    "as_of": "2026-12-04",
    "quarter": "2026Q4",
    "days_to_publication": 78,
-   "nowcast": 2.957,
+   "nowcast": 3.188,
    "outcome": null,
    "error": null
   }
@@ -1675,24 +2026,24 @@
   "last_published": "2026Q3",
   "nowcast": {
    "quarter": "2026Q4",
-   "mode": 2.9572,
-   "sigma_left": 0.9253,
-   "sigma_right": 1.3897,
+   "mode": 3.1878,
+   "sigma_left": 1.0016,
+   "sigma_right": 0.9277,
    "as_of": "2026-12-04",
    "gap": {
-    "lo68": -6.14785207878786,
-    "median": -1.2591940295982629,
-    "hi68": 2.368939833582411
+    "lo68": -6.263679649487375,
+    "median": -1.3838276068910675,
+    "hi68": 2.179768831291828
    },
    "gap_given_state": {
-    "lo68": -2.3595622820247777,
-    "median": -1.1743859813185558,
-    "hi68": -0.22052143264421592
+    "lo68": -2.243282361897755,
+    "median": -1.261366388595045,
+    "hi68": -0.47161839730009397
    },
    "potential_yoy": {
-    "lo68": 1.8633383182038143,
-    "median": 3.221848841059682,
-    "hi68": 4.423013928798665
+    "lo68": 1.8633431583664062,
+    "median": 3.2217999220461024,
+    "hi68": 4.422959878194434
    }
   },
   "history": [
@@ -3406,10 +3757,10 @@
    }
   ],
   "seconds": {
-   "fit": 44.6,
-   "realtime": 164.0
+   "fit": 10.8,
+   "realtime": 58.9
   },
-  "run_id": "2026-12-04__171348"
+  "run_id": "2026-12-04__183126"
  },
  "next_update": "2026-12-08",
  "charts": {
@@ -3938,7 +4289,7 @@
     255
    ],
    "y": [
-    1.0,
+    0.5,
     6.5
    ],
    "lines": [
@@ -3949,843 +4300,483 @@
       [
        [
         0,
-        3.73
+        3.485
        ],
        [
         1,
-        3.73
+        3.485
        ],
        [
         2,
-        3.73
+        3.485
        ],
        [
         3,
-        3.73
+        3.485
        ],
        [
         4,
-        3.73
+        3.485
        ],
        [
         5,
-        3.73
+        3.485
        ],
        [
         6,
-        3.73
+        3.485
        ],
        [
         7,
-        3.73
+        3.485
        ],
        [
         8,
-        3.73
+        3.485
        ],
        [
         9,
-        3.73
+        3.485
        ],
        [
         10,
-        3.73
+        3.485
        ],
        [
         11,
-        3.73
+        3.485
        ],
        [
         12,
-        3.73
+        3.485
        ],
        [
         13,
-        3.73
+        3.485
        ],
        [
         14,
-        3.73
+        3.485
        ],
        [
         15,
-        4.133
+        3.946
        ],
        [
         16,
-        4.133
+        3.946
        ],
        [
         17,
-        4.133
+        3.946
        ],
        [
         18,
-        4.133
+        3.946
        ],
        [
         19,
-        4.133
+        3.946
        ],
        [
         20,
-        4.133
+        3.946
        ],
        [
         21,
-        4.133
+        3.946
        ],
        [
         22,
-        4.133
+        3.946
        ],
        [
         23,
-        4.133
+        3.946
        ],
        [
         24,
-        4.133
+        3.946
        ],
        [
         25,
-        4.133
+        3.946
        ],
        [
         26,
-        4.133
+        3.946
        ],
        [
         27,
-        4.133
+        3.946
        ],
        [
         28,
-        4.133
+        3.946
        ],
        [
         29,
-        4.133
+        3.946
        ],
        [
         30,
-        3.27
+        2.971
        ],
        [
         31,
-        3.27
+        2.971
        ],
        [
         32,
-        3.27
+        2.971
        ],
        [
         33,
-        3.27
+        2.971
        ],
        [
         34,
-        3.27
+        2.971
        ],
        [
         35,
-        3.27
+        2.971
        ],
        [
         36,
-        3.27
+        2.971
        ],
        [
         37,
-        3.27
+        2.971
        ],
        [
         38,
-        3.27
+        2.971
        ],
        [
         39,
-        3.27
+        2.971
        ],
        [
         40,
-        3.27
+        2.971
        ],
        [
         41,
-        3.27
+        2.971
        ],
        [
         42,
-        3.27
+        2.971
        ],
        [
         43,
-        3.27
+        2.971
        ],
        [
         44,
-        3.27
+        2.971
        ],
        [
         45,
-        3.27
+        3.105
        ],
        [
         46,
-        3.27
+        3.105
        ],
        [
         47,
-        3.27
+        3.105
        ],
        [
         48,
-        3.27
+        3.105
        ],
        [
         49,
-        3.27
+        3.105
        ],
        [
         50,
-        3.27
+        3.105
        ],
        [
         51,
-        3.27
+        3.105
        ],
        [
         52,
-        3.27
+        3.105
        ],
        [
         53,
-        3.27
+        3.105
        ],
        [
         54,
-        3.27
+        3.105
        ],
        [
         55,
-        3.27
+        3.105
        ],
        [
         56,
-        3.27
+        3.105
        ],
        [
         57,
-        3.27
+        3.105
        ],
        [
         58,
-        3.27
+        3.105
        ],
        [
         59,
-        3.27
+        3.105
        ],
        [
         60,
-        3.371
+        3.449
        ],
        [
         61,
-        3.371
+        3.449
        ],
        [
         62,
-        3.371
+        3.449
        ],
        [
         63,
-        3.371
+        3.449
        ],
        [
         64,
-        3.371
+        3.449
        ],
        [
         65,
-        3.371
+        3.449
        ],
        [
         66,
-        3.371
+        3.449
        ],
        [
         67,
-        3.371
+        3.449
        ],
        [
         68,
-        3.371
+        3.449
        ],
        [
         69,
-        3.371
+        3.449
        ],
        [
         70,
-        3.371
+        3.449
        ],
        [
         71,
-        3.371
+        3.449
        ],
        [
         72,
-        3.371
+        3.449
        ],
        [
         73,
-        3.371
+        3.449
        ],
        [
         74,
-        3.371
+        3.449
        ],
        [
         75,
-        3.371
+        3.425
        ],
        [
         76,
-        3.371
+        3.425
        ],
        [
         77,
-        3.371
+        3.425
        ],
        [
         78,
-        3.371
+        3.425
        ],
        [
         79,
-        3.371
+        3.425
        ],
        [
         80,
-        3.371
+        3.425
        ],
        [
         81,
-        3.371
+        3.425
        ],
        [
         82,
-        3.371
+        3.425
        ],
        [
         83,
-        3.371
+        3.425
        ],
        [
         84,
-        3.371
+        3.425
        ],
        [
         85,
-        3.371
+        3.425
        ],
        [
         86,
-        3.371
+        3.425
        ],
        [
         87,
-        3.371
+        3.425
        ],
        [
         88,
-        3.371
+        3.425
        ],
        [
         89,
-        3.371
+        3.425
        ],
        [
         90,
-        3.321
+        3.145
        ],
        [
         91,
-        3.321
+        3.145
        ],
        [
         92,
-        3.321
+        3.145
        ],
        [
         93,
-        3.321
+        3.145
        ],
        [
         94,
-        3.321
+        3.145
        ],
        [
         95,
-        3.321
+        3.145
        ],
        [
         96,
-        3.321
+        3.145
        ],
        [
         97,
-        3.321
+        3.145
        ],
        [
         98,
-        3.321
+        3.145
        ],
        [
         99,
-        3.321
+        3.145
        ],
        [
         100,
-        3.321
+        3.145
        ],
        [
         101,
-        3.321
+        3.145
        ],
        [
         102,
-        3.321
+        3.145
        ],
        [
         103,
-        3.321
+        3.145
        ],
        [
         104,
-        3.321
+        3.145
        ],
        [
         105,
-        3.321
+        3.415
        ],
        [
         106,
-        3.321
+        3.415
        ],
        [
         107,
-        3.321
+        3.415
        ],
        [
         108,
-        3.321
+        3.415
        ],
        [
         109,
-        3.321
+        3.415
        ],
        [
         110,
-        3.321
+        3.415
        ],
        [
         111,
-        3.321
+        3.415
        ],
        [
         112,
-        3.321
+        3.415
        ],
        [
         113,
-        3.321
+        3.415
        ],
        [
         114,
-        3.321
+        3.415
        ],
        [
         115,
-        3.321
+        3.415
        ],
        [
         116,
-        3.321
+        3.415
        ],
        [
         117,
-        3.321
+        3.415
        ],
        [
         118,
-        3.321
+        3.415
        ],
        [
         119,
-        3.321
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-line--context",
-     "label": "P-MIDAS (leaders)",
-     "segments": [
-      [
-       [
-        135,
-        3.914
-       ],
-       [
-        136,
-        3.914
-       ],
-       [
-        137,
-        3.914
-       ],
-       [
-        138,
-        3.914
-       ],
-       [
-        139,
-        3.914
-       ],
-       [
-        140,
-        3.914
-       ],
-       [
-        141,
-        3.914
-       ],
-       [
-        142,
-        3.914
-       ],
-       [
-        143,
-        3.914
-       ],
-       [
-        144,
-        3.914
-       ],
-       [
-        145,
-        3.914
-       ],
-       [
-        146,
-        3.914
-       ],
-       [
-        147,
-        3.914
-       ],
-       [
-        148,
-        3.914
-       ],
-       [
-        149,
-        3.914
-       ],
-       [
-        150,
-        3.914
-       ],
-       [
-        151,
-        3.914
-       ],
-       [
-        152,
-        3.914
-       ],
-       [
-        153,
-        3.914
-       ],
-       [
-        154,
-        3.914
-       ],
-       [
-        155,
-        3.914
-       ],
-       [
-        156,
-        2.837
-       ],
-       [
-        157,
-        2.837
-       ],
-       [
-        158,
-        2.837
-       ],
-       [
-        159,
-        2.837
-       ],
-       [
-        160,
-        2.837
-       ],
-       [
-        161,
-        2.837
-       ],
-       [
-        162,
-        2.837
-       ],
-       [
-        163,
-        2.874
-       ],
-       [
-        164,
-        2.874
-       ],
-       [
-        165,
-        2.874
-       ],
-       [
-        166,
-        2.874
-       ],
-       [
-        167,
-        2.874
-       ],
-       [
-        168,
-        2.874
-       ],
-       [
-        169,
-        2.874
-       ],
-       [
-        170,
-        2.874
-       ],
-       [
-        171,
-        2.874
-       ],
-       [
-        172,
-        2.874
-       ],
-       [
-        173,
-        2.874
-       ],
-       [
-        174,
-        2.874
-       ],
-       [
-        175,
-        2.874
-       ],
-       [
-        176,
-        2.874
-       ],
-       [
-        177,
-        2.874
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-line--muted",
-     "label": "Random walk",
-     "segments": [
-      [
-       [
-        135,
-        2.864
-       ],
-       [
-        136,
-        2.864
-       ],
-       [
-        137,
-        2.864
-       ],
-       [
-        138,
-        2.864
-       ],
-       [
-        139,
-        2.864
-       ],
-       [
-        140,
-        2.864
-       ],
-       [
-        141,
-        2.864
-       ],
-       [
-        142,
-        2.864
-       ],
-       [
-        143,
-        2.864
-       ],
-       [
-        144,
-        2.864
-       ],
-       [
-        145,
-        2.864
-       ],
-       [
-        146,
-        2.864
-       ],
-       [
-        147,
-        2.864
-       ],
-       [
-        148,
-        2.864
-       ],
-       [
-        149,
-        2.864
-       ],
-       [
-        150,
-        2.864
-       ],
-       [
-        151,
-        2.864
-       ],
-       [
-        152,
-        2.864
-       ],
-       [
-        153,
-        2.864
-       ],
-       [
-        154,
-        2.864
-       ],
-       [
-        155,
-        2.864
-       ],
-       [
-        156,
-        2.864
-       ],
-       [
-        157,
-        2.864
-       ],
-       [
-        158,
-        2.864
-       ],
-       [
-        159,
-        2.864
-       ],
-       [
-        160,
-        2.864
-       ],
-       [
-        161,
-        2.864
-       ],
-       [
-        162,
-        2.864
-       ],
-       [
-        163,
-        3.041
-       ],
-       [
-        164,
-        3.041
-       ],
-       [
-        165,
-        3.041
-       ],
-       [
-        166,
-        3.041
-       ],
-       [
-        167,
-        3.041
-       ],
-       [
-        168,
-        3.041
-       ],
-       [
-        169,
-        3.041
-       ],
-       [
-        170,
-        3.041
-       ],
-       [
-        171,
-        3.041
-       ],
-       [
-        172,
-        3.041
-       ],
-       [
-        173,
-        3.041
-       ],
-       [
-        174,
-        3.041
-       ],
-       [
-        175,
-        3.041
-       ],
-       [
-        176,
-        3.041
-       ],
-       [
-        177,
-        3.041
+        3.416
        ]
       ]
      ]
@@ -4797,175 +4788,175 @@
       [
        [
         135,
-        3.389
+        3.446
        ],
        [
         136,
-        3.389
+        3.446
        ],
        [
         137,
-        3.389
+        3.446
        ],
        [
         138,
-        3.389
+        3.446
        ],
        [
         139,
-        3.389
+        3.446
        ],
        [
         140,
-        3.389
+        3.446
        ],
        [
         141,
-        3.389
+        3.446
        ],
        [
         142,
-        3.389
+        3.446
        ],
        [
         143,
-        3.389
+        3.446
        ],
        [
         144,
-        3.389
+        3.446
        ],
        [
         145,
-        3.389
+        3.446
        ],
        [
         146,
-        3.389
+        3.446
        ],
        [
         147,
-        3.389
+        3.446
        ],
        [
         148,
-        3.389
+        3.446
        ],
        [
         149,
-        3.389
+        3.851
        ],
        [
         150,
-        3.389
+        3.851
        ],
        [
         151,
-        3.389
+        3.851
        ],
        [
         152,
-        3.389
+        3.851
        ],
        [
         153,
-        3.389
+        3.851
        ],
        [
         154,
-        3.389
+        3.851
        ],
        [
         155,
-        3.389
+        3.851
        ],
        [
         156,
-        2.85
+        3.742
        ],
        [
         157,
-        2.85
+        3.742
        ],
        [
         158,
-        2.85
+        3.742
        ],
        [
         159,
-        2.85
+        3.742
        ],
        [
         160,
-        2.85
+        3.742
        ],
        [
         161,
-        2.85
+        3.742
        ],
        [
         162,
-        2.85
+        3.742
        ],
        [
         163,
-        2.957
+        3.148
        ],
        [
         164,
-        2.957
+        3.148
        ],
        [
         165,
-        2.957
+        3.148
        ],
        [
         166,
-        2.957
+        3.148
        ],
        [
         167,
-        2.957
+        3.148
        ],
        [
         168,
-        2.957
+        3.148
        ],
        [
         169,
-        2.957
+        3.148
        ],
        [
         170,
-        2.957
+        3.148
        ],
        [
         171,
-        2.957
+        3.148
        ],
        [
         172,
-        2.957
+        3.148
        ],
        [
         173,
-        2.957
+        3.148
        ],
        [
         174,
-        2.957
+        3.148
        ],
        [
         175,
-        2.957
+        3.148
        ],
        [
         176,
-        2.957
+        3.148
        ],
        [
         177,
-        2.957
+        3.188
        ]
       ]
      ]
@@ -4977,319 +4968,319 @@
       [
        [
         177,
-        2.957
+        3.188
        ],
        [
         178,
-        2.957
+        3.188
        ],
        [
         179,
-        2.957
+        3.188
        ],
        [
         180,
-        2.957
+        3.188
        ],
        [
         181,
-        2.957
+        3.188
        ],
        [
         182,
-        2.957
+        3.188
        ],
        [
         183,
-        2.957
+        3.188
        ],
        [
         184,
-        2.957
+        3.188
        ],
        [
         185,
-        2.957
+        3.188
        ],
        [
         186,
-        2.957
+        3.188
        ],
        [
         187,
-        2.957
+        3.188
        ],
        [
         188,
-        2.957
+        3.188
        ],
        [
         189,
-        2.957
+        3.188
        ],
        [
         190,
-        2.957
+        3.188
        ],
        [
         191,
-        2.957
+        3.188
        ],
        [
         192,
-        2.957
+        3.188
        ],
        [
         193,
-        2.957
+        3.188
        ],
        [
         194,
-        2.957
+        3.188
        ],
        [
         195,
-        2.957
+        3.188
        ],
        [
         196,
-        2.957
+        3.188
        ],
        [
         197,
-        2.957
+        3.188
        ],
        [
         198,
-        2.957
+        3.188
        ],
        [
         199,
-        2.957
+        3.188
        ],
        [
         200,
-        2.957
+        3.188
        ],
        [
         201,
-        2.957
+        3.188
        ],
        [
         202,
-        2.957
+        3.188
        ],
        [
         203,
-        2.957
+        3.188
        ],
        [
         204,
-        2.957
+        3.188
        ],
        [
         205,
-        2.957
+        3.188
        ],
        [
         206,
-        2.957
+        3.188
        ],
        [
         207,
-        2.957
+        3.188
        ],
        [
         208,
-        2.957
+        3.188
        ],
        [
         209,
-        2.957
+        3.188
        ],
        [
         210,
-        2.957
+        3.188
        ],
        [
         211,
-        2.957
+        3.188
        ],
        [
         212,
-        2.957
+        3.188
        ],
        [
         213,
-        2.957
+        3.188
        ],
        [
         214,
-        2.957
+        3.188
        ],
        [
         215,
-        2.957
+        3.188
        ],
        [
         216,
-        2.957
+        3.188
        ],
        [
         217,
-        2.957
+        3.188
        ],
        [
         218,
-        2.957
+        3.188
        ],
        [
         219,
-        2.957
+        3.188
        ],
        [
         220,
-        2.957
+        3.188
        ],
        [
         221,
-        2.957
+        3.188
        ],
        [
         222,
-        2.957
+        3.188
        ],
        [
         223,
-        2.957
+        3.188
        ],
        [
         224,
-        2.957
+        3.188
        ],
        [
         225,
-        2.957
+        3.188
        ],
        [
         226,
-        2.957
+        3.188
        ],
        [
         227,
-        2.957
+        3.188
        ],
        [
         228,
-        2.957
+        3.188
        ],
        [
         229,
-        2.957
+        3.188
        ],
        [
         230,
-        2.957
+        3.188
        ],
        [
         231,
-        2.957
+        3.188
        ],
        [
         232,
-        2.957
+        3.188
        ],
        [
         233,
-        2.957
+        3.188
        ],
        [
         234,
-        2.957
+        3.188
        ],
        [
         235,
-        2.957
+        3.188
        ],
        [
         236,
-        2.957
+        3.188
        ],
        [
         237,
-        2.957
+        3.188
        ],
        [
         238,
-        2.957
+        3.188
        ],
        [
         239,
-        2.957
+        3.188
        ],
        [
         240,
-        2.957
+        3.188
        ],
        [
         241,
-        2.957
+        3.188
        ],
        [
         242,
-        2.957
+        3.188
        ],
        [
         243,
-        2.957
+        3.188
        ],
        [
         244,
-        2.957
+        3.188
        ],
        [
         245,
-        2.957
+        3.188
        ],
        [
         246,
-        2.957
+        3.188
        ],
        [
         247,
-        2.957
+        3.188
        ],
        [
         248,
-        2.957
+        3.188
        ],
        [
         249,
-        2.957
+        3.188
        ],
        [
         250,
-        2.957
+        3.188
        ],
        [
         251,
-        2.957
+        3.188
        ],
        [
         252,
-        2.957
+        3.188
        ],
        [
         253,
-        2.957
+        3.188
        ],
        [
         254,
-        2.957
+        3.188
        ],
        [
         255,
-        2.957
+        3.188
        ]
       ]
      ]
@@ -5297,2471 +5288,2497 @@
    ],
    "bands": [
     {
-     "cls": "ch-band--prev68",
-     "label": "2026Q3: 68% band",
+     "cls": "ch-band--prev90",
+     "label": "2026Q3: 90% band",
      "step": true,
      "segments": [
       [
        [
         0,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         1,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         2,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         3,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         4,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         5,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         6,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         7,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         8,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         9,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         10,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         11,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         12,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         13,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         14,
-        2.395,
-        5.349
+        1.436,
+        5.107
        ],
        [
         15,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         16,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         17,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         18,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         19,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         20,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         21,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         22,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         23,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         24,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         25,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         26,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         27,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         28,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         29,
-        3.179,
-        5.519
+        2.25,
+        5.474
        ],
        [
         30,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         31,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         32,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         33,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         34,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         35,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         36,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         37,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         38,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         39,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         40,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         41,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         42,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         43,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         44,
-        2.316,
-        4.655
+        1.274,
+        4.499
        ],
        [
         45,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         46,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         47,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         48,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         49,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         50,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         51,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         52,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         53,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         54,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         55,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         56,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         57,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         58,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         59,
-        2.316,
-        4.655
+        1.409,
+        4.634
        ],
        [
         60,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         61,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         62,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         63,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         64,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         65,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         66,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         67,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         68,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         69,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         70,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         71,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         72,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         73,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         74,
-        2.588,
-        3.855
+        2.919,
+        4.159
        ],
        [
         75,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         76,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         77,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         78,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         79,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         80,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         81,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         82,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         83,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         84,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         85,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         86,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         87,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         88,
-        2.588,
-        3.855
+        2.895,
+        4.136
        ],
        [
         89,
-        2.588,
+        2.895,
+        4.136
+       ],
+       [
+        90,
+        2.615,
         3.855
        ],
        [
-        90,
-        2.539,
-        3.806
-       ],
-       [
         91,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         92,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         93,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         94,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         95,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         96,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         97,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         98,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         99,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         100,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         101,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         102,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         103,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         104,
-        2.539,
-        3.806
+        2.615,
+        3.855
        ],
        [
         105,
-        2.539,
-        3.806
-       ],
-       [
-        106,
-        2.539,
-        3.806
-       ],
-       [
-        107,
-        2.539,
-        3.806
-       ],
-       [
-        108,
-        2.539,
-        3.806
-       ],
-       [
-        109,
-        2.539,
-        3.806
-       ],
-       [
-        110,
-        2.539,
-        3.806
-       ],
-       [
-        111,
-        2.539,
-        3.806
-       ],
-       [
-        112,
-        2.539,
-        3.806
-       ],
-       [
-        113,
-        2.539,
-        3.806
-       ],
-       [
-        114,
-        2.539,
-        3.806
-       ],
-       [
-        115,
-        2.539,
-        3.806
-       ],
-       [
-        116,
-        2.539,
-        3.806
-       ],
-       [
-        117,
-        2.539,
-        3.806
-       ],
-       [
-        118,
-        2.539,
-        3.806
-       ],
-       [
-        119,
-        2.539,
-        3.806
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-band--prev50",
-     "label": "2026Q3: 50% band",
-     "step": true,
-     "segments": [
-      [
-       [
-        0,
-        2.825,
-        4.829
-       ],
-       [
-        1,
-        2.825,
-        4.829
-       ],
-       [
-        2,
-        2.825,
-        4.829
-       ],
-       [
-        3,
-        2.825,
-        4.829
-       ],
-       [
-        4,
-        2.825,
-        4.829
-       ],
-       [
-        5,
-        2.825,
-        4.829
-       ],
-       [
-        6,
-        2.825,
-        4.829
-       ],
-       [
-        7,
-        2.825,
-        4.829
-       ],
-       [
-        8,
-        2.825,
-        4.829
-       ],
-       [
-        9,
-        2.825,
-        4.829
-       ],
-       [
-        10,
-        2.825,
-        4.829
-       ],
-       [
-        11,
-        2.825,
-        4.829
-       ],
-       [
-        12,
-        2.825,
-        4.829
-       ],
-       [
-        13,
-        2.825,
-        4.829
-       ],
-       [
-        14,
-        2.825,
-        4.829
-       ],
-       [
-        15,
-        3.486,
-        5.073
-       ],
-       [
-        16,
-        3.486,
-        5.073
-       ],
-       [
-        17,
-        3.486,
-        5.073
-       ],
-       [
-        18,
-        3.486,
-        5.073
-       ],
-       [
-        19,
-        3.486,
-        5.073
-       ],
-       [
-        20,
-        3.486,
-        5.073
-       ],
-       [
-        21,
-        3.486,
-        5.073
-       ],
-       [
-        22,
-        3.486,
-        5.073
-       ],
-       [
-        23,
-        3.486,
-        5.073
-       ],
-       [
-        24,
-        3.486,
-        5.073
-       ],
-       [
-        25,
-        3.486,
-        5.073
-       ],
-       [
-        26,
-        3.486,
-        5.073
-       ],
-       [
-        27,
-        3.486,
-        5.073
-       ],
-       [
-        28,
-        3.486,
-        5.073
-       ],
-       [
-        29,
-        3.486,
-        5.073
-       ],
-       [
-        30,
-        2.623,
-        4.21
-       ],
-       [
-        31,
-        2.623,
-        4.21
-       ],
-       [
-        32,
-        2.623,
-        4.21
-       ],
-       [
-        33,
-        2.623,
-        4.21
-       ],
-       [
-        34,
-        2.623,
-        4.21
-       ],
-       [
-        35,
-        2.623,
-        4.21
-       ],
-       [
-        36,
-        2.623,
-        4.21
-       ],
-       [
-        37,
-        2.623,
-        4.21
-       ],
-       [
-        38,
-        2.623,
-        4.21
-       ],
-       [
-        39,
-        2.623,
-        4.21
-       ],
-       [
-        40,
-        2.623,
-        4.21
-       ],
-       [
-        41,
-        2.623,
-        4.21
-       ],
-       [
-        42,
-        2.623,
-        4.21
-       ],
-       [
-        43,
-        2.623,
-        4.21
-       ],
-       [
-        44,
-        2.623,
-        4.21
-       ],
-       [
-        45,
-        2.623,
-        4.21
-       ],
-       [
-        46,
-        2.623,
-        4.21
-       ],
-       [
-        47,
-        2.623,
-        4.21
-       ],
-       [
-        48,
-        2.623,
-        4.21
-       ],
-       [
-        49,
-        2.623,
-        4.21
-       ],
-       [
-        50,
-        2.623,
-        4.21
-       ],
-       [
-        51,
-        2.623,
-        4.21
-       ],
-       [
-        52,
-        2.623,
-        4.21
-       ],
-       [
-        53,
-        2.623,
-        4.21
-       ],
-       [
-        54,
-        2.623,
-        4.21
-       ],
-       [
-        55,
-        2.623,
-        4.21
-       ],
-       [
-        56,
-        2.623,
-        4.21
-       ],
-       [
-        57,
-        2.623,
-        4.21
-       ],
-       [
-        58,
-        2.623,
-        4.21
-       ],
-       [
-        59,
-        2.623,
-        4.21
-       ],
-       [
-        60,
-        2.84,
-        3.699
-       ],
-       [
-        61,
-        2.84,
-        3.699
-       ],
-       [
-        62,
-        2.84,
-        3.699
-       ],
-       [
-        63,
-        2.84,
-        3.699
-       ],
-       [
-        64,
-        2.84,
-        3.699
-       ],
-       [
-        65,
-        2.84,
-        3.699
-       ],
-       [
-        66,
-        2.84,
-        3.699
-       ],
-       [
-        67,
-        2.84,
-        3.699
-       ],
-       [
-        68,
-        2.84,
-        3.699
-       ],
-       [
-        69,
-        2.84,
-        3.699
-       ],
-       [
-        70,
-        2.84,
-        3.699
-       ],
-       [
-        71,
-        2.84,
-        3.699
-       ],
-       [
-        72,
-        2.84,
-        3.699
-       ],
-       [
-        73,
-        2.84,
-        3.699
-       ],
-       [
-        74,
-        2.84,
-        3.699
-       ],
-       [
-        75,
-        2.84,
-        3.699
-       ],
-       [
-        76,
-        2.84,
-        3.699
-       ],
-       [
-        77,
-        2.84,
-        3.699
-       ],
-       [
-        78,
-        2.84,
-        3.699
-       ],
-       [
-        79,
-        2.84,
-        3.699
-       ],
-       [
-        80,
-        2.84,
-        3.699
-       ],
-       [
-        81,
-        2.84,
-        3.699
-       ],
-       [
-        82,
-        2.84,
-        3.699
-       ],
-       [
-        83,
-        2.84,
-        3.699
-       ],
-       [
-        84,
-        2.84,
-        3.699
-       ],
-       [
-        85,
-        2.84,
-        3.699
-       ],
-       [
-        86,
-        2.84,
-        3.699
-       ],
-       [
-        87,
-        2.84,
-        3.699
-       ],
-       [
-        88,
-        2.84,
-        3.699
-       ],
-       [
-        89,
-        2.84,
-        3.699
-       ],
-       [
-        90,
-        2.791,
-        3.65
-       ],
-       [
-        91,
-        2.791,
-        3.65
-       ],
-       [
-        92,
-        2.791,
-        3.65
-       ],
-       [
-        93,
-        2.791,
-        3.65
-       ],
-       [
-        94,
-        2.791,
-        3.65
-       ],
-       [
-        95,
-        2.791,
-        3.65
-       ],
-       [
-        96,
-        2.791,
-        3.65
-       ],
-       [
-        97,
-        2.791,
-        3.65
-       ],
-       [
-        98,
-        2.791,
-        3.65
-       ],
-       [
-        99,
-        2.791,
-        3.65
-       ],
-       [
-        100,
-        2.791,
-        3.65
-       ],
-       [
-        101,
-        2.791,
-        3.65
-       ],
-       [
-        102,
-        2.791,
-        3.65
-       ],
-       [
-        103,
-        2.791,
-        3.65
-       ],
-       [
-        104,
-        2.791,
-        3.65
-       ],
-       [
-        105,
-        2.791,
-        3.65
-       ],
-       [
-        106,
-        2.791,
-        3.65
-       ],
-       [
-        107,
-        2.791,
-        3.65
-       ],
-       [
-        108,
-        2.791,
-        3.65
-       ],
-       [
-        109,
-        2.791,
-        3.65
-       ],
-       [
-        110,
-        2.791,
-        3.65
-       ],
-       [
-        111,
-        2.791,
-        3.65
-       ],
-       [
-        112,
-        2.791,
-        3.65
-       ],
-       [
-        113,
-        2.791,
-        3.65
-       ],
-       [
-        114,
-        2.791,
-        3.65
-       ],
-       [
-        115,
-        2.791,
-        3.65
-       ],
-       [
-        116,
-        2.791,
-        3.65
-       ],
-       [
-        117,
-        2.791,
-        3.65
-       ],
-       [
-        118,
-        2.791,
-        3.65
-       ],
-       [
-        119,
-        2.791,
-        3.65
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-band--rt68",
-     "label": "68% band",
-     "segments": [
-      [
-       [
-        135,
-        2.096,
-        5.006
-       ],
-       [
-        136,
-        2.096,
-        5.006
-       ],
-       [
-        137,
-        2.096,
-        5.006
-       ],
-       [
-        138,
-        2.096,
-        5.006
-       ],
-       [
-        139,
-        2.096,
-        5.006
-       ],
-       [
-        140,
-        2.096,
-        5.006
-       ],
-       [
-        141,
-        2.096,
-        5.006
-       ],
-       [
-        142,
-        2.096,
-        5.006
-       ],
-       [
-        143,
-        2.096,
-        5.006
-       ],
-       [
-        144,
-        2.096,
-        5.006
-       ],
-       [
-        145,
-        2.096,
-        5.006
-       ],
-       [
-        146,
-        2.096,
-        5.006
-       ],
-       [
-        147,
-        2.096,
-        5.006
-       ],
-       [
-        148,
-        2.096,
-        5.006
-       ],
-       [
-        149,
-        2.469,
-        4.771
-       ],
-       [
-        150,
-        2.469,
-        4.771
-       ],
-       [
-        151,
-        2.469,
-        4.771
-       ],
-       [
-        152,
-        2.469,
-        4.771
-       ],
-       [
-        153,
-        2.469,
-        4.771
-       ],
-       [
-        154,
-        2.469,
-        4.771
-       ],
-       [
-        155,
-        2.469,
-        4.771
-       ],
-       [
-        156,
-        1.93,
-        4.232
-       ],
-       [
-        157,
-        1.93,
-        4.232
-       ],
-       [
-        158,
-        1.93,
-        4.232
-       ],
-       [
-        159,
-        1.93,
-        4.232
-       ],
-       [
-        160,
-        1.93,
-        4.232
-       ],
-       [
-        161,
-        1.93,
-        4.232
-       ],
-       [
-        162,
-        1.93,
-        4.232
-       ],
-       [
-        163,
-        2.037,
-        4.339
-       ],
-       [
-        164,
-        2.037,
-        4.339
-       ],
-       [
-        165,
-        2.037,
-        4.339
-       ],
-       [
-        166,
-        2.037,
-        4.339
-       ],
-       [
-        167,
-        2.037,
-        4.339
-       ],
-       [
-        168,
-        2.037,
-        4.339
-       ],
-       [
-        169,
-        2.037,
-        4.339
-       ],
-       [
-        170,
-        2.037,
-        4.339
-       ],
-       [
-        171,
-        2.037,
-        4.339
-       ],
-       [
-        172,
-        2.037,
-        4.339
-       ],
-       [
-        173,
-        2.037,
-        4.339
-       ],
-       [
-        174,
-        2.037,
-        4.339
-       ],
-       [
-        175,
-        2.037,
-        4.339
-       ],
-       [
-        176,
-        2.037,
-        4.339
-       ],
-       [
-        177,
-        2.037,
-        4.339
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-band--rt50",
-     "label": "50% band",
-     "segments": [
-      [
-       [
-        135,
-        2.512,
-        4.486
-       ],
-       [
-        136,
-        2.512,
-        4.486
-       ],
-       [
-        137,
-        2.512,
-        4.486
-       ],
-       [
-        138,
-        2.512,
-        4.486
-       ],
-       [
-        139,
-        2.512,
-        4.486
-       ],
-       [
-        140,
-        2.512,
-        4.486
-       ],
-       [
-        141,
-        2.512,
-        4.486
-       ],
-       [
-        142,
-        2.512,
-        4.486
-       ],
-       [
-        143,
-        2.512,
-        4.486
-       ],
-       [
-        144,
-        2.512,
-        4.486
-       ],
-       [
-        145,
-        2.512,
-        4.486
-       ],
-       [
-        146,
-        2.512,
-        4.486
-       ],
-       [
-        147,
-        2.512,
-        4.486
-       ],
-       [
-        148,
-        2.512,
-        4.486
-       ],
-       [
-        149,
-        2.765,
-        4.326
-       ],
-       [
-        150,
-        2.765,
-        4.326
-       ],
-       [
-        151,
-        2.765,
-        4.326
-       ],
-       [
-        152,
-        2.765,
-        4.326
-       ],
-       [
-        153,
-        2.765,
-        4.326
-       ],
-       [
-        154,
-        2.765,
-        4.326
-       ],
-       [
-        155,
-        2.765,
-        4.326
-       ],
-       [
-        156,
-        2.226,
-        3.787
-       ],
-       [
-        157,
-        2.226,
-        3.787
-       ],
-       [
-        158,
-        2.226,
-        3.787
-       ],
-       [
-        159,
-        2.226,
-        3.787
-       ],
-       [
-        160,
-        2.226,
-        3.787
-       ],
-       [
-        161,
-        2.226,
-        3.787
-       ],
-       [
-        162,
-        2.226,
-        3.787
-       ],
-       [
-        163,
-        2.333,
-        3.894
-       ],
-       [
-        164,
-        2.333,
-        3.894
-       ],
-       [
-        165,
-        2.333,
-        3.894
-       ],
-       [
-        166,
-        2.333,
-        3.894
-       ],
-       [
-        167,
-        2.333,
-        3.894
-       ],
-       [
-        168,
-        2.333,
-        3.894
-       ],
-       [
-        169,
-        2.333,
-        3.894
-       ],
-       [
-        170,
-        2.333,
-        3.894
-       ],
-       [
-        171,
-        2.333,
-        3.894
-       ],
-       [
-        172,
-        2.333,
-        3.894
-       ],
-       [
-        173,
-        2.333,
-        3.894
-       ],
-       [
-        174,
-        2.333,
-        3.894
-       ],
-       [
-        175,
-        2.333,
-        3.894
-       ],
-       [
-        176,
-        2.333,
-        3.894
-       ],
-       [
-        177,
-        2.333,
-        3.894
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-band--fan68",
-     "label": "68% range of the nowcast",
-     "segments": [
-      [
-       [
-        177,
-        2.957,
-        2.957
-       ],
-       [
-        178,
-        2.957,
-        2.957
-       ],
-       [
-        179,
-        2.957,
-        2.957
-       ],
-       [
-        180,
-        2.957,
-        2.957
-       ],
-       [
-        181,
-        2.783,
-        3.219
-       ],
-       [
-        182,
-        2.712,
-        3.325
-       ],
-       [
-        183,
-        2.659,
-        3.406
-       ],
-       [
-        184,
-        2.614,
-        3.473
-       ],
-       [
-        185,
-        2.575,
-        3.531
-       ],
-       [
-        186,
-        2.541,
-        3.583
-       ],
-       [
-        187,
-        2.51,
-        3.629
-       ],
-       [
-        188,
-        2.481,
-        3.672
-       ],
-       [
-        189,
-        2.455,
-        3.712
-       ],
-       [
-        190,
-        2.43,
-        3.749
-       ],
-       [
-        191,
-        2.407,
-        3.784
-       ],
-       [
-        192,
-        2.385,
-        3.816
-       ],
-       [
-        193,
-        2.365,
-        3.847
-       ],
-       [
-        194,
-        2.346,
-        3.875
-       ],
-       [
-        195,
-        2.328,
-        3.903
-       ],
-       [
-        196,
-        2.323,
-        3.91
-       ],
-       [
-        197,
-        2.318,
-        3.916
-       ],
-       [
-        198,
-        2.314,
-        3.923
-       ],
-       [
-        199,
-        2.31,
-        3.93
-       ],
-       [
-        200,
-        2.305,
-        3.936
-       ],
-       [
-        201,
-        2.301,
-        3.943
-       ],
-       [
-        202,
-        2.297,
-        3.949
-       ],
-       [
-        203,
-        2.292,
-        3.956
-       ],
-       [
-        204,
-        2.288,
-        3.962
-       ],
-       [
-        205,
-        2.284,
-        3.968
-       ],
-       [
-        206,
-        2.28,
-        3.974
-       ],
-       [
-        207,
-        2.276,
-        3.98
-       ],
-       [
-        208,
-        2.272,
-        3.986
-       ],
-       [
-        209,
-        2.268,
-        3.992
-       ],
-       [
-        210,
-        2.264,
-        3.998
-       ],
-       [
-        211,
-        2.256,
-        4.01
-       ],
-       [
-        212,
-        2.248,
-        4.022
-       ],
-       [
-        213,
-        2.241,
-        4.033
-       ],
-       [
-        214,
-        2.233,
-        4.045
-       ],
-       [
-        215,
-        2.226,
-        4.056
-       ],
-       [
-        216,
-        2.219,
-        4.066
-       ],
-       [
-        217,
-        2.212,
-        4.077
-       ],
-       [
-        218,
-        2.205,
-        4.087
-       ],
-       [
-        219,
-        2.198,
-        4.097
-       ],
-       [
-        220,
-        2.192,
-        4.106
-       ],
-       [
-        221,
-        2.186,
-        4.116
-       ],
-       [
-        222,
-        2.18,
+        2.884,
         4.125
        ],
        [
-        223,
-        2.174,
-        4.134
+        106,
+        2.884,
+        4.125
        ],
        [
-        224,
-        2.168,
-        4.142
+        107,
+        2.884,
+        4.125
        ],
        [
-        225,
-        2.163,
-        4.151
+        108,
+        2.884,
+        4.125
        ],
        [
-        226,
-        2.163,
-        4.151
+        109,
+        2.884,
+        4.125
        ],
        [
-        227,
-        2.163,
-        4.151
+        110,
+        2.884,
+        4.125
        ],
        [
-        228,
-        2.163,
-        4.151
+        111,
+        2.884,
+        4.125
        ],
        [
-        229,
-        2.163,
-        4.151
+        112,
+        2.884,
+        4.125
        ],
        [
-        230,
-        2.163,
-        4.151
+        113,
+        2.884,
+        4.125
        ],
        [
-        231,
-        2.163,
-        4.151
+        114,
+        2.884,
+        4.125
        ],
        [
-        232,
-        2.163,
-        4.151
+        115,
+        2.884,
+        4.125
        ],
        [
-        233,
-        2.163,
-        4.151
+        116,
+        2.884,
+        4.125
        ],
        [
-        234,
-        2.163,
-        4.151
+        117,
+        2.884,
+        4.125
        ],
        [
-        235,
-        2.163,
-        4.151
+        118,
+        2.884,
+        4.125
        ],
        [
-        236,
-        2.163,
-        4.151
-       ],
-       [
-        237,
-        2.163,
-        4.151
-       ],
-       [
-        238,
-        2.163,
-        4.151
-       ],
-       [
-        239,
-        2.163,
-        4.151
-       ],
-       [
-        240,
-        2.163,
-        4.151
-       ],
-       [
-        241,
-        2.163,
-        4.151
-       ],
-       [
-        242,
-        2.163,
-        4.151
-       ],
-       [
-        243,
-        2.163,
-        4.151
-       ],
-       [
-        244,
-        2.163,
-        4.151
-       ],
-       [
-        245,
-        2.163,
-        4.151
-       ],
-       [
-        246,
-        2.163,
-        4.151
-       ],
-       [
-        247,
-        2.163,
-        4.151
-       ],
-       [
-        248,
-        2.163,
-        4.151
-       ],
-       [
-        249,
-        2.163,
-        4.151
-       ],
-       [
-        250,
-        2.163,
-        4.151
-       ],
-       [
-        251,
-        2.163,
-        4.151
-       ],
-       [
-        252,
-        2.163,
-        4.151
-       ],
-       [
-        253,
-        2.163,
-        4.151
-       ],
-       [
-        254,
-        2.163,
-        4.151
-       ],
-       [
-        255,
-        2.037,
-        4.339
+        119,
+        2.886,
+        4.126
        ]
       ]
      ]
     },
     {
-     "cls": "ch-band--fan50",
-     "label": "50% range of the nowcast",
+     "cls": "ch-band--prev60",
+     "label": "2026Q3: 60% band",
+     "step": true,
      "segments": [
       [
        [
+        0,
+        2.437,
+        4.315
+       ],
+       [
+        1,
+        2.437,
+        4.315
+       ],
+       [
+        2,
+        2.437,
+        4.315
+       ],
+       [
+        3,
+        2.437,
+        4.315
+       ],
+       [
+        4,
+        2.437,
+        4.315
+       ],
+       [
+        5,
+        2.437,
+        4.315
+       ],
+       [
+        6,
+        2.437,
+        4.315
+       ],
+       [
+        7,
+        2.437,
+        4.315
+       ],
+       [
+        8,
+        2.437,
+        4.315
+       ],
+       [
+        9,
+        2.437,
+        4.315
+       ],
+       [
+        10,
+        2.437,
+        4.315
+       ],
+       [
+        11,
+        2.437,
+        4.315
+       ],
+       [
+        12,
+        2.437,
+        4.315
+       ],
+       [
+        13,
+        2.437,
+        4.315
+       ],
+       [
+        14,
+        2.437,
+        4.315
+       ],
+       [
+        15,
+        3.078,
+        4.728
+       ],
+       [
+        16,
+        3.078,
+        4.728
+       ],
+       [
+        17,
+        3.078,
+        4.728
+       ],
+       [
+        18,
+        3.078,
+        4.728
+       ],
+       [
+        19,
+        3.078,
+        4.728
+       ],
+       [
+        20,
+        3.078,
+        4.728
+       ],
+       [
+        21,
+        3.078,
+        4.728
+       ],
+       [
+        22,
+        3.078,
+        4.728
+       ],
+       [
+        23,
+        3.078,
+        4.728
+       ],
+       [
+        24,
+        3.078,
+        4.728
+       ],
+       [
+        25,
+        3.078,
+        4.728
+       ],
+       [
+        26,
+        3.078,
+        4.728
+       ],
+       [
+        27,
+        3.078,
+        4.728
+       ],
+       [
+        28,
+        3.078,
+        4.728
+       ],
+       [
+        29,
+        3.078,
+        4.728
+       ],
+       [
+        30,
+        2.103,
+        3.753
+       ],
+       [
+        31,
+        2.103,
+        3.753
+       ],
+       [
+        32,
+        2.103,
+        3.753
+       ],
+       [
+        33,
+        2.103,
+        3.753
+       ],
+       [
+        34,
+        2.103,
+        3.753
+       ],
+       [
+        35,
+        2.103,
+        3.753
+       ],
+       [
+        36,
+        2.103,
+        3.753
+       ],
+       [
+        37,
+        2.103,
+        3.753
+       ],
+       [
+        38,
+        2.103,
+        3.753
+       ],
+       [
+        39,
+        2.103,
+        3.753
+       ],
+       [
+        40,
+        2.103,
+        3.753
+       ],
+       [
+        41,
+        2.103,
+        3.753
+       ],
+       [
+        42,
+        2.103,
+        3.753
+       ],
+       [
+        43,
+        2.103,
+        3.753
+       ],
+       [
+        44,
+        2.103,
+        3.753
+       ],
+       [
+        45,
+        2.237,
+        3.887
+       ],
+       [
+        46,
+        2.237,
+        3.887
+       ],
+       [
+        47,
+        2.237,
+        3.887
+       ],
+       [
+        48,
+        2.237,
+        3.887
+       ],
+       [
+        49,
+        2.237,
+        3.887
+       ],
+       [
+        50,
+        2.237,
+        3.887
+       ],
+       [
+        51,
+        2.237,
+        3.887
+       ],
+       [
+        52,
+        2.237,
+        3.887
+       ],
+       [
+        53,
+        2.237,
+        3.887
+       ],
+       [
+        54,
+        2.237,
+        3.887
+       ],
+       [
+        55,
+        2.237,
+        3.887
+       ],
+       [
+        56,
+        2.237,
+        3.887
+       ],
+       [
+        57,
+        2.237,
+        3.887
+       ],
+       [
+        58,
+        2.237,
+        3.887
+       ],
+       [
+        59,
+        2.237,
+        3.887
+       ],
+       [
+        60,
+        3.178,
+        3.812
+       ],
+       [
+        61,
+        3.178,
+        3.812
+       ],
+       [
+        62,
+        3.178,
+        3.812
+       ],
+       [
+        63,
+        3.178,
+        3.812
+       ],
+       [
+        64,
+        3.178,
+        3.812
+       ],
+       [
+        65,
+        3.178,
+        3.812
+       ],
+       [
+        66,
+        3.178,
+        3.812
+       ],
+       [
+        67,
+        3.178,
+        3.812
+       ],
+       [
+        68,
+        3.178,
+        3.812
+       ],
+       [
+        69,
+        3.178,
+        3.812
+       ],
+       [
+        70,
+        3.178,
+        3.812
+       ],
+       [
+        71,
+        3.178,
+        3.812
+       ],
+       [
+        72,
+        3.178,
+        3.812
+       ],
+       [
+        73,
+        3.178,
+        3.812
+       ],
+       [
+        74,
+        3.178,
+        3.812
+       ],
+       [
+        75,
+        3.154,
+        3.789
+       ],
+       [
+        76,
+        3.154,
+        3.789
+       ],
+       [
+        77,
+        3.154,
+        3.789
+       ],
+       [
+        78,
+        3.154,
+        3.789
+       ],
+       [
+        79,
+        3.154,
+        3.789
+       ],
+       [
+        80,
+        3.154,
+        3.789
+       ],
+       [
+        81,
+        3.154,
+        3.789
+       ],
+       [
+        82,
+        3.154,
+        3.789
+       ],
+       [
+        83,
+        3.154,
+        3.789
+       ],
+       [
+        84,
+        3.154,
+        3.789
+       ],
+       [
+        85,
+        3.154,
+        3.789
+       ],
+       [
+        86,
+        3.154,
+        3.789
+       ],
+       [
+        87,
+        3.154,
+        3.789
+       ],
+       [
+        88,
+        3.154,
+        3.789
+       ],
+       [
+        89,
+        3.154,
+        3.789
+       ],
+       [
+        90,
+        2.874,
+        3.509
+       ],
+       [
+        91,
+        2.874,
+        3.509
+       ],
+       [
+        92,
+        2.874,
+        3.509
+       ],
+       [
+        93,
+        2.874,
+        3.509
+       ],
+       [
+        94,
+        2.874,
+        3.509
+       ],
+       [
+        95,
+        2.874,
+        3.509
+       ],
+       [
+        96,
+        2.874,
+        3.509
+       ],
+       [
+        97,
+        2.874,
+        3.509
+       ],
+       [
+        98,
+        2.874,
+        3.509
+       ],
+       [
+        99,
+        2.874,
+        3.509
+       ],
+       [
+        100,
+        2.874,
+        3.509
+       ],
+       [
+        101,
+        2.874,
+        3.509
+       ],
+       [
+        102,
+        2.874,
+        3.509
+       ],
+       [
+        103,
+        2.874,
+        3.509
+       ],
+       [
+        104,
+        2.874,
+        3.509
+       ],
+       [
+        105,
+        3.143,
+        3.778
+       ],
+       [
+        106,
+        3.143,
+        3.778
+       ],
+       [
+        107,
+        3.143,
+        3.778
+       ],
+       [
+        108,
+        3.143,
+        3.778
+       ],
+       [
+        109,
+        3.143,
+        3.778
+       ],
+       [
+        110,
+        3.143,
+        3.778
+       ],
+       [
+        111,
+        3.143,
+        3.778
+       ],
+       [
+        112,
+        3.143,
+        3.778
+       ],
+       [
+        113,
+        3.143,
+        3.778
+       ],
+       [
+        114,
+        3.143,
+        3.778
+       ],
+       [
+        115,
+        3.143,
+        3.778
+       ],
+       [
+        116,
+        3.143,
+        3.778
+       ],
+       [
+        117,
+        3.143,
+        3.778
+       ],
+       [
+        118,
+        3.143,
+        3.778
+       ],
+       [
+        119,
+        3.145,
+        3.779
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--prev30",
+     "label": "2026Q3: 30% band",
+     "step": true,
+     "segments": [
+      [
+       [
+        0,
+        3.005,
+        3.865
+       ],
+       [
+        1,
+        3.005,
+        3.865
+       ],
+       [
+        2,
+        3.005,
+        3.865
+       ],
+       [
+        3,
+        3.005,
+        3.865
+       ],
+       [
+        4,
+        3.005,
+        3.865
+       ],
+       [
+        5,
+        3.005,
+        3.865
+       ],
+       [
+        6,
+        3.005,
+        3.865
+       ],
+       [
+        7,
+        3.005,
+        3.865
+       ],
+       [
+        8,
+        3.005,
+        3.865
+       ],
+       [
+        9,
+        3.005,
+        3.865
+       ],
+       [
+        10,
+        3.005,
+        3.865
+       ],
+       [
+        11,
+        3.005,
+        3.865
+       ],
+       [
+        12,
+        3.005,
+        3.865
+       ],
+       [
+        13,
+        3.005,
+        3.865
+       ],
+       [
+        14,
+        3.005,
+        3.865
+       ],
+       [
+        15,
+        3.548,
+        4.304
+       ],
+       [
+        16,
+        3.548,
+        4.304
+       ],
+       [
+        17,
+        3.548,
+        4.304
+       ],
+       [
+        18,
+        3.548,
+        4.304
+       ],
+       [
+        19,
+        3.548,
+        4.304
+       ],
+       [
+        20,
+        3.548,
+        4.304
+       ],
+       [
+        21,
+        3.548,
+        4.304
+       ],
+       [
+        22,
+        3.548,
+        4.304
+       ],
+       [
+        23,
+        3.548,
+        4.304
+       ],
+       [
+        24,
+        3.548,
+        4.304
+       ],
+       [
+        25,
+        3.548,
+        4.304
+       ],
+       [
+        26,
+        3.548,
+        4.304
+       ],
+       [
+        27,
+        3.548,
+        4.304
+       ],
+       [
+        28,
+        3.548,
+        4.304
+       ],
+       [
+        29,
+        3.548,
+        4.304
+       ],
+       [
+        30,
+        2.573,
+        3.329
+       ],
+       [
+        31,
+        2.573,
+        3.329
+       ],
+       [
+        32,
+        2.573,
+        3.329
+       ],
+       [
+        33,
+        2.573,
+        3.329
+       ],
+       [
+        34,
+        2.573,
+        3.329
+       ],
+       [
+        35,
+        2.573,
+        3.329
+       ],
+       [
+        36,
+        2.573,
+        3.329
+       ],
+       [
+        37,
+        2.573,
+        3.329
+       ],
+       [
+        38,
+        2.573,
+        3.329
+       ],
+       [
+        39,
+        2.573,
+        3.329
+       ],
+       [
+        40,
+        2.573,
+        3.329
+       ],
+       [
+        41,
+        2.573,
+        3.329
+       ],
+       [
+        42,
+        2.573,
+        3.329
+       ],
+       [
+        43,
+        2.573,
+        3.329
+       ],
+       [
+        44,
+        2.573,
+        3.329
+       ],
+       [
+        45,
+        2.708,
+        3.463
+       ],
+       [
+        46,
+        2.708,
+        3.463
+       ],
+       [
+        47,
+        2.708,
+        3.463
+       ],
+       [
+        48,
+        2.708,
+        3.463
+       ],
+       [
+        49,
+        2.708,
+        3.463
+       ],
+       [
+        50,
+        2.708,
+        3.463
+       ],
+       [
+        51,
+        2.708,
+        3.463
+       ],
+       [
+        52,
+        2.708,
+        3.463
+       ],
+       [
+        53,
+        2.708,
+        3.463
+       ],
+       [
+        54,
+        2.708,
+        3.463
+       ],
+       [
+        55,
+        2.708,
+        3.463
+       ],
+       [
+        56,
+        2.708,
+        3.463
+       ],
+       [
+        57,
+        2.708,
+        3.463
+       ],
+       [
+        58,
+        2.708,
+        3.463
+       ],
+       [
+        59,
+        2.708,
+        3.463
+       ],
+       [
+        60,
+        3.325,
+        3.615
+       ],
+       [
+        61,
+        3.325,
+        3.615
+       ],
+       [
+        62,
+        3.325,
+        3.615
+       ],
+       [
+        63,
+        3.325,
+        3.615
+       ],
+       [
+        64,
+        3.325,
+        3.615
+       ],
+       [
+        65,
+        3.325,
+        3.615
+       ],
+       [
+        66,
+        3.325,
+        3.615
+       ],
+       [
+        67,
+        3.325,
+        3.615
+       ],
+       [
+        68,
+        3.325,
+        3.615
+       ],
+       [
+        69,
+        3.325,
+        3.615
+       ],
+       [
+        70,
+        3.325,
+        3.615
+       ],
+       [
+        71,
+        3.325,
+        3.615
+       ],
+       [
+        72,
+        3.325,
+        3.615
+       ],
+       [
+        73,
+        3.325,
+        3.615
+       ],
+       [
+        74,
+        3.325,
+        3.615
+       ],
+       [
+        75,
+        3.301,
+        3.592
+       ],
+       [
+        76,
+        3.301,
+        3.592
+       ],
+       [
+        77,
+        3.301,
+        3.592
+       ],
+       [
+        78,
+        3.301,
+        3.592
+       ],
+       [
+        79,
+        3.301,
+        3.592
+       ],
+       [
+        80,
+        3.301,
+        3.592
+       ],
+       [
+        81,
+        3.301,
+        3.592
+       ],
+       [
+        82,
+        3.301,
+        3.592
+       ],
+       [
+        83,
+        3.301,
+        3.592
+       ],
+       [
+        84,
+        3.301,
+        3.592
+       ],
+       [
+        85,
+        3.301,
+        3.592
+       ],
+       [
+        86,
+        3.301,
+        3.592
+       ],
+       [
+        87,
+        3.301,
+        3.592
+       ],
+       [
+        88,
+        3.301,
+        3.592
+       ],
+       [
+        89,
+        3.301,
+        3.592
+       ],
+       [
+        90,
+        3.021,
+        3.312
+       ],
+       [
+        91,
+        3.021,
+        3.312
+       ],
+       [
+        92,
+        3.021,
+        3.312
+       ],
+       [
+        93,
+        3.021,
+        3.312
+       ],
+       [
+        94,
+        3.021,
+        3.312
+       ],
+       [
+        95,
+        3.021,
+        3.312
+       ],
+       [
+        96,
+        3.021,
+        3.312
+       ],
+       [
+        97,
+        3.021,
+        3.312
+       ],
+       [
+        98,
+        3.021,
+        3.312
+       ],
+       [
+        99,
+        3.021,
+        3.312
+       ],
+       [
+        100,
+        3.021,
+        3.312
+       ],
+       [
+        101,
+        3.021,
+        3.312
+       ],
+       [
+        102,
+        3.021,
+        3.312
+       ],
+       [
+        103,
+        3.021,
+        3.312
+       ],
+       [
+        104,
+        3.021,
+        3.312
+       ],
+       [
+        105,
+        3.291,
+        3.581
+       ],
+       [
+        106,
+        3.291,
+        3.581
+       ],
+       [
+        107,
+        3.291,
+        3.581
+       ],
+       [
+        108,
+        3.291,
+        3.581
+       ],
+       [
+        109,
+        3.291,
+        3.581
+       ],
+       [
+        110,
+        3.291,
+        3.581
+       ],
+       [
+        111,
+        3.291,
+        3.581
+       ],
+       [
+        112,
+        3.291,
+        3.581
+       ],
+       [
+        113,
+        3.291,
+        3.581
+       ],
+       [
+        114,
+        3.291,
+        3.581
+       ],
+       [
+        115,
+        3.291,
+        3.581
+       ],
+       [
+        116,
+        3.291,
+        3.581
+       ],
+       [
+        117,
+        3.291,
+        3.581
+       ],
+       [
+        118,
+        3.291,
+        3.581
+       ],
+       [
+        119,
+        3.292,
+        3.582
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--rt90",
+     "label": "90% band",
+     "segments": [
+      [
+       [
+        135,
+        1.44,
+        5.053
+       ],
+       [
+        136,
+        1.44,
+        5.053
+       ],
+       [
+        137,
+        1.44,
+        5.053
+       ],
+       [
+        138,
+        1.44,
+        5.053
+       ],
+       [
+        139,
+        1.44,
+        5.053
+       ],
+       [
+        140,
+        1.44,
+        5.053
+       ],
+       [
+        141,
+        1.44,
+        5.053
+       ],
+       [
+        142,
+        1.44,
+        5.053
+       ],
+       [
+        143,
+        1.44,
+        5.053
+       ],
+       [
+        144,
+        1.44,
+        5.053
+       ],
+       [
+        145,
+        1.44,
+        5.053
+       ],
+       [
+        146,
+        1.44,
+        5.053
+       ],
+       [
+        147,
+        1.44,
+        5.053
+       ],
+       [
+        148,
+        1.44,
+        5.053
+       ],
+       [
+        149,
+        2.204,
+        5.377
+       ],
+       [
+        150,
+        2.204,
+        5.377
+       ],
+       [
+        151,
+        2.204,
+        5.377
+       ],
+       [
+        152,
+        2.204,
+        5.377
+       ],
+       [
+        153,
+        2.204,
+        5.377
+       ],
+       [
+        154,
+        2.204,
+        5.377
+       ],
+       [
+        155,
+        2.204,
+        5.377
+       ],
+       [
+        156,
+        2.095,
+        5.268
+       ],
+       [
+        157,
+        2.095,
+        5.268
+       ],
+       [
+        158,
+        2.095,
+        5.268
+       ],
+       [
+        159,
+        2.095,
+        5.268
+       ],
+       [
+        160,
+        2.095,
+        5.268
+       ],
+       [
+        161,
+        2.095,
+        5.268
+       ],
+       [
+        162,
+        2.095,
+        5.268
+       ],
+       [
+        163,
+        1.501,
+        4.674
+       ],
+       [
+        164,
+        1.501,
+        4.674
+       ],
+       [
+        165,
+        1.501,
+        4.674
+       ],
+       [
+        166,
+        1.501,
+        4.674
+       ],
+       [
+        167,
+        1.501,
+        4.674
+       ],
+       [
+        168,
+        1.501,
+        4.674
+       ],
+       [
+        169,
+        1.501,
+        4.674
+       ],
+       [
+        170,
+        1.501,
+        4.674
+       ],
+       [
+        171,
+        1.501,
+        4.674
+       ],
+       [
+        172,
+        1.501,
+        4.674
+       ],
+       [
+        173,
+        1.501,
+        4.674
+       ],
+       [
+        174,
+        1.501,
+        4.674
+       ],
+       [
+        175,
+        1.501,
+        4.674
+       ],
+       [
+        176,
+        1.501,
+        4.674
+       ],
+       [
         177,
-        2.957,
-        2.957
+        1.541,
+        4.714
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--rt60",
+     "label": "60% band",
+     "segments": [
+      [
+       [
+        135,
+        2.42,
+        4.268
+       ],
+       [
+        136,
+        2.42,
+        4.268
+       ],
+       [
+        137,
+        2.42,
+        4.268
+       ],
+       [
+        138,
+        2.42,
+        4.268
        ],
        [
-        178,
-        2.957,
-        2.957
+        139,
+        2.42,
+        4.268
        ],
        [
-        179,
-        2.957,
-        2.957
+        140,
+        2.42,
+        4.268
        ],
        [
-        180,
-        2.957,
-        2.957
+        141,
+        2.42,
+        4.268
        ],
        [
-        181,
-        2.839,
-        3.134
+        142,
+        2.42,
+        4.268
        ],
        [
-        182,
-        2.791,
-        3.207
+        143,
+        2.42,
+        4.268
        ],
        [
-        183,
-        2.755,
-        3.261
+        144,
+        2.42,
+        4.268
        ],
        [
-        184,
-        2.724,
-        3.307
+        145,
+        2.42,
+        4.268
        ],
        [
-        185,
-        2.698,
-        3.346
+        146,
+        2.42,
+        4.268
        ],
        [
-        186,
-        2.675,
-        3.381
+        147,
+        2.42,
+        4.268
        ],
        [
-        187,
-        2.654,
-        3.413
+        148,
+        2.42,
+        4.268
        ],
        [
-        188,
-        2.634,
-        3.442
+        149,
+        3.008,
+        4.632
        ],
        [
-        189,
-        2.616,
-        3.469
+        150,
+        3.008,
+        4.632
        ],
        [
-        190,
-        2.6,
-        3.494
+        151,
+        3.008,
+        4.632
        ],
        [
-        191,
-        2.584,
-        3.518
+        152,
+        3.008,
+        4.632
        ],
        [
-        192,
-        2.569,
-        3.54
+        153,
+        3.008,
+        4.632
        ],
        [
-        193,
-        2.556,
-        3.56
+        154,
+        3.008,
+        4.632
        ],
        [
-        194,
-        2.543,
-        3.58
+        155,
+        3.008,
+        4.632
        ],
        [
-        195,
-        2.53,
-        3.598
+        156,
+        2.899,
+        4.523
        ],
        [
-        196,
-        2.527,
-        3.603
+        157,
+        2.899,
+        4.523
        ],
        [
-        197,
-        2.524,
-        3.608
+        158,
+        2.899,
+        4.523
        ],
        [
-        198,
-        2.521,
-        3.612
+        159,
+        2.899,
+        4.523
        ],
        [
-        199,
-        2.518,
-        3.617
+        160,
+        2.899,
+        4.523
        ],
        [
-        200,
-        2.515,
-        3.621
+        161,
+        2.899,
+        4.523
        ],
        [
-        201,
-        2.512,
-        3.626
+        162,
+        2.899,
+        4.523
        ],
        [
-        202,
-        2.509,
-        3.63
+        163,
+        2.305,
+        3.929
        ],
        [
-        203,
-        2.506,
-        3.634
+        164,
+        2.305,
+        3.929
        ],
        [
-        204,
-        2.503,
-        3.639
+        165,
+        2.305,
+        3.929
        ],
        [
-        205,
-        2.501,
-        3.643
+        166,
+        2.305,
+        3.929
        ],
        [
-        206,
-        2.498,
-        3.647
+        167,
+        2.305,
+        3.929
        ],
        [
-        207,
-        2.495,
-        3.651
+        168,
+        2.305,
+        3.929
        ],
        [
-        208,
-        2.493,
-        3.655
+        169,
+        2.305,
+        3.929
        ],
        [
-        209,
-        2.49,
-        3.659
+        170,
+        2.305,
+        3.929
        ],
        [
-        210,
-        2.487,
-        3.663
+        171,
+        2.305,
+        3.929
        ],
        [
-        211,
-        2.482,
-        3.671
+        172,
+        2.305,
+        3.929
        ],
        [
-        212,
-        2.476,
-        3.679
+        173,
+        2.305,
+        3.929
        ],
+       [
+        174,
+        2.305,
+        3.929
+       ],
+       [
+        175,
+        2.305,
+        3.929
+       ],
+       [
+        176,
+        2.305,
+        3.929
+       ],
+       [
+        177,
+        2.345,
+        3.969
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--rt30",
+     "label": "30% band",
+     "segments": [
+      [
        [
-        213,
-        2.471,
-        3.687
+        135,
+        2.976,
+        3.823
        ],
        [
-        214,
-        2.466,
-        3.695
+        136,
+        2.976,
+        3.823
        ],
        [
-        215,
-        2.461,
-        3.702
+        137,
+        2.976,
+        3.823
        ],
        [
-        216,
-        2.456,
-        3.71
+        138,
+        2.976,
+        3.823
        ],
        [
-        217,
-        2.452,
-        3.717
+        139,
+        2.976,
+        3.823
        ],
        [
-        218,
-        2.447,
-        3.723
+        140,
+        2.976,
+        3.823
        ],
        [
-        219,
-        2.443,
-        3.73
+        141,
+        2.976,
+        3.823
        ],
        [
-        220,
-        2.438,
-        3.737
+        142,
+        2.976,
+        3.823
        ],
        [
-        221,
-        2.434,
-        3.743
+        143,
+        2.976,
+        3.823
        ],
        [
-        222,
-        2.43,
-        3.749
+        144,
+        2.976,
+        3.823
        ],
        [
-        223,
-        2.426,
-        3.755
+        145,
+        2.976,
+        3.823
        ],
        [
-        224,
-        2.422,
-        3.761
+        146,
+        2.976,
+        3.823
        ],
        [
-        225,
-        2.418,
-        3.767
+        147,
+        2.976,
+        3.823
        ],
        [
-        226,
-        2.418,
-        3.767
+        148,
+        2.976,
+        3.823
        ],
        [
-        227,
-        2.418,
-        3.767
+        149,
+        3.465,
+        4.208
        ],
        [
-        228,
-        2.418,
-        3.767
+        150,
+        3.465,
+        4.208
        ],
        [
-        229,
-        2.418,
-        3.767
+        151,
+        3.465,
+        4.208
        ],
        [
-        230,
-        2.418,
-        3.767
+        152,
+        3.465,
+        4.208
        ],
        [
-        231,
-        2.418,
-        3.767
+        153,
+        3.465,
+        4.208
        ],
        [
-        232,
-        2.418,
-        3.767
+        154,
+        3.465,
+        4.208
        ],
        [
-        233,
-        2.418,
-        3.767
+        155,
+        3.465,
+        4.208
        ],
        [
-        234,
-        2.418,
-        3.767
+        156,
+        3.356,
+        4.099
        ],
        [
-        235,
-        2.418,
-        3.767
+        157,
+        3.356,
+        4.099
        ],
        [
-        236,
-        2.418,
-        3.767
+        158,
+        3.356,
+        4.099
        ],
        [
-        237,
-        2.418,
-        3.767
+        159,
+        3.356,
+        4.099
        ],
        [
-        238,
-        2.418,
-        3.767
+        160,
+        3.356,
+        4.099
        ],
        [
-        239,
-        2.418,
-        3.767
+        161,
+        3.356,
+        4.099
        ],
        [
-        240,
-        2.418,
-        3.767
+        162,
+        3.356,
+        4.099
        ],
        [
-        241,
-        2.418,
-        3.767
+        163,
+        2.762,
+        3.505
        ],
        [
-        242,
-        2.418,
-        3.767
+        164,
+        2.762,
+        3.505
        ],
        [
-        243,
-        2.418,
-        3.767
+        165,
+        2.762,
+        3.505
        ],
        [
-        244,
-        2.418,
-        3.767
+        166,
+        2.762,
+        3.505
        ],
        [
-        245,
-        2.418,
-        3.767
+        167,
+        2.762,
+        3.505
        ],
        [
-        246,
-        2.418,
-        3.767
+        168,
+        2.762,
+        3.505
        ],
        [
-        247,
-        2.418,
-        3.767
+        169,
+        2.762,
+        3.505
        ],
        [
-        248,
-        2.418,
-        3.767
+        170,
+        2.762,
+        3.505
        ],
        [
-        249,
-        2.418,
-        3.767
+        171,
+        2.762,
+        3.505
        ],
        [
-        250,
-        2.418,
-        3.767
+        172,
+        2.762,
+        3.505
        ],
        [
-        251,
-        2.418,
-        3.767
+        173,
+        2.762,
+        3.505
        ],
        [
-        252,
-        2.418,
-        3.767
+        174,
+        2.762,
+        3.505
        ],
        [
-        253,
-        2.418,
-        3.767
+        175,
+        2.762,
+        3.505
        ],
        [
-        254,
-        2.418,
-        3.767
+        176,
+        2.762,
+        3.505
        ],
        [
-        255,
-        2.333,
-        3.895
+        177,
+        2.802,
+        3.545
        ]
       ]
      ]
@@ -7769,16 +7786,28 @@
    ],
    "notes": [
     {
-     "i": 156,
-     "y": 2.85,
+     "i": 149,
+     "y": 3.851,
      "n": 1,
-     "text": "surveys Oct −0.54"
+     "text": "INEI flash Sep +0.41"
+    },
+    {
+     "i": 156,
+     "y": 3.742,
+     "n": 2,
+     "text": "surveys Oct, imports Sep, terms of trade Sep −0.11"
     },
     {
      "i": 163,
-     "y": 2.957,
-     "n": 2,
-     "text": "monthly GDP Sep, cement Sep, quarterly GDP Q3 +0.11"
+     "y": 3.148,
+     "n": 3,
+     "text": "US industry Oct, public investment Oct, monthly GDP Sep, quarterly GDP Q3 −0.59"
+    },
+    {
+     "i": 177,
+     "y": 3.188,
+     "n": 4,
+     "text": "INEI flash Oct +0.04"
     }
    ],
    "points": [
@@ -7806,7 +7835,7 @@
     }
    ],
    "unit": "%",
-   "aria": "The whole 2026Q3 nowcast cycle and its outcome, then the 2026Q4 nowcast so far with real-time 50% and 68% bands, member models and the range the nowcast can still move through until GDP is published."
+   "aria": "The whole 2026Q3 nowcast cycle and its outcome, then the 2026Q4 nowcast so far with real-time 30%, 60% and 90% bands, and today's value carried ahead until GDP is published."
   },
   "gdp": {
    "x": [
@@ -7899,14 +7928,15 @@
    "points": [
     {
      "i": 12,
-     "y": 2.96,
-     "lo": 2.04,
-     "hi": 4.34,
-     "text": "nowcast 2.96"
+     "y": 3.19,
+     "lo": 2.35,
+     "hi": 3.97,
+     "band": "60% band",
+     "text": "nowcast 3.19"
     }
    ],
    "unit": "%",
-   "aria": "Real GDP growth, last 12 quarters, and the 2026Q4 nowcast with its 68% band."
+   "aria": "Real GDP growth, last 12 quarters, and the 2026Q4 nowcast with its 60% band."
   },
   "gap": {
    "x": [
@@ -9018,10 +9048,11 @@
    "points": [
     {
      "i": 107,
-     "y": -1.2591940295982629,
-     "lo": -6.14785207878786,
-     "hi": 2.368939833582411,
-     "text": "−1.26"
+     "y": -1.3838276068910675,
+     "lo": -6.263679649487375,
+     "hi": 2.179768831291828,
+     "band": "68% band",
+     "text": "−1.38"
     }
    ],
    "offscale": [
@@ -10144,9 +10175,10 @@
    "points": [
     {
      "i": 107,
-     "y": 3.221848841059682,
-     "lo": 1.8633383182038143,
-     "hi": 4.423013928798665,
+     "y": 3.2217999220461024,
+     "lo": 1.8633431583664062,
+     "hi": 4.422959878194434,
+     "band": "68% band",
      "text": "3.22"
     }
    ],
@@ -10185,79 +10217,95 @@
    ],
    "lines": [
     {
-     "cls": "ch-line--ink",
-     "label": "Bridge (leaders)",
-     "segments": [
-      [
-       [
-        4,
-        0.981
-       ],
-       [
-        5,
-        1.001
-       ],
-       [
-        6,
-        0.612
-       ],
-       [
-        7,
-        0.612
-       ],
-       [
-        8,
-        0.612
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-line--context",
-     "label": "P-MIDAS (leaders)",
+     "cls": "ch-line--alt2",
+     "label": "DFM (m/m)",
      "segments": [
       [
        [
         0,
-        1.504
+        1.16
        ],
        [
         1,
-        1.608
+        1.16
        ],
        [
         2,
-        1.318
+        1.135
        ],
        [
         3,
-        1.324
+        1.103
        ],
        [
         4,
-        1.07
+        0.869
        ],
        [
         5,
-        1.016
+        0.677
        ],
        [
         6,
-        0.932
+        0.436
        ],
        [
         7,
-        0.932
+        0.412
        ],
        [
         8,
-        0.932
+        0.413
        ]
       ]
      ]
     },
     {
-     "cls": "ch-line--alt",
+     "cls": "ch-line--alt3",
+     "label": "BVAR (monthly)",
+     "segments": [
+      [
+       [
+        0,
+        1.43
+       ],
+       [
+        1,
+        1.271
+       ],
+       [
+        2,
+        1.238
+       ],
+       [
+        3,
+        1.063
+       ],
+       [
+        4,
+        0.898
+       ],
+       [
+        5,
+        0.636
+       ],
+       [
+        6,
+        0.502
+       ],
+       [
+        7,
+        0.363
+       ],
+       [
+        8,
+        0.365
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--ink",
      "label": "Bridge (INEI flash, sectoral)",
      "segments": [
       [
@@ -10296,50 +10344,6 @@
        [
         8,
         0.363
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-line--muted",
-     "label": "Random walk",
-     "segments": [
-      [
-       [
-        0,
-        2.015
-       ],
-       [
-        1,
-        2.015
-       ],
-       [
-        2,
-        1.254
-       ],
-       [
-        3,
-        1.254
-       ],
-       [
-        4,
-        1.254
-       ],
-       [
-        5,
-        1.254
-       ],
-       [
-        6,
-        1.254
-       ],
-       [
-        7,
-        1.254
-       ],
-       [
-        8,
-        1.254
        ]
       ]
      ]
@@ -10389,45 +10393,89 @@
      ]
     },
     {
-     "cls": "ch-line--accent",
-     "label": "Adaptive ensemble",
+     "cls": "ch-line--muted",
+     "label": "Random walk",
      "segments": [
       [
        [
         0,
-        1.474
+        2.015
        ],
        [
         1,
-        1.499
+        2.015
        ],
        [
         2,
-        1.21
+        1.254
        ],
        [
         3,
-        1.216
+        1.254
        ],
        [
         4,
-        0.887
+        1.254
        ],
        [
         5,
-        0.8
+        1.254
        ],
        [
         6,
-        0.613
+        1.254
        ],
        [
         7,
-        0.613
+        1.254
        ],
        [
         8,
-        0.613
+        1.254
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--accent",
+     "label": "Ensemble",
+     "segments": [
+      [
+       [
+        0,
+        1.168
+       ],
+       [
+        1,
+        1.114
+       ],
+       [
+        2,
+        1.084
+       ],
+       [
+        3,
+        0.939
+       ],
+       [
+        4,
+        0.739
+       ],
+       [
+        5,
+        0.571
+       ],
+       [
+        6,
+        0.449
+       ],
+       [
+        7,
+        0.339
+       ],
+       [
+        8,
+        0.339
        ]
       ]
      ]

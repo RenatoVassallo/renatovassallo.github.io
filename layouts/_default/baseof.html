@@ -3,8 +3,8 @@
 <head>
   {{- partial "head.html" . -}}
 </head>
-<body class="{{ block "bodyclass" . }}page{{ end }}">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="{{ block "bodyclass" . }}page{{ end }}"{{ if ne site.Language.Lang "en" }} data-ui="{{ dict "theme_dark" (T "ui_theme_dark") "theme_light" (T "ui_theme_light") "copy" (T "ui_copy") "copied" (T "ui_copied") "code_copied" (T "ui_code_copied") "copy_blocked" (T "ui_copy_blocked") | jsonify }}"{{ end }}>
+  <a class="skip-link" href="#main">{{ T "ui_skip" }}</a>
   {{- partial "header.html" . -}}
   <main id="main" class="{{ block "mainclass" . }}{{ end }}">
     {{- block "main" . }}{{ end -}}

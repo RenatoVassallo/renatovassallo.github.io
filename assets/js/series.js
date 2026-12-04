@@ -4,14 +4,30 @@
    complete chart. With it, each [data-series] box re-renders the same chart (same
    classes and viewBox, so no layout shift) from its embedded JSON and adds the
    interaction. Follows main.js: init(root) is idempotent per <main>, never looks
-   elements up by id, and re-runs on `bundle:route`. */
+   elements up by id, and re-runs on `bundle:route`.
+   Language: each box carries its strings and decimal separator in data-i18n
+   (from Hugo's i18n/<lang>.yaml via partials/fig-series.html); the English below
+   is only the fallback when the attribute is missing. */
 (function () {
   "use strict";
 
   var MINUS = "−";
+  var EN = {
+    dec: ".", hint: "Hover for values · drag to zoom", all: "All", y10: "10y", y5: "5y",
+    reset: "Reset zoom", value: "value", band: "68% band", to: " to ", estimate: "estimate",
+    zoomed: "Zoomed to {a} to {b}.", keys: "Use the arrow keys to read values."
+  };
 
-  function num(v, d) {
+  function strings(box) {
+    var t = {}, k, u = null;
+    try { u = JSON.parse(box.getAttribute("data-i18n") || "null"); } catch (e) { u = null; }
+    for (k in EN) t[k] = u && typeof u[k] === "string" ? u[k] : EN[k];
+    return t;
+  }
+  /* numbers in the page language: U+2212 minus, i18n decimal separator */
+  function num(v, d, t) {
     var s = Number(v).toFixed(d == null ? 2 : d);
+    if (t && t.dec !== ".") s = s.replace(".", t.dec);
     return s.charAt(0) === "-" ? MINUS + s.slice(1) : s;
   }
   function esc(s) {
@@ -87,15 +103,15 @@
 
     var o = ['<svg class="series series--live" viewBox="0 0 ' + W + " " + H +
       '" role="img" tabindex="0" aria-label="' + esc(d.aria) +
-      (st.zoomed ? " Zoomed to " + d.x[a] + " to " + d.x[b] + "." : "") +
-      ' Use the arrow keys to read values." style="--fs:' + fs + 'px">'];
+      (st.zoomed ? " " + esc(st.t.zoomed.replace("{a}", d.x[a]).replace("{b}", d.x[b])) : "") +
+      " " + esc(st.t.keys) + '" style="--fs:' + fs + 'px">'];
     var step = niceStep(y1 - y0), v;
     o.push('<g class="series__grid">');
     for (v = Math.ceil(y0 / step - 1e-9) * step; v <= y1 + 1e-9; v += step) {
       o.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f(Y(v)) + '" y2="' + f(Y(v)) + '"' +
         (d.zero && Math.abs(v) < 1e-9 ? ' class="series__zero"' : "") + "/>");
       o.push('<text class="ch-tick" x="' + f(L - fs * 0.5) + '" y="' + f(Y(v) + fs * 0.35) +
-        '" text-anchor="end">' + num(v, step < 1 ? 1 : 0) + "</text>");
+        '" text-anchor="end">' + num(v, step < 1 ? 1 : 0, st.t) + "</text>");
     }
     o.push('</g><g class="series__xaxis">');
     ticks(st).forEach(function (t) {
@@ -184,7 +200,7 @@
   }
 
   function show(box, i) {
-    var st = box._series, d = st.d, g = st.geo, unit = d.unit || "";
+    var st = box._series, d = st.d, g = st.geo, unit = d.unit || "", t = st.t;
     st.cur = i;
     var x = g.X(i), cross = st.svg.querySelector(".series__cross");
     cross.setAttribute("x1", x.toFixed(1)); cross.setAttribute("x2", x.toFixed(1));
@@ -195,20 +211,21 @@
       if (v == null) return;
       dots.push('<circle class="series__hl ' + s.line.cls + '" cx="' + x.toFixed(1) + '" cy="' + g.Y(v).toFixed(1) + '" r="4"/>');
       rows.push('<li><span class="legend__sw legend__sw--' + s.line.cls.replace("ch-line--", "") + '"></span>' +
-        esc(s.line.label || "value") + "<b>" + num(v) + unit + "</b></li>");
+        esc(s.line.label || t.value) + "<b>" + num(v, 2, t) + unit + "</b></li>");
     });
-    st.lk.bands.forEach(function (s) {
+    /* bands are drawn widest first (so narrower shades sit on top); list them narrowest first */
+    st.lk.bands.slice().reverse().forEach(function (s) {
       var bd = s.at[i];
       if (!bd || Math.abs(bd[1] - bd[0]) < 1e-9) return;
       var mod = s.band.cls.replace("ch-band--", "");
       rows.push('<li><span class="series-tip__band series-tip__band--' + esc(mod) + '"></span>' +
-        esc(s.band.label || "68% band") + "<b>" + num(bd[0]) + " to " + num(bd[1]) + unit + "</b></li>");
+        esc(s.band.label || t.band) + "<b>" + num(bd[0], 2, t) + esc(t.to) + num(bd[1], 2, t) + unit + "</b></li>");
     });
     (d.points || []).forEach(function (p) {
       if (p.i !== i) return;
       rows.push('<li><span class="series-tip__pt' + (p.cls ? " series-tip__pt--prev" : "") + '"></span>' +
-        esc(p.text && p.cls ? p.text.replace(/ [\u2212\-]?[\d.]+$/, "") : (p.lo != null ? "estimate" : "value")) + "<b>" + num(p.y) + unit + "</b></li>");
-      if (p.lo != null) rows.push("<li><span class=\"series-tip__band\"></span>68% band<b>" + num(p.lo) + " to " + num(p.hi) + unit + "</b></li>");
+        esc(p.text && p.cls ? p.text.replace(/ [\u2212\-]?[\d.,]+$/, "") : (p.lo != null ? t.estimate : t.value)) + "<b>" + num(p.y, 2, t) + unit + "</b></li>");
+      if (p.lo != null) rows.push("<li><span class=\"series-tip__band\"></span>" + esc(p.band || t.band) + "<b>" + num(p.lo, 2, t) + esc(t.to) + num(p.hi, 2, t) + unit + "</b></li>");
     });
     (d.notes || []).forEach(function (nt) {
       if (nt.i === i) rows.push('<li class="series-tip__note"><span class="move__n">' + nt.n + "</span>" + esc(nt.text) + "</li>");
@@ -293,17 +310,17 @@
   }
 
   function tools(box) {
-    var st = box._series, n = st.d.x.length, html = [];
+    var st = box._series, n = st.d.x.length, html = [], t = st.t;
     st.presets = isQuarterly(st.d) && n >= 24;
     if (st.presets) {
-      html.push('<button type="button" data-range="all">All</button>');
-      if (n > 45) html.push('<button type="button" data-range="' + Math.max(0, n - 41) + '">10y</button>');
-      html.push('<button type="button" data-range="' + Math.max(0, n - 21) + '">5y</button>');
+      html.push('<button type="button" data-range="all">' + esc(t.all) + "</button>");
+      if (n > 45) html.push('<button type="button" data-range="' + Math.max(0, n - 41) + '">' + esc(t.y10) + "</button>");
+      html.push('<button type="button" data-range="' + Math.max(0, n - 21) + '">' + esc(t.y5) + "</button>");
     }
-    html.push('<button type="button" data-range="reset" hidden>Reset zoom</button>');
+    html.push('<button type="button" data-range="reset" hidden>' + esc(t.reset) + "</button>");
     var bar = document.createElement("div");
     bar.className = "series-tools";
-    bar.innerHTML = '<span class="series-tools__hint">Hover for values · drag to zoom</span>' + html.join("");
+    bar.innerHTML = '<span class="series-tools__hint">' + esc(t.hint) + "</span>" + html.join("");
     bar.addEventListener("click", function (e) {
       var bt = e.target.closest("button");
       if (!bt) return;
@@ -323,7 +340,7 @@
     var d;
     try { d = JSON.parse(src.textContent); } catch (e) { return; }
     box.setAttribute("data-series-ready", "");
-    box._series = { d: d, lk: lookups(d), a: 0, b: d.x.length - 1, zoomed: false,
+    box._series = { d: d, lk: lookups(d), a: 0, b: d.x.length - 1, zoomed: false, t: strings(box),
       w: +box.getAttribute("data-w"), h: +box.getAttribute("data-h"), fs: +box.getAttribute("data-fs") };
     var tip = document.createElement("div");
     tip.className = "series-tip"; tip.hidden = true;

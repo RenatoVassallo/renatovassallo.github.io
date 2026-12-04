@@ -2,30 +2,34 @@
 {{ define "mainclass" }}post{{ end }}
 {{ define "main" }}
 {{- /* A bulletin is a frozen snapshot: its numbers live in its own front matter
-       (written by NowForecasting products/site_export.py), never in site data. */ -}}
+       (written by NowForecasting products/site_export.py), never in site data.
+       <date>.es.md is the Spanish translation of <date>.md. */ -}}
 {{- $n := .Params.nowcast -}}
 {{- $c := .Params.change -}}
-{{- $minus := "−" -}}
+{{- /* the band level is stored per bulletin (nowcast.level); bulletins written before
+       it was stored carry lo68/hi68 and are read as 68 */ -}}
+{{- $lvl := int ($n.level | default 68) -}}
 <div class="wrap">
   <div class="grid">
     <header class="phead post-head">
-      <p class="crumbs"><a href="{{ "/nowcast/" | relURL }}">Nowcast</a><span aria-hidden="true">/</span><a href="{{ "/nowcast/bulletins/" | relURL }}">Bulletins</a></p>
+      {{- partial "nc-lang.html" . }}
+      <p class="crumbs"><a href="{{ "/nowcast/" | relLangURL }}">Nowcast</a><span aria-hidden="true">/</span><a href="{{ "/nowcast/bulletins/" | relLangURL }}">{{ T "nc_bulletins_h" }}</a></p>
       <h1 class="phead__title post-head__title">{{ .Title }}</h1>
       {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
     <dl class="readout mod--flush">
-      <div><dt class="label">Nowcast {{ $n.quarter }}, % y/y</dt><dd class="readout__n nc-accent">{{ printf "%.2f" $n.value }}</dd></div>
-      <div><dt class="label">68% band</dt><dd class="readout__n">{{ printf "%.1f" $n.lo68 }}<span class="muted" aria-hidden="true">–</span><span class="sr-only"> to </span>{{ printf "%.1f" $n.hi68 }}</dd></div>
-      <div><dt class="label">Change since {{ (time.AsTime $c.from).Format "2 Jan" }}</dt><dd class="readout__n">{{ if eq $c.delta 0.0 }}0.00{{ else }}{{ replace (printf "%+.2f" $c.delta) "-" $minus }}{{ end }}</dd></div>
-      <div><dt class="label">Days to publication</dt><dd class="readout__n">{{ $n.days_to_publication }}</dd></div>
+      <div><dt class="label">{{ T "nc_readout_nowcast" (dict "q" $n.quarter) }}</dt><dd class="readout__n nc-accent">{{ partial "num.html" (dict "v" $n.value) }}</dd></div>
+      <div><dt class="label">{{ T "nc_band" (dict "lvl" $lvl) }}</dt><dd class="readout__n">{{ partial "num.html" (dict "v" (index $n (printf "lo%d" $lvl)) "f" "%.1f") }}<span class="muted" aria-hidden="true">–</span><span class="sr-only">{{ T "nc_to" }}</span>{{ partial "num.html" (dict "v" (index $n (printf "hi%d" $lvl)) "f" "%.1f") }}</dd></div>
+      <div><dt class="label">{{ T "nc_change_since" (dict "date" (partial "date.html" (dict "t" $c.from "f" "day"))) }}</dt><dd class="readout__n">{{ if eq $c.delta 0.0 }}{{ partial "num.html" (dict "v" 0.0) }}{{ else }}{{ partial "num.html" (dict "v" $c.delta "f" "%+.2f" "m" true) }}{{ end }}</dd></div>
+      <div><dt class="label">{{ T "nc_days_to_pub" }}</dt><dd class="readout__n">{{ $n.days_to_publication }}</dd></div>
     </dl>
   </div>
 
   <div class="grid post-grid tight">
     <aside class="mod l-3 rail">
-      <p class="label">Published</p>
-      <p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
-      <p class="label nc-rail-gap">Run</p>
+      <p class="label">{{ T "nc_th_published" }}</p>
+      <p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "t" .Date "f" "long") }}</time></p>
+      <p class="label nc-rail-gap">{{ T "nc_run" }}</p>
       <p class="mono nc-small">{{ .Params.run_id }}</p>
     </aside>
     <article class="mod l-9 post-body">
@@ -35,23 +39,23 @@
       {{- with .Params.parts }}
       <div class="table-scroll">
         <table>
-          <thead><tr><th scope="col">Contribution</th><th scope="col">pp</th><th scope="col">Model moved</th><th scope="col">Weight</th></tr></thead>
+          <thead><tr><th scope="col">{{ T "nc_th_contribution" }}</th><th scope="col">{{ T "nc_pp" }}</th><th scope="col">{{ T "nc_th_model_moved" }}</th><th scope="col">{{ T "nc_th_weight" }}</th></tr></thead>
           <tbody>
             {{- range $p := . }}
-            <tr><td>{{ $p.label }}</td><td>{{ replace (printf "%+.2f" $p.value) "-" $minus }}</td><td>{{ with $p.member_from }}{{ printf "%.2f" . }} → {{ printf "%.2f" $p.member_to }}{{ else }}·{{ end }}</td><td>{{ with $p.weight }}{{ printf "%.2f" . }}{{ else }}·{{ end }}</td></tr>
+            <tr><td>{{ $p.label }}</td><td>{{ partial "num.html" (dict "v" $p.value "f" "%+.2f" "m" true) }}</td><td>{{ with $p.member_from }}{{ partial "num.html" (dict "v" .) }} → {{ partial "num.html" (dict "v" $p.member_to) }}{{ else }}·{{ end }}</td><td>{{ with $p.weight }}{{ partial "num.html" (dict "v" .) }}{{ else }}·{{ end }}</td></tr>
             {{- end }}
           </tbody>
         </table>
       </div>
       {{- end }}
-      <p class="nc-note"><a href="{{ "/nowcast/" | relURL }}">Current nowcast and charts</a> · <a href="{{ (printf "data/nowcast/vintages/%s.json" (.Date.Format "2006-01-02")) | relURL }}">data for this bulletin</a></p>
+      <p class="nc-note"><a href="{{ "/nowcast/" | relLangURL }}">{{ T "nc_current_link" }}</a> · <a href="{{ (printf "data/nowcast/vintages/%s.json" (.Date.Format "2006-01-02")) | relURL }}">{{ T "nc_bulletin_data" }}</a></p>
     </article>
   </div>
 
   {{- if or .PrevInSection .NextInSection }}
-  <nav class="grid post-nav tight" aria-label="More bulletins">
-    <div class="mod l-6 m-6">{{ with .NextInSection }}<p class="label">Newer</p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
-    <div class="mod l-6 m-6 post-nav__next">{{ with .PrevInSection }}<p class="label">Older</p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+  <nav class="grid post-nav tight" aria-label="{{ T "nc_more_bulletins" }}">
+    <div class="mod l-6 m-6">{{ with .NextInSection }}<p class="label">{{ T "nc_newer" }}</p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+    <div class="mod l-6 m-6 post-nav__next">{{ with .PrevInSection }}<p class="label">{{ T "nc_older" }}</p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
   </nav>
   {{- end }}
 </div>

@@ -1,8 +1,7 @@
-id,name,type,role,family,nowcast,weight,in_ensemble,rmse,rel_rw,coverage,best
-Adaptive-IC,Adaptive ensemble,Ensemble,headline,blend,2.957,,True,0.695,0.551,1.0,True
-Bridge(leaders),Bridge (leaders),Bridge regression,member,signals,,0.0,True,0.775,0.615,0.517,False
-P-MIDAS(leaders),P-MIDAS (leaders),Mixed-frequency (MIDAS),member,signals,2.874,0.5,True,0.969,0.768,1.0,False
-"Bridge (INEI flash, sectoral)","Bridge (INEI flash, sectoral)","Flash bridge, by sector",challenger,signals,3.86,,False,0.573,0.454,1.0,False
-RW,Random walk,Naive,member,memory,3.041,0.5,True,1.262,1.0,1.0,False
-M-AR,"AR, monthly GDP",Monthly autoregression,reference,memory,3.032,,False,0.741,0.587,1.0,False
-Q-AR,"AR(1), quarterly",Autoregression,reference,memory,3.414,,False,1.386,1.098,1.0,False
+id,name,type,role,nowcast,weight,in_ensemble,rmse,rel_rw,coverage,best
+Ensemble,Ensemble,Equal-weight average,headline,3.188,,True,0.814,0.559,1.0,True
+DFM (m/m),DFM (m/m),Dynamic factor model,member,3.186,0.333,True,0.878,0.602,1.0,False
+BVAR (monthly),BVAR (monthly),Bayesian VAR,member,2.517,0.333,True,0.946,0.649,1.0,False
+"Bridge (INEI flash, sectoral)","Bridge (INEI flash, sectoral)","Flash bridge, by sector",member,3.86,0.333,True,1.097,0.753,1.0,False
+M-AR,"AR, monthly GDP",Monthly autoregression,reference,3.032,,False,1.308,0.897,1.0,False
+RW,Random walk,Naive,reference,3.041,,False,1.458,1.0,1.0,False

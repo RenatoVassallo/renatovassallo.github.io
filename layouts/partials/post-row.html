@@ -1,9 +1,9 @@
 <li class="prow" data-search="{{ lower (printf "%s %s %s" .Title (.Description | default "") (delimit (.Params.tags | default slice) " ")) }}">
-  <p class="prow__date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>
+  <p class="prow__date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "t" .Date) }}</time></p>
   <div class="prow__main">
     <h3 class="prow__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     {{- with .Description }}<p class="prow__desc">{{ . }}</p>{{ end }}
     {{- with .Params.tags }}<p class="tag-row">{{ range . }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</p>{{ end }}
   </div>
-  <p class="prow__meta">{{ with .Params.categories }}<span>{{ index . 0 }}</span>{{ end }}<span>{{ .ReadingTime }} min read</span></p>
+  <p class="prow__meta">{{ with .Params.categories }}<span>{{ index . 0 }}</span>{{ end }}<span>{{ T "min_read" (dict "n" .ReadingTime) }}</span></p>
 </li>

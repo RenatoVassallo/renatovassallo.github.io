@@ -1,0 +1,11 @@
+{{- /* EN / ES switch for the nowcast pages: links to this page's translations only,
+       so it shows nothing on a page that has none (an older bulletin). */ -}}
+{{- if .IsTranslated }}
+<nav class="nc-lang" aria-label="{{ T "nc_lang_aria" }}">
+  {{- range $i, $p := .AllTranslations }}
+  {{- if $i }}<span aria-hidden="true">/</span>{{ end }}
+  {{- if eq $p.Lang $.Lang }}<span aria-current="page" lang="{{ $p.Lang }}" title="{{ $p.Language.LanguageName }}">{{ upper $p.Lang }}</span>
+  {{- else }}<a href="{{ $p.RelPermalink }}" hreflang="{{ $p.Language.LanguageCode }}" lang="{{ $p.Lang }}" title="{{ $p.Language.LanguageName }}">{{ upper $p.Lang }}</a>{{ end }}
+  {{- end }}
+</nav>
+{{- end }}

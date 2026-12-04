@@ -4,7 +4,8 @@
 <div class="wrap">
   <div class="grid">
     <header class="phead">
-      <p class="crumbs"><a href="{{ "/nowcast/" | relURL }}">Nowcast</a><span aria-hidden="true">/</span><span>Archive</span></p>
+      {{- partial "nc-lang.html" . }}
+      <p class="crumbs"><a href="{{ "/nowcast/" | relLangURL }}">Nowcast</a><span aria-hidden="true">/</span><span>{{ T "nc_archive" }}</span></p>
       <h1 class="phead__title">{{ .Title }}</h1>
       {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>

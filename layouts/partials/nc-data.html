@@ -1,0 +1,5 @@
+{{- /* The nowcast page data in the page language: data/nowcast/peru.json (English) or
+       peru.<lang>.json, both written by NowForecasting products/site_export.py. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $key := cond (eq $lang "en") "peru" (printf "peru.%s" $lang) -}}
+{{- return index site.Data.nowcast $key | default site.Data.nowcast.peru -}}

@@ -8,7 +8,7 @@
       <p class="nf__lead">The page you&rsquo;re looking for doesn&rsquo;t exist, or it may have moved.</p>
       <p class="btn-row"><a class="btn btn--primary" href="{{ "/" | relURL }}">Back home <span class="arr" aria-hidden="true">&rarr;</span></a></p>
       <ul class="nf__links">
-        {{- range site.Menus.main }}<li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>{{ end }}
+        {{- range site.Menus.main }}<li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>{{ end }}
       </ul>
     </section>
     <figure class="mod l-7 nf__fig" aria-label="Illustrative fan chart">
