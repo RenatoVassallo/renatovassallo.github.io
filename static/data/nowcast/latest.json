@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-04",
- "run_id": "2026-12-04__163856",
- "code_version": "a2bd3f8+dirty.c3e55a95",
+ "run_id": "2026-12-04__165924",
+ "code_version": "71ec267+dirty.473adbcf",
  "evaluation": "pseudo_real_time_final_vintage",
  "target": "Real GDP, year-on-year growth (%), seasonally adjusted (BCRP PN02538AQ)",
  "nowcast": {
@@ -111,7 +111,7 @@
   {
    "date": "2026-10-23",
    "value": 3.389,
-   "info_index": 0.485,
+   "info_index": 0.489,
    "members": {
     "Adaptive-IC": 3.389,
     "P-MIDAS(leaders)": 3.914,
@@ -129,7 +129,7 @@
   {
    "date": "2026-10-30",
    "value": 3.389,
-   "info_index": 0.494,
+   "info_index": 0.499,
    "members": {
     "Adaptive-IC": 3.389,
     "P-MIDAS(leaders)": 3.914,
@@ -147,7 +147,7 @@
   {
    "date": "2026-11-06",
    "value": 3.389,
-   "info_index": 0.515,
+   "info_index": 0.516,
    "members": {
     "Adaptive-IC": 3.389,
     "P-MIDAS(leaders)": 3.914,
@@ -165,7 +165,7 @@
   {
    "date": "2026-11-13",
    "value": 2.85,
-   "info_index": 0.571,
+   "info_index": 0.576,
    "members": {
     "Adaptive-IC": 2.85,
     "P-MIDAS(leaders)": 2.837,
@@ -183,7 +183,7 @@
   {
    "date": "2026-11-20",
    "value": 2.957,
-   "info_index": 0.623,
+   "info_index": 0.627,
    "members": {
     "Adaptive-IC": 2.957,
     "P-MIDAS(leaders)": 2.874,
@@ -201,7 +201,7 @@
   {
    "date": "2026-11-27",
    "value": 2.957,
-   "info_index": 0.632,
+   "info_index": 0.637,
    "members": {
     "Adaptive-IC": 2.957,
     "P-MIDAS(leaders)": 2.874,
@@ -603,7 +603,7 @@
    "error": -0.239
   },
   {
-   "run": "2026-12-04__163856",
+   "run": "2026-12-04__165924",
    "as_of": "2026-12-04",
    "quarter": "2026Q4",
    "days_to_publication": 78,
