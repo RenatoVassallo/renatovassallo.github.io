@@ -1,0 +1,8 @@
+{{- /* Why NowForecasting: purpose and motto. Shared by the monitor and the
+       bulletins. "data" is the href of the downloads section from that page. */ -}}
+{{- $txt := replace (T "nc_purpose") `href="#data-h"` (printf `href="%s"` .data) -}}
+<aside class="nc-purpose" aria-label="{{ T "nc_purpose_h" }}">
+  <p class="label">{{ T "nc_purpose_h" }}</p>
+  <p class="nc-purpose__text">{{ $txt | safeHTML }}</p>
+  <p class="nc-motto">{{ T "nc_motto" }}</p>
+</aside>

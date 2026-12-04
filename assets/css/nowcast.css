@@ -453,3 +453,16 @@
 .nc-bul-sec .table-scroll, .nc-bul-sec .nc-bul-fig, .nc-bul-sec .nc-bul-fc { margin-top: var(--s-3); }
 .page--bulletin .post-head__title { max-width: none; }
 .page--bulletin .nc-bul-date { font-size: 0.62em; letter-spacing: -0.01em; margin-top: 0.15em; }
+
+/* why NowForecasting (partial nc-purpose.html) */
+.nc-purpose {
+  grid-column: 1 / -1; padding: var(--s-4) var(--pad);
+  border-top: var(--hair) solid var(--rule);
+}
+.nc-purpose > * { max-width: 72ch; }
+.nc-purpose__text { font-size: var(--step-0); line-height: 1.55; margin-top: var(--s-1); }
+.nc-motto {
+  margin-top: var(--s-2); padding-left: var(--s-3); border-left: 2px solid var(--chart-now);
+  font-size: var(--step-1); line-height: 1.35; letter-spacing: -0.01em;
+}
+.post-body .nc-purpose { margin-block: var(--s-5) var(--s-3); padding-inline: 0; }

@@ -27,6 +27,7 @@
       {{- with $d.next_update }}<span><span class="label">{{ T "nc_next_update" }}</span> {{ partial "date.html" (dict "t" .) }}</span>{{ end }}
       <span><span class="label">{{ T "nc_model" }}</span> {{ $n.model }}</span>
     </p>
+    {{- partial "nc-purpose.html" (dict "data" "#data-h") }}
   </div>
 
   {{- /* ---------------------------------------------------------- the quarter so far */}}
