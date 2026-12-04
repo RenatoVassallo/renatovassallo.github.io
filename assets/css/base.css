@@ -81,6 +81,9 @@ a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   color: var(--muted);
 }
 .muted { color: var(--muted); }
+/* range separator: the dash is drawn by CSS so a copied range reads "2.2 to 3.8"
+   (the sr-only word), never "2.2– to 3.8" */
+.rng::before { content: "\2013"; color: var(--muted); }
 [hidden] { display: none !important; }
 
 /* ---------- prose ---------- */

@@ -13,7 +13,7 @@
    Cholesky factor. */
 (function (root) {
   "use strict";
-  var VERSION = 2;
+  var VERSION = 3;
 
   /* standard normal CDF: Hart (1968), as in scenario/browser.py:ncdf */
   function ncdf(x) {
@@ -83,6 +83,11 @@
     this.S = new Float64Array(D * N * N);           /* Sigma per draw */
     this.m = new Float64Array(p.m);
     this.anchor = new Float64Array(p.anchor);
+    /* other h0 cells pinned per draw (an unpublished China quarter at its
+       satellite nowcast density): [{h, v, values}] */
+    this.anchorCells = (p.anchor_cells || []).map(function (a) {
+      return { h: a.h, v: a.v, values: new Float64Array(a.values) };
+    });
     for (var d = 0; d < D; d++) {
       M.fill(0);
       var tb = d * H * n * n;
@@ -110,13 +115,16 @@
      Float64Array(D), q: number of user cells}. */
   Engine.prototype.moments = function (user) {
     var p = this.p, D = this.D, N = this.N;
-    var cells = [this.cell(0, p.target)], fixed = [null];
-    p.fixed.forEach(function (f) { cells.push(this.cell(f.h, f.v)); fixed.push(f.value); }, this);
+    var cells = [this.cell(0, p.target)], fixed = [null], perDraw = [this.anchor];
+    this.anchorCells.forEach(function (a) {
+      cells.push(this.cell(a.h, a.v)); fixed.push(null); perDraw.push(a.values);
+    }, this);
+    p.fixed.forEach(function (f) { cells.push(this.cell(f.h, f.v)); fixed.push(f.value); perDraw.push(null); }, this);
     var k0 = cells.length;
     (user || []).forEach(function (u) {
       var c = this.cell(u.h, u.v);
       if (cells.indexOf(c) >= 0) return;
-      cells.push(c); fixed.push(u.value);
+      cells.push(c); fixed.push(u.value); perDraw.push(null);
     }, this);
     var q = cells.length;
     var mu = new Float64Array(D * N), sd = new Float64Array(D * N), d2 = new Float64Array(D);
@@ -135,7 +143,7 @@
       }
       /* y = L^-1 (c - m_C); d2 = |y[k0..]|^2; x = L'^-1 y */
       for (i = 0; i < q; i++) {
-        var r = (i === 0 ? this.anchor[d] : fixed[i]) - this.m[mo + cells[i]];
+        var r = (perDraw[i] ? perDraw[i][d] : fixed[i]) - this.m[mo + cells[i]];
         for (k = 0; k < i; k++) r -= L[i * q + k] * y[k];
         y[i] = r / L[i * q + i];
       }
@@ -151,7 +159,7 @@
         var sr = so + row * N;
         if (isC[row] >= 0) {
           var ci = isC[row];
-          mu[mo + row] = ci === 0 ? this.anchor[d] : fixed[ci]; sd[mo + row] = 0;
+          mu[mo + row] = perDraw[ci] ? perDraw[ci][d] : fixed[ci]; sd[mo + row] = 0;
           continue;
         }
         var acc = this.m[mo + row], ss = 0;

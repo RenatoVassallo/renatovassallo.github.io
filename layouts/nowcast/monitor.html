@@ -13,16 +13,13 @@
     <header class="phead">
       {{- partial "nc-lang.html" . }}
       <p class="label phead__eyebrow">{{ T "nc_eyebrow" (dict "date" (partial "date.html" (dict "t" $d.as_of))) }}</p>
-      <h1 class="phead__title">{{ .Title }}</h1>
+      <h1 class="phead__title nf-title"><img class="nf-mark" src="{{ "images/brand/nowforecasting_symbol_light.svg" | relURL }}" alt="" aria-hidden="true" width="40" height="40"><img class="nf-mark nf-mark--dark" src="{{ "images/brand/nowforecasting_symbol_dark.svg" | relURL }}" alt="" aria-hidden="true" width="40" height="40">{{ .Title }}</h1>
       {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
     <dl class="readout mod--flush">
-      <div><dt class="label">{{ T "nc_readout_nowcast" (dict "q" $n.quarter) }}</dt><dd class="readout__n nc-accent">{{ partial "num.html" (dict "v" $n.value) }}</dd></div>
-      <div><dt class="label">{{ T "nc_readout_band" (dict "lvl" $lvl "skew" (T (printf "nc_skew_%s" $n.skew))) }}</dt><dd class="readout__n">{{ partial "num.html" (dict "v" (index $n (printf "lo%d" $lvl)) "f" "%.1f") }}<span class="muted" aria-hidden="true">–</span><span class="sr-only">{{ T "nc_to" }}</span>{{ partial "num.html" (dict "v" (index $n (printf "hi%d" $lvl)) "f" "%.1f") }}</dd></div>
-      {{- with $g }}
-      <div><dt class="label">{{ T "nc_gap_label" }}</dt><dd class="readout__n">{{ partial "num.html" (dict "v" .nowcast.gap.median "f" "%+.2f" "m" true) }}</dd></div>
-      <div><dt class="label">{{ T "nc_potential_label" }}</dt><dd class="readout__n">{{ partial "num.html" (dict "v" .nowcast.potential_yoy.median) }}</dd></div>
-      {{- end }}
+      {{- $yrs := slice }}{{ with $d.annual }}{{ $yrs = $yrs | append . }}{{ end }}{{ with $d.annual_next }}{{ $yrs = $yrs | append . }}{{ end }}
+      {{- $gm := "" }}{{ $pm := "" }}{{ with $g }}{{ $gm = .nowcast.gap.median }}{{ $pm = .nowcast.potential_yoy.median }}{{ end }}
+      {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gm "pot" $pm "cls" "readout__n") }}
     </dl>
     <p class="nc-status">
       <span><span class="label">{{ T "nc_publication" }}</span> {{ T "nc_publication_in" (dict "date" (partial "date.html" (dict "t" $n.publication_date)) "n" $n.days_to_publication) }}</span>
@@ -38,77 +35,53 @@
       <h2 class="shead__title" id="quarter-h">{{ T "nc_quarter_h" }}</h2>
       <p class="shead__meta"><span>{{ $n.quarter }}</span><span>{{ T "nc_weekly_readings" (dict "n" (len $d.path)) }}</span><span>{{ T "nc_n_moves" (dict "n" (len $d.ledger)) }}</span></p>
     </header>
-    {{- /* moves read left to right in time, like the chart's numbered markers:
-           earlier moves in the first column, the last two as cards, newest last */ -}}
     {{- $moves := sort $d.ledger "to" "asc" -}}
-    {{- $nm := len $moves }}{{ $ne := int (math.Max 0 (sub $nm 2)) -}}
     <div class="grid">
       <figure class="mod l-12 nc-fig">
         <p class="label">{{ T "nc_fig_path" }}</p>
-        {{ partial "fig-series.html" (dict "d" $d.charts.path "w" 1120 "h" (cond (isset $d.charts.path "strip") 600 440) "fs" 13) }}
-        <figcaption>{{ T "nc_fig_path_caption" (dict "prev" $prevq "q" $n.quarter) }}{{ with $d.charts.path.strip }} {{ T "nc_strip_caption" }}{{ end }}</figcaption>
+        {{ partial "fig-series.html" (dict "d" $d.charts.path "w" 1120 "h" 440 "fs" 13) }}
+        <figcaption>{{ T "nc_fig_path_caption" (dict "prev" $prevq "q" $n.quarter) }}</figcaption>
       </figure>
-    </div>
-    <h3 class="label nc-moves-h">{{ T "nc_what_moved" }}</h3>
-    <div class="grid nc-moves-row">
-      <div class="mod l-4 nc-moves">
-        {{- with $d.change }}
-        <div class="nc-since">
-          <p class="label">{{ T "nc_since" (dict "date" (partial "date.html" (dict "t" .from "f" "day"))) }}</p>
-          <p class="nc-since__n mono">{{ if eq .delta 0.0 }}{{ T "nc_unchanged" }}{{ else }}{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }} {{ T "nc_pp" }}{{ end }}</p>
-          <p class="nc-note">{{ if .releases }}{{ T "nc_releases_reached" (dict "n" (len .releases)) }}{{ else }}{{ T "nc_no_release" }}{{ end }}</p>
+      {{- /* second figure: what moved the nowcast (left) and the news bars (right),
+             the bars' plot spanning exactly the current cycle of the path above:
+             same design width and margins, so the right column starts where the
+             current cycle does (fig-series geometry: L = 3.2 fs, R = 1.2 fs) */ -}}
+      {{- $W := 1120.0 }}{{ $fs := 13.0 -}}
+      {{- $np := len $d.charts.path.x }}{{ $nn := 0 }}{{ with $d.charts.news }}{{ $nn = len .x }}{{ end -}}
+      {{- $sx := div (sub (sub $W (mul $fs 3.2)) (mul $fs 1.2)) (float (math.Max 1 (sub $np 1))) -}}
+      {{- $off := mul (float (sub $np $nn)) $sx -}}
+      <figure class="mod l-12 nc-fig nc-quarter2"{{ with $d.charts.news }} style="--split: {{ printf "%.3f" (mul (div $off $W) 100) }}%"{{ end }}>
+        <div class="nc-quarter2__moves">
+          <p class="label">{{ T "nc_what_moved" }}</p>
+          {{- with $d.change }}
+          <div class="nc-since">
+            <p class="label">{{ T "nc_since" (dict "date" (partial "date.html" (dict "t" .from "f" "day"))) }}</p>
+            <p class="nc-since__n mono">{{ if eq .delta 0.0 }}{{ T "nc_unchanged" }}{{ else }}{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }} {{ T "nc_pp" }}{{ end }}</p>
+            <p class="nc-note">{{ if .releases }}{{ T "nc_releases_reached" (dict "n" (len .releases)) }}{{ else }}{{ T "nc_no_release" }}{{ end }}</p>
+          </div>
+          {{- end }}
+          {{- with $moves }}
+          <ol class="moves moves--compact">
+            {{- range . }}
+            <li class="move" title="{{ partial "date.html" (dict "t" .from "f" "day") }} → {{ partial "date.html" (dict "t" .to "f" "day") }}{{ with .news }}: {{ range $j, $it := . }}{{ if $j }}; {{ end }}{{ $it.label }} {{ partial "num.html" (dict "v" $it.value "f" "%+.2f" "m" true) }}{{ end }}{{ end }}">
+              <span class="move__n" aria-label="{{ T "nc_move_aria" (dict "n" .n) }}">{{ .n }}</span>
+              <span class="mono move__when">{{ partial "date.html" (dict "t" .to "f" "day") }}</span>
+              <span class="move__top">{{ with .news }}{{ (index . 0).label }}{{ else }}{{ with .parts }}{{ (index . 0).label }}{{ end }}{{ end }}</span>
+              <span class="mono move__delta {{ if lt .delta 0.0 }}is-down{{ else }}is-up{{ end }}">{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }}</span>
+            </li>
+            {{- end }}
+          </ol>
+          {{- end }}
+          <p class="nc-note">{{ if and $moves (index (last 1 $moves) 0).news }}{{ T "nc_news_note" }}{{ else }}{{ T "nc_moves_note" }}{{ end }}</p>
+        </div>
+        {{- with $d.charts.news }}
+        <div class="nc-quarter2__news">
+          <p class="label">{{ .bars.label }}</p>
+          {{ partial "fig-series.html" (dict "d" . "w" (sub $W $off) "h" 320 "fs" $fs) }}
+          <p class="nc-note nc-quarter2__cap">{{ T "nc_news_caption" (dict "q" $n.quarter) }}</p>
         </div>
         {{- end }}
-        {{- with first $ne $moves }}
-        <p class="label">{{ T "nc_earlier_moves" }}</p>
-        <ol class="moves moves--compact">
-          {{- range . }}
-          <li class="move">
-            <span class="move__n" aria-label="{{ T "nc_move_aria" (dict "n" .n) }}">{{ .n }}</span>
-            <span class="mono move__when">{{ partial "date.html" (dict "t" .to "f" "day") }}</span>
-            <span class="move__top">{{ with .news }}{{ (index . 0).label }}{{ else }}{{ with .parts }}{{ (index . 0).label }}{{ end }}{{ end }}</span>
-            <span class="mono move__delta {{ if lt .delta 0.0 }}is-down{{ else }}is-up{{ end }}">{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }}</span>
-          </li>
-          {{- end }}
-        </ol>
-        {{- end }}
-        <p class="nc-note">{{ if and $moves (index (last 1 $moves) 0).news }}{{ T "nc_news_note" }}{{ else }}{{ T "nc_moves_note" }}{{ end }}</p>
-      </div>
-      {{- range last 2 $moves }}
-      <article class="mod l-4 move move-card" aria-label="{{ T "nc_move_aria" (dict "n" .n) }}">
-        <div class="move__head">
-          <span class="move__n" aria-hidden="true">{{ .n }}</span>
-          <span class="mono move__when">{{ partial "date.html" (dict "t" .from "f" "day") }} → {{ partial "date.html" (dict "t" .to "f" "day") }}</span>
-          <span class="mono move__delta {{ if lt .delta 0.0 }}is-down{{ else }}is-up{{ end }}">{{ partial "num.html" (dict "v" .delta "f" "%+.2f" "m" true) }}</span>
-        </div>
-        {{- if .news }}
-        <p class="label">{{ T "nc_by_release" }}</p>
-        <ul class="move__parts">
-          {{- range .news }}
-          <li class="{{ if eq .kind "model" }}is-model{{ end }}"{{ with .items }} title="{{ range $j, $it := . }}{{ if $j }}; {{ end }}{{ $it.label }} {{ partial "num.html" (dict "v" $it.value "f" "%+.2f" "m" true) }}{{ end }}"{{ end }}>
-            <span class="move__who">{{ .label }}{{ with .period }}<small>{{ . }}</small>{{ end }}</span>
-            <span class="move__dbar"><span class="move__bar move__bar--{{ .key }} {{ if lt .value 0.0 }}is-neg{{ else }}is-pos{{ end }}" style="--w:{{ .w }}%"></span></span>
-            <span class="mono">{{ partial "num.html" (dict "v" .value "f" "%+.2f" "m" true) }}</span>
-          </li>
-          {{- end }}
-        </ul>
-        {{- with .parts }}
-        <p class="move__models"><span class="label">{{ T "nc_by_model" }}</span> {{ range $j, $p := . }}{{ if $j }} · {{ end }}{{ $p.label }} <span class="mono">{{ partial "num.html" (dict "v" $p.value "f" "%+.2f" "m" true) }}</span>{{ end }}</p>
-        {{- end }}
-        {{- else }}
-        <ul class="move__parts">
-          {{- range .parts }}
-          <li>
-            <span class="move__who">{{ .label }}</span>
-            <span class="move__bar {{ if lt .value 0.0 }}is-down{{ end }}" style="--w:{{ math.Min 100 (mul (math.Abs .value) 100) }}%"></span>
-            <span class="mono">{{ partial "num.html" (dict "v" .value "f" "%+.2f" "m" true) }}</span>
-          </li>
-          {{- end }}
-        </ul>
-        {{- with .releases }}<p class="move__rel"><span class="label">{{ T "nc_released" }}</span> {{ range $i, $r := . }}{{ if $i }}, {{ end }}{{ $r.label }} <span class="mono">{{ $r.period }}</span>{{ end }}</p>{{ end }}
-        {{- end }}
-      </article>
-      {{- end }}
+      </figure>
     </div>
   </section>
 
@@ -217,7 +190,7 @@
           <thead><tr><th scope="col">{{ T "nc_fc_th_q" }}</th><th scope="col">{{ T "nc_fc_th_med" }}</th><th scope="col">60%</th><th scope="col">90%</th></tr></thead>
           <tbody>
             {{- range $rows }}
-            <tr{{ if eq .h 0 }} class="is-now"{{ end }} data-h="{{ .h }}"><th scope="row">{{ .quarter }}{{ if eq .h 0 }} <span class="label">nowcast</span>{{ end }}</th><td data-k="median">{{ partial "num.html" (dict "v" .median "f" "%.1f" "m" true) }}</td><td><span data-k="lo60">{{ partial "num.html" (dict "v" .lo60 "f" "%.1f" "m" true) }}</span><span class="nc-fc__dash" aria-hidden="true">–</span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi60">{{ partial "num.html" (dict "v" .hi60 "f" "%.1f" "m" true) }}</span></td><td><span data-k="lo90">{{ partial "num.html" (dict "v" .lo90 "f" "%.1f" "m" true) }}</span><span class="nc-fc__dash" aria-hidden="true">–</span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi90">{{ partial "num.html" (dict "v" .hi90 "f" "%.1f" "m" true) }}</span></td></tr>
+            <tr{{ if eq (int .h) 0 }} class="is-now"{{ end }} data-h="{{ .h }}"><th scope="row">{{ .quarter }}</th><td data-k="median">{{ partial "num.html" (dict "v" .median "f" "%.1f" "m" true) }}</td><td><span data-k="lo60">{{ partial "num.html" (dict "v" .lo60 "f" "%.1f" "m" true) }}</span><span class="rng nc-fc__dash" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi60">{{ partial "num.html" (dict "v" .hi60 "f" "%.1f" "m" true) }}</span></td><td><span data-k="lo90">{{ partial "num.html" (dict "v" .lo90 "f" "%.1f" "m" true) }}</span><span class="rng nc-fc__dash" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi90">{{ partial "num.html" (dict "v" .hi90 "f" "%.1f" "m" true) }}</span></td></tr>
             {{- end }}
           </tbody>
         </table>
@@ -258,11 +231,11 @@
   <section aria-labelledby="gap-h">
     <header class="shead">
       <h2 class="shead__title" id="gap-h">{{ T "nc_gap_h" }}</h2>
-      <p class="shead__meta"><span>{{ T "nc_preliminary" }}</span><span>{{ T "nc_gap_meta" }}</span></p>
+      <p class="shead__meta"><span>{{ T "nc_gap_meta" }}</span></p>
     </header>
     <div class="grid">
       <figure class="mod l-6 nc-fig">
-        <p class="label">{{ T "nc_gap_label" }}</p>
+        <p class="label">{{ T "nc_fig_gap" }}</p>
         {{ partial "fig-series.html" (dict "d" $d.charts.gap "w" 640 "h" 320 "fs" 13) }}
         <figcaption>{{ T "nc_fig_gap_caption" (dict "y" (substr (index $d.charts.gap.x 0) 0 4)) }}{{ with $d.charts.gap.offscale }} {{ T "nc_offscale" }}{{ range . }} {{ .quarter }} ({{ partial "num.html" (dict "v" .value "f" "%.1f" "m" true) }}){{ end }}.{{ end }}</figcaption>
       </figure>
@@ -272,7 +245,7 @@
         <figcaption>{{ T "nc_fig_potential_caption" }}</figcaption>
       </figure>
       <div class="mod l-12 nc-text nc-text--wide">
-        <p>{{ T "nc_gap_p1" (dict "q" .nowcast.quarter "lo" (partial "num.html" (dict "v" .nowcast.gap_given_state.lo68 "f" "%.1f" "m" true)) "hi" (partial "num.html" (dict "v" .nowcast.gap_given_state.hi68 "f" "%.1f" "m" true))) }}</p>
+        <p>{{ T "nc_gap_p1" }}</p>
         <p class="muted">{{ T "nc_gap_p2" }}</p>
       </div>
     </div>
@@ -314,14 +287,11 @@
           <table>
             <thead><tr><th scope="col">{{ T "nc_th_file" }}</th><th scope="col">{{ T "nc_th_contents" }}</th></tr></thead>
             <tbody>
-              <tr><td><a href="{{ "data/nowcast/latest.json" | relURL }}">latest.json</a></td><td>{{ T "nc_api_latest" }}</td></tr>
-              <tr><td><a href="{{ "data/nowcast/nowcast_path.csv" | relURL }}">nowcast_path.csv</a></td><td>{{ T "nc_api_path" }}</td></tr>
-              <tr><td><a href="{{ "data/nowcast/nowcast_fan.csv" | relURL }}">nowcast_fan.csv</a></td><td>{{ T "nc_api_fan" }}</td></tr>
-              <tr><td><a href="{{ "data/nowcast/models.csv" | relURL }}">models.csv</a></td><td>{{ T "nc_api_models" }}</td></tr>
-              <tr><td><a href="{{ "data/nowcast/accuracy.csv" | relURL }}">accuracy.csv</a></td><td>{{ T "nc_api_accuracy" }}</td></tr>
-              <tr><td><a href="{{ "data/nowcast/output_gap.csv" | relURL }}">output_gap.csv</a></td><td>{{ T "nc_api_gap" }}</td></tr>
-              <tr><td><a href="{{ "data/nowcast/gdp_quarterly.csv" | relURL }}">gdp_quarterly.csv</a></td><td>{{ T "nc_api_gdp" }}</td></tr>
-              <tr><td><span class="mono">vintages/&lt;{{ T "nc_api_date" }}&gt;.json</span></td><td>{{ T "nc_api_vintages" }}</td></tr>
+              <tr><td><a href="{{ "data/nowcast/nowforecasting_peru_forecast.csv" | relURL }}">nowforecasting_peru_forecast.csv</a></td><td>{{ T "nc_api_nowfc" }}</td></tr>
+              <tr><td><a href="{{ "data/nowcast/nowforecasting_peru_monthly.csv" | relURL }}">nowforecasting_peru_monthly.csv</a></td><td>{{ T "nc_api_monthly" }}</td></tr>
+              <tr><td><a href="{{ "data/nowcast/nowforecasting_peru_quarterly.csv" | relURL }}">nowforecasting_peru_quarterly.csv</a></td><td>{{ T "nc_api_quarterly" }}</td></tr>
+              <tr><td><a href="{{ "data/nowcast/nowforecasting_peru_dictionary.csv" | relURL }}">nowforecasting_peru_dictionary.csv</a></td><td>{{ T "nc_api_dict" }}</td></tr>
+              <tr><td><a href="{{ "pdf/nowforecasting_methodology.pdf" | relURL }}">nowforecasting_methodology.pdf</a></td><td>{{ T "nc_api_note" }}</td></tr>
             </tbody>
           </table>
         </div>
@@ -331,8 +301,10 @@
           <div class="code__bar"><span>python</span><button class="copy-btn" type="button" data-copy-code hidden>{{ T "ui_copy" }}</button></div>
           <pre><code>import pandas as pd
 base = "{{ "data/nowcast/" | absURL }}"
-path = pd.read_csv(base + "nowcast_path.csv")
-latest = pd.read_json(base + "latest.json", typ="series")</code></pre>
+fc = pd.read_csv(base + "nowforecasting_peru_forecast.csv")
+m = pd.read_csv(base + "nowforecasting_peru_monthly.csv", index_col="month")
+q = pd.read_csv(base + "nowforecasting_peru_quarterly.csv", index_col="quarter")
+info = pd.read_csv(base + "nowforecasting_peru_dictionary.csv")</code></pre>
         </div>
       </div>
     </div>

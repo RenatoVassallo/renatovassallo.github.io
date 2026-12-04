@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="368.64pt" height="368.64pt" viewBox="0 0 368.64 368.64" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T23:58:13.080706</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 368.64 
+L 368.64 368.64 
+L 368.64 0 
+L 0 0 
+L 0 368.64 
+z
+" style="fill: none; opacity: 0"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 191.6928 176.9472 
+L 317.0304 103.2192 
+" clip-path="url(#p2cf917f192)" style="fill: none; stroke: #ff4d5e; stroke-width: 25.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 191.6928 176.9472 
+L 317.0304 176.9472 
+" clip-path="url(#p2cf917f192)" style="fill: none; stroke: #ff4d5e; stroke-width: 25.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 191.6928 176.9472 
+L 317.0304 302.2848 
+" clip-path="url(#p2cf917f192)" style="fill: none; stroke: #ff4d5e; stroke-width: 25.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 36.864 221.184 
+L 81.1008 147.456 
+L 125.3376 235.9296 
+L 191.6928 176.9472 
+" clip-path="url(#p2cf917f192)" style="fill: none; stroke: #6ea8e8; stroke-width: 25.6; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2cf917f192">
+   <rect x="0" y="0" width="368.64" height="368.64"/>
+  </clipPath>
+ </defs>
+</svg>

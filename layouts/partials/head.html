@@ -16,7 +16,18 @@
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
+{{- /* NowForecasting pages share a card: a bulletin its own (front matter "image"),
+       the rest the project image */ -}}
+{{- $img := .Params.image -}}
+{{- if and (not $img) (eq .Section "nowcast") }}{{ $img = "images/brand/nowforecasting_og.png" }}{{ end -}}
+{{- with $img }}
+<meta property="og:image" content="{{ . | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+{{- else }}
 <meta name="twitter:card" content="summary">
+{{- end }}
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}

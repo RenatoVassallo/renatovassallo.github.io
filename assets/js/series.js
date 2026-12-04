@@ -13,7 +13,7 @@
 
   var MINUS = "−";
   var EN = {
-    dec: ".", hint: "Hover for values · drag to zoom", all: "All", y10: "10y", y5: "5y",
+    dec: ".", hint: "Hover for values · drag to zoom", all: "All", y10: "10y", y5: "5y", ysuf: "y",
     reset: "Reset zoom", value: "value", band: "68% band", to: " to ", estimate: "estimate",
     zoomed: "Zoomed to {a} to {b}.", keys: "Use the arrow keys to read values."
   };
@@ -90,17 +90,19 @@
     return out;
   }
 
-  /* the lower panel: stacked bars per weekly change (positive parts up, negative
-     down) and a tick at the total; mirrors partials/fig-series.html */
-  function strip(sp, a, b, X, sx, sT, sH, x0, x1, fs, t) {
+  /* stacked bars per weekly change (positive parts up, negative down) and a tick at
+     the total: the lower panel (d.strip) or, alone, a bars-only chart (d.bars: own x
+     axis, grid at sp.ticks, no label); mirrors partials/fig-series.html */
+  function strip(sp, a, b, X, sx, sT, sH, x0, x1, fs, t, alone) {
     function f(v) { return v.toFixed(1); }
-    var lim = +sp.lim, z = sT + sH / 2, ss = (sH / 2) / lim, bw = Math.min(sx * 5, fs * 1.2);
-    var o = ['<g class="series__strip"><text class="ch-tick strip__label" x="' + x0 + '" y="' + f(sT - fs * 0.7) + '">' + esc(sp.label) + "</text>"];
-    [1, 0, -1].forEach(function (k) {
-      var y = z - k * lim * ss;
+    var lim = +sp.lim, z = sT + sH / 2, ss = (sH / 2) / lim;
+    var bw = alone ? Math.min(sx * 4, fs * 2) : Math.min(sx * 5, fs * 1.2);
+    var o = ['<g class="series__strip">' + (alone ? "" : '<text class="ch-tick strip__label" x="' + x0 + '" y="' + f(sT - fs * 0.7) + '">' + esc(sp.label) + "</text>")];
+    (sp.ticks || [lim, 0, -lim]).forEach(function (k) {
+      var y = z - k * ss;
       o.push('<line class="' + (k ? "strip__grid" : "series__zero") + '" x1="' + x0 + '" x2="' + x1 + '" y1="' + f(y) + '" y2="' + f(y) + '"/>' +
         '<text class="ch-tick" x="' + f(x0 - fs * 0.5) + '" y="' + f(y + fs * 0.35) + '" text-anchor="end">' +
-        (k > 0 ? "+" : "") + num(k * lim, lim < 1 ? 2 : 1, t) + "</text>");
+        (k > 0 ? "+" : "") + num(k, lim < 1 ? 2 : 1, t) + "</text>");
     });
     (sp.bars || []).forEach(function (bar) {
       if (bar.i < a || bar.i > b) return;
@@ -114,7 +116,11 @@
           '" width="' + f(bw) + '" height="' + f(Math.max(0.5, bot - top)) + '"/>');
       });
       var yt = z - Math.max(-lim, Math.min(lim, +bar.total)) * ss;
-      o.push('<line class="strip__total" x1="' + f(x - 2) + '" x2="' + f(x + bw + 2) + '" y1="' + f(yt) + '" y2="' + f(yt) + '"/></g>');
+      o.push('<line class="strip__total" x1="' + f(x - 2) + '" x2="' + f(x + bw + 2) + '" y1="' + f(yt) + '" y2="' + f(yt) + '"/>');
+      /* alone: the move's number over its bar, as on the path's markers */
+      if (alone && bar.n != null) o.push('<text class="ch-tick strip__n" x="' + f(x + bw / 2) + '" y="' +
+        f(z - Math.min(lim, up) * ss - fs * 0.5) + '" text-anchor="middle">' + esc(bar.n) + "</text>");
+      o.push("</g>");
     });
     o.push("</g>");
     return o.join("");
@@ -123,10 +129,11 @@
   function render(box) {
     var st = box._series, d = st.d, a = st.a, b = st.b;
     var W = st.w, H = st.h, fs = st.fs;
-    var L = fs * 3.2, R = fs * 1.2, T = fs * 1.4, B = fs * 2.4, pw = W - L - R, ph = H - T - B;
+    var L = fs * 3.2, R = fs * (d.right || 1.2), T = fs * 1.4, B = fs * 2.4, pw = W - L - R, ph = H - T - B;
     /* optional lower panel (d.strip): the path keeps the top, the strip the bottom */
     var ph0 = ph, sT = 0, sH = 0;
     if (d.strip) { sH = ph0 * d.strip.frac; ph = ph0 - sH - fs * 2.4; sT = T + ph + fs * 2.4; }
+    else if (d.bars) { sH = ph0; sT = T; }
     var sx = pw / Math.max(1, b - a);
     var yr = yRange(st), y0 = yr[0], y1 = yr[1], sy = ph / (y1 - y0);
     function X(i) { return L + (i - a) * sx; }
@@ -139,8 +146,13 @@
       (st.zoomed ? " " + esc(st.t.zoomed.replace("{a}", d.x[a]).replace("{b}", d.x[b])) : "") +
       " " + esc(st.t.keys) + '" style="--fs:' + fs + 'px">'];
     var step = niceStep(y1 - y0), v;
+    /* optional forecast region (d.region {i, before, after}): shaded from the origin
+       to the right edge, the origin dotted, "history | forecast" above it */
+    var rg = d.region, rx = rg && rg.i >= a && rg.i <= b ? X(rg.i) : null;
+    if (rx !== null) o.push('<rect class="series__region" x="' + f(rx) + '" y="' + T + '" width="' + f(W - R - rx) +
+      '" height="' + ph0 + '"/>');
     o.push('<g class="series__grid">');
-    for (v = Math.ceil(y0 / step - 1e-9) * step; v <= y1 + 1e-9; v += step) {
+    for (v = Math.ceil(y0 / step - 1e-9) * step; !d.bars && v <= y1 + 1e-9; v += step) {
       o.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f(Y(v)) + '" y2="' + f(Y(v)) + '"' +
         (d.zero && Math.abs(v) < 1e-9 ? ' class="series__zero"' : "") + "/>");
       o.push('<text class="ch-tick" x="' + f(L - fs * 0.5) + '" y="' + f(Y(v) + fs * 0.35) +
@@ -170,9 +182,20 @@
           pu = yu; pd = yd;
         });
         if (up.length > 1) o.push('<polygon class="ch-band ' + bd.cls + '" points="' + up.join(" ") + " " + dn.join(" ") + '"/>');
+        /* drawn edges (bd.edge: "dash" or "solid"), as on the illustrative fan */
+        if (bd.edge && up.length > 1) o.push('<polyline class="ch-bedge ch-bedge--' + bd.edge + " " + bd.cls +
+          '-edge" points="' + up.join(" ") + '"/><polyline class="ch-bedge ch-bedge--' + bd.edge + " " + bd.cls +
+          '-edge" points="' + dn.slice().reverse().join(" ") + '"/>');
       });
     });
-    if (d.strip) o.push(strip(d.strip, a, b, X, sx, sT, sH, L, W - R, fs, st.t));
+    if (rx !== null) {
+      o.push('<line class="series__origin" x1="' + f(rx) + '" x2="' + f(rx) + '" y1="' + f(T - fs * 0.6) + '" y2="' + (T + ph0) + '"/>');
+      if (rg.before) o.push('<text class="ch-label series__rlabel" x="' + f(rx - fs * 0.5) + '" y="' + f(T - fs * 0.6) +
+        '" text-anchor="end">' + esc(rg.before) + "</text>");
+      if (rg.after) o.push('<text class="ch-label series__rlabel" x="' + f(rx + fs * 0.5) + '" y="' + f(T - fs * 0.6) + '">' +
+        esc(rg.after) + "</text>");
+    }
+    if (d.strip || d.bars) o.push(strip(d.strip || d.bars, a, b, X, sx, sT, sH, L, W - R, fs, st.t, !d.strip));
     var placed = [];
     (d.vlines || []).slice().reverse().forEach(function (v) {   /* the newest label wins */
       if (v.i < a || v.i > b) return;
@@ -229,6 +252,25 @@
         f(pt.anchor === "start" ? x + fs * 0.8 : x - fs * 0.8) + '" y="' + f(y + fs * (0.35 + (+pt.dy || 0))) +
         '" text-anchor="' + (pt.anchor === "start" ? "start" : "end") + '">' + esc(pt.text) + "</text>");
     });
+    /* end labels (bands' and lines' endlabel) right of the last visible quarter, pushed
+       apart so they never overlap */
+    var ends = [];
+    (d.bands || []).forEach(function (bd) {
+      if (!bd.endlabel) return;
+      var s = bd.segments[bd.segments.length - 1], p = s && s[s.length - 1];
+      if (p && p[0] === b) ends.push({ y: Y(p[2]), text: bd.endlabel, cls: "ch-label--accent" });
+    });
+    (d.lines || []).forEach(function (l) {
+      if (!l.endlabel) return;
+      var s = l.segments[l.segments.length - 1], p = s && s[s.length - 1];
+      if (p && p[0] === b) ends.push({ y: Y(p[1]), text: l.endlabel, cls: "ch-label--accent ch-label--strong" });
+    });
+    ends.sort(function (p, q) { return p.y - q.y; });
+    ends.forEach(function (e, k) {
+      if (k && e.y - ends[k - 1].y < fs * 1.05) e.y = ends[k - 1].y + fs * 1.05;
+      o.push('<text class="ch-label ' + e.cls + '" x="' + f(X(b) + fs * 0.6) + '" y="' + f(e.y + fs * 0.35) + '">' +
+        esc(e.text) + "</text>");
+    });
     o.push('<line class="series__cross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph0) + '" visibility="hidden"/>');
     o.push('<g class="series__dots"></g>');
     o.push('<rect class="series__sel" x="0" y="' + T + '" width="0" height="' + ph0 + '" visibility="hidden"/>');
@@ -268,25 +310,31 @@
       rows.push('<li><span class="legend__sw legend__sw--' + s.line.cls.replace("ch-line--", "") + '"></span>' +
         esc(s.line.label || t.value) + "<b>" + num(v, 2, t) + unit + "</b></li>");
     });
+    var tb = ((d.points || []).filter(function (p) { return p.i === i && p.tipband; })[0] || {}).tipband;
     /* bands are drawn widest first (so narrower shades sit on top); list them narrowest first */
     st.lk.bands.slice().reverse().forEach(function (s) {
       var bd = s.at[i];
       if (!bd || Math.abs(bd[1] - bd[0]) < 1e-9) return;
       var mod = s.band.cls.replace("ch-band--", "");
+      /* a point may re-colour the bands at its quarter (the nowcast quarter of the fan) */
+      if (tb) mod = mod.replace(/^[a-z]+(?=\d)/, tb);
       rows.push('<li><span class="series-tip__band series-tip__band--' + esc(mod) + '"></span>' +
         esc(s.band.label || t.band) + "<b>" + num(bd[0], 2, t) + esc(t.to) + num(bd[1], 2, t) + unit + "</b></li>");
     });
     (d.points || []).forEach(function (p) {
       if (p.i !== i) return;
-      rows.push('<li><span class="series-tip__pt' + (p.cls ? " series-tip__pt--prev" : "") + '"></span>' +
+      rows.push('<li><span class="series-tip__pt' + (p.cls ? " " + p.cls.replace("series__point", "series-tip__pt") : "") + '"></span>' +
         esc(p.label || (p.text && p.cls ? p.text.replace(/ [\u2212\-]?[\d.,]+$/, "") : (p.lo != null ? t.estimate : t.value))) + "<b>" + num(p.y, 2, t) + unit + "</b></li>");
       if (p.lo != null) rows.push("<li><span class=\"series-tip__band\"></span>" + esc(p.band || t.band) + "<b>" + num(p.lo, 2, t) + esc(t.to) + num(p.hi, 2, t) + unit + "</b></li>");
     });
     (d.notes || []).forEach(function (nt) {
       if (nt.i === i) rows.push('<li class="series-tip__note"><span class="move__n">' + nt.n + "</span>" + esc(nt.text) + "</li>");
     });
-    ((d.strip && d.strip.bars) || []).forEach(function (bar) {
+    (((d.strip || d.bars) && (d.strip || d.bars).bars) || []).forEach(function (bar) {
       if (bar.i !== i) return;
+      var sp = d.strip || d.bars;
+      if (sp.total_label) rows.push('<li class="series-tip__news"><span class="strip-tick" aria-hidden="true"></span>' +
+        esc(sp.total_label) + "<b>" + (bar.total > 0 ? "+" : "") + num(bar.total, 2, t) + "</b></li>");
       bar.items.forEach(function (it) {
         rows.push('<li class="series-tip__news"><span class="legend__sq strip-sq--' + esc(it.key) + '"></span>' +
           esc(it.label) + "<b>" + (it.v > 0 ? "+" : "") + num(it.v, 2, t) + "</b></li>");
@@ -376,8 +424,15 @@
     st.presets = isQuarterly(st.d) && n >= 24;
     if (st.presets) {
       html.push('<button type="button" data-range="all">' + esc(t.all) + "</button>");
-      if (n > 45) html.push('<button type="button" data-range="' + Math.max(0, n - 41) + '">' + esc(t.y10) + "</button>");
-      html.push('<button type="button" data-range="' + Math.max(0, n - 21) + '">' + esc(t.y5) + "</button>");
+      /* window presets in years: the chart's own list (d.presets) or 10 and 5;
+         the longest is offered only when the series is clearly longer */
+      var ys = st.d.presets || [10, 5];
+      ys.forEach(function (y, j) {
+        var q = 4 * y + 1;
+        if (j === ys.length - 1 || n > q + 4)
+          html.push('<button type="button" data-range="' + Math.max(0, n - q) + '">' +
+                    esc(y === 10 ? t.y10 : y === 5 ? t.y5 : y + (t.ysuf || "y")) + "</button>");
+      });
     }
     html.push('<button type="button" data-range="reset" hidden>' + esc(t.reset) + "</button>");
     var bar = document.createElement("div");

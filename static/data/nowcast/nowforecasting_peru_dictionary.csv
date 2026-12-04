@@ -1,0 +1,70 @@
+column,frequency,label,source,source_unit,values,release_lag_days,group,as_of
+g_tdi,M,Terms of trade,BCRP,Index,"year-on-year log growth, %",40,International prices,2026-12-04
+g_ipx,M,Export price index,BCRP,Index,"month-on-month log growth, annualised, %",40,International prices,2026-12-04
+g_ipm,M,Import price index,BCRP,Index,"month-on-month log growth, annualised, %",40,International prices,2026-12-04
+g_p_cu,M,Copper price,BCRP,Price level,"month-on-month log growth, annualised, %",3,International prices,2026-12-04
+g_p_au,M,Gold price,BCRP,Price level,"month-on-month log growth, annualised, %",3,International prices,2026-12-04
+g_p_wti,M,WTI oil price,BCRP,Price level,"month-on-month log growth, annualised, %",3,International prices,2026-12-04
+g_pbim,M,Monthly GDP Index,BCRP,Index,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_pbim_manuf,M,Manufacturing Production,BCRP,Index,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_pbim_const,M,Construction,BCRP,Index,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_pbim_prim,M,Primary GDP,BCRP,Index,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_pbim_noprim,M,Non-primary GDP,BCRP,Index,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_pbim_dem,M,Domestic demand,BCRP,Index,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_pbim_papa,M,Potato Production,BCRP,Thousands of tons,"seasonally adjusted (X-13ARIMA-SEATS), year-on-year log growth, %",51,Sectoral activity,2026-12-04
+g_pbim_arroz,M,Rice Production,BCRP,Thousands of tons,"seasonally adjusted (X-13ARIMA-SEATS), year-on-year log growth, %",51,Sectoral activity,2026-12-04
+g_pbim_ave,M,Poultry Production,BCRP,Thousands of tons,"seasonally adjusted (X-13ARIMA-SEATS), year-on-year log growth, %",51,Sectoral activity,2026-12-04
+g_pbim_anchoveta,M,Anchoveta Landing,BCRP,Thousands of tons,"seasonally adjusted (X-13ARIMA-SEATS), year-on-year log growth, %",51,Sectoral activity,2026-12-04
+g_pbim_cobre,M,Copper Production,BCRP,Thousands of units,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_pbim_gas,M,Natural Gas Production,BCRP,Millions of cubic feets,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_pbim_aceite,M,Domestic Oil Production,BCRP,Index,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,Sectoral activity,2026-12-04
+g_exp_t,M,Traditional exports,BCRP,USD millions,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",40,External trade,2026-12-04
+g_exp_nt,M,Non-traditional exports,BCRP,USD millions,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",40,External trade,2026-12-04
+g_imp_bk,M,Capital-goods imports,BCRP,USD millions,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",40,External trade,2026-12-04
+g_imp_bc,M,Consumer-goods imports,BCRP,USD millions,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",40,External trade,2026-12-04
+g_imp_ins,M,Intermediate-input imports,BCRP,USD millions,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",40,External trade,2026-12-04
+g_ipc,M,Consumer Price Index,BCRP,Index,"month-on-month log growth, annualised, %",3,Prices and financial conditions,2026-12-04
+g_tc,M,Nominal exchange rate,BCRP,Soles per Dollar,"month-on-month log growth, annualised, %",10,Prices and financial conditions,2026-12-04
+tpm,M,Policy interest rate,BCRP,Percent,as published,0,Prices and financial conditions,2026-12-04
+int,M,Interbank interest rate,BCRP,Percent,as published,10,Prices and financial conditions,2026-12-04
+exp_ven,M,Sales index,BCRP,Diffusion index,as published,7,Business surveys,2026-12-04
+exp_ord,M,Purchase orders index,BCRP,Diffusion index,as published,7,Business surveys,2026-12-04
+exp_act,M,Current business conditions,BCRP,Diffusion index,as published,7,Business surveys,2026-12-04
+exp_sec3m,M,"Sector expectations, 3 months",BCRP,Diffusion index,as published,7,Business surveys,2026-12-04
+exp_sec12m,M,"Sector expectations, 12 months",BCRP,Diffusion index,as published,7,Business surveys,2026-12-04
+exp_eco3m,M,"Economy expectations, 3 months",BCRP,Diffusion index,as published,7,Business surveys,2026-12-04
+exp_eco12m,M,"Economy expectations, 12 months",BCRP,Diffusion index,as published,7,Business surveys,2026-12-04
+exp_pbi12m,M,"GDP expectations, 12 months",BCRP,YoY %,as published,7,Business surveys,2026-12-04
+g_credmn,M,Private credit in local currency,BCRP,Millions of Soles,"year-on-year log growth, %",25,Credit and liquidity,2026-12-04
+g_credme,M,Private credit in foreign currency,BCRP,Millions of Dollars,"year-on-year log growth, %",25,Credit and liquidity,2026-12-04
+g_liqmn,M,Liquidity in soles,BCRP,Millions of Soles,"year-on-year log growth, %",25,Credit and liquidity,2026-12-04
+g_liqme,M,Liquidity in dollars,BCRP,Millions of Dollars,"year-on-year log growth, %",25,Credit and liquidity,2026-12-04
+g_emiprim,M,Primary issuance,BCRP,Millions of Soles,"month-on-month log growth, annualised, %",10,Credit and liquidity,2026-12-04
+g_circ,M,Circulating currency,BCRP,Millions of Soles,"month-on-month log growth, annualised, %",40,Credit and liquidity,2026-12-04
+g_pea,M,Labor force,BCRP,Thousands of persons,"year-on-year log growth, %",40,Labor market,2026-12-04
+g_pea_sub,M,Underemployed labor force,BCRP,Thousands of persons,"year-on-year log growth, %",40,Labor market,2026-12-04
+g_salario,M,Monthly labor income,BCRP,Currency level,"year-on-year log growth, %",40,Labor market,2026-12-04
+unem,M,Unemployment rate,BCRP,Percent,as published,40,Labor market,2026-12-04
+cem,M,Domestic cement consumption,BCRP,YoY %,as published,51,High-frequency activity,2026-12-04
+g_elec,M,Electricity production,BCRP,GWH,"seasonally adjusted (X-13ARIMA-SEATS), month-on-month log growth, annualised, %",51,High-frequency activity,2026-12-04
+g_fis_rp,M,Primary Balance,BCRP,"Thousands of Soles, Constant Prices","seasonally adjusted (X-13ARIMA-SEATS), year-on-year log growth, %",17,Fiscal sector,2026-12-04
+g_fis_fbk,M,Gross Fixed Capital Formation,BCRP,"Thousands of Soles, Constant Prices","seasonally adjusted (X-13ARIMA-SEATS), year-on-year log growth, %",17,Fiscal sector,2026-12-04
+g_fis_transf,M,Fiscal Transfers,BCRP,"Thousands of Soles, Constant Prices","seasonally adjusted (X-13ARIMA-SEATS), year-on-year log growth, %",17,Fiscal sector,2026-12-04
+fed,M,Federal Funds Rate,FRED,Percent,as published,1,Foreign sector,2026-12-04
+g_us_indpro,M,US Industrial Production,FRED,Index,"month-on-month log growth, annualised, %",15,Foreign sector,2026-12-04
+g_pbim_yoy,M,Monthly GDP Index,BCRP,Index,"year-on-year log growth, %",51,Sectoral activity,2026-12-04
+inei_prod_electricidad,M,INEI flash: electricity production,INEI,GWh,"year-on-year growth, %",32,Sectoral activity,2026-12-04
+inei_consumo_cemento,M,INEI flash: domestic cement consumption,INEI,Thousands of tons,"year-on-year growth, %",32,Sectoral activity,2026-12-04
+pbim_prim_sa,M,Primary GDP,BCRP,Index,"level, seasonally adjusted (X-13ARIMA-SEATS)",51,Sectoral activity,2026-12-04
+pbim_noprim_sa,M,Non-primary GDP,BCRP,Index,"level, seasonally adjusted (X-13ARIMA-SEATS)",51,Sectoral activity,2026-12-04
+nsa_pbim,M,Monthly GDP Index,BCRP,Index,"level, not seasonally adjusted",51,Sectoral activity,2026-12-04
+nsa_imp_bk,M,Capital-goods imports,BCRP,USD millions,"level, not seasonally adjusted",40,External trade,2026-12-04
+nsa_imp_ins,M,Intermediate-input imports,BCRP,USD millions,"level, not seasonally adjusted",40,External trade,2026-12-04
+nsa_imp_bc,M,Consumer-goods imports,BCRP,USD millions,"level, not seasonally adjusted",40,External trade,2026-12-04
+nsa_fis_fbk,M,Gross Fixed Capital Formation,BCRP,"Thousands of Soles, Constant Prices","level, not seasonally adjusted",17,Fiscal sector,2026-12-04
+lvl_us_indpro,M,US Industrial Production,FRED,Index,level as published,15,Foreign sector,2026-12-04
+lvl_tdi,M,Terms of trade,BCRP,Index,level as published,40,International prices,2026-12-04
+nsa_inei_elec,M,INEI flash: electricity production,INEI,GWh,"level, not seasonally adjusted",32,Sectoral activity,2026-12-04
+nsa_inei_cem,M,INEI flash: domestic cement consumption,INEI,Thousands of tons,"level, not seasonally adjusted",32,Sectoral activity,2026-12-04
+gdp_sa,Q,Real GDP,BCRP,Millions of Soles 2007=100,"level, seasonally adjusted (X-13ARIMA-SEATS)",51,Real activity,2026-12-04
+gdp_yoy,Q,Real GDP growth (the nowcast target),BCRP,%,"year-on-year log growth of gdp_sa, %",51,Real activity,2026-12-04

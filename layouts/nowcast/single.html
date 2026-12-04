@@ -14,14 +14,12 @@
     <header class="phead post-head">
       {{- partial "nc-lang.html" . }}
       <p class="crumbs"><a href="{{ "/nowcast/" | relLangURL }}">NowForecasting</a><span aria-hidden="true">/</span><a href="{{ "/nowcast/bulletins/" | relLangURL }}">{{ T "nc_bulletins_h" }}</a></p>
-      <h1 class="phead__title post-head__title">{{ .Title }}</h1>
+      <h1 class="phead__title post-head__title nf-title"><img class="nf-mark" src="{{ "images/brand/nowforecasting_symbol_light.svg" | relURL }}" alt="" aria-hidden="true" width="40" height="40"><img class="nf-mark nf-mark--dark" src="{{ "images/brand/nowforecasting_symbol_dark.svg" | relURL }}" alt="" aria-hidden="true" width="40" height="40">{{ $tp := split .Title ", " }}{{ if eq (len $tp) 2 }}<span>{{ index $tp 0 }}<span class="nc-bul-date">{{ index $tp 1 }}</span></span>{{ else }}{{ .Title }}{{ end }}</h1>
       {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
     <dl class="readout mod--flush">
-      <div><dt class="label">{{ T "nc_readout_nowcast" (dict "q" $n.quarter) }}</dt><dd class="readout__n nc-accent">{{ partial "num.html" (dict "v" $n.value) }}</dd></div>
-      <div><dt class="label">{{ T "nc_band" (dict "lvl" $lvl) }}</dt><dd class="readout__n">{{ partial "num.html" (dict "v" (index $n (printf "lo%d" $lvl)) "f" "%.1f") }}<span class="muted" aria-hidden="true">–</span><span class="sr-only">{{ T "nc_to" }}</span>{{ partial "num.html" (dict "v" (index $n (printf "hi%d" $lvl)) "f" "%.1f") }}</dd></div>
-      <div><dt class="label">{{ T "nc_change_since" (dict "date" (partial "date.html" (dict "t" $c.from "f" "day"))) }}</dt><dd class="readout__n">{{ if eq $c.delta 0.0 }}{{ partial "num.html" (dict "v" 0.0) }}{{ else }}{{ partial "num.html" (dict "v" $c.delta "f" "%+.2f" "m" true) }}{{ end }}</dd></div>
-      <div><dt class="label">{{ T "nc_days_to_pub" }}</dt><dd class="readout__n">{{ $n.days_to_publication }}</dd></div>
+      {{- $gm := "" }}{{ $pm := "" }}{{ with .Params.gap }}{{ $gm = .median }}{{ $pm = .potential_yoy }}{{ end }}
+      {{ partial "nc-grid.html" (dict "n" $n "years" .Params.annual "gap" $gm "pot" $pm "cls" "readout__n") }}
     </dl>
   </div>
 
@@ -36,7 +34,21 @@
       <div class="prose">
         {{ .Content }}
       </div>
-      {{- with .Params.parts }}
+      {{- /* sections in reading order (front matter, written by site_export.py): the
+             contribution table follows "moved", the frozen chart and forecast table
+             follow "outlook". */}}
+      {{- $page := . }}
+      {{- with .Params.sections }}
+      {{- range . }}
+      <section class="nc-bul-sec" aria-labelledby="b-{{ .id }}">
+        <h2 class="nc-bul-h" id="b-{{ .id }}">{{ .h }}</h2>
+        {{- with .items }}
+        <ul class="nc-bul-list">
+          {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- if eq .id "moved" }}{{ with $page }}
+          {{- with .Params.parts }}
       <div class="table-scroll">
         <table>
           <thead><tr><th scope="col">{{ T "nc_th_contribution" }}</th><th scope="col">{{ T "nc_pp" }}</th><th scope="col">{{ T "nc_th_model_moved" }}</th><th scope="col">{{ T "nc_th_weight" }}</th></tr></thead>
@@ -48,7 +60,40 @@
         </table>
       </div>
       {{- end }}
-      <p class="nc-note"><a href="{{ "/nowcast/" | relLangURL }}">{{ T "nc_current_link" }}</a> · <a href="{{ (printf "data/nowcast/vintages/%s.json" (.Date.Format "2006-01-02")) | relURL }}">{{ T "nc_bulletin_data" }}</a></p>
+        {{- end }}{{ end }}
+        {{- if eq .id "outlook" }}{{ with $page }}
+      {{- /* the forecast as it stood that day: chart and table frozen in front matter */}}
+      {{- with .Params.chart }}
+      <figure class="nc-fig nc-bul-fig">
+        <p class="label">{{ T "nc_fc_fig" }}</p>
+        {{ partial "fig-series.html" (dict "d" . "w" 640 "h" 320 "fs" 13) }}
+        <figcaption>{{ T "nc_fc_caption" (dict "q" $n.quarter) }}</figcaption>
+      </figure>
+      {{- end }}
+      {{- with .Params.forecast }}
+      <div class="nc-fc nc-bul-fc">
+        <p class="label">{{ T "nc_fc_table" }}</p>
+        <table class="nc-fc__t">
+          <thead><tr><th scope="col">{{ T "nc_fc_th_q" }}</th><th scope="col">{{ T "nc_fc_th_med" }}</th><th scope="col">60%</th><th scope="col">90%</th></tr></thead>
+          <tbody>
+            {{- range . }}
+            <tr{{ if eq (int .h) 0 }} class="is-now"{{ end }}><th scope="row">{{ .quarter }}</th><td>{{ partial "num.html" (dict "v" .central "f" "%.1f" "m" true) }}</td><td>{{ partial "num.html" (dict "v" .lo60 "f" "%.1f" "m" true) }}<span class="rng nc-fc__dash" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span>{{ partial "num.html" (dict "v" .hi60 "f" "%.1f" "m" true) }}</td><td>{{ partial "num.html" (dict "v" .lo90 "f" "%.1f" "m" true) }}<span class="rng nc-fc__dash" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span>{{ partial "num.html" (dict "v" .hi90 "f" "%.1f" "m" true) }}</td></tr>
+            {{- end }}
+          </tbody>
+        </table>
+        <p class="nc-note">{{ T "nc_fc_table_note" }}</p>
+      </div>
+      {{- end }}
+        {{- end }}{{ end }}
+      </section>
+      {{- end }}
+      {{- end }}
+      <aside class="nc-cite">
+        <p class="label">{{ T "nc_cite_h" }}</p>
+        <p>{{ T "nc_cite" (dict "title" .Title "year" (.Date.Format "2006") "url" .Permalink) }}</p>
+        {{- with .Params.image }}<p><a href="{{ . | relURL }}" download>{{ T "nc_card_link" }}</a> · <a href="{{ "/nowcast/" | relLangURL }}#data-h">{{ T "nc_data_h" }}</a></p>{{ end }}
+      </aside>
+      <p class="nc-note"><a href="{{ "/nowcast/" | relLangURL }}">{{ T "nc_current_link" }}</a></p>
     </article>
   </div>
 
@@ -59,4 +104,8 @@
   </nav>
   {{- end }}
 </div>
+{{- if .Params.chart }}
+{{- $sjs := resources.Get "js/series.js" | minify | fingerprint }}
+<script defer src="{{ $sjs.RelPermalink }}" integrity="{{ $sjs.Data.Integrity }}"></script>
+{{- end }}
 {{ end }}

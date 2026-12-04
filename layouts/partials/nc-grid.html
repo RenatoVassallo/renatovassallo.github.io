@@ -1,0 +1,22 @@
+{{- /* The four headline numbers, identical on the landing, the monitor and every
+       bulletin: (1) the nowcast with its band, (2) GDP growth this year and next,
+       (3) the output gap and (4) potential growth, both for the nowcast quarter.
+       Emits the four <div>s only; the caller supplies the <dl> and its class.
+       Call: partial "nc-grid.html" (dict "n" $nowcast "years" $annualList
+                                          "gap" $gapMedian "pot" $potentialYoY "cls" "readout__n")
+       n carries quarter, value, level and lo<level>/hi<level>; years is a list of
+       {year, value}; gap and pot may be nil (no UC run): the cell is then left out. */ -}}
+{{- $n := .n -}}{{- $cls := .cls | default "" -}}
+{{- $lvl := int ($n.level | default 68) -}}
+<div><dt class="label">{{ T "nc_readout_nowcast" (dict "q" $n.quarter) }}</dt><dd class="{{ $cls }} nc-accent">{{ partial "num.html" (dict "v" $n.value) }}<span class="nc-grid__sub">{{ T "nc_band" (dict "lvl" $lvl) }} {{ partial "num.html" (dict "v" (index $n (printf "lo%d" $lvl)) "f" "%.1f") }}<span class="rng" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span>{{ partial "num.html" (dict "v" (index $n (printf "hi%d" $lvl)) "f" "%.1f") }}</span></dd></div>
+{{- with .years }}
+{{- $ys := slice }}{{ $vs := slice }}{{ range . }}{{ $ys = $ys | append (string .year) }}{{ $vs = $vs | append (partial "num.html" (dict "v" .value "f" "%.1f")) }}{{ end }}
+<div><dt class="label">{{ T "nc_annual_label" (dict "y" (delimit $ys " | ")) }}</dt><dd class="{{ $cls }} nc-grid__pair">{{ delimit $vs `<span class="nc-grid__bar" aria-hidden="true">|</span><span class="sr-only">; </span>` | safeHTML }}</dd></div>
+{{- end }}
+{{- $none := slice "" "<nil>" "%!v(<nil>)" }}
+{{- if not (in $none (printf "%v" .gap)) }}
+<div><dt class="label">{{ T "nc_gap_label" (dict "q" $n.quarter) }}</dt><dd class="{{ $cls }}">{{ partial "num.html" (dict "v" .gap "f" "%+.1f" "m" true) }}</dd></div>
+{{- end }}
+{{- if not (in $none (printf "%v" .pot)) }}
+<div><dt class="label">{{ T "nc_potential_label" (dict "q" $n.quarter) }}</dt><dd class="{{ $cls }}">{{ partial "num.html" (dict "v" .pot "f" "%.1f") }}</dd></div>
+{{- end }}

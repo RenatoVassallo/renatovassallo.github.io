@@ -294,6 +294,9 @@
     });
     c.cust.hidden = pk !== "custom";
     while (svg.firstChild) svg.removeChild(svg.firstChild);
+    /* the forecast region, shaded from the origin (the site's figure grammar) */
+    el("rect", { x: g.X(k0 - 0.5), y: G.T, width: G.W - G.R - g.X(k0 - 0.5), height: G.H - G.B - G.T,
+      "class": "nc-sc-mini__region" }, svg);
     /* grid: three ticks */
     var step = niceStep((g.hi - g.lo) / 3), y;
     for (y = Math.ceil(g.lo / step) * step; y <= g.hi; y += step) {
@@ -305,6 +308,8 @@
     var lo = state.size === 2 ? pr.q02 : pr.q16, hi = state.size === 2 ? pr.q98 : pr.q84, up = [], dn = [];
     for (var h = 1; h < P.H; h++) { up.push(g.X(k0 + h) + "," + g.Y(hi[h - 1])); dn.unshift(g.X(k0 + h) + "," + g.Y(lo[h - 1])); }
     el("polygon", { points: up.concat(dn).join(" "), "class": "nc-sc-mini__band" }, svg);
+    el("polyline", { points: up.join(" "), "class": "nc-sc-mini__edge" }, svg);
+    el("polyline", { points: dn.slice().reverse().join(" "), "class": "nc-sc-mini__edge" }, svg);
     el("polyline", { points: pr.median.map(function (m, i) { return g.X(k0 + 1 + i) + "," + g.Y(m); }).join(" "),
       "class": "nc-sc-mini__base" }, svg);
     /* history */
