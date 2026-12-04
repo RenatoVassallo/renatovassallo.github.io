@@ -1,0 +1,58 @@
+{{ define "bodyclass" }}page page--post page--bulletin{{ end }}
+{{ define "mainclass" }}post{{ end }}
+{{ define "main" }}
+{{- /* A bulletin is a frozen snapshot: its numbers live in its own front matter
+       (written by NowForecasting products/site_export.py), never in site data. */ -}}
+{{- $n := .Params.nowcast -}}
+{{- $c := .Params.change -}}
+{{- $minus := "−" -}}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead post-head">
+      <p class="crumbs"><a href="{{ "/nowcast/" | relURL }}">Nowcast</a><span aria-hidden="true">/</span><a href="{{ "/nowcast/bulletins/" | relURL }}">Bulletins</a></p>
+      <h1 class="phead__title post-head__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
+    </header>
+    <dl class="readout mod--flush">
+      <div><dt class="label">Nowcast {{ $n.quarter }}, % y/y</dt><dd class="readout__n nc-accent">{{ printf "%.2f" $n.value }}</dd></div>
+      <div><dt class="label">68% band</dt><dd class="readout__n">{{ printf "%.1f" $n.lo68 }}<span class="muted" aria-hidden="true">–</span><span class="sr-only"> to </span>{{ printf "%.1f" $n.hi68 }}</dd></div>
+      <div><dt class="label">Change since {{ (time.AsTime $c.from).Format "2 Jan" }}</dt><dd class="readout__n">{{ if eq $c.delta 0.0 }}0.00{{ else }}{{ replace (printf "%+.2f" $c.delta) "-" $minus }}{{ end }}</dd></div>
+      <div><dt class="label">Days to publication</dt><dd class="readout__n">{{ $n.days_to_publication }}</dd></div>
+    </dl>
+  </div>
+
+  <div class="grid post-grid tight">
+    <aside class="mod l-3 rail">
+      <p class="label">Published</p>
+      <p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+      <p class="label nc-rail-gap">Run</p>
+      <p class="mono nc-small">{{ .Params.run_id }}</p>
+    </aside>
+    <article class="mod l-9 post-body">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      {{- with .Params.parts }}
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Contribution</th><th scope="col">pp</th><th scope="col">Model moved</th><th scope="col">Weight</th></tr></thead>
+          <tbody>
+            {{- range $p := . }}
+            <tr><td>{{ $p.label }}</td><td>{{ replace (printf "%+.2f" $p.value) "-" $minus }}</td><td>{{ with $p.member_from }}{{ printf "%.2f" . }} → {{ printf "%.2f" $p.member_to }}{{ else }}·{{ end }}</td><td>{{ with $p.weight }}{{ printf "%.2f" . }}{{ else }}·{{ end }}</td></tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+      {{- end }}
+      <p class="nc-note"><a href="{{ "/nowcast/" | relURL }}">Current nowcast and charts</a> · <a href="{{ (printf "data/nowcast/vintages/%s.json" (.Date.Format "2006-01-02")) | relURL }}">data for this bulletin</a></p>
+    </article>
+  </div>
+
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="grid post-nav tight" aria-label="More bulletins">
+    <div class="mod l-6 m-6">{{ with .NextInSection }}<p class="label">Newer</p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+    <div class="mod l-6 m-6 post-nav__next">{{ with .PrevInSection }}<p class="label">Older</p><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+  </nav>
+  {{- end }}
+</div>
+{{ end }}

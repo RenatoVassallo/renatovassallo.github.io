@@ -1,0 +1,96 @@
+{{- /* Generic series chart: lines (optionally stepped), 68% bands, points with whiskers
+       and annotated moves. The data are shaped upstream (NowForecasting
+       products/site_export.py, data/nowcast/peru.json -> charts.*), so this partial
+       only maps numbers to pixels and every colour comes from CSS tokens.
+
+       Call: partial "fig-series.html" (dict "d" $chart "w" 760 "h" 320 "fs" 13)
+       Chart fields: x (labels), xticks (indices), y [min max], lines [{cls label step
+       segments[[i y]...]}], bands [{cls segments[[i lo hi]...]}], points [{i y lo hi
+       text}], notes [{i y text}], zero (bool), aria. Values outside y are clipped;
+       the page states them in words. */ -}}
+{{- $d := .d -}}
+{{- $W := float (.w | default 760) -}}{{- $H := float (.h | default 320) -}}{{- $fs := float (.fs | default 13) -}}
+{{- $L := mul $fs 3.2 -}}{{- $R := mul $fs 1.2 -}}{{- $T := mul $fs 1.4 -}}{{- $B := mul $fs 2.4 -}}
+{{- $n := len $d.x -}}
+{{- $y0 := float (index $d.y 0) -}}{{- $y1 := float (index $d.y 1) -}}
+{{- $pw := sub (sub $W $L) $R -}}{{- $ph := sub (sub $H $T) $B -}}
+{{- $sx := div $pw (float (math.Max 1 (sub $n 1))) -}}
+{{- $sy := div $ph (sub $y1 $y0) -}}
+{{- $span := sub $y1 $y0 -}}
+{{- $st := 2.0 -}}{{- if le $span 3.0 }}{{ $st = 0.5 }}{{ else if le $span 9.0 }}{{ $st = 1.0 }}{{ end -}}
+{{- $fmt := cond (lt $st 1.0) "%.1f" "%.0f" -}}
+{{- $minus := "−" -}}
+<div class="series-box" data-series data-w="{{ $W }}" data-h="{{ $H }}" data-fs="{{ $fs }}">
+<script type="application/json" data-series-json>{{ $d | jsonify | safeJS }}</script>
+<svg class="series" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="{{ $d.aria }}" style="--fs:{{ $fs }}px">
+  <g class="series__grid">
+  {{- range $k := seq 0 (int (div $span $st)) }}
+    {{- $v := add $y0 (mul (float $k) $st) }}
+    {{- $y := add $T (mul (sub $y1 $v) $sy) }}
+    <line x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"{{ if and $d.zero (eq $v 0.0) }} class="series__zero"{{ end }}/>
+    <text class="ch-tick" x="{{ sub $L (mul $fs 0.5) }}" y="{{ printf "%.1f" (add $y (mul $fs 0.35)) }}" text-anchor="end">{{ if lt $v 0.0 }}{{ $minus }}{{ printf $fmt (math.Abs $v) }}{{ else }}{{ printf $fmt $v }}{{ end }}</text>
+  {{- end }}
+  </g>
+  <g class="series__xaxis">
+  {{- range $i := $d.xticks }}
+    {{- $x := add $L (mul (float $i) $sx) }}
+    {{- $lab := index $d.x (int $i) }}
+    <line x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ add $T $ph }}" y2="{{ add (add $T $ph) (mul $fs 0.4) }}"/>
+    <text class="ch-tick" x="{{ printf "%.1f" $x }}" y="{{ add (add $T $ph) (mul $fs 1.6) }}" text-anchor="middle">{{ if strings.HasSuffix $lab "Q1" }}{{ substr $lab 0 4 }}{{ else }}{{ $lab }}{{ end }}</text>
+  {{- end }}
+  </g>
+  {{- range $b := $d.bands }}{{ range $seg := $b.segments }}
+    {{- $up := slice }}{{ $dn := slice }}
+    {{- range $p := $seg }}
+      {{- $x := add $L (mul (float (index $p 0)) $sx) }}
+      {{- $lo := math.Max $y0 (math.Min $y1 (float (index $p 1))) }}
+      {{- $hi := math.Max $y0 (math.Min $y1 (float (index $p 2))) }}
+      {{- $up = $up | append (printf "%.1f,%.1f" $x (add $T (mul (sub $y1 $hi) $sy))) }}
+      {{- $dn = (slice (printf "%.1f,%.1f" $x (add $T (mul (sub $y1 $lo) $sy)))) | append $dn }}
+    {{- end }}
+  <polygon class="ch-band {{ $b.cls }}" points="{{ delimit $up " " }} {{ delimit $dn " " }}"/>
+  {{- end }}{{ end }}
+  {{- range $line := $d.lines }}{{ range $seg := $line.segments }}
+    {{- $pts := slice }}{{ $prev := 0.0 }}
+    {{- range $j, $p := $seg }}
+      {{- $x := add $L (mul (float (index $p 0)) $sx) }}
+      {{- $v := math.Max $y0 (math.Min $y1 (float (index $p 1))) }}
+      {{- $y := add $T (mul (sub $y1 $v) $sy) }}
+      {{- if and $line.step (gt $j 0) }}{{ $pts = $pts | append (printf "%.1f,%.1f" $x $prev) }}{{ end }}
+      {{- $pts = $pts | append (printf "%.1f,%.1f" $x $y) }}{{ $prev = $y }}
+    {{- end }}
+  <polyline class="ch-line {{ $line.cls }}" points="{{ delimit $pts " " }}"/>
+  {{- end }}{{ end }}
+  {{- range $nt := $d.notes }}
+    {{- $x := add $L (mul (float $nt.i) $sx) }}
+    {{- $y := add $T (mul (sub $y1 (float $nt.y)) $sy) }}
+    {{- $by := sub $y (mul $fs 2.0) }}{{ if lt $by (add $T $fs) }}{{ $by = add $y (mul $fs 2.0) }}{{ end }}
+  <g class="series__note"><title>{{ $nt.text }}</title>
+    <line class="ch-leader" x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $by }}"/>
+    <circle class="series__mark" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="3.5"/>
+    {{- $r := mul $fs 0.78 }}
+    <rect class="series__badge" x="{{ printf "%.1f" (sub $x $r) }}" y="{{ printf "%.1f" (sub $by $r) }}" width="{{ printf "%.1f" (mul $r 2) }}" height="{{ printf "%.1f" (mul $r 2) }}"/>
+    <text class="series__badge-n" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (add $by (mul $fs 0.36)) }}" text-anchor="middle">{{ $nt.n }}</text>
+  </g>
+  {{- end }}
+  {{- range $pt := $d.points }}
+    {{- $x := add $L (mul (float $pt.i) $sx) }}
+    {{- $y := add $T (mul (sub $y1 (float $pt.y)) $sy) }}
+    {{- with $pt.lo }}
+    {{- $ylo := add $T (mul (sub $y1 (math.Max $y0 (float $pt.lo))) $sy) }}
+    {{- $yhi := add $T (mul (sub $y1 (math.Min $y1 (float $pt.hi))) $sy) }}
+  <line class="series__whisker" x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ printf "%.1f" $ylo }}" y2="{{ printf "%.1f" $yhi }}"/>
+  <line class="series__whisker" x1="{{ printf "%.1f" (sub $x 6) }}" x2="{{ printf "%.1f" (add $x 6) }}" y1="{{ printf "%.1f" $ylo }}" y2="{{ printf "%.1f" $ylo }}"/>
+  <line class="series__whisker" x1="{{ printf "%.1f" (sub $x 6) }}" x2="{{ printf "%.1f" (add $x 6) }}" y1="{{ printf "%.1f" $yhi }}" y2="{{ printf "%.1f" $yhi }}"/>
+    {{- end }}
+  <circle class="series__point" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="5"/>
+  <text class="ch-label ch-label--accent ch-label--strong" x="{{ printf "%.1f" (sub $x (mul $fs 0.8)) }}" y="{{ printf "%.1f" (add $y (mul $fs 0.35)) }}" text-anchor="end">{{ $pt.text }}</text>
+  {{- end }}
+</svg>
+{{- $named := where $d.lines "label" "!=" nil -}}
+{{- if gt (len $named) 1 }}
+<ul class="legend">
+  {{- range $named }}<li><span class="legend__sw legend__sw--{{ replace .cls "ch-line--" "" }}" aria-hidden="true"></span>{{ .label }}</li>{{ end }}
+</ul>
+{{- end }}
+</div>

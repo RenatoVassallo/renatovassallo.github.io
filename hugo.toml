@@ -30,6 +30,10 @@ enableRobotsTXT = true
     url = "/research/"
     weight = 1
   [[menu.main]]
+    name = "Nowcast"
+    url = "/nowcast/"
+    weight = 2
+  [[menu.main]]
     name = "Software"
     url = "/software/"
     weight = 2

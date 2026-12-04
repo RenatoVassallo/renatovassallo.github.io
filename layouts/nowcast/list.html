@@ -1,0 +1,16 @@
+{{ define "bodyclass" }}page page--posts{{ end }}
+{{ define "main" }}
+{{- $items := .Pages.ByDate.Reverse -}}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <p class="crumbs"><a href="{{ "/nowcast/" | relURL }}">Nowcast</a><span aria-hidden="true">/</span><span>Archive</span></p>
+      <h1 class="phead__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
+    </header>
+  </div>
+  <ol class="plist-posts">
+    {{- range $items }}{{ partial "post-row.html" . }}{{ end }}
+  </ol>
+</div>
+{{ end }}

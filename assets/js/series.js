@@ -1,0 +1,324 @@
+/* Interactive series charts: hover values, keyboard reading, drag-to-zoom and
+   period presets, on top of partials/fig-series.html.
+   Progressive enhancement only: without this file the server-rendered SVG is the
+   complete chart. With it, each [data-series] box re-renders the same chart (same
+   classes and viewBox, so no layout shift) from its embedded JSON and adds the
+   interaction. Follows main.js: init(root) is idempotent per <main>, never looks
+   elements up by id, and re-runs on `bundle:route`. */
+(function () {
+  "use strict";
+
+  var MINUS = "−";
+
+  function num(v, d) {
+    var s = Number(v).toFixed(d == null ? 2 : d);
+    return s.charAt(0) === "-" ? MINUS + s.slice(1) : s;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function niceStep(span) {
+    return span <= 3 ? 0.5 : span <= 9 ? 1 : span <= 24 ? 2 : span <= 60 ? 5 : 10;
+  }
+  function isQuarterly(d) { return d.x.length && /^\d{4}Q\d$/.test(d.x[0]); }
+
+  /* index -> value lookups, rebuilt from the gap-free segments */
+  function lookups(d) {
+    var lines = (d.lines || []).map(function (l) {
+      var at = {};
+      (l.segments || []).forEach(function (s) { s.forEach(function (p) { at[p[0]] = p[1]; }); });
+      return { line: l, at: at };
+    });
+    var bands = {};
+    (d.bands || []).forEach(function (b) {
+      (b.segments || []).forEach(function (s) { s.forEach(function (p) { bands[p[0]] = [p[1], p[2]]; }); });
+    });
+    return { lines: lines, bands: bands };
+  }
+
+  /* y range of what is visible in [a, b]; the full view keeps the exported range,
+     so off-scale quarters (COVID) stay clipped until someone zooms on them */
+  function yRange(st) {
+    var d = st.d, a = st.a, b = st.b, vals = [], i;
+    if (!st.zoomed) return [+d.y[0], +d.y[1]];
+    st.lk.lines.forEach(function (s) { for (i = a; i <= b; i++) if (s.at[i] != null) vals.push(s.at[i]); });
+    for (i = a; i <= b; i++) if (st.lk.bands[i]) vals.push(st.lk.bands[i][0], st.lk.bands[i][1]);
+    (d.points || []).forEach(function (p) {
+      if (p.i >= a && p.i <= b) { vals.push(p.y); if (p.lo != null) vals.push(p.lo, p.hi); }
+    });
+    if (!vals.length) return [+d.y[0], +d.y[1]];
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var pad = 0.08 * Math.max(hi - lo, 0.5);
+    lo -= pad; hi += pad;
+    var step = niceStep(hi - lo);
+    return [Math.floor(lo / step) * step, Math.ceil(hi / step) * step];
+  }
+
+  function ticks(st) {
+    var d = st.d, a = st.a, b = st.b, out = [], i;
+    if (!st.zoomed) return (d.xticks || []).map(function (t) {
+      var lab = d.x[t];
+      return { i: t, label: /Q1$/.test(lab) ? lab.slice(0, 4) : lab };
+    });
+    var n = b - a + 1, every = Math.max(1, Math.ceil(n / 8));
+    for (i = a; i <= b; i += every) out.push({ i: i, label: d.x[i] });
+    return out;
+  }
+
+  function render(box) {
+    var st = box._series, d = st.d, a = st.a, b = st.b;
+    var W = st.w, H = st.h, fs = st.fs;
+    var L = fs * 3.2, R = fs * 1.2, T = fs * 1.4, B = fs * 2.4, pw = W - L - R, ph = H - T - B;
+    var sx = pw / Math.max(1, b - a);
+    var yr = yRange(st), y0 = yr[0], y1 = yr[1], sy = ph / (y1 - y0);
+    function X(i) { return L + (i - a) * sx; }
+    function Y(v) { return T + (y1 - Math.max(y0, Math.min(y1, v))) * sy; }
+    function f(v) { return v.toFixed(1); }
+    st.geo = { L: L, T: T, pw: pw, ph: ph, sx: sx, X: X, Y: Y, W: W };
+
+    var o = ['<svg class="series series--live" viewBox="0 0 ' + W + " " + H +
+      '" role="img" tabindex="0" aria-label="' + esc(d.aria) +
+      (st.zoomed ? " Zoomed to " + d.x[a] + " to " + d.x[b] + "." : "") +
+      ' Use the arrow keys to read values." style="--fs:' + fs + 'px">'];
+    var step = niceStep(y1 - y0), v;
+    o.push('<g class="series__grid">');
+    for (v = y0; v <= y1 + 1e-9; v += step) {
+      o.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + f(Y(v)) + '" y2="' + f(Y(v)) + '"' +
+        (d.zero && Math.abs(v) < 1e-9 ? ' class="series__zero"' : "") + "/>");
+      o.push('<text class="ch-tick" x="' + f(L - fs * 0.5) + '" y="' + f(Y(v) + fs * 0.35) +
+        '" text-anchor="end">' + num(v, step < 1 ? 1 : 0) + "</text>");
+    }
+    o.push('</g><g class="series__xaxis">');
+    ticks(st).forEach(function (t) {
+      o.push('<line x1="' + f(X(t.i)) + '" x2="' + f(X(t.i)) + '" y1="' + (T + ph) + '" y2="' +
+        f(T + ph + fs * 0.4) + '"/><text class="ch-tick" x="' + f(X(t.i)) + '" y="' +
+        f(T + ph + fs * 1.6) + '" text-anchor="middle">' + esc(t.label) + "</text>");
+    });
+    o.push("</g>");
+    (d.bands || []).forEach(function (bd) {
+      (bd.segments || []).forEach(function (s) {
+        var up = [], dn = [];
+        s.forEach(function (p) {
+          if (p[0] < a || p[0] > b) return;
+          up.push(f(X(p[0])) + "," + f(Y(p[2])));
+          dn.unshift(f(X(p[0])) + "," + f(Y(p[1])));
+        });
+        if (up.length > 1) o.push('<polygon class="ch-band ' + bd.cls + '" points="' + up.join(" ") + " " + dn.join(" ") + '"/>');
+      });
+    });
+    (d.lines || []).forEach(function (l) {
+      (l.segments || []).forEach(function (s) {
+        var pts = [], prev = null;
+        s.forEach(function (p) {
+          if (p[0] < a || p[0] > b) return;
+          var x = X(p[0]), y = Y(p[1]);
+          if (l.step && prev !== null) pts.push(f(x) + "," + f(prev));
+          pts.push(f(x) + "," + f(y));
+          prev = y;
+        });
+        if (pts.length > 1) o.push('<polyline class="ch-line ' + l.cls + '" points="' + pts.join(" ") + '"/>');
+      });
+    });
+    (d.notes || []).forEach(function (nt) {
+      if (nt.i < a || nt.i > b) return;
+      var x = X(nt.i), y = Y(nt.y), by = y - fs * 2, r = fs * 0.78;
+      if (by < T + fs) by = y + fs * 2;
+      o.push('<g class="series__note"><line class="ch-leader" x1="' + f(x) + '" x2="' + f(x) + '" y1="' + f(y) +
+        '" y2="' + f(by) + '"/><circle class="series__mark" cx="' + f(x) + '" cy="' + f(y) + '" r="3.5"/>' +
+        '<rect class="series__badge" x="' + f(x - r) + '" y="' + f(by - r) + '" width="' + f(2 * r) + '" height="' + f(2 * r) +
+        '"/><text class="series__badge-n" x="' + f(x) + '" y="' + f(by + fs * 0.36) + '" text-anchor="middle">' + nt.n + "</text></g>");
+    });
+    (d.points || []).forEach(function (pt) {
+      if (pt.i < a || pt.i > b) return;
+      var x = X(pt.i), y = Y(pt.y);
+      if (pt.lo != null) {
+        var ylo = Y(pt.lo), yhi = Y(pt.hi);
+        o.push('<line class="series__whisker" x1="' + f(x) + '" x2="' + f(x) + '" y1="' + f(ylo) + '" y2="' + f(yhi) + '"/>' +
+          '<line class="series__whisker" x1="' + f(x - 6) + '" x2="' + f(x + 6) + '" y1="' + f(ylo) + '" y2="' + f(ylo) + '"/>' +
+          '<line class="series__whisker" x1="' + f(x - 6) + '" x2="' + f(x + 6) + '" y1="' + f(yhi) + '" y2="' + f(yhi) + '"/>');
+      }
+      o.push('<circle class="series__point" cx="' + f(x) + '" cy="' + f(y) + '" r="5"/><text class="ch-label ch-label--accent ch-label--strong" x="' +
+        f(x - fs * 0.8) + '" y="' + f(y + fs * 0.35) + '" text-anchor="end">' + esc(pt.text) + "</text>");
+    });
+    o.push('<line class="series__cross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph) + '" visibility="hidden"/>');
+    o.push('<g class="series__dots"></g>');
+    o.push('<rect class="series__sel" x="0" y="' + T + '" width="0" height="' + ph + '" visibility="hidden"/>');
+    o.push('<rect class="series__hit" x="' + f(L - sx / 2) + '" y="' + T + '" width="' + f(pw + sx) + '" height="' + ph + '"/>');
+    o.push("</svg>");
+
+    var old = box.querySelector("svg.series");
+    var tmp = document.createElement("div");
+    tmp.innerHTML = o.join("");
+    var svg = tmp.firstChild;
+    old.parentNode.replaceChild(svg, old);
+    st.svg = svg;
+    bindSvg(box);
+    syncTools(box);
+  }
+
+  /* ---------------- reading values ---------------- */
+  function indexAt(box, clientX) {
+    var st = box._series, g = st.geo, rect = st.svg.getBoundingClientRect();
+    var x = (clientX - rect.left) * (g.W / rect.width);
+    var i = Math.round((x - g.L) / g.sx) + st.a;
+    return Math.max(st.a, Math.min(st.b, i));
+  }
+
+  function show(box, i) {
+    var st = box._series, d = st.d, g = st.geo, unit = d.unit || "";
+    st.cur = i;
+    var x = g.X(i), cross = st.svg.querySelector(".series__cross");
+    cross.setAttribute("x1", x.toFixed(1)); cross.setAttribute("x2", x.toFixed(1));
+    cross.setAttribute("visibility", "visible");
+    var dots = [], rows = [];
+    st.lk.lines.forEach(function (s) {
+      var v = s.at[i];
+      if (v == null) return;
+      dots.push('<circle class="series__hl ' + s.line.cls + '" cx="' + x.toFixed(1) + '" cy="' + g.Y(v).toFixed(1) + '" r="4"/>');
+      rows.push('<li><span class="legend__sw legend__sw--' + s.line.cls.replace("ch-line--", "") + '"></span>' +
+        esc(s.line.label || "value") + "<b>" + num(v) + unit + "</b></li>");
+    });
+    var bd = st.lk.bands[i];
+    if (bd) rows.push("<li><span class=\"series-tip__band\"></span>68% band<b>" + num(bd[0]) + " to " + num(bd[1]) + unit + "</b></li>");
+    (d.points || []).forEach(function (p) {
+      if (p.i !== i) return;
+      rows.push('<li><span class="series-tip__pt"></span>' + (p.lo != null ? "estimate" : "value") + "<b>" + num(p.y) + unit + "</b></li>");
+      if (p.lo != null) rows.push("<li><span class=\"series-tip__band\"></span>68% band<b>" + num(p.lo) + " to " + num(p.hi) + unit + "</b></li>");
+    });
+    (d.notes || []).forEach(function (nt) {
+      if (nt.i === i) rows.push('<li class="series-tip__note"><span class="move__n">' + nt.n + "</span>" + esc(nt.text) + "</li>");
+    });
+    st.svg.querySelector(".series__dots").innerHTML = dots.join("");
+    var tip = st.tip;
+    tip.innerHTML = '<p class="series-tip__x">' + esc(d.x[i]) + "</p><ul>" + rows.join("") + "</ul>";
+    tip.hidden = false;
+    var br = box.getBoundingClientRect(), sr = st.svg.getBoundingClientRect();
+    var px = sr.left - br.left + x * (sr.width / g.W);
+    var right = px > br.width / 2;
+    tip.style.left = right ? "" : (px + 14) + "px";
+    tip.style.right = right ? (br.width - px + 14) + "px" : "";
+    tip.style.top = (sr.top - br.top + g.T * (sr.height / st.h)) + "px";
+  }
+
+  function hide(box) {
+    var st = box._series;
+    st.tip.hidden = true;
+    st.svg.querySelector(".series__cross").setAttribute("visibility", "hidden");
+    st.svg.querySelector(".series__dots").innerHTML = "";
+  }
+
+  /* ---------------- zoom ---------------- */
+  function zoom(box, a, b) {
+    var st = box._series, n = st.d.x.length;
+    a = Math.max(0, Math.min(a, b)); b = Math.min(n - 1, Math.max(a, b));
+    if (b - a < 2) return;
+    st.a = a; st.b = b; st.zoomed = !(a === 0 && b === n - 1);
+    render(box);
+  }
+  function reset(box) { zoom(box, 0, box._series.d.x.length - 1); }
+
+  function bindSvg(box) {
+    var st = box._series, svg = st.svg;
+    svg.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      st.drag = indexAt(box, e.clientX);
+      try { svg.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
+    });
+    svg.addEventListener("pointermove", function (e) {
+      var i = indexAt(box, e.clientX);
+      show(box, i);
+      if (st.drag == null) return;
+      var sel = svg.querySelector(".series__sel"), x0 = st.geo.X(Math.min(st.drag, i)), x1 = st.geo.X(Math.max(st.drag, i));
+      sel.setAttribute("x", x0.toFixed(1)); sel.setAttribute("width", Math.max(0, x1 - x0).toFixed(1));
+      sel.setAttribute("visibility", Math.abs(i - st.drag) >= 1 ? "visible" : "hidden");
+    });
+    svg.addEventListener("pointerup", function (e) {
+      if (st.drag == null) return;
+      var i = indexAt(box, e.clientX), a = st.drag;
+      st.drag = null;
+      svg.querySelector(".series__sel").setAttribute("visibility", "hidden");
+      if (Math.abs(i - a) >= 2) zoom(box, Math.min(a, i), Math.max(a, i));
+    });
+    svg.addEventListener("pointerleave", function () { if (st.drag == null) hide(box); });
+    svg.addEventListener("dblclick", function () { reset(box); });
+    svg.addEventListener("focus", function () { show(box, st.cur != null && st.cur >= st.a && st.cur <= st.b ? st.cur : st.b); });
+    svg.addEventListener("blur", function () { hide(box); });
+    svg.addEventListener("keydown", function (e) {
+      var i = st.cur == null ? st.b : st.cur;
+      if (e.key === "ArrowLeft") i = Math.max(st.a, i - 1);
+      else if (e.key === "ArrowRight") i = Math.min(st.b, i + 1);
+      else if (e.key === "Home") i = st.a;
+      else if (e.key === "End") i = st.b;
+      else if (e.key === "Escape") { hide(box); return; }
+      else return;
+      e.preventDefault();
+      show(box, i);
+    });
+  }
+
+  /* ---------------- toolbar: period presets and reset ---------------- */
+  function syncTools(box) {
+    var st = box._series;
+    [].forEach.call(st.tools.querySelectorAll("button"), function (bt) {
+      var k = bt.getAttribute("data-range");
+      var on = k === "reset" ? st.zoomed : (k === "all" ? !st.zoomed : (st.zoomed && st.a === +k && st.b === st.d.x.length - 1));
+      if (k === "reset") bt.hidden = !st.zoomed || st.presets;
+      else bt.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function tools(box) {
+    var st = box._series, n = st.d.x.length, html = [];
+    st.presets = isQuarterly(st.d) && n >= 24;
+    if (st.presets) {
+      html.push('<button type="button" data-range="all">All</button>');
+      html.push('<button type="button" data-range="' + Math.max(0, n - 21) + '">5y</button>');
+      html.push('<button type="button" data-range="' + Math.max(0, n - 9) + '">2y</button>');
+    }
+    html.push('<button type="button" data-range="reset" hidden>Reset zoom</button>');
+    var bar = document.createElement("div");
+    bar.className = "series-tools";
+    bar.innerHTML = '<span class="series-tools__hint">Hover for values · drag to zoom</span>' + html.join("");
+    bar.addEventListener("click", function (e) {
+      var bt = e.target.closest("button");
+      if (!bt) return;
+      var k = bt.getAttribute("data-range");
+      if (k === "all" || k === "reset") reset(box);
+      else zoom(box, +k, n - 1);
+    });
+    box.insertBefore(bar, box.firstChild);
+    st.tools = bar;
+  }
+
+  /* ---------------- per-<main> setup ---------------- */
+  function setupBox(box) {
+    if (box.hasAttribute("data-series-ready")) return;
+    var src = box.querySelector("script[data-series-json]");
+    if (!src || !box.querySelector("svg.series")) return;
+    var d;
+    try { d = JSON.parse(src.textContent); } catch (e) { return; }
+    box.setAttribute("data-series-ready", "");
+    box._series = { d: d, lk: lookups(d), a: 0, b: d.x.length - 1, zoomed: false,
+      w: +box.getAttribute("data-w"), h: +box.getAttribute("data-h"), fs: +box.getAttribute("data-fs") };
+    var tip = document.createElement("div");
+    tip.className = "series-tip"; tip.hidden = true;
+    tip.setAttribute("aria-live", "polite");
+    box.appendChild(tip);
+    box._series.tip = tip;
+    tools(box);
+    render(box);
+  }
+
+  function init(root) {
+    if (!root) return;
+    [].forEach.call(root.querySelectorAll("[data-series]"), setupBox);
+  }
+  function start() {
+    init(document.querySelector("main:not([hidden])") || document.querySelector("main"));
+  }
+  document.addEventListener("bundle:route", function (e) { if (e.detail && e.detail.main) init(e.detail.main); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

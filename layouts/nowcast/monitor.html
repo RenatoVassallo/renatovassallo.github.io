@@ -1,0 +1,268 @@
+{{ define "bodyclass" }}page page--nowcast{{ end }}
+{{ define "main" }}
+{{- $d := site.Data.nowcast.peru -}}
+{{- $n := $d.nowcast -}}
+{{- $g := $d.gap -}}
+{{- $asof := time.AsTime $d.as_of -}}
+{{- $pub := time.AsTime $n.publication_date -}}
+{{- $minus := "−" -}}
+<div class="wrap">
+  <div class="grid">
+    <header class="phead">
+      <p class="label phead__eyebrow">Monitor · Peru · Updated {{ $asof.Format "2 Jan 2006" }}</p>
+      <h1 class="phead__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
+    </header>
+    <dl class="readout mod--flush">
+      <div><dt class="label">Nowcast {{ $n.quarter }}, % y/y</dt><dd class="readout__n nc-accent">{{ printf "%.2f" $n.value }}</dd></div>
+      <div><dt class="label">68% band, {{ $n.skew }} risk</dt><dd class="readout__n">{{ printf "%.1f" $n.lo68 }}<span class="muted" aria-hidden="true">–</span><span class="sr-only"> to </span>{{ printf "%.1f" $n.hi68 }}</dd></div>
+      {{- with $g }}
+      <div><dt class="label">Output gap, % of potential</dt><dd class="readout__n">{{ replace (printf "%+.2f" .nowcast.gap.median) "-" $minus }}</dd></div>
+      <div><dt class="label">Potential growth, %</dt><dd class="readout__n">{{ printf "%.2f" .nowcast.potential_yoy.median }}</dd></div>
+      {{- end }}
+    </dl>
+    <p class="nc-status">
+      <span><span class="label">Publication</span> {{ $pub.Format "2 Jan 2006" }}, in {{ $n.days_to_publication }} days</span>
+      <span><span class="label">Information in hand</span> {{ printf "%.0f" (mul $n.information_index 100) }}%</span>
+      {{- with $d.next_update }}<span><span class="label">Next update</span> {{ (time.AsTime .).Format "2 Jan 2006" }}</span>{{ end }}
+      <span><span class="label">Model</span> {{ $n.model }}</span>
+    </p>
+  </div>
+
+  {{- /* ---------------------------------------------------------- the quarter so far */}}
+  <section aria-labelledby="quarter-h">
+    <header class="shead">
+      <h2 class="shead__title" id="quarter-h">The quarter so far</h2>
+      <p class="shead__meta"><span>{{ $n.quarter }}</span><span>{{ len $d.path }} weekly readings</span><span>{{ len $d.ledger }} moves</span></p>
+    </header>
+    <div class="grid">
+      <figure class="mod l-8 nc-fig">
+        <p class="label">Nowcast path, % y/y</p>
+        {{ partial "fig-series.html" (dict "d" $d.charts.path "w" 760 "h" 440 "fs" 13) }}
+        <figcaption>Weekly readings of the {{ $n.quarter }} nowcast. The ensemble moves only when its inputs do; each numbered marker is a move, explained under "What moved it".</figcaption>
+      </figure>
+      <div class="mod l-4 nc-moves">
+        {{- with $d.change }}
+        <div class="nc-since">
+          <p class="label">Since {{ (time.AsTime .from).Format "2 Jan" }}</p>
+          <p class="nc-since__n mono">{{ if eq .delta 0.0 }}unchanged{{ else }}{{ replace (printf "%+.2f" .delta) "-" $minus }} pp{{ end }}</p>
+          <p class="nc-note">{{ if .releases }}{{ len .releases }} release(s) reached the models.{{ else }}No leading indicator was released in this window.{{ end }}</p>
+        </div>
+        {{- end }}
+        <p class="label">What moved it</p>
+        <ol class="moves">
+          {{- range sort $d.ledger "to" "desc" }}
+          <li class="move">
+            <div class="move__head">
+              <span class="move__n" aria-label="move {{ .n }}">{{ .n }}</span>
+              <span class="mono move__when">{{ (time.AsTime .from).Format "2 Jan" }} → {{ (time.AsTime .to).Format "2 Jan" }}</span>
+              <span class="mono move__delta {{ if lt .delta 0.0 }}is-down{{ else }}is-up{{ end }}">{{ replace (printf "%+.2f" .delta) "-" $minus }}</span>
+            </div>
+            <ul class="move__parts">
+              {{- range .parts }}
+              <li>
+                <span class="move__who">{{ .label }}</span>
+                <span class="move__bar {{ if lt .value 0.0 }}is-down{{ end }}" style="--w:{{ math.Min 100 (mul (math.Abs .value) 100) }}%"></span>
+                <span class="mono">{{ replace (printf "%+.2f" .value) "-" $minus }}</span>
+              </li>
+              {{- end }}
+            </ul>
+            {{- with .releases }}<p class="move__rel"><span class="label">Released</span> {{ range $i, $r := . }}{{ if $i }}, {{ end }}{{ $r.label }} <span class="mono">{{ $r.period }}</span>{{ end }}</p>{{ end }}
+          </li>
+          {{- end }}
+        </ol>
+        <p class="nc-note">Moves are split exactly: each model's change in its own nowcast times its weight, plus a term for weights shifting as information arrives. The sum is the move.</p>
+      </div>
+    </div>
+  </section>
+
+  {{- /* ---------------------------------------------------------- what the models know */}}
+  <section aria-labelledby="clock-h">
+    <header class="shead">
+      <h2 class="shead__title" id="clock-h">What the models know</h2>
+      <p class="shead__meta"><span>4 leading indicators</span><span>release lags in days</span></p>
+    </header>
+    <div class="grid">
+      <div class="mod l-7">
+        <div class="table-scroll nc-clock">
+          <table>
+            <thead><tr><th scope="col">Indicator</th>{{ range $d.clock.months }}<th scope="col">{{ . }}</th>{{ end }}<th scope="col">Lag</th></tr></thead>
+            <tbody>
+              {{- range $d.clock.rows }}
+              <tr>
+                <th scope="row">{{ .label }}</th>
+                {{- range .cells }}
+                <td class="{{ if .in }}is-in{{ end }}">{{ if .in }}<span class="nc-dot" aria-hidden="true"></span><span class="sr-only">released</span>{{ else }}{{ (time.AsTime .date).Format "2 Jan" }}{{ end }}</td>
+                {{- end }}
+                <td>{{ .delay_days }}d</td>
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+        <p class="nc-note">A filled cell is a month already inside the models; a date is when it arrives, under the pipeline's publication-lag rule. Monthly GDP aggregates to quarterly GDP almost exactly, so its first month is the most informative release of the quarter.</p>
+      </div>
+      <div class="mod l-5">
+        <p class="label">Next on the calendar</p>
+        <ol class="nc-cal">
+          {{- range $d.clock.upcoming }}
+          <li><span class="mono">{{ (time.AsTime .date).Format "2 Jan" }}</span><span>{{ .label }}</span><span class="muted mono">{{ .period }}</span></li>
+          {{- end }}
+        </ol>
+        <p class="nc-note">Updates follow the data: twice a month, the day after the business surveys and the day after monthly GDP.</p>
+      </div>
+    </div>
+  </section>
+
+  {{- /* ---------------------------------------------------------- models */}}
+  <section aria-labelledby="models-h">
+    <header class="shead">
+      <h2 class="shead__title" id="models-h">Models</h2>
+      <p class="shead__meta"><span>{{ len $d.models }} models</span><span>back-test: last 10 years, COVID excluded</span></p>
+    </header>
+    <div class="grid">
+      <div class="mod--flush l-12">
+        <div class="table-scroll nc-models">
+          <table>
+            <thead><tr><th scope="col">Model</th><th scope="col">Nowcast now</th><th scope="col">Weight now</th><th scope="col">RMSE</th><th scope="col">vs random walk</th><th scope="col">Fires</th></tr></thead>
+            <tbody>
+              {{- range $d.models }}
+              <tr class="{{ if .best }}is-best{{ end }} nc-row--{{ .role }}">
+                <td class="nc-models__name"><strong>{{ .name }}</strong> <span class="badge">{{ .type }}</span><br><span class="nc-desc">{{ .description }}</span></td>
+                <td>{{ with .nowcast }}{{ printf "%.2f" . }}{{ else }}<span class="muted">not yet</span>{{ end }}</td>
+                <td>{{ if .best }}<span class="muted">combines</span>{{ else if eq .role "member" }}{{ printf "%.2f" .weight }}{{ else }}<span class="nc-role nc-role--{{ .role }}">{{ .role }}</span>{{ end }}</td>
+                <td>{{ printf "%.2f" .rmse }}</td>
+                <td><span class="nc-ratio" style="--w:{{ math.Min 100 (mul .rel_rw 80) }}%"></span>{{ printf "%.2f" .rel_rw }}</td>
+                <td>{{ printf "%.0f" (mul .coverage 100) }}%</td>
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figure class="mod l-7 nc-fig">
+        <p class="label">Back-test error by days before publication (RMSE, pp)</p>
+        {{ partial "fig-series.html" (dict "d" $d.charts.accuracy "w" 700 "h" 300 "fs" 13) }}
+        <figcaption>Pseudo-real-time back-test: each past quarter replayed with the data a model would have seen, using today's revised figures. Read left to right: errors shrink as the quarter's data arrive.</figcaption>
+      </figure>
+      <div class="mod l-5 nc-text">
+        <p class="label">Reading the table</p>
+        <p>RMSE is computed where all models have a value (the common sample), so the columns are comparable. The ensemble is the headline because it is the only model that is both early and accurate: the bridge is sharper but stays silent until the first month of monthly GDP is out.</p>
+        <p>Today sits {{ $n.days_to_publication }} days before publication, the weakest part of the cycle, which is why the band is wide. Challengers are scored on the same back-test and shown here, but they enter the headline only after beating it on quarters they had not seen.</p>
+      </div>
+    </div>
+  </section>
+
+  {{- /* ---------------------------------------------------------- output gap */}}
+  {{- with $g }}
+  <section aria-labelledby="gap-h">
+    <header class="shead">
+      <h2 class="shead__title" id="gap-h">Output gap and potential growth</h2>
+      <p class="shead__meta"><span>preliminary</span><span>Bayesian UC model, 68% bands</span></p>
+    </header>
+    <div class="grid">
+      <figure class="mod l-6 nc-fig">
+        <p class="label">Output gap, % of potential</p>
+        {{ partial "fig-series.html" (dict "d" $d.charts.gap "w" 640 "h" 320 "fs" 13) }}
+        <figcaption>Smoothed gap since 2016 and, at the end, the gap implied by the nowcast.{{ with $d.charts.gap.offscale }} Off scale:{{ range . }} {{ .quarter }} ({{ replace (printf "%.1f" .value) "-" $minus }}){{ end }}.{{ end }}</figcaption>
+      </figure>
+      <figure class="mod l-6 nc-fig">
+        <p class="label">Potential growth, % y/y</p>
+        {{ partial "fig-series.html" (dict "d" $d.charts.potential "w" 640 "h" 320 "fs" 13) }}
+        <figcaption>Year-on-year growth of the estimated trend, with its 68% band.</figcaption>
+      </figure>
+      <div class="mod l-12 nc-text nc-text--wide">
+        <p>The gap comes from an unobserved-components model (AR(1) trend growth, AR(2) cycle, COVID variance scales) estimated on seasonally adjusted real GDP since 1994. The nowcast enters as the model's own conditional forecast for {{ .nowcast.quarter }}, integrating over the nowcast's uncertainty. Most of the band reflects uncertainty about the level of potential output: given today's estimate of potential, the {{ .nowcast.quarter }} gap lies between {{ replace (printf "%.1f" .nowcast.gap_given_state.lo68) "-" $minus }} and {{ replace (printf "%.1f" .nowcast.gap_given_state.hi68) "-" $minus }}% (68%).</p>
+        <p class="muted">Preliminary: this model stands in for a UC model with stochastic volatility that will replace it.</p>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* ---------------------------------------------------------- track record */}}
+  <section aria-labelledby="record-h">
+    <header class="shead">
+      <h2 class="shead__title" id="record-h">Track record</h2>
+      <p class="shead__meta"><span>nowcasts as published, live since August 2026</span></p>
+    </header>
+    <div class="grid">
+      <div class="mod--flush l-12">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Quarter</th><th scope="col">Published</th><th scope="col">Days before</th><th scope="col">Nowcast</th><th scope="col">Outcome</th><th scope="col">Outcome − nowcast</th></tr></thead>
+            <tbody>
+              {{- range sort $d.record "quarter" "desc" }}
+              <tr><td>{{ .quarter }}</td><td>{{ (time.AsTime .as_of).Format "2 Jan 2006" }}</td><td>{{ .days_to_publication }}</td><td>{{ printf "%.2f" .nowcast }}</td><td>{{ with .outcome }}{{ printf "%.2f" . }}{{ else }}<span class="muted">pending</span>{{ end }}</td><td>{{ with .error }}{{ replace (printf "%+.2f" .) "-" $minus }}{{ else }}<span class="muted">·</span>{{ end }}</td></tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="nc-note nc-note--out">Outcomes are today's published figures, which BCRP revises: the first print of 2026Q2 was 2.62, now 2.86.</p>
+  </section>
+
+  {{- /* ---------------------------------------------------------- open data */}}
+  <section aria-labelledby="data-h">
+    <header class="shead">
+      <h2 class="shead__title" id="data-h">Open data</h2>
+      <p class="shead__meta"><span>static files, stable URLs</span><span>updated with every bulletin</span></p>
+    </header>
+    <div class="grid">
+      <div class="mod--flush l-7">
+        <div class="table-scroll nc-api">
+          <table>
+            <thead><tr><th scope="col">File</th><th scope="col">Contents</th></tr></thead>
+            <tbody>
+              <tr><td><a href="{{ "data/nowcast/latest.json" | relURL }}">latest.json</a></td><td>Everything on this page</td></tr>
+              <tr><td><a href="{{ "data/nowcast/nowcast_path.csv" | relURL }}">nowcast_path.csv</a></td><td>Weekly path, ensemble and models</td></tr>
+              <tr><td><a href="{{ "data/nowcast/models.csv" | relURL }}">models.csv</a></td><td>Current nowcasts, weights, back-test scores</td></tr>
+              <tr><td><a href="{{ "data/nowcast/accuracy.csv" | relURL }}">accuracy.csv</a></td><td>RMSE by days before publication</td></tr>
+              <tr><td><a href="{{ "data/nowcast/output_gap.csv" | relURL }}">output_gap.csv</a></td><td>Gap and potential growth, 68% bands</td></tr>
+              <tr><td><a href="{{ "data/nowcast/gdp_quarterly.csv" | relURL }}">gdp_quarterly.csv</a></td><td>GDP growth used as the target</td></tr>
+              <tr><td><span class="mono">vintages/&lt;date&gt;.json</span></td><td>Frozen snapshot of each update, for real-time evaluation</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mod l-5">
+        <div class="code code--inline">
+          <div class="code__bar"><span>python</span><button class="copy-btn" type="button" data-copy-code hidden>Copy</button></div>
+          <pre><code>import pandas as pd
+base = "{{ "data/nowcast/" | absURL }}"
+path = pd.read_csv(base + "nowcast_path.csv")
+latest = pd.read_json(base + "latest.json", typ="series")</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{- /* ---------------------------------------------------------- bulletins */}}
+  {{- with site.GetPage "/nowcast/bulletins" }}
+  <section aria-labelledby="bulletins-h">
+    <header class="shead">
+      <h2 class="shead__title" id="bulletins-h">Bulletins</h2>
+      <p class="shead__meta"><span>{{ len .Pages }} so far</span><a href="{{ .RelPermalink }}">All bulletins</a></p>
+    </header>
+    <ol class="plist-posts">
+      {{- range first 6 .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- /* ---------------------------------------------------------- method */}}
+  <section aria-labelledby="method-h">
+    <header class="shead"><h2 class="shead__title" id="method-h">Method</h2></header>
+    <div class="grid">
+      <div class="mod l-12 nc-text nc-text--wide">
+        <p><strong>Target.</strong> {{ $d.target }}, published about 51 days after the quarter ends.</p>
+        <p><strong>Models.</strong> A release-cycle ladder of benchmark, bridge and mixed-frequency models, combined with weights learned from each model's past errors at the same point of the quarter. The 68% band comes from the distribution of those errors.</p>
+        <p><strong>Evaluation.</strong> Back-tests replay every quarter of the last ten years with the data each model would have seen, on today's revised data. The track record above is the real-time check.</p>
+        <p class="muted">Run <span class="mono">{{ $d.run_id }}</span> · code <span class="mono">{{ $d.code_version }}</span></p>
+      </div>
+    </div>
+  </section>
+</div>
+{{- $sjs := resources.Get "js/series.js" | minify | fingerprint }}
+<script defer src="{{ $sjs.RelPermalink }}" integrity="{{ $sjs.Data.Integrity }}"></script>
+{{ end }}

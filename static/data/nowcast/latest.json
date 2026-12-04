@@ -1,0 +1,3411 @@
+{
+ "as_of": "2026-12-04",
+ "run_id": "2026-12-04__163856",
+ "code_version": "a2bd3f8+dirty.c3e55a95",
+ "evaluation": "pseudo_real_time_final_vintage",
+ "target": "Real GDP, year-on-year growth (%), seasonally adjusted (BCRP PN02538AQ)",
+ "nowcast": {
+  "quarter": "2026Q4",
+  "value": 2.96,
+  "lo68": 2.04,
+  "hi68": 4.34,
+  "skew": "upside",
+  "days_to_publication": 78,
+  "publication_date": "2027-02-20",
+  "information_index": 0.649,
+  "model": "Adaptive ensemble"
+ },
+ "change": {
+  "from": "2026-11-20",
+  "to": "2026-12-04",
+  "before": 2.957,
+  "after": 2.957,
+  "delta": 0.0,
+  "parts": [],
+  "releases": []
+ },
+ "ledger": [
+  {
+   "n": 1,
+   "from": "2026-11-06",
+   "to": "2026-11-13",
+   "before": 3.389,
+   "after": 2.85,
+   "delta": -0.539,
+   "parts": [
+    {
+     "kind": "data",
+     "model": "P-MIDAS(leaders)",
+     "label": "P-MIDAS (leaders)",
+     "value": -0.538,
+     "member_from": 3.914,
+     "member_to": 2.837,
+     "weight": 0.5
+    }
+   ],
+   "releases": [
+    {
+     "series": "exp_sec3m",
+     "label": "Sector outlook (3m)",
+     "period": "Oct 2026",
+     "date": "2026-11-07"
+    },
+    {
+     "series": "exp_eco3m",
+     "label": "Economy outlook (3m)",
+     "period": "Oct 2026",
+     "date": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "from": "2026-11-13",
+   "to": "2026-11-20",
+   "before": 2.85,
+   "after": 2.957,
+   "delta": 0.107,
+   "parts": [
+    {
+     "kind": "data",
+     "model": "RW",
+     "label": "Random walk",
+     "value": 0.089,
+     "member_from": 2.864,
+     "member_to": 3.041,
+     "weight": 0.5
+    },
+    {
+     "kind": "data",
+     "model": "P-MIDAS(leaders)",
+     "label": "P-MIDAS (leaders)",
+     "value": 0.018,
+     "member_from": 2.837,
+     "member_to": 2.874,
+     "weight": 0.5
+    }
+   ],
+   "releases": [
+    {
+     "series": "g_pbim_yoy",
+     "label": "Monthly GDP",
+     "period": "Sep 2026",
+     "date": "2026-11-20"
+    },
+    {
+     "series": "cem",
+     "label": "Cement",
+     "period": "Sep 2026",
+     "date": "2026-11-20"
+    },
+    {
+     "series": "g_pbiq",
+     "label": "Quarterly GDP",
+     "period": "2026Q3",
+     "date": "2026-11-20"
+    }
+   ]
+  }
+ ],
+ "path": [
+  {
+   "date": "2026-10-23",
+   "value": 3.389,
+   "info_index": 0.485,
+   "members": {
+    "Adaptive-IC": 3.389,
+    "P-MIDAS(leaders)": 3.914,
+    "Q-AR": 3.558,
+    "RW": 2.864,
+    "M-AR": 3.315,
+    "Bridge (INEI flash)": 3.315,
+    "Bridge (INEI flash, sectoral)": 3.663
+   },
+   "weights": {
+    "RW": 0.5,
+    "P-MIDAS(leaders)": 0.5
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "value": 3.389,
+   "info_index": 0.494,
+   "members": {
+    "Adaptive-IC": 3.389,
+    "P-MIDAS(leaders)": 3.914,
+    "Q-AR": 3.558,
+    "RW": 2.864,
+    "M-AR": 3.315,
+    "Bridge (INEI flash)": 3.315,
+    "Bridge (INEI flash, sectoral)": 3.663
+   },
+   "weights": {
+    "RW": 0.5,
+    "P-MIDAS(leaders)": 0.5
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "value": 3.389,
+   "info_index": 0.515,
+   "members": {
+    "Adaptive-IC": 3.389,
+    "P-MIDAS(leaders)": 3.914,
+    "Q-AR": 3.558,
+    "RW": 2.864,
+    "M-AR": 3.315,
+    "Bridge (INEI flash)": 4.2,
+    "Bridge (INEI flash, sectoral)": 4.301
+   },
+   "weights": {
+    "RW": 0.5,
+    "P-MIDAS(leaders)": 0.5
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "value": 2.85,
+   "info_index": 0.571,
+   "members": {
+    "Adaptive-IC": 2.85,
+    "P-MIDAS(leaders)": 2.837,
+    "Q-AR": 3.558,
+    "RW": 2.864,
+    "M-AR": 3.315,
+    "Bridge (INEI flash)": 4.2,
+    "Bridge (INEI flash, sectoral)": 4.301
+   },
+   "weights": {
+    "RW": 0.5,
+    "P-MIDAS(leaders)": 0.5
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "value": 2.957,
+   "info_index": 0.623,
+   "members": {
+    "Adaptive-IC": 2.957,
+    "P-MIDAS(leaders)": 2.874,
+    "Q-AR": 3.414,
+    "RW": 3.041,
+    "M-AR": 3.032,
+    "Bridge (INEI flash)": 3.032,
+    "Bridge (INEI flash, sectoral)": 3.408
+   },
+   "weights": {
+    "RW": 0.5,
+    "P-MIDAS(leaders)": 0.5
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "value": 2.957,
+   "info_index": 0.632,
+   "members": {
+    "Adaptive-IC": 2.957,
+    "P-MIDAS(leaders)": 2.874,
+    "Q-AR": 3.414,
+    "RW": 3.041,
+    "M-AR": 3.032,
+    "Bridge (INEI flash)": 3.032,
+    "Bridge (INEI flash, sectoral)": 3.408
+   },
+   "weights": {
+    "RW": 0.5,
+    "P-MIDAS(leaders)": 0.5
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "value": 2.957,
+   "info_index": 0.649,
+   "members": {
+    "Adaptive-IC": 2.957,
+    "P-MIDAS(leaders)": 2.874,
+    "Q-AR": 3.414,
+    "RW": 3.041,
+    "M-AR": 3.032,
+    "Bridge (INEI flash)": 3.812,
+    "Bridge (INEI flash, sectoral)": 3.86
+   },
+   "weights": {
+    "RW": 0.5,
+    "P-MIDAS(leaders)": 0.5
+   }
+  }
+ ],
+ "clock": {
+  "months": [
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "rows": [
+   {
+    "series": "g_pbim_yoy",
+    "label": "Monthly GDP",
+    "delay_days": 51,
+    "cells": [
+     {
+      "month": "Oct",
+      "in": false,
+      "date": "2026-12-21"
+     },
+     {
+      "month": "Nov",
+      "in": false,
+      "date": "2027-01-20"
+     },
+     {
+      "month": "Dec",
+      "in": false,
+      "date": "2027-02-20"
+     }
+    ],
+    "n_in": 0
+   },
+   {
+    "series": "exp_sec3m",
+    "label": "Sector outlook (3m)",
+    "delay_days": 7,
+    "cells": [
+     {
+      "month": "Oct",
+      "in": true,
+      "date": "2026-11-07"
+     },
+     {
+      "month": "Nov",
+      "in": false,
+      "date": "2026-12-07"
+     },
+     {
+      "month": "Dec",
+      "in": false,
+      "date": "2027-01-07"
+     }
+    ],
+    "n_in": 1
+   },
+   {
+    "series": "exp_eco3m",
+    "label": "Economy outlook (3m)",
+    "delay_days": 7,
+    "cells": [
+     {
+      "month": "Oct",
+      "in": true,
+      "date": "2026-11-07"
+     },
+     {
+      "month": "Nov",
+      "in": false,
+      "date": "2026-12-07"
+     },
+     {
+      "month": "Dec",
+      "in": false,
+      "date": "2027-01-07"
+     }
+    ],
+    "n_in": 1
+   },
+   {
+    "series": "cem",
+    "label": "Cement",
+    "delay_days": 51,
+    "cells": [
+     {
+      "month": "Oct",
+      "in": false,
+      "date": "2026-12-21"
+     },
+     {
+      "month": "Nov",
+      "in": false,
+      "date": "2027-01-20"
+     },
+     {
+      "month": "Dec",
+      "in": false,
+      "date": "2027-02-20"
+     }
+    ],
+    "n_in": 0
+   }
+  ],
+  "upcoming": [
+   {
+    "date": "2026-12-07",
+    "label": "Sector outlook (3m)",
+    "period": "Nov 2026"
+   },
+   {
+    "date": "2026-12-07",
+    "label": "Economy outlook (3m)",
+    "period": "Nov 2026"
+   },
+   {
+    "date": "2026-12-21",
+    "label": "Monthly GDP",
+    "period": "Oct 2026"
+   },
+   {
+    "date": "2026-12-21",
+    "label": "Cement",
+    "period": "Oct 2026"
+   },
+   {
+    "date": "2027-01-07",
+    "label": "Sector outlook (3m)",
+    "period": "Dec 2026"
+   },
+   {
+    "date": "2027-01-07",
+    "label": "Economy outlook (3m)",
+    "period": "Dec 2026"
+   }
+  ]
+ },
+ "models": [
+  {
+   "id": "Adaptive-IC",
+   "name": "Adaptive ensemble",
+   "type": "Ensemble",
+   "description": "Combines the models with weights learned from their past errors at the same point of the quarter.",
+   "role": "headline",
+   "nowcast": 2.957,
+   "weight": null,
+   "in_ensemble": true,
+   "rmse": 0.695,
+   "rel_rw": 0.551,
+   "coverage": 1.0,
+   "best": true
+  },
+  {
+   "id": "Bridge(leaders)",
+   "name": "Bridge (leaders)",
+   "type": "Bridge regression",
+   "description": "GDP on the quarter average of monthly GDP, business expectations and cement. Fires once the first month of monthly GDP is out.",
+   "role": "member",
+   "nowcast": null,
+   "weight": 0.0,
+   "in_ensemble": true,
+   "rmse": 0.775,
+   "rel_rw": 0.615,
+   "coverage": 0.517,
+   "best": false
+  },
+  {
+   "id": "P-MIDAS(leaders)",
+   "name": "P-MIDAS (leaders)",
+   "type": "Mixed-frequency (MIDAS)",
+   "description": "One mixed-data-sampling regression per leading indicator, pooled. Uses every month as soon as it is out.",
+   "role": "member",
+   "nowcast": 2.874,
+   "weight": 0.5,
+   "in_ensemble": true,
+   "rmse": 0.969,
+   "rel_rw": 0.768,
+   "coverage": 1.0,
+   "best": false
+  },
+  {
+   "id": "RW",
+   "name": "Random walk",
+   "type": "Naive",
+   "description": "The last published quarter, carried forward.",
+   "role": "member",
+   "nowcast": 3.041,
+   "weight": 0.5,
+   "in_ensemble": true,
+   "rmse": 1.262,
+   "rel_rw": 1.0,
+   "coverage": 1.0,
+   "best": false
+  },
+  {
+   "id": "Bridge (INEI flash, sectoral)",
+   "name": "Bridge (INEI flash, sectoral)",
+   "type": "Flash bridge, by sector",
+   "description": "Non-primary GDP from INEI's early electricity and cement readings, primary GDP from its own dynamics, recombined with sector shares.",
+   "role": "challenger",
+   "nowcast": 3.86,
+   "weight": null,
+   "in_ensemble": false,
+   "rmse": 0.573,
+   "rel_rw": 0.454,
+   "coverage": 1.0,
+   "best": false
+  },
+  {
+   "id": "Bridge (INEI flash)",
+   "name": "Bridge (INEI flash)",
+   "type": "Flash bridge",
+   "description": "Monthly GDP from INEI's early electricity and cement readings, out about three weeks before monthly GDP. In 2026 both have run well ahead of GDP, and it over-predicted 2026Q2 and Q3 by about 1 pp.",
+   "role": "challenger",
+   "nowcast": 3.812,
+   "weight": null,
+   "in_ensemble": false,
+   "rmse": 0.635,
+   "rel_rw": 0.503,
+   "coverage": 1.0,
+   "best": false
+  },
+  {
+   "id": "M-AR",
+   "name": "AR, monthly GDP",
+   "type": "Monthly autoregression",
+   "description": "Forecasts the missing months of monthly GDP from its own past and averages them to the quarter. No indicators: the bar any indicator has to clear.",
+   "role": "reference",
+   "nowcast": 3.032,
+   "weight": null,
+   "in_ensemble": false,
+   "rmse": 0.741,
+   "rel_rw": 0.587,
+   "coverage": 1.0,
+   "best": false
+  },
+  {
+   "id": "Q-AR",
+   "name": "AR(1), quarterly",
+   "type": "Autoregression",
+   "description": "Quarterly GDP growth on its own past. Reference only.",
+   "role": "reference",
+   "nowcast": 3.414,
+   "weight": null,
+   "in_ensemble": false,
+   "rmse": 1.386,
+   "rel_rw": 1.098,
+   "coverage": 1.0,
+   "best": false
+  }
+ ],
+ "accuracy": [
+  {
+   "days_to_publication": 120,
+   "Adaptive-IC": 1.474,
+   "Bridge(leaders)": null,
+   "P-MIDAS(leaders)": 1.504,
+   "RW": 2.015,
+   "Bridge (INEI flash, sectoral)": 1.771,
+   "Bridge (INEI flash)": 1.889,
+   "M-AR": 1.889,
+   "Q-AR": 1.727
+  },
+  {
+   "days_to_publication": 105,
+   "Adaptive-IC": 1.499,
+   "Bridge(leaders)": null,
+   "P-MIDAS(leaders)": 1.608,
+   "RW": 2.015,
+   "Bridge (INEI flash, sectoral)": 1.51,
+   "Bridge (INEI flash)": 1.625,
+   "M-AR": 1.889,
+   "Q-AR": 1.727
+  },
+  {
+   "days_to_publication": 90,
+   "Adaptive-IC": 1.21,
+   "Bridge(leaders)": null,
+   "P-MIDAS(leaders)": 1.318,
+   "RW": 1.254,
+   "Bridge (INEI flash, sectoral)": 1.395,
+   "Bridge (INEI flash)": 1.557,
+   "M-AR": 1.557,
+   "Q-AR": 1.383
+  },
+  {
+   "days_to_publication": 75,
+   "Adaptive-IC": 1.216,
+   "Bridge(leaders)": null,
+   "P-MIDAS(leaders)": 1.324,
+   "RW": 1.254,
+   "Bridge (INEI flash, sectoral)": 1.244,
+   "Bridge (INEI flash)": 1.314,
+   "M-AR": 1.557,
+   "Q-AR": 1.383
+  },
+  {
+   "days_to_publication": 60,
+   "Adaptive-IC": 0.887,
+   "Bridge(leaders)": 0.981,
+   "P-MIDAS(leaders)": 1.07,
+   "RW": 1.254,
+   "Bridge (INEI flash, sectoral)": 0.928,
+   "Bridge (INEI flash)": 1.087,
+   "M-AR": 1.208,
+   "Q-AR": 1.383
+  },
+  {
+   "days_to_publication": 45,
+   "Adaptive-IC": 0.8,
+   "Bridge(leaders)": 1.001,
+   "P-MIDAS(leaders)": 1.016,
+   "RW": 1.254,
+   "Bridge (INEI flash, sectoral)": 0.734,
+   "Bridge (INEI flash)": 0.747,
+   "M-AR": 0.963,
+   "Q-AR": 1.383
+  },
+  {
+   "days_to_publication": 30,
+   "Adaptive-IC": 0.613,
+   "Bridge(leaders)": 0.612,
+   "P-MIDAS(leaders)": 0.932,
+   "RW": 1.254,
+   "Bridge (INEI flash, sectoral)": 0.508,
+   "Bridge (INEI flash)": 0.585,
+   "M-AR": 0.585,
+   "Q-AR": 1.383
+  },
+  {
+   "days_to_publication": 15,
+   "Adaptive-IC": 0.613,
+   "Bridge(leaders)": 0.612,
+   "P-MIDAS(leaders)": 0.932,
+   "RW": 1.254,
+   "Bridge (INEI flash, sectoral)": 0.363,
+   "Bridge (INEI flash)": 0.423,
+   "M-AR": 0.585,
+   "Q-AR": 1.383
+  },
+  {
+   "days_to_publication": 1,
+   "Adaptive-IC": 0.613,
+   "Bridge(leaders)": 0.612,
+   "P-MIDAS(leaders)": 0.932,
+   "RW": 1.254,
+   "Bridge (INEI flash, sectoral)": 0.363,
+   "Bridge (INEI flash)": 0.423,
+   "M-AR": 0.585,
+   "Q-AR": 1.383
+  }
+ ],
+ "record": [
+  {
+   "run": "2026-08-12__124511",
+   "as_of": "2026-08-12",
+   "quarter": "2026Q2",
+   "days_to_publication": 8,
+   "nowcast": 2.702,
+   "outcome": 2.864,
+   "error": 0.162
+  },
+  {
+   "run": "2026-09-21__201031",
+   "as_of": "2026-09-21",
+   "quarter": "2026Q3",
+   "days_to_publication": 60,
+   "nowcast": 3.28,
+   "outcome": 3.041,
+   "error": -0.239
+  },
+  {
+   "run": "2026-12-04__163856",
+   "as_of": "2026-12-04",
+   "quarter": "2026Q4",
+   "days_to_publication": 78,
+   "nowcast": 2.957,
+   "outcome": null,
+   "error": null
+  }
+ ],
+ "history": [
+  {
+   "quarter": "2021Q3",
+   "gdp_yoy": 10.98
+  },
+  {
+   "quarter": "2021Q4",
+   "gdp_yoy": 3.28
+  },
+  {
+   "quarter": "2022Q1",
+   "gdp_yoy": 3.85
+  },
+  {
+   "quarter": "2022Q2",
+   "gdp_yoy": 3.61
+  },
+  {
+   "quarter": "2022Q3",
+   "gdp_yoy": 1.94
+  },
+  {
+   "quarter": "2022Q4",
+   "gdp_yoy": 1.86
+  },
+  {
+   "quarter": "2023Q1",
+   "gdp_yoy": 0.06
+  },
+  {
+   "quarter": "2023Q2",
+   "gdp_yoy": -0.31
+  },
+  {
+   "quarter": "2023Q3",
+   "gdp_yoy": -0.71
+  },
+  {
+   "quarter": "2023Q4",
+   "gdp_yoy": -0.34
+  },
+  {
+   "quarter": "2024Q1",
+   "gdp_yoy": 1.49
+  },
+  {
+   "quarter": "2024Q2",
+   "gdp_yoy": 3.84
+  },
+  {
+   "quarter": "2024Q3",
+   "gdp_yoy": 3.97
+  },
+  {
+   "quarter": "2024Q4",
+   "gdp_yoy": 4.34
+  },
+  {
+   "quarter": "2025Q1",
+   "gdp_yoy": 3.94
+  },
+  {
+   "quarter": "2025Q2",
+   "gdp_yoy": 2.83
+  },
+  {
+   "quarter": "2025Q3",
+   "gdp_yoy": 3.47
+  },
+  {
+   "quarter": "2025Q4",
+   "gdp_yoy": 3.33
+  },
+  {
+   "quarter": "2026Q1",
+   "gdp_yoy": 3.49
+  },
+  {
+   "quarter": "2026Q2",
+   "gdp_yoy": 2.86
+  },
+  {
+   "quarter": "2026Q3",
+   "gdp_yoy": 3.04
+  }
+ ],
+ "gap": {
+  "model": "Bayesian unobserved components (AR(1) trend growth, AR(2) cycle) with Lenza-Primiceri COVID variance scales; MacroPy.UCTrendCycle, Gibbs sampler",
+  "placeholder_for": "UC-SV-COVID (author's MATLAB trend_cycle_toolbox)",
+  "data": "100*log real GDP, BCRP PN02538AQ (S/ 2007), seasonally adjusted (X13)",
+  "sample": [
+   "1994Q1",
+   "2026Q3"
+  ],
+  "draws": 10000,
+  "bands": [
+   68
+  ],
+  "last_published": "2026Q3",
+  "nowcast": {
+   "quarter": "2026Q4",
+   "mode": 2.9572,
+   "sigma_left": 0.9253,
+   "sigma_right": 1.3897,
+   "as_of": "2026-12-04",
+   "gap": {
+    "lo68": -6.14785207878786,
+    "median": -1.2591940295982629,
+    "hi68": 2.368939833582411
+   },
+   "gap_given_state": {
+    "lo68": -2.3595622820247777,
+    "median": -1.1743859813185558,
+    "hi68": -0.22052143264421592
+   },
+   "potential_yoy": {
+    "lo68": 1.8633383182038143,
+    "median": 3.221848841059682,
+    "hi68": 4.423013928798665
+   }
+  },
+  "history": [
+   {
+    "quarter": "2010Q4",
+    "gdp_yoy": 8.17890517168803,
+    "gap": {
+     "lo68": -0.9169552596189715,
+     "median": 1.4698114906209412,
+     "hi68": 5.49735883698021
+    },
+    "potential_yoy": {
+     "lo68": 4.570282443260084,
+     "median": 5.629001577513918,
+     "hi68": 6.613001717783281
+    }
+   },
+   {
+    "quarter": "2011Q1",
+    "gdp_yoy": 8.010940245137363,
+    "gap": {
+     "lo68": -0.8173854551683962,
+     "median": 1.603312155847334,
+     "hi68": 5.739843150160786
+    },
+    "potential_yoy": {
+     "lo68": 4.514730073147448,
+     "median": 5.589287171474098,
+     "hi68": 6.538050506934205
+    }
+   },
+   {
+    "quarter": "2011Q2",
+    "gdp_yoy": 5.434206421089357,
+    "gap": {
+     "lo68": -1.2097997655265134,
+     "median": 1.26125998474879,
+     "hi68": 5.531120327223732
+    },
+    "potential_yoy": {
+     "lo68": 4.443672220342632,
+     "median": 5.487309297858246,
+     "hi68": 6.460623817836404
+    }
+   },
+   {
+    "quarter": "2011Q3",
+    "gdp_yoy": 5.5878029064670045,
+    "gap": {
+     "lo68": -0.9675159417041596,
+     "median": 1.5460544034176564,
+     "hi68": 5.9094214635436755
+    },
+    "potential_yoy": {
+     "lo68": 4.388764416603717,
+     "median": 5.404852249261239,
+     "hi68": 6.372279236163649
+    }
+   },
+   {
+    "quarter": "2011Q4",
+    "gdp_yoy": 5.6689180166781625,
+    "gap": {
+     "lo68": -0.8149008523295742,
+     "median": 1.7093822249593131,
+     "hi68": 6.150744930957498
+    },
+    "potential_yoy": {
+     "lo68": 4.320636348756789,
+     "median": 5.301916929549179,
+     "hi68": 6.297302872221535
+    }
+   },
+   {
+    "quarter": "2012Q1",
+    "gdp_yoy": 5.907069498768124,
+    "gap": {
+     "lo68": -0.3815908764697633,
+     "median": 2.1458675240891125,
+     "hi68": 6.687016256297863
+    },
+    "potential_yoy": {
+     "lo68": 4.257938502892484,
+     "median": 5.221735544265471,
+     "hi68": 6.2017450820610245
+    }
+   },
+   {
+    "quarter": "2012Q2",
+    "gdp_yoy": 5.977669558853677,
+    "gap": {
+     "lo68": -0.5937270456371334,
+     "median": 1.9692935860351781,
+     "hi68": 6.597586119308434
+    },
+    "potential_yoy": {
+     "lo68": 4.178645794966806,
+     "median": 5.152381112963212,
+     "hi68": 6.084231949892728
+    }
+   },
+   {
+    "quarter": "2012Q3",
+    "gdp_yoy": 6.729811512119795,
+    "gap": {
+     "lo68": 0.4818312630239689,
+     "median": 3.1128922010826727,
+     "hi68": 7.848429885074773
+    },
+    "potential_yoy": {
+     "lo68": 4.090861316681585,
+     "median": 5.056476413145447,
+     "hi68": 5.971103633338289
+    }
+   },
+   {
+    "quarter": "2012Q4",
+    "gdp_yoy": 5.207985958206336,
+    "gap": {
+     "lo68": -0.7755772388345757,
+     "median": 1.8770961533525679,
+     "hi68": 6.739536075536488
+    },
+    "potential_yoy": {
+     "lo68": 3.9847963754544615,
+     "median": 4.928985896775089,
+     "hi68": 5.853731044782744
+    }
+   },
+   {
+    "quarter": "2013Q1",
+    "gdp_yoy": 4.8953513323895095,
+    "gap": {
+     "lo68": -0.5035481821211123,
+     "median": 2.1541763111605405,
+     "hi68": 7.021171712180283
+    },
+    "potential_yoy": {
+     "lo68": 3.8894761780489624,
+     "median": 4.822231815985788,
+     "hi68": 5.740214309564371
+    }
+   },
+   {
+    "quarter": "2013Q2",
+    "gdp_yoy": 6.27277971505373,
+    "gap": {
+     "lo68": 0.8418630560792099,
+     "median": 3.474954667384054,
+     "hi68": 8.431445707204018
+    },
+    "potential_yoy": {
+     "lo68": 3.7999969276225967,
+     "median": 4.7409527661624224,
+     "hi68": 5.630220015095128
+    }
+   },
+   {
+    "quarter": "2013Q3",
+    "gdp_yoy": 5.110194943199758,
+    "gap": {
+     "lo68": 0.9122417890457565,
+     "median": 3.568247934568376,
+     "hi68": 8.576173173367623
+    },
+    "potential_yoy": {
+     "lo68": 3.687306511885927,
+     "median": 4.596376011463349,
+     "hi68": 5.484753760846579
+    }
+   },
+   {
+    "quarter": "2013Q4",
+    "gdp_yoy": 6.368764376096578,
+    "gap": {
+     "lo68": 1.0376036025336453,
+     "median": 3.7072512345343966,
+     "hi68": 8.754290721268216
+    },
+    "potential_yoy": {
+     "lo68": 3.6157351416357506,
+     "median": 4.4942396601258,
+     "hi68": 5.376999402606234
+    }
+   },
+   {
+    "quarter": "2014Q1",
+    "gdp_yoy": 4.87201301480809,
+    "gap": {
+     "lo68": -0.020613880278588098,
+     "median": 2.6241156267378756,
+     "hi68": 7.650079563501531
+    },
+    "potential_yoy": {
+     "lo68": 3.4653487083088477,
+     "median": 4.347367363716785,
+     "hi68": 5.208196853185155
+    }
+   },
+   {
+    "quarter": "2014Q2",
+    "gdp_yoy": 2.1713292214160447,
+    "gap": {
+     "lo68": -1.2010725676908711,
+     "median": 1.414106369096885,
+     "hi68": 6.41903301771258
+    },
+    "potential_yoy": {
+     "lo68": 3.3312371692009766,
+     "median": 4.188977623910205,
+     "hi68": 5.047466609675712
+    }
+   },
+   {
+    "quarter": "2014Q3",
+    "gdp_yoy": 1.7400765740994757,
+    "gap": {
+     "lo68": -1.3928920895724057,
+     "median": 1.2075346059526737,
+     "hi68": 6.208988127166258
+    },
+    "potential_yoy": {
+     "lo68": 3.187198522749877,
+     "median": 4.053082689371195,
+     "hi68": 4.935708804268479
+    }
+   },
+   {
+    "quarter": "2014Q4",
+    "gdp_yoy": 0.8983647639317951,
+    "gap": {
+     "lo68": -1.9140754241340072,
+     "median": 0.6611220693125688,
+     "hi68": 5.567903847696479
+    },
+    "potential_yoy": {
+     "lo68": 3.063210302009038,
+     "median": 3.9299685597773077,
+     "hi68": 4.823568426053153
+    }
+   },
+   {
+    "quarter": "2015Q1",
+    "gdp_yoy": 1.9649929210399932,
+    "gap": {
+     "lo68": -1.789805016610653,
+     "median": 0.7580532036167824,
+     "hi68": 5.645480661622941
+    },
+    "potential_yoy": {
+     "lo68": 2.985069252308267,
+     "median": 3.855626283352194,
+     "hi68": 4.761483590010566
+    }
+   },
+   {
+    "quarter": "2015Q2",
+    "gdp_yoy": 3.293150275480002,
+    "gap": {
+     "lo68": -1.5712987483026881,
+     "median": 0.9398993580546176,
+     "hi68": 5.812021075115189
+    },
+    "potential_yoy": {
+     "lo68": 2.9070400797022375,
+     "median": 3.7778164090885866,
+     "hi68": 4.698012991848473
+    }
+   },
+   {
+    "quarter": "2015Q3",
+    "gdp_yoy": 3.0105899813163433,
+    "gap": {
+     "lo68": -1.9510935265930311,
+     "median": 0.5486638858260449,
+     "hi68": 5.362150064278276
+    },
+    "potential_yoy": {
+     "lo68": 2.8176590133931403,
+     "median": 3.7178405268423376,
+     "hi68": 4.651664146056455
+    }
+   },
+   {
+    "quarter": "2015Q4",
+    "gdp_yoy": 4.414516951424048,
+    "gap": {
+     "lo68": -1.043371297216263,
+     "median": 1.4425760197538011,
+     "hi68": 6.26649730419138
+    },
+    "potential_yoy": {
+     "lo68": 2.775855250921595,
+     "median": 3.659251433772738,
+     "hi68": 4.590949198232256
+    }
+   },
+   {
+    "quarter": "2016Q1",
+    "gdp_yoy": 4.454296044384364,
+    "gap": {
+     "lo68": -0.8299834462962553,
+     "median": 1.659315115460572,
+     "hi68": 6.414563625285782
+    },
+    "potential_yoy": {
+     "lo68": 2.7137997313836877,
+     "median": 3.603843247975192,
+     "hi68": 4.542840775958093
+    }
+   },
+   {
+    "quarter": "2016Q2",
+    "gdp_yoy": 3.821455993134805,
+    "gap": {
+     "lo68": -1.1935377074599909,
+     "median": 1.2887755093603346,
+     "hi68": 6.054213435165473
+    },
+    "potential_yoy": {
+     "lo68": 2.649141785732445,
+     "median": 3.549164038721642,
+     "hi68": 4.474359674412289
+    }
+   },
+   {
+    "quarter": "2016Q3",
+    "gdp_yoy": 4.311956685129417,
+    "gap": {
+     "lo68": -0.9890138397955706,
+     "median": 1.4664377805396498,
+     "hi68": 6.135067950779593
+    },
+    "potential_yoy": {
+     "lo68": 2.564841794815229,
+     "median": 3.480379734328153,
+     "hi68": 4.41795239588706
+    }
+   },
+   {
+    "quarter": "2016Q4",
+    "gdp_yoy": 2.9737280387607825,
+    "gap": {
+     "lo68": -1.3424417739892942,
+     "median": 1.1440240423338537,
+     "hi68": 5.666366061977822
+    },
+    "potential_yoy": {
+     "lo68": 2.4876847158588227,
+     "median": 3.4154115969377017,
+     "hi68": 4.343105945670095
+    }
+   },
+   {
+    "quarter": "2017Q1",
+    "gdp_yoy": 2.4743310850053604,
+    "gap": {
+     "lo68": -1.5210516020523936,
+     "median": 0.9412726802069074,
+     "hi68": 5.355028746731968
+    },
+    "potential_yoy": {
+     "lo68": 2.4160088564803845,
+     "median": 3.334908007204035,
+     "hi68": 4.264635820798967
+    }
+   },
+   {
+    "quarter": "2017Q2",
+    "gdp_yoy": 2.5942741996693712,
+    "gap": {
+     "lo68": -1.716381239398679,
+     "median": 0.7668901136640898,
+     "hi68": 5.074942844942352
+    },
+    "potential_yoy": {
+     "lo68": 2.3507565332574902,
+     "median": 3.2555058694573518,
+     "hi68": 4.203207760871664
+    }
+   },
+   {
+    "quarter": "2017Q3",
+    "gdp_yoy": 2.6614198217964713,
+    "gap": {
+     "lo68": -1.4154189357006088,
+     "median": 1.0668943073933406,
+     "hi68": 5.290115601308562
+    },
+    "potential_yoy": {
+     "lo68": 2.2662322647274324,
+     "median": 3.1964605664853707,
+     "hi68": 4.143844201385455
+    }
+   },
+   {
+    "quarter": "2017Q4",
+    "gdp_yoy": 2.206169907075264,
+    "gap": {
+     "lo68": -2.152991995398779,
+     "median": 0.3039960382515119,
+     "hi68": 4.429123273806836
+    },
+    "potential_yoy": {
+     "lo68": 2.1874065488280485,
+     "median": 3.1298270501094976,
+     "hi68": 4.1110929680133905
+    }
+   },
+   {
+    "quarter": "2018Q1",
+    "gdp_yoy": 3.3691654019723956,
+    "gap": {
+     "lo68": -1.1102183081738166,
+     "median": 1.296397986642205,
+     "hi68": 5.326028071352729
+    },
+    "potential_yoy": {
+     "lo68": 2.13404037600405,
+     "median": 3.082153463900454,
+     "hi68": 4.102119841355588
+    }
+   },
+   {
+    "quarter": "2018Q2",
+    "gdp_yoy": 5.39114704579697,
+    "gap": {
+     "lo68": 0.7988371728123821,
+     "median": 3.183196150884555,
+     "hi68": 7.130336998134098
+    },
+    "potential_yoy": {
+     "lo68": 2.0676489715916797,
+     "median": 3.031595660794551,
+     "hi68": 4.094756729817646
+    }
+   },
+   {
+    "quarter": "2018Q3",
+    "gdp_yoy": 2.3965791898242514,
+    "gap": {
+     "lo68": -1.8137475211370473,
+     "median": 0.5820673844676776,
+     "hi68": 4.402450208006967
+    },
+    "potential_yoy": {
+     "lo68": 1.9772820582175428,
+     "median": 2.936760076872474,
+     "hi68": 4.023303340606653
+    }
+   },
+   {
+    "quarter": "2018Q4",
+    "gdp_yoy": 4.304646916345746,
+    "gap": {
+     "lo68": -0.5672342531267803,
+     "median": 1.8448888916983606,
+     "hi68": 5.511699993733628
+    },
+    "potential_yoy": {
+     "lo68": 1.8876773792641144,
+     "median": 2.887696023490548,
+     "hi68": 3.9710370182773294
+    }
+   },
+   {
+    "quarter": "2019Q1",
+    "gdp_yoy": 2.62809186586378,
+    "gap": {
+     "lo68": -1.191290238385127,
+     "median": 1.2409612943665707,
+     "hi68": 4.857689681570554
+    },
+    "potential_yoy": {
+     "lo68": 1.7943218686486944,
+     "median": 2.795198663245287,
+     "hi68": 3.9067823766554284
+    }
+   },
+   {
+    "quarter": "2019Q2",
+    "gdp_yoy": 1.1535528345816601,
+    "gap": {
+     "lo68": -0.7709630777311304,
+     "median": 1.733034174509612,
+     "hi68": 5.265034551992439
+    },
+    "potential_yoy": {
+     "lo68": 1.716015117372508,
+     "median": 2.726585809224389,
+     "hi68": 3.8357953609273956
+    }
+   },
+   {
+    "quarter": "2019Q3",
+    "gdp_yoy": 3.338870307003617,
+    "gap": {
+     "lo68": -1.2024976022894496,
+     "median": 1.3682383350400187,
+     "hi68": 4.826655288013362
+    },
+    "potential_yoy": {
+     "lo68": 1.6652893640094408,
+     "median": 2.7029756492308934,
+     "hi68": 3.804121255806349
+    }
+   },
+   {
+    "quarter": "2019Q4",
+    "gdp_yoy": 1.8301988440621244,
+    "gap": {
+     "lo68": -1.4950996046957514,
+     "median": 1.1874695199547887,
+     "hi68": 4.527230330272323
+    },
+    "potential_yoy": {
+     "lo68": 1.5650702930784064,
+     "median": 2.628462340564738,
+     "hi68": 3.786212983245832
+    }
+   },
+   {
+    "quarter": "2020Q1",
+    "gdp_yoy": -3.554837999853362,
+    "gap": {
+     "lo68": -7.51369923213153,
+     "median": -4.712049525384941,
+     "hi68": -1.4487862569696524
+    },
+    "potential_yoy": {
+     "lo68": 1.491140448278511,
+     "median": 2.5898791501376763,
+     "hi68": 3.77397406945046
+    }
+   },
+   {
+    "quarter": "2020Q2",
+    "gdp_yoy": -35.53751337261269,
+    "gap": {
+     "lo68": -38.92373039006641,
+     "median": -36.05516067432927,
+     "hi68": -32.85280613222674
+    },
+    "potential_yoy": {
+     "lo68": 1.3290763307596445,
+     "median": 2.4643258967182646,
+     "hi68": 3.6704453880764505
+    }
+   },
+   {
+    "quarter": "2020Q3",
+    "gdp_yoy": -9.118194343391679,
+    "gap": {
+     "lo68": -12.791039138569705,
+     "median": -9.8525962068029,
+     "hi68": -6.6970266595553225
+    },
+    "potential_yoy": {
+     "lo68": 1.1607279591034148,
+     "median": 2.326831443441961,
+     "hi68": 3.5526107471122215
+    }
+   },
+   {
+    "quarter": "2020Q4",
+    "gdp_yoy": -1.6342284243994527,
+    "gap": {
+     "lo68": -5.366589018833574,
+     "median": -2.3792540492490843,
+     "hi68": 0.6554517077138007
+    },
+    "potential_yoy": {
+     "lo68": 1.0012195203703322,
+     "median": 2.169624826885297,
+     "hi68": 3.4462626492025628
+    }
+   },
+   {
+    "quarter": "2021Q1",
+    "gdp_yoy": 4.1767437978016915,
+    "gap": {
+     "lo68": -5.326699979878449,
+     "median": -2.3400086561014177,
+     "hi68": 0.6642191288597669
+    },
+    "potential_yoy": {
+     "lo68": 0.8035837377900316,
+     "median": 1.991005275222733,
+     "hi68": 3.331911198830894
+    }
+   },
+   {
+    "quarter": "2021Q2",
+    "gdp_yoy": 35.421923452646524,
+    "gap": {
+     "lo68": -5.378675739435621,
+     "median": -2.3718039589977025,
+     "hi68": 0.5386722345833728
+    },
+    "potential_yoy": {
+     "lo68": 0.6492996762489202,
+     "median": 1.8896073997059375,
+     "hi68": 3.265316100219761
+    }
+   },
+   {
+    "quarter": "2021Q3",
+    "gdp_yoy": 10.978225457527742,
+    "gap": {
+     "lo68": -3.659959115052152,
+     "median": -0.569529748667037,
+     "hi68": 2.2434748490172294
+    },
+    "potential_yoy": {
+     "lo68": 0.6442453610646771,
+     "median": 1.8728312854713067,
+     "hi68": 3.250812699569997
+    }
+   },
+   {
+    "quarter": "2021Q4",
+    "gdp_yoy": 3.27900890738988,
+    "gap": {
+     "lo68": -3.9731548298367487,
+     "median": -0.8580920540217676,
+     "hi68": 1.9156700539874143
+    },
+    "potential_yoy": {
+     "lo68": 0.640338923092022,
+     "median": 1.8615467506006098,
+     "hi68": 3.2621725150877956
+    }
+   },
+   {
+    "quarter": "2022Q1",
+    "gdp_yoy": 3.8490673536744,
+    "gap": {
+     "lo68": -3.477221359138375,
+     "median": -0.261021190766769,
+     "hi68": 2.5072889140206915
+    },
+    "potential_yoy": {
+     "lo68": 0.6916430042222056,
+     "median": 1.8669687143980127,
+     "hi68": 3.2513934224695276
+    }
+   },
+   {
+    "quarter": "2022Q2",
+    "gdp_yoy": 3.6096196238149787,
+    "gap": {
+     "lo68": -3.856389441969741,
+     "median": -0.5285759916831694,
+     "hi68": 2.181558311918916
+    },
+    "potential_yoy": {
+     "lo68": 0.7321234475886832,
+     "median": 1.8746664303376974,
+     "hi68": 3.261577092065354
+    }
+   },
+   {
+    "quarter": "2022Q3",
+    "gdp_yoy": 1.9356654477071515,
+    "gap": {
+     "lo68": -3.8470279409819157,
+     "median": -0.4460185255200031,
+     "hi68": 2.220579286101256
+    },
+    "potential_yoy": {
+     "lo68": 0.7626146644644723,
+     "median": 1.8572589054538184,
+     "hi68": 3.2195370564154744
+    }
+   },
+   {
+    "quarter": "2022Q4",
+    "gdp_yoy": 1.8603754288769778,
+    "gap": {
+     "lo68": -4.280292091709352,
+     "median": -0.8344230921198914,
+     "hi68": 1.8660739842405107
+    },
+    "potential_yoy": {
+     "lo68": 0.8232197131938392,
+     "median": 1.8948767539492337,
+     "hi68": 3.22731939628723
+    }
+   },
+   {
+    "quarter": "2023Q1",
+    "gdp_yoy": 0.056140706369433246,
+    "gap": {
+     "lo68": -5.582081102057673,
+     "median": -2.055498013404417,
+     "hi68": 0.6074837780864071
+    },
+    "potential_yoy": {
+     "lo68": 0.8393026623030709,
+     "median": 1.928344307211546,
+     "hi68": 3.190143837120258
+    }
+   },
+   {
+    "quarter": "2023Q2",
+    "gdp_yoy": -0.308930246080763,
+    "gap": {
+     "lo68": -6.345166101868217,
+     "median": -2.763639442318663,
+     "hi68": -0.10652042345560404
+    },
+    "potential_yoy": {
+     "lo68": 0.9118977189930502,
+     "median": 1.9884785286891429,
+     "hi68": 3.2229210034102196
+    }
+   },
+   {
+    "quarter": "2023Q3",
+    "gdp_yoy": -0.7148681447072249,
+    "gap": {
+     "lo68": -6.8386600366810395,
+     "median": -3.1196761249509564,
+     "hi68": -0.4966105226011135
+    },
+    "potential_yoy": {
+     "lo68": 0.9861986102909487,
+     "median": 2.059578488377724,
+     "hi68": 3.27382532777724
+    }
+   },
+   {
+    "quarter": "2023Q4",
+    "gdp_yoy": -0.34167325518274083,
+    "gap": {
+     "lo68": -7.012496882194082,
+     "median": -3.217388660255665,
+     "hi68": -0.5654426235196124
+    },
+    "potential_yoy": {
+     "lo68": 1.1132509653820488,
+     "median": 2.163539728522437,
+     "hi68": 3.3570016207966
+    }
+   },
+   {
+    "quarter": "2024Q1",
+    "gdp_yoy": 1.4936246778729583,
+    "gap": {
+     "lo68": -6.637560868758356,
+     "median": -2.7376694803213013,
+     "hi68": -0.08595087633535523
+    },
+    "potential_yoy": {
+     "lo68": 1.232879306314344,
+     "median": 2.2846869751576833,
+     "hi68": 3.462629723702339
+    }
+   },
+   {
+    "quarter": "2024Q2",
+    "gdp_yoy": 3.8378038707255655,
+    "gap": {
+     "lo68": -5.190194856594653,
+     "median": -1.2417960610159753,
+     "hi68": 1.4191894282084734
+    },
+    "potential_yoy": {
+     "lo68": 1.3849233944389199,
+     "median": 2.4207074289703314,
+     "hi68": 3.559486409984847
+    }
+   },
+   {
+    "quarter": "2024Q3",
+    "gdp_yoy": 3.9725966317655548,
+    "gap": {
+     "lo68": -5.611389031098697,
+     "median": -1.6135564184112354,
+     "hi68": 1.0595298973920486
+    },
+    "potential_yoy": {
+     "lo68": 1.4928262080011336,
+     "median": 2.5408153568802163,
+     "hi68": 3.6933972145256573
+    }
+   },
+   {
+    "quarter": "2024Q4",
+    "gdp_yoy": 4.336668622735942,
+    "gap": {
+     "lo68": -5.553718278615934,
+     "median": -1.4403511150744635,
+     "hi68": 1.2282244227540196
+    },
+    "potential_yoy": {
+     "lo68": 1.5882835520661776,
+     "median": 2.674517621028599,
+     "hi68": 3.790104396407851
+    }
+   },
+   {
+    "quarter": "2025Q1",
+    "gdp_yoy": 3.9396458757375967,
+    "gap": {
+     "lo68": -5.651873108759328,
+     "median": -1.4604517065665732,
+     "hi68": 1.2320616849622819
+    },
+    "potential_yoy": {
+     "lo68": 1.6568938627116132,
+     "median": 2.7608753715455805,
+     "hi68": 3.8560148256961475
+    }
+   },
+   {
+    "quarter": "2025Q2",
+    "gdp_yoy": 2.8256544091805154,
+    "gap": {
+     "lo68": -5.377315820893837,
+     "median": -1.1270472258902373,
+     "hi68": 1.5596689355771831
+    },
+    "potential_yoy": {
+     "lo68": 1.724038480897998,
+     "median": 2.837709902835286,
+     "hi68": 3.9222654431726642
+    }
+   },
+   {
+    "quarter": "2025Q3",
+    "gdp_yoy": 3.469986922914586,
+    "gap": {
+     "lo68": -5.303191468516033,
+     "median": -0.9218039847160071,
+     "hi68": 1.816420012621902
+    },
+    "potential_yoy": {
+     "lo68": 1.76250455275288,
+     "median": 2.906623942897795,
+     "hi68": 4.009048020981435
+    }
+   },
+   {
+    "quarter": "2025Q4",
+    "gdp_yoy": 3.3284318905637065,
+    "gap": {
+     "lo68": -5.435852442454371,
+     "median": -0.959534026221263,
+     "hi68": 1.8504586153818854
+    },
+    "potential_yoy": {
+     "lo68": 1.8149769301486867,
+     "median": 2.9729169127035675,
+     "hi68": 4.101051615689793
+    }
+   },
+   {
+    "quarter": "2026Q1",
+    "gdp_yoy": 3.4948785836249954,
+    "gap": {
+     "lo68": -5.422304469510782,
+     "median": -0.8926823434478592,
+     "hi68": 2.0165853019876336
+    },
+    "potential_yoy": {
+     "lo68": 1.8284615136575213,
+     "median": 3.0455747660894303,
+     "hi68": 4.198033658038676
+    }
+   },
+   {
+    "quarter": "2026Q2",
+    "gdp_yoy": 2.8637406972629833,
+    "gap": {
+     "lo68": -5.967616075779978,
+     "median": -1.3060006498120629,
+     "hi68": 1.72080810337613
+    },
+    "potential_yoy": {
+     "lo68": 1.8307303891006268,
+     "median": 3.1102459964057516,
+     "hi68": 4.252562595875724
+    }
+   },
+   {
+    "quarter": "2026Q3",
+    "gdp_yoy": 3.040817561660333,
+    "gap": {
+     "lo68": -5.7589172985338335,
+     "median": -1.0421231101404373,
+     "hi68": 2.133118280583285
+    },
+    "potential_yoy": {
+     "lo68": 1.8516823088615002,
+     "median": 3.1688104102255465,
+     "hi68": 4.337564421916422
+    }
+   }
+  ],
+  "realtime": [
+   {
+    "quarter": "2022Q4",
+    "gap": {
+     "lo68": -9.595573031040294,
+     "median": -3.931409225704101,
+     "hi68": 0.38428019920898726
+    },
+    "potential_yoy": {
+     "lo68": 1.31545418417385,
+     "median": 3.0522368783416596,
+     "hi68": 4.419274202115084
+    }
+   },
+   {
+    "quarter": "2023Q1",
+    "gap": {
+     "lo68": -8.97685149812668,
+     "median": -3.379331090713549,
+     "hi68": 0.48385316935746064
+    },
+    "potential_yoy": {
+     "lo68": 0.5730683865641644,
+     "median": 2.3233977802384516,
+     "hi68": 3.9258761718373894
+    }
+   },
+   {
+    "quarter": "2023Q2",
+    "gap": {
+     "lo68": -9.042661843061733,
+     "median": -3.43631481727391,
+     "hi68": 0.5104168285878128
+    },
+    "potential_yoy": {
+     "lo68": 0.5285402904200146,
+     "median": 2.2423544659856134,
+     "hi68": 3.896217016433893
+    }
+   },
+   {
+    "quarter": "2023Q3",
+    "gap": {
+     "lo68": -8.295042647751844,
+     "median": -2.889350902101569,
+     "hi68": 0.5826878192530495
+    },
+    "potential_yoy": {
+     "lo68": 0.3664401421808726,
+     "median": 1.9108106887075564,
+     "hi68": 3.6272465223969172
+    }
+   },
+   {
+    "quarter": "2023Q4",
+    "gap": {
+     "lo68": -7.208100735668104,
+     "median": -2.288682492115413,
+     "hi68": 0.8785930044992329
+    },
+    "potential_yoy": {
+     "lo68": 0.39639582082930264,
+     "median": 1.8112592218524242,
+     "hi68": 3.322711244449301
+    }
+   },
+   {
+    "quarter": "2024Q1",
+    "gap": {
+     "lo68": -7.9986810705478,
+     "median": -2.304473591784017,
+     "hi68": 0.9980083207753425
+    },
+    "potential_yoy": {
+     "lo68": 0.7283761895785393,
+     "median": 2.1513399637135535,
+     "hi68": 3.6899604074584653
+    }
+   },
+   {
+    "quarter": "2024Q2",
+    "gap": {
+     "lo68": -8.857137999001733,
+     "median": -2.606932759028723,
+     "hi68": 1.4541571310864034
+    },
+    "potential_yoy": {
+     "lo68": 1.3520547497675943,
+     "median": 2.8762483205977105,
+     "hi68": 4.189985481931562
+    }
+   },
+   {
+    "quarter": "2024Q3",
+    "gap": {
+     "lo68": -7.894502371696717,
+     "median": -2.2575689423401855,
+     "hi68": 1.3888660829428943
+    },
+    "potential_yoy": {
+     "lo68": 1.2890384220835678,
+     "median": 2.72569066683036,
+     "hi68": 4.132154184638629
+    }
+   },
+   {
+    "quarter": "2024Q4",
+    "gap": {
+     "lo68": -7.254204916132885,
+     "median": -1.7729818926851522,
+     "hi68": 1.7046219211158313
+    },
+    "potential_yoy": {
+     "lo68": 1.4963886310760155,
+     "median": 2.7582038652852816,
+     "hi68": 4.0407817824963335
+    }
+   },
+   {
+    "quarter": "2025Q1",
+    "gap": {
+     "lo68": -7.968123908415346,
+     "median": -1.839330843462676,
+     "hi68": 1.6617130288761108
+    },
+    "potential_yoy": {
+     "lo68": 1.4876823918822175,
+     "median": 2.8490077278544277,
+     "hi68": 4.153368989321798
+    }
+   },
+   {
+    "quarter": "2025Q2",
+    "gap": {
+     "lo68": -6.150537455141457,
+     "median": -1.2809656673450718,
+     "hi68": 2.1816719236672992
+    },
+    "potential_yoy": {
+     "lo68": 1.4522643403690838,
+     "median": 2.8113118277078684,
+     "hi68": 4.076112911905329
+    }
+   },
+   {
+    "quarter": "2025Q3",
+    "gap": {
+     "lo68": -5.850196669710275,
+     "median": -0.9203470283175648,
+     "hi68": 2.1237727040300602
+    },
+    "potential_yoy": {
+     "lo68": 1.6558236953770757,
+     "median": 2.893803347032417,
+     "hi68": 4.189545350920753
+    }
+   },
+   {
+    "quarter": "2025Q4",
+    "gap": {
+     "lo68": -6.316875306349092,
+     "median": -1.4007811133623136,
+     "hi68": 2.0071028881733755
+    },
+    "potential_yoy": {
+     "lo68": 1.760128195158059,
+     "median": 3.092298641501884,
+     "hi68": 4.281353941646757
+    }
+   },
+   {
+    "quarter": "2026Q1",
+    "gap": {
+     "lo68": -6.367159164329358,
+     "median": -1.2955144084030508,
+     "hi68": 2.136497957959054
+    },
+    "potential_yoy": {
+     "lo68": 1.9013368157920103,
+     "median": 3.146115328792007,
+     "hi68": 4.357230674698112
+    }
+   },
+   {
+    "quarter": "2026Q2",
+    "gap": {
+     "lo68": -6.181385966165935,
+     "median": -1.2793347776679411,
+     "hi68": 1.9932435158741368
+    },
+    "potential_yoy": {
+     "lo68": 1.7854230918982104,
+     "median": 3.0436778732785115,
+     "hi68": 4.255706728748691
+    }
+   },
+   {
+    "quarter": "2026Q3",
+    "gap": {
+     "lo68": -5.446333826713617,
+     "median": -0.8546807824437792,
+     "hi68": 2.239473712251592
+    },
+    "potential_yoy": {
+     "lo68": 1.8796571491255327,
+     "median": 3.128708202942107,
+     "hi68": 4.321943631603108
+    }
+   }
+  ],
+  "seconds": {
+   "fit": 11.2,
+   "realtime": 59.8
+  },
+  "run_id": "2026-12-04__161358"
+ },
+ "next_update": "2026-12-08",
+ "charts": {
+  "path": {
+   "x": [
+    "23 Oct",
+    "30 Oct",
+    "6 Nov",
+    "13 Nov",
+    "20 Nov",
+    "27 Nov",
+    "4 Dec"
+   ],
+   "xticks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "y": [
+    2.5,
+    5.0
+   ],
+   "lines": [
+    {
+     "cls": "ch-line--accent",
+     "label": "Adaptive ensemble",
+     "step": true,
+     "segments": [
+      [
+       [
+        0,
+        3.389
+       ],
+       [
+        1,
+        3.389
+       ],
+       [
+        2,
+        3.389
+       ],
+       [
+        3,
+        2.85
+       ],
+       [
+        4,
+        2.957
+       ],
+       [
+        5,
+        2.957
+       ],
+       [
+        6,
+        2.957
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--context",
+     "label": "P-MIDAS (leaders)",
+     "step": true,
+     "segments": [
+      [
+       [
+        0,
+        3.914
+       ],
+       [
+        1,
+        3.914
+       ],
+       [
+        2,
+        3.914
+       ],
+       [
+        3,
+        2.837
+       ],
+       [
+        4,
+        2.874
+       ],
+       [
+        5,
+        2.874
+       ],
+       [
+        6,
+        2.874
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--muted",
+     "label": "Random walk",
+     "step": true,
+     "segments": [
+      [
+       [
+        0,
+        2.864
+       ],
+       [
+        1,
+        2.864
+       ],
+       [
+        2,
+        2.864
+       ],
+       [
+        3,
+        2.864
+       ],
+       [
+        4,
+        3.041
+       ],
+       [
+        5,
+        3.041
+       ],
+       [
+        6,
+        3.041
+       ]
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "i": 3,
+     "y": 2.85,
+     "n": 1,
+     "text": "surveys Oct −0.54"
+    },
+    {
+     "i": 4,
+     "y": 2.957,
+     "n": 2,
+     "text": "monthly GDP Sep, cement Sep, quarterly GDP Q3 +0.11"
+    }
+   ],
+   "unit": "%",
+   "aria": "Weekly path of the nowcast of GDP growth for 2026Q4, ensemble and member models."
+  },
+  "gdp": {
+   "x": [
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3",
+    "2026Q4"
+   ],
+   "xticks": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    12
+   ],
+   "y": [
+    -2.0,
+    6.0
+   ],
+   "lines": [
+    {
+     "cls": "ch-line--ink",
+     "label": "GDP growth",
+     "segments": [
+      [
+       [
+        0,
+        -0.34
+       ],
+       [
+        1,
+        1.49
+       ],
+       [
+        2,
+        3.84
+       ],
+       [
+        3,
+        3.97
+       ],
+       [
+        4,
+        4.34
+       ],
+       [
+        5,
+        3.94
+       ],
+       [
+        6,
+        2.83
+       ],
+       [
+        7,
+        3.47
+       ],
+       [
+        8,
+        3.33
+       ],
+       [
+        9,
+        3.49
+       ],
+       [
+        10,
+        2.86
+       ],
+       [
+        11,
+        3.04
+       ]
+      ]
+     ]
+    }
+   ],
+   "points": [
+    {
+     "i": 12,
+     "y": 2.96,
+     "lo": 2.04,
+     "hi": 4.34,
+     "text": "nowcast 2.96"
+    }
+   ],
+   "unit": "%",
+   "aria": "Real GDP growth, last 12 quarters, and the 2026Q4 nowcast with its 68% band."
+  },
+  "gap": {
+   "x": [
+    "2016Q1",
+    "2016Q2",
+    "2016Q3",
+    "2016Q4",
+    "2017Q1",
+    "2017Q2",
+    "2017Q3",
+    "2017Q4",
+    "2018Q1",
+    "2018Q2",
+    "2018Q3",
+    "2018Q4",
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4",
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2",
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3",
+    "2026Q4"
+   ],
+   "xticks": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40
+   ],
+   "y": [
+    -8.0,
+    8.0
+   ],
+   "clip": true,
+   "bands": [
+    {
+     "cls": "ch-band--inner",
+     "segments": [
+      [
+       [
+        0,
+        -0.83,
+        6.415
+       ],
+       [
+        1,
+        -1.194,
+        6.054
+       ],
+       [
+        2,
+        -0.989,
+        6.135
+       ],
+       [
+        3,
+        -1.342,
+        5.666
+       ],
+       [
+        4,
+        -1.521,
+        5.355
+       ],
+       [
+        5,
+        -1.716,
+        5.075
+       ],
+       [
+        6,
+        -1.415,
+        5.29
+       ],
+       [
+        7,
+        -2.153,
+        4.429
+       ],
+       [
+        8,
+        -1.11,
+        5.326
+       ],
+       [
+        9,
+        0.799,
+        7.13
+       ],
+       [
+        10,
+        -1.814,
+        4.402
+       ],
+       [
+        11,
+        -0.567,
+        5.512
+       ],
+       [
+        12,
+        -1.191,
+        4.858
+       ],
+       [
+        13,
+        -0.771,
+        5.265
+       ],
+       [
+        14,
+        -1.202,
+        4.827
+       ],
+       [
+        15,
+        -1.495,
+        4.527
+       ],
+       [
+        16,
+        -7.514,
+        -1.449
+       ],
+       [
+        17,
+        -38.924,
+        -32.853
+       ],
+       [
+        18,
+        -12.791,
+        -6.697
+       ],
+       [
+        19,
+        -5.367,
+        0.655
+       ],
+       [
+        20,
+        -5.327,
+        0.664
+       ],
+       [
+        21,
+        -5.379,
+        0.539
+       ],
+       [
+        22,
+        -3.66,
+        2.243
+       ],
+       [
+        23,
+        -3.973,
+        1.916
+       ],
+       [
+        24,
+        -3.477,
+        2.507
+       ],
+       [
+        25,
+        -3.856,
+        2.182
+       ],
+       [
+        26,
+        -3.847,
+        2.221
+       ],
+       [
+        27,
+        -4.28,
+        1.866
+       ],
+       [
+        28,
+        -5.582,
+        0.607
+       ],
+       [
+        29,
+        -6.345,
+        -0.107
+       ],
+       [
+        30,
+        -6.839,
+        -0.497
+       ],
+       [
+        31,
+        -7.012,
+        -0.565
+       ],
+       [
+        32,
+        -6.638,
+        -0.086
+       ],
+       [
+        33,
+        -5.19,
+        1.419
+       ],
+       [
+        34,
+        -5.611,
+        1.06
+       ],
+       [
+        35,
+        -5.554,
+        1.228
+       ],
+       [
+        36,
+        -5.652,
+        1.232
+       ],
+       [
+        37,
+        -5.377,
+        1.56
+       ],
+       [
+        38,
+        -5.303,
+        1.816
+       ],
+       [
+        39,
+        -5.436,
+        1.85
+       ],
+       [
+        40,
+        -5.422,
+        2.017
+       ],
+       [
+        41,
+        -5.968,
+        1.721
+       ],
+       [
+        42,
+        -5.759,
+        2.133
+       ]
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "cls": "ch-line--accent",
+     "label": "Output gap",
+     "segments": [
+      [
+       [
+        0,
+        1.659
+       ],
+       [
+        1,
+        1.289
+       ],
+       [
+        2,
+        1.466
+       ],
+       [
+        3,
+        1.144
+       ],
+       [
+        4,
+        0.941
+       ],
+       [
+        5,
+        0.767
+       ],
+       [
+        6,
+        1.067
+       ],
+       [
+        7,
+        0.304
+       ],
+       [
+        8,
+        1.296
+       ],
+       [
+        9,
+        3.183
+       ],
+       [
+        10,
+        0.582
+       ],
+       [
+        11,
+        1.845
+       ],
+       [
+        12,
+        1.241
+       ],
+       [
+        13,
+        1.733
+       ],
+       [
+        14,
+        1.368
+       ],
+       [
+        15,
+        1.187
+       ],
+       [
+        16,
+        -4.712
+       ],
+       [
+        17,
+        -36.055
+       ],
+       [
+        18,
+        -9.853
+       ],
+       [
+        19,
+        -2.379
+       ],
+       [
+        20,
+        -2.34
+       ],
+       [
+        21,
+        -2.372
+       ],
+       [
+        22,
+        -0.57
+       ],
+       [
+        23,
+        -0.858
+       ],
+       [
+        24,
+        -0.261
+       ],
+       [
+        25,
+        -0.529
+       ],
+       [
+        26,
+        -0.446
+       ],
+       [
+        27,
+        -0.834
+       ],
+       [
+        28,
+        -2.055
+       ],
+       [
+        29,
+        -2.764
+       ],
+       [
+        30,
+        -3.12
+       ],
+       [
+        31,
+        -3.217
+       ],
+       [
+        32,
+        -2.738
+       ],
+       [
+        33,
+        -1.242
+       ],
+       [
+        34,
+        -1.614
+       ],
+       [
+        35,
+        -1.44
+       ],
+       [
+        36,
+        -1.46
+       ],
+       [
+        37,
+        -1.127
+       ],
+       [
+        38,
+        -0.922
+       ],
+       [
+        39,
+        -0.96
+       ],
+       [
+        40,
+        -0.893
+       ],
+       [
+        41,
+        -1.306
+       ],
+       [
+        42,
+        -1.042
+       ]
+      ]
+     ]
+    }
+   ],
+   "points": [
+    {
+     "i": 43,
+     "y": -1.2591940295982629,
+     "lo": -6.14785207878786,
+     "hi": 2.368939833582411,
+     "text": "−1.26"
+    }
+   ],
+   "offscale": [
+    {
+     "quarter": "2020Q2",
+     "value": -36.1
+    },
+    {
+     "quarter": "2020Q3",
+     "value": -9.9
+    }
+   ],
+   "unit": "%",
+   "zero": true,
+   "aria": "Output gap with a 68% credible band, 2016 to the nowcast quarter."
+  },
+  "potential": {
+   "x": [
+    "2016Q1",
+    "2016Q2",
+    "2016Q3",
+    "2016Q4",
+    "2017Q1",
+    "2017Q2",
+    "2017Q3",
+    "2017Q4",
+    "2018Q1",
+    "2018Q2",
+    "2018Q3",
+    "2018Q4",
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4",
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2",
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3",
+    "2026Q4"
+   ],
+   "xticks": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40
+   ],
+   "y": [
+    0.0,
+    5.0
+   ],
+   "clip": true,
+   "bands": [
+    {
+     "cls": "ch-band--inner",
+     "segments": [
+      [
+       [
+        0,
+        2.714,
+        4.543
+       ],
+       [
+        1,
+        2.649,
+        4.474
+       ],
+       [
+        2,
+        2.565,
+        4.418
+       ],
+       [
+        3,
+        2.488,
+        4.343
+       ],
+       [
+        4,
+        2.416,
+        4.265
+       ],
+       [
+        5,
+        2.351,
+        4.203
+       ],
+       [
+        6,
+        2.266,
+        4.144
+       ],
+       [
+        7,
+        2.187,
+        4.111
+       ],
+       [
+        8,
+        2.134,
+        4.102
+       ],
+       [
+        9,
+        2.068,
+        4.095
+       ],
+       [
+        10,
+        1.977,
+        4.023
+       ],
+       [
+        11,
+        1.888,
+        3.971
+       ],
+       [
+        12,
+        1.794,
+        3.907
+       ],
+       [
+        13,
+        1.716,
+        3.836
+       ],
+       [
+        14,
+        1.665,
+        3.804
+       ],
+       [
+        15,
+        1.565,
+        3.786
+       ],
+       [
+        16,
+        1.491,
+        3.774
+       ],
+       [
+        17,
+        1.329,
+        3.67
+       ],
+       [
+        18,
+        1.161,
+        3.553
+       ],
+       [
+        19,
+        1.001,
+        3.446
+       ],
+       [
+        20,
+        0.804,
+        3.332
+       ],
+       [
+        21,
+        0.649,
+        3.265
+       ],
+       [
+        22,
+        0.644,
+        3.251
+       ],
+       [
+        23,
+        0.64,
+        3.262
+       ],
+       [
+        24,
+        0.692,
+        3.251
+       ],
+       [
+        25,
+        0.732,
+        3.262
+       ],
+       [
+        26,
+        0.763,
+        3.22
+       ],
+       [
+        27,
+        0.823,
+        3.227
+       ],
+       [
+        28,
+        0.839,
+        3.19
+       ],
+       [
+        29,
+        0.912,
+        3.223
+       ],
+       [
+        30,
+        0.986,
+        3.274
+       ],
+       [
+        31,
+        1.113,
+        3.357
+       ],
+       [
+        32,
+        1.233,
+        3.463
+       ],
+       [
+        33,
+        1.385,
+        3.559
+       ],
+       [
+        34,
+        1.493,
+        3.693
+       ],
+       [
+        35,
+        1.588,
+        3.79
+       ],
+       [
+        36,
+        1.657,
+        3.856
+       ],
+       [
+        37,
+        1.724,
+        3.922
+       ],
+       [
+        38,
+        1.763,
+        4.009
+       ],
+       [
+        39,
+        1.815,
+        4.101
+       ],
+       [
+        40,
+        1.828,
+        4.198
+       ],
+       [
+        41,
+        1.831,
+        4.253
+       ],
+       [
+        42,
+        1.852,
+        4.338
+       ]
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "cls": "ch-line--accent",
+     "label": "Potential growth",
+     "segments": [
+      [
+       [
+        0,
+        3.604
+       ],
+       [
+        1,
+        3.549
+       ],
+       [
+        2,
+        3.48
+       ],
+       [
+        3,
+        3.415
+       ],
+       [
+        4,
+        3.335
+       ],
+       [
+        5,
+        3.256
+       ],
+       [
+        6,
+        3.196
+       ],
+       [
+        7,
+        3.13
+       ],
+       [
+        8,
+        3.082
+       ],
+       [
+        9,
+        3.032
+       ],
+       [
+        10,
+        2.937
+       ],
+       [
+        11,
+        2.888
+       ],
+       [
+        12,
+        2.795
+       ],
+       [
+        13,
+        2.727
+       ],
+       [
+        14,
+        2.703
+       ],
+       [
+        15,
+        2.628
+       ],
+       [
+        16,
+        2.59
+       ],
+       [
+        17,
+        2.464
+       ],
+       [
+        18,
+        2.327
+       ],
+       [
+        19,
+        2.17
+       ],
+       [
+        20,
+        1.991
+       ],
+       [
+        21,
+        1.89
+       ],
+       [
+        22,
+        1.873
+       ],
+       [
+        23,
+        1.862
+       ],
+       [
+        24,
+        1.867
+       ],
+       [
+        25,
+        1.875
+       ],
+       [
+        26,
+        1.857
+       ],
+       [
+        27,
+        1.895
+       ],
+       [
+        28,
+        1.928
+       ],
+       [
+        29,
+        1.988
+       ],
+       [
+        30,
+        2.06
+       ],
+       [
+        31,
+        2.164
+       ],
+       [
+        32,
+        2.285
+       ],
+       [
+        33,
+        2.421
+       ],
+       [
+        34,
+        2.541
+       ],
+       [
+        35,
+        2.675
+       ],
+       [
+        36,
+        2.761
+       ],
+       [
+        37,
+        2.838
+       ],
+       [
+        38,
+        2.907
+       ],
+       [
+        39,
+        2.973
+       ],
+       [
+        40,
+        3.046
+       ],
+       [
+        41,
+        3.11
+       ],
+       [
+        42,
+        3.169
+       ]
+      ]
+     ]
+    }
+   ],
+   "points": [
+    {
+     "i": 43,
+     "y": 3.221848841059682,
+     "lo": 1.8633383182038143,
+     "hi": 4.423013928798665,
+     "text": "3.22"
+    }
+   ],
+   "offscale": [],
+   "unit": "%",
+   "zero": false,
+   "aria": "Potential growth with a 68% credible band, 2016 to the nowcast quarter."
+  },
+  "accuracy": {
+   "x": [
+    "120",
+    "105",
+    "90",
+    "75",
+    "60",
+    "45",
+    "30",
+    "15",
+    "1"
+   ],
+   "xticks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "zero": false,
+   "y": [
+    0.0,
+    2.5
+   ],
+   "lines": [
+    {
+     "cls": "ch-line--ink",
+     "label": "Bridge (leaders)",
+     "segments": [
+      [
+       [
+        4,
+        0.981
+       ],
+       [
+        5,
+        1.001
+       ],
+       [
+        6,
+        0.612
+       ],
+       [
+        7,
+        0.612
+       ],
+       [
+        8,
+        0.612
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--context",
+     "label": "P-MIDAS (leaders)",
+     "segments": [
+      [
+       [
+        0,
+        1.504
+       ],
+       [
+        1,
+        1.608
+       ],
+       [
+        2,
+        1.318
+       ],
+       [
+        3,
+        1.324
+       ],
+       [
+        4,
+        1.07
+       ],
+       [
+        5,
+        1.016
+       ],
+       [
+        6,
+        0.932
+       ],
+       [
+        7,
+        0.932
+       ],
+       [
+        8,
+        0.932
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--muted",
+     "label": "Random walk",
+     "segments": [
+      [
+       [
+        0,
+        2.015
+       ],
+       [
+        1,
+        2.015
+       ],
+       [
+        2,
+        1.254
+       ],
+       [
+        3,
+        1.254
+       ],
+       [
+        4,
+        1.254
+       ],
+       [
+        5,
+        1.254
+       ],
+       [
+        6,
+        1.254
+       ],
+       [
+        7,
+        1.254
+       ],
+       [
+        8,
+        1.254
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--alt2",
+     "label": "Bridge (INEI flash, sectoral)",
+     "segments": [
+      [
+       [
+        0,
+        1.771
+       ],
+       [
+        1,
+        1.51
+       ],
+       [
+        2,
+        1.395
+       ],
+       [
+        3,
+        1.244
+       ],
+       [
+        4,
+        0.928
+       ],
+       [
+        5,
+        0.734
+       ],
+       [
+        6,
+        0.508
+       ],
+       [
+        7,
+        0.363
+       ],
+       [
+        8,
+        0.363
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--alt",
+     "label": "Bridge (INEI flash)",
+     "segments": [
+      [
+       [
+        0,
+        1.889
+       ],
+       [
+        1,
+        1.625
+       ],
+       [
+        2,
+        1.557
+       ],
+       [
+        3,
+        1.314
+       ],
+       [
+        4,
+        1.087
+       ],
+       [
+        5,
+        0.747
+       ],
+       [
+        6,
+        0.585
+       ],
+       [
+        7,
+        0.423
+       ],
+       [
+        8,
+        0.423
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--ref",
+     "label": "AR, monthly GDP",
+     "segments": [
+      [
+       [
+        0,
+        1.889
+       ],
+       [
+        1,
+        1.889
+       ],
+       [
+        2,
+        1.557
+       ],
+       [
+        3,
+        1.557
+       ],
+       [
+        4,
+        1.208
+       ],
+       [
+        5,
+        0.963
+       ],
+       [
+        6,
+        0.585
+       ],
+       [
+        7,
+        0.585
+       ],
+       [
+        8,
+        0.585
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-line--accent",
+     "label": "Adaptive ensemble",
+     "segments": [
+      [
+       [
+        0,
+        1.474
+       ],
+       [
+        1,
+        1.499
+       ],
+       [
+        2,
+        1.21
+       ],
+       [
+        3,
+        1.216
+       ],
+       [
+        4,
+        0.887
+       ],
+       [
+        5,
+        0.8
+       ],
+       [
+        6,
+        0.613
+       ],
+       [
+        7,
+        0.613
+       ],
+       [
+        8,
+        0.613
+       ]
+      ]
+     ]
+    }
+   ],
+   "unit": "",
+   "aria": "Back-test RMSE by days before publication, per model."
+  }
+ }
+}
