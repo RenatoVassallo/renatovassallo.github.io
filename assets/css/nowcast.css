@@ -424,7 +424,7 @@
 }
 /* bulletin: the frozen forecast figure and table, and the citation box */
 .nc-bul-fig, .nc-bul-fc { margin-block: var(--s-4); }
-.nc-cite { margin-top: var(--s-4); padding: var(--s-3) var(--s-4); border-left: 2px solid var(--chart-now); background: var(--surface-2); font-size: var(--step--1); }
+.nc-cite { margin-top: var(--s-4); padding: var(--s-3) var(--s-4); border-left: 2px solid var(--chart-now); background: var(--surface-2); font-size: var(--step--1); overflow-wrap: anywhere; }
 .nc-cite p + p { margin-top: var(--s-1); }
 
 /* the shared four-number grid (partial nc-grid.html) */
