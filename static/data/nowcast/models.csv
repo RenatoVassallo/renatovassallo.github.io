@@ -4,6 +4,5 @@ Bridge(leaders),Bridge (leaders),Bridge regression,member,,0.0,True,0.775,0.615,
 P-MIDAS(leaders),P-MIDAS (leaders),Mixed-frequency (MIDAS),member,2.874,0.5,True,0.969,0.768,1.0,False
 RW,Random walk,Naive,member,3.041,0.5,True,1.262,1.0,1.0,False
 "Bridge (INEI flash, sectoral)","Bridge (INEI flash, sectoral)","Flash bridge, by sector",challenger,3.86,,False,0.573,0.454,1.0,False
-Bridge (INEI flash),Bridge (INEI flash),Flash bridge,challenger,3.812,,False,0.635,0.503,1.0,False
 M-AR,"AR, monthly GDP",Monthly autoregression,reference,3.032,,False,0.741,0.587,1.0,False
 Q-AR,"AR(1), quarterly",Autoregression,reference,3.414,,False,1.386,1.098,1.0,False

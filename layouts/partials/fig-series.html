@@ -5,8 +5,8 @@
 
        Call: partial "fig-series.html" (dict "d" $chart "w" 760 "h" 320 "fs" 13)
        Chart fields: x (labels), xticks (indices), y [min max], lines [{cls label step
-       segments[[i y]...]}], bands [{cls segments[[i lo hi]...]}], points [{i y lo hi
-       text}], notes [{i y text}], zero (bool), aria. Values outside y are clipped;
+       segments[[i y]...]}], bands [{cls label step segments[[i lo hi]...]}], points [{i y lo hi
+       text}], notes [{i y text}], vlines [{i text}], zero (bool), aria. Values outside y are clipped;
        the page states them in words. */ -}}
 {{- $d := .d -}}
 {{- $W := float (.w | default 760) -}}{{- $H := float (.h | default 320) -}}{{- $fs := float (.fs | default 13) -}}
@@ -40,16 +40,27 @@
   {{- end }}
   </g>
   {{- range $b := $d.bands }}{{ range $seg := $b.segments }}
-    {{- $up := slice }}{{ $dn := slice }}
-    {{- range $p := $seg }}
+    {{- $up := slice }}{{ $dn := slice }}{{ $pu := 0.0 }}{{ $pd := 0.0 }}
+    {{- range $j, $p := $seg }}
       {{- $x := add $L (mul (float (index $p 0)) $sx) }}
       {{- $lo := math.Max $y0 (math.Min $y1 (float (index $p 1))) }}
       {{- $hi := math.Max $y0 (math.Min $y1 (float (index $p 2))) }}
-      {{- $up = $up | append (printf "%.1f,%.1f" $x (add $T (mul (sub $y1 $hi) $sy))) }}
-      {{- $dn = (slice (printf "%.1f,%.1f" $x (add $T (mul (sub $y1 $lo) $sy)))) | append $dn }}
+      {{- $yu := add $T (mul (sub $y1 $hi) $sy) }}{{ $yd := add $T (mul (sub $y1 $lo) $sy) }}
+      {{- if and $b.step (gt $j 0) }}
+        {{- $up = $up | append (printf "%.1f,%.1f" $x $pu) }}
+        {{- $dn = (slice (printf "%.1f,%.1f" $x $pd)) | append $dn }}
+      {{- end }}
+      {{- $up = $up | append (printf "%.1f,%.1f" $x $yu) }}
+      {{- $dn = (slice (printf "%.1f,%.1f" $x $yd)) | append $dn }}
+      {{- $pu = $yu }}{{ $pd = $yd }}
     {{- end }}
   <polygon class="ch-band {{ $b.cls }}" points="{{ delimit $up " " }} {{ delimit $dn " " }}"/>
   {{- end }}{{ end }}
+  {{- range $v := $d.vlines }}
+    {{- $x := add $L (mul (float $v.i) $sx) }}
+  <line class="series__vline" x1="{{ printf "%.1f" $x }}" x2="{{ printf "%.1f" $x }}" y1="{{ $T }}" y2="{{ add $T $ph }}"/>
+  <text class="series__vlabel" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub $T (mul $fs 0.4)) }}" text-anchor="{{ if ge (int $v.i) (sub $n 1) }}end{{ else }}middle{{ end }}">{{ $v.text }}</text>
+  {{- end }}
   {{- range $line := $d.lines }}{{ range $seg := $line.segments }}
     {{- $pts := slice }}{{ $prev := 0.0 }}
     {{- range $j, $p := $seg }}

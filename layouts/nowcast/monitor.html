@@ -39,7 +39,7 @@
       <figure class="mod l-8 nc-fig">
         <p class="label">Nowcast path, % y/y</p>
         {{ partial "fig-series.html" (dict "d" $d.charts.path "w" 760 "h" 440 "fs" 13) }}
-        <figcaption>Weekly readings of the {{ $n.quarter }} nowcast. The ensemble moves only when its inputs do; each numbered marker is a move, explained under "What moved it".</figcaption>
+        <figcaption>Weekly readings of the {{ $n.quarter }} nowcast. The ensemble moves only when its inputs do; each numbered marker is a move, explained under "What moved it". Shaded around the path: the 50% and 68% bands for GDP growth as they stood each week, narrowing as data arrived. To the right of today, the fan shows how far the nowcast itself can still move before GDP is out: it opens until, on publication day, the nowcast becomes the outcome and the fan reaches today's band. It stays flat over the last month, when no leading indicator is left to arrive.</figcaption>
       </figure>
       <div class="mod l-4 nc-moves">
         {{- with $d.change }}
@@ -215,7 +215,8 @@
             <thead><tr><th scope="col">File</th><th scope="col">Contents</th></tr></thead>
             <tbody>
               <tr><td><a href="{{ "data/nowcast/latest.json" | relURL }}">latest.json</a></td><td>Everything on this page</td></tr>
-              <tr><td><a href="{{ "data/nowcast/nowcast_path.csv" | relURL }}">nowcast_path.csv</a></td><td>Weekly path, ensemble and models</td></tr>
+              <tr><td><a href="{{ "data/nowcast/nowcast_path.csv" | relURL }}">nowcast_path.csv</a></td><td>Weekly path, ensemble and models, 50% and 68% bands</td></tr>
+              <tr><td><a href="{{ "data/nowcast/nowcast_fan.csv" | relURL }}">nowcast_fan.csv</a></td><td>The fan ahead: 50% and 68% range of the nowcast to publication</td></tr>
               <tr><td><a href="{{ "data/nowcast/models.csv" | relURL }}">models.csv</a></td><td>Current nowcasts, weights, back-test scores</td></tr>
               <tr><td><a href="{{ "data/nowcast/accuracy.csv" | relURL }}">accuracy.csv</a></td><td>RMSE by days before publication</td></tr>
               <tr><td><a href="{{ "data/nowcast/output_gap.csv" | relURL }}">output_gap.csv</a></td><td>Gap and potential growth, 68% bands</td></tr>
@@ -256,7 +257,7 @@ latest = pd.read_json(base + "latest.json", typ="series")</code></pre>
     <div class="grid">
       <div class="mod l-12 nc-text nc-text--wide">
         <p><strong>Target.</strong> {{ $d.target }}, published about 51 days after the quarter ends.</p>
-        <p><strong>Models.</strong> A release-cycle ladder of benchmark, bridge and mixed-frequency models, combined with weights learned from each model's past errors at the same point of the quarter. The 68% band comes from the distribution of those errors.</p>
+        <p><strong>Models.</strong> A release-cycle ladder of benchmark, bridge and mixed-frequency models, combined with weights learned from each model's past errors at the same point of the quarter. The 50% and 68% bands come from the distribution of those errors at the same information state. The fan ahead scales today's band by the share of the error that the releases still to come have historically removed, which is how far an unbiased nowcast can move before the outcome is known.</p>
         <p><strong>Evaluation.</strong> Back-tests replay every quarter of the last ten years with the data each model would have seen, on today's revised data. The track record above is the real-time check.</p>
         <p class="muted">Run <span class="mono">{{ $d.run_id }}</span> · code <span class="mono">{{ $d.code_version }}</span></p>
       </div>

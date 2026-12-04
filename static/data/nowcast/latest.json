@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-04",
- "run_id": "2026-12-04__165924",
- "code_version": "71ec267+dirty.473adbcf",
+ "run_id": "2026-12-04__171348",
+ "code_version": "07e02bc+dirty.369309a7",
  "evaluation": "pseudo_real_time_final_vintage",
  "target": "Real GDP, year-on-year growth (%), seasonally adjusted (BCRP PN02538AQ)",
  "nowcast": {
@@ -9,6 +9,8 @@
   "value": 2.96,
   "lo68": 2.04,
   "hi68": 4.34,
+  "lo50": 2.33,
+  "hi50": 3.89,
   "skew": "upside",
   "days_to_publication": 78,
   "publication_date": "2027-02-20",
@@ -118,12 +120,17 @@
     "Q-AR": 3.558,
     "RW": 2.864,
     "M-AR": 3.315,
-    "Bridge (INEI flash)": 3.315,
     "Bridge (INEI flash, sectoral)": 3.663
    },
    "weights": {
     "RW": 0.5,
     "P-MIDAS(leaders)": 0.5
+   },
+   "band": {
+    "lo50": 2.512,
+    "hi50": 4.486,
+    "lo68": 2.096,
+    "hi68": 5.006
    }
   },
   {
@@ -136,12 +143,17 @@
     "Q-AR": 3.558,
     "RW": 2.864,
     "M-AR": 3.315,
-    "Bridge (INEI flash)": 3.315,
     "Bridge (INEI flash, sectoral)": 3.663
    },
    "weights": {
     "RW": 0.5,
     "P-MIDAS(leaders)": 0.5
+   },
+   "band": {
+    "lo50": 2.512,
+    "hi50": 4.486,
+    "lo68": 2.096,
+    "hi68": 5.006
    }
   },
   {
@@ -154,12 +166,17 @@
     "Q-AR": 3.558,
     "RW": 2.864,
     "M-AR": 3.315,
-    "Bridge (INEI flash)": 4.2,
     "Bridge (INEI flash, sectoral)": 4.301
    },
    "weights": {
     "RW": 0.5,
     "P-MIDAS(leaders)": 0.5
+   },
+   "band": {
+    "lo50": 2.765,
+    "hi50": 4.326,
+    "lo68": 2.469,
+    "hi68": 4.771
    }
   },
   {
@@ -172,12 +189,17 @@
     "Q-AR": 3.558,
     "RW": 2.864,
     "M-AR": 3.315,
-    "Bridge (INEI flash)": 4.2,
     "Bridge (INEI flash, sectoral)": 4.301
    },
    "weights": {
     "RW": 0.5,
     "P-MIDAS(leaders)": 0.5
+   },
+   "band": {
+    "lo50": 2.226,
+    "hi50": 3.787,
+    "lo68": 1.93,
+    "hi68": 4.232
    }
   },
   {
@@ -190,12 +212,17 @@
     "Q-AR": 3.414,
     "RW": 3.041,
     "M-AR": 3.032,
-    "Bridge (INEI flash)": 3.032,
     "Bridge (INEI flash, sectoral)": 3.408
    },
    "weights": {
     "RW": 0.5,
     "P-MIDAS(leaders)": 0.5
+   },
+   "band": {
+    "lo50": 2.333,
+    "hi50": 3.894,
+    "lo68": 2.037,
+    "hi68": 4.339
    }
   },
   {
@@ -208,12 +235,17 @@
     "Q-AR": 3.414,
     "RW": 3.041,
     "M-AR": 3.032,
-    "Bridge (INEI flash)": 3.032,
     "Bridge (INEI flash, sectoral)": 3.408
    },
    "weights": {
     "RW": 0.5,
     "P-MIDAS(leaders)": 0.5
+   },
+   "band": {
+    "lo50": 2.333,
+    "hi50": 3.894,
+    "lo68": 2.037,
+    "hi68": 4.339
    }
   },
   {
@@ -226,13 +258,150 @@
     "Q-AR": 3.414,
     "RW": 3.041,
     "M-AR": 3.032,
-    "Bridge (INEI flash)": 3.812,
     "Bridge (INEI flash, sectoral)": 3.86
    },
    "weights": {
     "RW": 0.5,
     "P-MIDAS(leaders)": 0.5
+   },
+   "band": {
+    "lo50": 2.333,
+    "hi50": 3.894,
+    "lo68": 2.037,
+    "hi68": 4.339
    }
+  }
+ ],
+ "fan": [
+  {
+   "date": "2026-12-04",
+   "days_to_publication": -78,
+   "rmse_profile": 1.216,
+   "scale": 0.0,
+   "lo50": 2.957,
+   "hi50": 2.957,
+   "lo68": 2.957,
+   "hi68": 2.957
+  },
+  {
+   "date": "2026-12-11",
+   "days_to_publication": -71,
+   "rmse_profile": 1.128,
+   "scale": 0.373,
+   "lo50": 2.724,
+   "hi50": 3.307,
+   "lo68": 2.614,
+   "hi68": 3.473
+  },
+  {
+   "date": "2026-12-18",
+   "days_to_publication": -64,
+   "rmse_profile": 0.975,
+   "scale": 0.598,
+   "lo50": 2.584,
+   "hi50": 3.518,
+   "lo68": 2.407,
+   "hi68": 3.784
+  },
+  {
+   "date": "2026-12-25",
+   "days_to_publication": -57,
+   "rmse_profile": 0.87,
+   "scale": 0.699,
+   "lo50": 2.521,
+   "hi50": 3.612,
+   "lo68": 2.314,
+   "hi68": 3.923
+  },
+  {
+   "date": "2027-01-01",
+   "days_to_publication": -50,
+   "rmse_profile": 0.829,
+   "scale": 0.732,
+   "lo50": 2.501,
+   "hi50": 3.643,
+   "lo68": 2.284,
+   "hi68": 3.968
+  },
+  {
+   "date": "2027-01-08",
+   "days_to_publication": -43,
+   "rmse_profile": 0.775,
+   "scale": 0.77,
+   "lo50": 2.476,
+   "hi50": 3.679,
+   "lo68": 2.248,
+   "hi68": 4.022
+  },
+  {
+   "date": "2027-01-15",
+   "days_to_publication": -36,
+   "rmse_profile": 0.688,
+   "scale": 0.825,
+   "lo50": 2.443,
+   "hi50": 3.73,
+   "lo68": 2.198,
+   "hi68": 4.097
+  },
+  {
+   "date": "2027-01-22",
+   "days_to_publication": -29,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-01-29",
+   "days_to_publication": -22,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-05",
+   "days_to_publication": -15,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-12",
+   "days_to_publication": -8,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-19",
+   "days_to_publication": -1,
+   "rmse_profile": 0.613,
+   "scale": 0.864,
+   "lo50": 2.418,
+   "hi50": 3.767,
+   "lo68": 2.163,
+   "hi68": 4.151
+  },
+  {
+   "date": "2027-02-20",
+   "days_to_publication": 0,
+   "rmse_profile": 0.0,
+   "scale": 1.0,
+   "lo50": 2.333,
+   "hi50": 3.895,
+   "lo68": 2.037,
+   "hi68": 4.339
   }
  ],
  "clock": {
@@ -429,27 +598,13 @@
    "id": "Bridge (INEI flash, sectoral)",
    "name": "Bridge (INEI flash, sectoral)",
    "type": "Flash bridge, by sector",
-   "description": "Non-primary GDP from INEI's early electricity and cement readings, primary GDP from its own dynamics, recombined with sector shares.",
+   "description": "Non-primary GDP from INEI's early electricity and cement readings, out about three weeks before monthly GDP; primary GDP from its own dynamics; recombined with sector shares. In 2026 the flash has run ahead of GDP: it over-predicted all three quarters, by 0.6 to 0.8 pp just before publication.",
    "role": "challenger",
    "nowcast": 3.86,
    "weight": null,
    "in_ensemble": false,
    "rmse": 0.573,
    "rel_rw": 0.454,
-   "coverage": 1.0,
-   "best": false
-  },
-  {
-   "id": "Bridge (INEI flash)",
-   "name": "Bridge (INEI flash)",
-   "type": "Flash bridge",
-   "description": "Monthly GDP from INEI's early electricity and cement readings, out about three weeks before monthly GDP. In 2026 both have run well ahead of GDP, and it over-predicted 2026Q2 and Q3 by about 1 pp.",
-   "role": "challenger",
-   "nowcast": 3.812,
-   "weight": null,
-   "in_ensemble": false,
-   "rmse": 0.635,
-   "rel_rw": 0.503,
    "coverage": 1.0,
    "best": false
   },
@@ -490,7 +645,6 @@
    "P-MIDAS(leaders)": 1.504,
    "RW": 2.015,
    "Bridge (INEI flash, sectoral)": 1.771,
-   "Bridge (INEI flash)": 1.889,
    "M-AR": 1.889,
    "Q-AR": 1.727
   },
@@ -501,7 +655,6 @@
    "P-MIDAS(leaders)": 1.608,
    "RW": 2.015,
    "Bridge (INEI flash, sectoral)": 1.51,
-   "Bridge (INEI flash)": 1.625,
    "M-AR": 1.889,
    "Q-AR": 1.727
   },
@@ -512,7 +665,6 @@
    "P-MIDAS(leaders)": 1.318,
    "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 1.395,
-   "Bridge (INEI flash)": 1.557,
    "M-AR": 1.557,
    "Q-AR": 1.383
   },
@@ -523,7 +675,6 @@
    "P-MIDAS(leaders)": 1.324,
    "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 1.244,
-   "Bridge (INEI flash)": 1.314,
    "M-AR": 1.557,
    "Q-AR": 1.383
   },
@@ -534,7 +685,6 @@
    "P-MIDAS(leaders)": 1.07,
    "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.928,
-   "Bridge (INEI flash)": 1.087,
    "M-AR": 1.208,
    "Q-AR": 1.383
   },
@@ -545,7 +695,6 @@
    "P-MIDAS(leaders)": 1.016,
    "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.734,
-   "Bridge (INEI flash)": 0.747,
    "M-AR": 0.963,
    "Q-AR": 1.383
   },
@@ -556,7 +705,6 @@
    "P-MIDAS(leaders)": 0.932,
    "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.508,
-   "Bridge (INEI flash)": 0.585,
    "M-AR": 0.585,
    "Q-AR": 1.383
   },
@@ -567,7 +715,6 @@
    "P-MIDAS(leaders)": 0.932,
    "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.363,
-   "Bridge (INEI flash)": 0.423,
    "M-AR": 0.585,
    "Q-AR": 1.383
   },
@@ -578,7 +725,6 @@
    "P-MIDAS(leaders)": 0.932,
    "RW": 1.254,
    "Bridge (INEI flash, sectoral)": 0.363,
-   "Bridge (INEI flash)": 0.423,
    "M-AR": 0.585,
    "Q-AR": 1.383
   }
@@ -603,7 +749,7 @@
    "error": -0.239
   },
   {
-   "run": "2026-12-04__165924",
+   "run": "2026-12-04__171348",
    "as_of": "2026-12-04",
    "quarter": "2026Q4",
    "days_to_publication": 78,
@@ -1857,21 +2003,35 @@
     "13 Nov",
     "20 Nov",
     "27 Nov",
-    "4 Dec"
+    "4 Dec",
+    "11 Dec",
+    "18 Dec",
+    "25 Dec",
+    "1 Jan",
+    "8 Jan",
+    "15 Jan",
+    "22 Jan",
+    "29 Jan",
+    "5 Feb",
+    "12 Feb",
+    "19 Feb",
+    "20 Feb"
    ],
    "xticks": [
     0,
-    1,
     2,
-    3,
     4,
-    5,
     6,
-    6
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
    ],
    "y": [
-    2.5,
-    5.0
+    1.0,
+    5.5
    ],
    "lines": [
     {
@@ -1984,6 +2144,302 @@
        ]
       ]
      ]
+    },
+    {
+     "cls": "ch-line--proj",
+     "label": "Today's nowcast, carried ahead",
+     "segments": [
+      [
+       [
+        6,
+        2.957
+       ],
+       [
+        7,
+        2.957
+       ],
+       [
+        8,
+        2.957
+       ],
+       [
+        9,
+        2.957
+       ],
+       [
+        10,
+        2.957
+       ],
+       [
+        11,
+        2.957
+       ],
+       [
+        12,
+        2.957
+       ],
+       [
+        13,
+        2.957
+       ],
+       [
+        14,
+        2.957
+       ],
+       [
+        15,
+        2.957
+       ],
+       [
+        16,
+        2.957
+       ],
+       [
+        17,
+        2.957
+       ],
+       [
+        18,
+        2.957
+       ]
+      ]
+     ]
+    }
+   ],
+   "bands": [
+    {
+     "cls": "ch-band--rt68",
+     "label": "68% band",
+     "step": true,
+     "segments": [
+      [
+       [
+        0,
+        2.096,
+        5.006
+       ],
+       [
+        1,
+        2.096,
+        5.006
+       ],
+       [
+        2,
+        2.469,
+        4.771
+       ],
+       [
+        3,
+        1.93,
+        4.232
+       ],
+       [
+        4,
+        2.037,
+        4.339
+       ],
+       [
+        5,
+        2.037,
+        4.339
+       ],
+       [
+        6,
+        2.037,
+        4.339
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--rt50",
+     "label": "50% band",
+     "step": true,
+     "segments": [
+      [
+       [
+        0,
+        2.512,
+        4.486
+       ],
+       [
+        1,
+        2.512,
+        4.486
+       ],
+       [
+        2,
+        2.765,
+        4.326
+       ],
+       [
+        3,
+        2.226,
+        3.787
+       ],
+       [
+        4,
+        2.333,
+        3.894
+       ],
+       [
+        5,
+        2.333,
+        3.894
+       ],
+       [
+        6,
+        2.333,
+        3.894
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--fan68",
+     "label": "68% range of the nowcast",
+     "segments": [
+      [
+       [
+        6,
+        2.957,
+        2.957
+       ],
+       [
+        7,
+        2.614,
+        3.473
+       ],
+       [
+        8,
+        2.407,
+        3.784
+       ],
+       [
+        9,
+        2.314,
+        3.923
+       ],
+       [
+        10,
+        2.284,
+        3.968
+       ],
+       [
+        11,
+        2.248,
+        4.022
+       ],
+       [
+        12,
+        2.198,
+        4.097
+       ],
+       [
+        13,
+        2.163,
+        4.151
+       ],
+       [
+        14,
+        2.163,
+        4.151
+       ],
+       [
+        15,
+        2.163,
+        4.151
+       ],
+       [
+        16,
+        2.163,
+        4.151
+       ],
+       [
+        17,
+        2.163,
+        4.151
+       ],
+       [
+        18,
+        2.037,
+        4.339
+       ]
+      ]
+     ]
+    },
+    {
+     "cls": "ch-band--fan50",
+     "label": "50% range of the nowcast",
+     "segments": [
+      [
+       [
+        6,
+        2.957,
+        2.957
+       ],
+       [
+        7,
+        2.724,
+        3.307
+       ],
+       [
+        8,
+        2.584,
+        3.518
+       ],
+       [
+        9,
+        2.521,
+        3.612
+       ],
+       [
+        10,
+        2.501,
+        3.643
+       ],
+       [
+        11,
+        2.476,
+        3.679
+       ],
+       [
+        12,
+        2.443,
+        3.73
+       ],
+       [
+        13,
+        2.418,
+        3.767
+       ],
+       [
+        14,
+        2.418,
+        3.767
+       ],
+       [
+        15,
+        2.418,
+        3.767
+       ],
+       [
+        16,
+        2.418,
+        3.767
+       ],
+       [
+        17,
+        2.418,
+        3.767
+       ],
+       [
+        18,
+        2.333,
+        3.895
+       ]
+      ]
+     ]
     }
    ],
    "notes": [
@@ -2000,8 +2456,18 @@
      "text": "monthly GDP Sep, cement Sep, quarterly GDP Q3 +0.11"
     }
    ],
+   "vlines": [
+    {
+     "i": 6,
+     "text": "today"
+    },
+    {
+     "i": 18,
+     "text": "GDP out"
+    }
+   ],
    "unit": "%",
-   "aria": "Weekly path of the nowcast of GDP growth for 2026Q4, ensemble and member models."
+   "aria": "Weekly path of the nowcast of GDP growth for 2026Q4 with real-time 50% and 68% bands, member models, and the range the nowcast can still move through until GDP is published."
   },
   "gdp": {
    "x": [
@@ -3228,7 +3694,7 @@
      ]
     },
     {
-     "cls": "ch-line--alt2",
+     "cls": "ch-line--alt",
      "label": "Bridge (INEI flash, sectoral)",
      "segments": [
       [
@@ -3267,50 +3733,6 @@
        [
         8,
         0.363
-       ]
-      ]
-     ]
-    },
-    {
-     "cls": "ch-line--alt",
-     "label": "Bridge (INEI flash)",
-     "segments": [
-      [
-       [
-        0,
-        1.889
-       ],
-       [
-        1,
-        1.625
-       ],
-       [
-        2,
-        1.557
-       ],
-       [
-        3,
-        1.314
-       ],
-       [
-        4,
-        1.087
-       ],
-       [
-        5,
-        0.747
-       ],
-       [
-        6,
-        0.585
-       ],
-       [
-        7,
-        0.423
-       ],
-       [
-        8,
-        0.423
        ]
       ]
      ]

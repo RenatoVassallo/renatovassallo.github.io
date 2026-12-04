@@ -31,9 +31,10 @@
       (l.segments || []).forEach(function (s) { s.forEach(function (p) { at[p[0]] = p[1]; }); });
       return { line: l, at: at };
     });
-    var bands = {};
-    (d.bands || []).forEach(function (b) {
-      (b.segments || []).forEach(function (s) { s.forEach(function (p) { bands[p[0]] = [p[1], p[2]]; }); });
+    var bands = (d.bands || []).map(function (b) {
+      var at = {};
+      (b.segments || []).forEach(function (s) { s.forEach(function (p) { at[p[0]] = [p[1], p[2]]; }); });
+      return { band: b, at: at };
     });
     return { lines: lines, bands: bands };
   }
@@ -44,7 +45,7 @@
     var d = st.d, a = st.a, b = st.b, vals = [], i;
     if (!st.zoomed) return [+d.y[0], +d.y[1]];
     st.lk.lines.forEach(function (s) { for (i = a; i <= b; i++) if (s.at[i] != null) vals.push(s.at[i]); });
-    for (i = a; i <= b; i++) if (st.lk.bands[i]) vals.push(st.lk.bands[i][0], st.lk.bands[i][1]);
+    st.lk.bands.forEach(function (s) { for (i = a; i <= b; i++) if (s.at[i]) vals.push(s.at[i][0], s.at[i][1]); });
     (d.points || []).forEach(function (p) {
       if (p.i >= a && p.i <= b) { vals.push(p.y); if (p.lo != null) vals.push(p.lo, p.hi); }
     });
@@ -99,14 +100,23 @@
     o.push("</g>");
     (d.bands || []).forEach(function (bd) {
       (bd.segments || []).forEach(function (s) {
-        var up = [], dn = [];
+        var up = [], dn = [], pu = null, pd = null;
         s.forEach(function (p) {
           if (p[0] < a || p[0] > b) return;
-          up.push(f(X(p[0])) + "," + f(Y(p[2])));
-          dn.unshift(f(X(p[0])) + "," + f(Y(p[1])));
+          var x = f(X(p[0])), yu = Y(p[2]), yd = Y(p[1]);
+          if (bd.step && pu !== null) { up.push(x + "," + f(pu)); dn.unshift(x + "," + f(pd)); }
+          up.push(x + "," + f(yu));
+          dn.unshift(x + "," + f(yd));
+          pu = yu; pd = yd;
         });
         if (up.length > 1) o.push('<polygon class="ch-band ' + bd.cls + '" points="' + up.join(" ") + " " + dn.join(" ") + '"/>');
       });
+    });
+    (d.vlines || []).forEach(function (v) {
+      if (v.i < a || v.i > b) return;
+      o.push('<line class="series__vline" x1="' + f(X(v.i)) + '" x2="' + f(X(v.i)) + '" y1="' + T + '" y2="' + (T + ph) +
+        '"/><text class="series__vlabel" x="' + f(X(v.i)) + '" y="' + f(T - fs * 0.4) + '" text-anchor="' +
+        (v.i >= b ? "end" : "middle") + '">' + esc(v.text) + "</text>");
     });
     (d.lines || []).forEach(function (l) {
       (l.segments || []).forEach(function (s) {
@@ -180,8 +190,13 @@
       rows.push('<li><span class="legend__sw legend__sw--' + s.line.cls.replace("ch-line--", "") + '"></span>' +
         esc(s.line.label || "value") + "<b>" + num(v) + unit + "</b></li>");
     });
-    var bd = st.lk.bands[i];
-    if (bd) rows.push("<li><span class=\"series-tip__band\"></span>68% band<b>" + num(bd[0]) + " to " + num(bd[1]) + unit + "</b></li>");
+    st.lk.bands.forEach(function (s) {
+      var bd = s.at[i];
+      if (!bd || Math.abs(bd[1] - bd[0]) < 1e-9) return;
+      var mod = s.band.cls.replace("ch-band--", "");
+      rows.push('<li><span class="series-tip__band series-tip__band--' + esc(mod) + '"></span>' +
+        esc(s.band.label || "68% band") + "<b>" + num(bd[0]) + " to " + num(bd[1]) + unit + "</b></li>");
+    });
     (d.points || []).forEach(function (p) {
       if (p.i !== i) return;
       rows.push('<li><span class="series-tip__pt"></span>' + (p.lo != null ? "estimate" : "value") + "<b>" + num(p.y) + unit + "</b></li>");
