@@ -7,7 +7,8 @@
        Chart fields: x (labels), xticks (indices), y [min max], lines [{cls label step
        segments[[i y]...]}], bands [{cls label step segments[[i lo hi]...]}], points [{i y lo hi
        band text}] (band: the whisker's label in tooltips), notes [{i y text}], vlines [{i text}], xtip (tooltip titles), zero (bool), aria;
-       points may carry cls (circle) and lcls (label). Optional strip {frac lim label
+       points may carry cls (circle), lcls (label), dy (label offset, font units),
+       anchor ("start": label right of the point) and label (its tooltip name). Optional strip {frac lim label
        keys[{key label}] bars[{i n total parts[{key v}] items[{label v}]}]}: a lower panel
        on the same x axis with stacked bars (positive parts up, negative down, a tick at
        the total); the upper plot keeps 1 - frac of the height. Values outside y are clipped;
@@ -134,7 +135,7 @@
   <line class="series__whisker" x1="{{ printf "%.1f" (sub $x 6) }}" x2="{{ printf "%.1f" (add $x 6) }}" y1="{{ printf "%.1f" $yhi }}" y2="{{ printf "%.1f" $yhi }}"/>
     {{- end }}
   <circle class="series__point{{ with $pt.cls }} {{ . }}{{ end }}" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="5"/>
-  <text class="ch-label {{ $pt.lcls | default "ch-label--accent ch-label--strong" }}" x="{{ printf "%.1f" (sub $x (mul $fs 0.8)) }}" y="{{ printf "%.1f" (add $y (mul $fs (add 0.35 (float ($pt.dy | default 0))))) }}" text-anchor="end">{{ $pt.text }}</text>
+  <text class="ch-label {{ $pt.lcls | default "ch-label--accent ch-label--strong" }}" x="{{ printf "%.1f" (cond (eq $pt.anchor "start") (add $x (mul $fs 0.8)) (sub $x (mul $fs 0.8))) }}" y="{{ printf "%.1f" (add $y (mul $fs (add 0.35 (float ($pt.dy | default 0))))) }}" text-anchor="{{ cond (eq $pt.anchor "start") "start" "end" }}">{{ $pt.text }}</text>
   {{- end }}
 </svg>
 {{- $named := where $d.lines "label" "!=" nil -}}

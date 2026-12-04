@@ -189,6 +189,70 @@
     </div>
   </section>
 
+  {{- /* ---------------------------------------------------------- the forecast (h = 0..7) */}}
+  {{- with $d.forecast }}
+  {{- $rows := .rows }}{{ $sc := .scenario }}
+  {{- $ui := dict "dec" (T "decimal_sep") "free" (T "nc_sc_free") "base" (T "nc_sc_base") "opt" (T "nc_sc_opt") "pess" (T "nc_sc_pess") "custom" (T "nc_sc_custom") "observed" (T "nc_sc_observed") "partial" (T "nc_sc_partial") "plaus_none" (T "nc_sc_plaus_none") "plaus" (T "nc_sc_plaus") "sev_mild" (T "nc_sc_sev_mild") "sev_moderate" (T "nc_sc_sev_moderate") "sev_severe" (T "nc_sc_sev_severe") "sev_extreme" (T "nc_sc_sev_extreme") "fig_unc" (T "nc_fc_fig") "fig_sc" (T "nc_sc_fig") "loading" (T "nc_sc_loading") "error" (T "nc_sc_error") "median" (T "nc_fc_th_med") "src_china_satellite" (T "nc_sc_src_china_satellite") "src_bvar" (T "nc_sc_src_bvar") "var_china" (T "nc_sc_var_china") "var_tot" (T "nc_sc_var_tot") "var_conf" (T "nc_sc_var_conf") "point" (T "nc_sc_point") -}}
+  <section aria-labelledby="forecast-h" class="nc-forecast"{{ with $sc }} data-scenario data-url="{{ .url | relURL }}" data-version="{{ .version }}" data-i18n="{{ $ui | jsonify }}"{{ end }}>
+    <header class="shead">
+      <h2 class="shead__title" id="forecast-h">{{ T "nc_fc_h" }}</h2>
+      <p class="shead__meta"><span>{{ (index $rows 0).quarter }}{{ T "nc_to" }}{{ (index $rows (sub (len $rows) 1)).quarter }}</span><span>{{ T "nc_fc_meta" }}</span></p>
+    </header>
+    {{- with $sc }}
+    <div class="nc-sc-bar" role="group" aria-label="{{ T "nc_sc_mode_aria" }}" hidden data-sc-bar>
+      <button type="button" class="nc-sc-mode" aria-pressed="true" data-mode="unc">{{ T "nc_sc_mode_unc" }}</button>
+      <button type="button" class="nc-sc-mode" aria-pressed="false" data-mode="sc">{{ T "nc_sc_mode_sc" }}</button>
+      <span class="nc-sc-bar__hint">{{ T "nc_sc_hint" }}</span>
+    </div>
+    {{- end }}
+    <div class="grid">
+      <figure class="mod l-8 nc-fig">
+        <p class="label" data-sc-figlabel>{{ T "nc_fc_fig" }}</p>
+        {{ partial "fig-series.html" (dict "d" $d.charts.forecast "w" 760 "h" 400 "fs" 13) }}
+        <figcaption>{{ T "nc_fc_caption" (dict "q" (index $rows 0).quarter) }}</figcaption>
+      </figure>
+      <div class="mod l-4 nc-fc">
+        <p class="label">{{ T "nc_fc_table" }}</p>
+        <table class="nc-fc__t" data-sc-table>
+          <thead><tr><th scope="col">{{ T "nc_fc_th_q" }}</th><th scope="col">{{ T "nc_fc_th_med" }}</th><th scope="col">60%</th><th scope="col">90%</th></tr></thead>
+          <tbody>
+            {{- range $rows }}
+            <tr{{ if eq .h 0 }} class="is-now"{{ end }} data-h="{{ .h }}"><th scope="row">{{ .quarter }}{{ if eq .h 0 }} <span class="label">nowcast</span>{{ end }}</th><td data-k="median">{{ partial "num.html" (dict "v" .median "f" "%.1f" "m" true) }}</td><td><span data-k="lo60">{{ partial "num.html" (dict "v" .lo60 "f" "%.1f" "m" true) }}</span><span class="nc-fc__dash" aria-hidden="true">–</span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi60">{{ partial "num.html" (dict "v" .hi60 "f" "%.1f" "m" true) }}</span></td><td><span data-k="lo90">{{ partial "num.html" (dict "v" .lo90 "f" "%.1f" "m" true) }}</span><span class="nc-fc__dash" aria-hidden="true">–</span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi90">{{ partial "num.html" (dict "v" .hi90 "f" "%.1f" "m" true) }}</span></td></tr>
+            {{- end }}
+          </tbody>
+        </table>
+        <p class="nc-note">{{ T "nc_fc_table_note" }}</p>
+        <p class="nc-sc-plaus" data-sc-plaus hidden aria-live="polite"></p>
+      </div>
+      {{- with $sc }}
+      <div class="mod l-12 nc-sc" data-sc-panel hidden>
+        <div class="nc-sc__head">
+          <p class="nc-sc__intro">{{ T "nc_sc_intro" }}</p>
+          <div class="nc-sc__global">
+            <span class="label">{{ T "nc_sc_size" }}</span>
+            <button type="button" class="nc-sc-chip" aria-pressed="true" data-size="1">{{ T "nc_sc_size1" }}</button>
+            <button type="button" class="nc-sc-chip" aria-pressed="false" data-size="2">{{ T "nc_sc_size2" }}</button>
+            <button type="button" class="nc-sc-chip nc-sc-chip--reset" data-reset>{{ T "nc_sc_reset" }}</button>
+          </div>
+        </div>
+        <div class="nc-sc__vars" data-sc-vars></div>
+        <p class="nc-note">{{ T "nc_sc_note" }}</p>
+      </div>
+      {{- end }}
+      <div class="mod l-12 nc-text nc-text--wide">
+        <p>{{ T "nc_fc_p1" }}</p>
+        <p class="muted">{{ T "nc_fc_p2" }}</p>
+      </div>
+    </div>
+  </section>
+  {{- with $sc }}
+  {{- $ejs := resources.Get "js/scenario-engine.js" | minify | fingerprint }}
+  {{- $scjs := resources.Get "js/scenario.js" | minify | fingerprint }}
+  <script defer src="{{ $ejs.RelPermalink }}" integrity="{{ $ejs.Data.Integrity }}"></script>
+  <script defer src="{{ $scjs.RelPermalink }}" integrity="{{ $scjs.Data.Integrity }}"></script>
+  {{- end }}
+  {{- end }}
+
   {{- /* ---------------------------------------------------------- output gap */}}
   {{- with $g }}
   <section aria-labelledby="gap-h">

@@ -43,6 +43,7 @@
   --chart-ink:     var(--ink);       /* observed series */
   --chart-accent:  var(--accent);    /* the series that matters */
   --chart-context: #8C8C8C;          /* comparison series: 3.36 on surface */
+  --chart-fc:      #4A4F57;          /* the forecast fan: a cool dark grey beside the accent nowcast */
   --chart-grid:    #E3E3E3;
   --chart-axis:    var(--muted);
   --chart-band-1:  0.30;             /* inner band opacity */
@@ -114,6 +115,7 @@
     --logo-filter-hover: brightness(0) invert(1);
     --logo-rest:         0.72;
     --chart-context: #7A7A7A;   /* 4.22 on surface */
+    --chart-fc:      #AEB4BD;
     --chart-grid:    #262626;
     --chart-band-1:  0.36;
     --chart-band-2:  0.21;
@@ -145,6 +147,7 @@
   --logo-filter-hover: brightness(0) invert(1);
   --logo-rest:         0.72;
   --chart-context: #7A7A7A;
+  --chart-fc:      #AEB4BD;
   --chart-grid:    #262626;
   --chart-band-1:  0.36;
   --chart-band-2:  0.21;

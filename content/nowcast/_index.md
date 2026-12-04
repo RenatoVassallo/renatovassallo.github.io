@@ -1,5 +1,5 @@
 ---
 title: "NowForecasting"
-description: "Real-time estimates of Peru's quarterly GDP growth"
+description: "Peru's quarterly GDP: a real-time nowcast and conditional forecast scenarios"
 layout: monitor
 ---

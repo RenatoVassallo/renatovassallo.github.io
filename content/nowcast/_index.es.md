@@ -1,5 +1,5 @@
 ---
 title: "NowForecasting"
-description: "Estimaciones en tiempo real del crecimiento trimestral del PBI de Perú"
+description: "PBI trimestral de Perú: nowcast en tiempo real y escenarios de pronóstico condicional"
 layout: monitor
 ---

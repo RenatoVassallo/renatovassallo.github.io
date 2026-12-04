@@ -78,7 +78,7 @@
     <div class="grid">
       <section class="mod l-5 nf-home" aria-label="Current nowcast">
         <p class="nf-home__lead">{{ $nc.Description }}.</p>
-        <p class="nf-home__text">An equal-weight ensemble of a dynamic factor model, a Bayesian VAR and a sectoral bridge, updated twice a month as the data arrive. Every move of the nowcast is split exactly into the releases that caused it.</p>
+        <p class="nf-home__text">The current quarter is nowcast by an equal-weight ensemble of a dynamic factor model, a monthly Bayesian VAR and a sectoral bridge, updated twice a month; each revision is decomposed exactly into the releases that caused it. A quarterly Bayesian VAR extends it seven quarters ahead, conditional on paths the reader sets for China's growth, the terms of trade and business confidence.</p>
         <dl class="nf-home__nums">
           <div><dt class="label">Nowcast {{ $n.quarter }}, % y/y</dt><dd class="nc-accent">{{ partial "num.html" (dict "v" $n.value) }}</dd></div>
           <div><dt class="label">{{ $lvl }}% band</dt><dd>{{ partial "num.html" (dict "v" (index $n (printf "lo%d" $lvl)) "f" "%.1f") }}<span class="muted" aria-hidden="true">–</span><span class="sr-only"> to </span>{{ partial "num.html" (dict "v" (index $n (printf "hi%d" $lvl)) "f" "%.1f") }}</dd></div>
@@ -92,13 +92,20 @@
           {{- with .next_update }}<span class="label nf-home__next">Next update {{ partial "date.html" (dict "t" .) }}</span>{{ end }}
         </div>
       </section>
+      {{- with .charts.forecast }}
+      <figure class="mod l-7 nc-fig nf-home__fig">
+        <p class="label">Nowcast and forecast to {{ index .x (sub (len .x) 1) }}, % y/y</p>
+        {{ partial "fig-series.html" (dict "d" . "w" 640 "h" 320 "fs" 13) }}
+        <figcaption>Published GDP growth, the {{ $n.quarter }} nowcast and the quarterly BVAR forecast: median with 30%, 60% and 90% bands. <a href="{{ $nc.RelPermalink }}#forecast-h">Conditional scenarios</a>.</figcaption>
+      </figure>
+      {{- else }}
       <figure class="mod l-7 nc-fig nf-home__fig">
         <p class="label">Real GDP growth and the {{ $n.quarter }} nowcast, % y/y</p>
-        {{- /* the nowcast label sits above the line here (dy, in font units): the last quarters run just under it */}}
-        {{- $pts := slice }}{{ range .charts.gdp.points }}{{ $pts = $pts | append (merge . (dict "dy" -1.3)) }}{{ end }}
-        {{ partial "fig-series.html" (dict "d" (merge .charts.gdp (dict "points" $pts)) "w" 640 "h" 300 "fs" 13) }}
+        {{- $pts := slice }}{{ range site.Data.nowcast.peru.charts.gdp.points }}{{ $pts = $pts | append (merge . (dict "dy" -1.3)) }}{{ end }}
+        {{ partial "fig-series.html" (dict "d" (merge site.Data.nowcast.peru.charts.gdp (dict "points" $pts)) "w" 640 "h" 300 "fs" 13) }}
         <figcaption>Last twelve published quarters (BCRP, seasonally adjusted) and today's nowcast with its {{ $lvl }}% band.</figcaption>
       </figure>
+      {{- end }}
     </div>
   </section>
   {{- $sjs := resources.Get "js/series.js" | minify | fingerprint }}

@@ -226,7 +226,8 @@
       }
       o.push('<circle class="series__point' + (pt.cls ? " " + esc(pt.cls) : "") + '" cx="' + f(x) + '" cy="' + f(y) +
         '" r="5"/><text class="ch-label ' + esc(pt.lcls || "ch-label--accent ch-label--strong") + '" x="' +
-        f(x - fs * 0.8) + '" y="' + f(y + fs * (0.35 + (+pt.dy || 0))) + '" text-anchor="end">' + esc(pt.text) + "</text>");
+        f(pt.anchor === "start" ? x + fs * 0.8 : x - fs * 0.8) + '" y="' + f(y + fs * (0.35 + (+pt.dy || 0))) +
+        '" text-anchor="' + (pt.anchor === "start" ? "start" : "end") + '">' + esc(pt.text) + "</text>");
     });
     o.push('<line class="series__cross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ph0) + '" visibility="hidden"/>');
     o.push('<g class="series__dots"></g>');
@@ -261,7 +262,8 @@
     var dots = [], rows = [];
     st.lk.lines.forEach(function (s) {
       var v = s.at[i];
-      if (v == null) return;
+      /* notip: drawn only (a connector); tipfrom: listed from that index on */
+      if (v == null || s.line.notip || (s.line.tipfrom != null && i < s.line.tipfrom)) return;
       dots.push('<circle class="series__hl ' + s.line.cls + '" cx="' + x.toFixed(1) + '" cy="' + g.Y(v).toFixed(1) + '" r="4"/>');
       rows.push('<li><span class="legend__sw legend__sw--' + s.line.cls.replace("ch-line--", "") + '"></span>' +
         esc(s.line.label || t.value) + "<b>" + num(v, 2, t) + unit + "</b></li>");
@@ -277,7 +279,7 @@
     (d.points || []).forEach(function (p) {
       if (p.i !== i) return;
       rows.push('<li><span class="series-tip__pt' + (p.cls ? " series-tip__pt--prev" : "") + '"></span>' +
-        esc(p.text && p.cls ? p.text.replace(/ [\u2212\-]?[\d.,]+$/, "") : (p.lo != null ? t.estimate : t.value)) + "<b>" + num(p.y, 2, t) + unit + "</b></li>");
+        esc(p.label || (p.text && p.cls ? p.text.replace(/ [\u2212\-]?[\d.,]+$/, "") : (p.lo != null ? t.estimate : t.value))) + "<b>" + num(p.y, 2, t) + unit + "</b></li>");
       if (p.lo != null) rows.push("<li><span class=\"series-tip__band\"></span>" + esc(p.band || t.band) + "<b>" + num(p.lo, 2, t) + esc(t.to) + num(p.hi, 2, t) + unit + "</b></li>");
     });
     (d.notes || []).forEach(function (nt) {
@@ -434,6 +436,17 @@
       });
     }, 150);
   }, { passive: true });
+
+  /* public: redraw a chart with new data (the scenario tool), zoom reset */
+  window.NFSeries = {
+    update: function (box, d) {
+      var st = box && box._series;
+      if (!st) return false;
+      st.d = d; st.lk = lookups(d); st.a = 0; st.b = d.x.length - 1; st.zoomed = false;
+      render(box);
+      return true;
+    }
+  };
 
   function init(root) {
     if (!root) return;
