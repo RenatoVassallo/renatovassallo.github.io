@@ -147,7 +147,12 @@
         '" text-anchor="end">' + num(v, step < 1 ? 1 : 0, st.t) + "</text>");
     }
     o.push('</g><g class="series__xaxis">');
-    ticks(st).forEach(function (t) {
+    var lastX = -1e9;
+    ticks(st).filter(function (t) {
+      var ok = X(t.i) - lastX >= fs * 3.6;
+      if (ok) lastX = X(t.i);
+      return ok;
+    }).forEach(function (t) {
       o.push('<line x1="' + f(X(t.i)) + '" x2="' + f(X(t.i)) + '" y1="' + (T + ph0) + '" y2="' +
         f(T + ph0 + fs * 0.4) + '"/><text class="ch-tick" x="' + f(X(t.i)) + '" y="' +
         f(T + ph0 + fs * 1.6) + '" text-anchor="middle">' + esc(t.label) + "</text>");
@@ -168,11 +173,17 @@
       });
     });
     if (d.strip) o.push(strip(d.strip, a, b, X, sx, sT, sH, L, W - R, fs, st.t));
-    (d.vlines || []).forEach(function (v) {
+    var placed = [];
+    (d.vlines || []).slice().reverse().forEach(function (v) {   /* the newest label wins */
       if (v.i < a || v.i > b) return;
-      o.push('<line class="series__vline" x1="' + f(X(v.i)) + '" x2="' + f(X(v.i)) + '" y1="' + T + '" y2="' + (T + ph0) +
-        '"/><text class="series__vlabel" x="' + f(X(v.i)) + '" y="' + f(T - fs * 0.4) + '" text-anchor="' +
-        (v.i >= b ? "end" : "middle") + '">' + esc(v.text) + "</text>");
+      var x = X(v.i), wl = String(v.text).length * fs * 0.82 * 0.66, end = v.i >= b;
+      var x0 = end ? x - wl : x - wl / 2, x1 = end ? x : x + wl / 2;
+      var free = placed.every(function (r) { return x1 + fs * 0.5 < r[0] || x0 - fs * 0.5 > r[1]; });
+      o.push('<line class="series__vline" x1="' + f(x) + '" x2="' + f(x) + '" y1="' + T + '" y2="' + (T + ph0) + '"/>');
+      if (!free) return;
+      placed.push([x0, x1]);
+      o.push('<text class="series__vlabel" x="' + f(x) + '" y="' + f(T - fs * 0.4) + '" text-anchor="' +
+        (end ? "end" : "middle") + '">' + esc(v.text) + "</text>");
     });
     (d.lines || []).forEach(function (l) {
       (l.segments || []).forEach(function (s) {
@@ -187,8 +198,16 @@
         if (pts.length > 1) o.push('<polyline class="ch-line ' + l.cls + '" points="' + pts.join(" ") + '"/>');
       });
     });
+    /* numbered badges need room: if two would touch, draw only the markers */
+    var nx = (d.notes || []).filter(function (nt) { return nt.i >= a && nt.i <= b; })
+      .map(function (nt) { return X(nt.i); }).sort(function (p, q) { return p - q; });
+    var roomy = nx.every(function (x, k) { return !k || x - nx[k - 1] >= fs * 1.75; });
     (d.notes || []).forEach(function (nt) {
       if (nt.i < a || nt.i > b) return;
+      if (!roomy) {
+        o.push('<circle class="series__mark" cx="' + f(X(nt.i)) + '" cy="' + f(Y(nt.y)) + '" r="3"/>');
+        return;
+      }
       var x = X(nt.i), y = Y(nt.y), by = y - fs * 2, r = fs * 0.78;
       if (by < T + fs) by = y + fs * 2;
       o.push('<g class="series__note"><line class="ch-leader" x1="' + f(x) + '" x2="' + f(x) + '" y1="' + f(y) +
@@ -382,7 +401,8 @@
     try { d = JSON.parse(src.textContent); } catch (e) { return; }
     box.setAttribute("data-series-ready", "");
     box._series = { d: d, lk: lookups(d), a: 0, b: d.x.length - 1, zoomed: false, t: strings(box),
-      w: +box.getAttribute("data-w"), h: +box.getAttribute("data-h"), fs: +box.getAttribute("data-fs") };
+      w0: +box.getAttribute("data-w"), h0: +box.getAttribute("data-h"), fs: +box.getAttribute("data-fs") };
+    fit(box);
     var tip = document.createElement("div");
     tip.className = "series-tip"; tip.hidden = true;
     tip.setAttribute("aria-live", "polite");
@@ -391,6 +411,29 @@
     tools(box);
     render(box);
   }
+
+  /* geometry for the box's real width: on a narrow screen the viewBox takes the CSS
+     width (one unit = one pixel, so text keeps its size) and a taller aspect;
+     wide screens keep the designed size. Returns true if the size changed. */
+  function fit(box) {
+    var st = box._series, cw = box.clientWidth, w = st.w0, h = st.h0;
+    if (cw && cw < st.w0 * 0.8) {
+      w = Math.round(cw);
+      h = Math.round(Math.max(st.h0 * w / st.w0, Math.min(st.h0, w * (st.d.strip ? 1.3 : 0.8))));
+    }
+    var changed = w !== st.w || h !== st.h;
+    st.w = w; st.h = h;
+    return changed;
+  }
+  var resizing = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizing);
+    resizing = setTimeout(function () {
+      [].forEach.call(document.querySelectorAll("[data-series-ready]"), function (box) {
+        if (box._series && fit(box)) render(box);
+      });
+    }, 150);
+  }, { passive: true });
 
   function init(root) {
     if (!root) return;

@@ -209,7 +209,7 @@
 .strip-sq--reest { background: color-mix(in srgb, var(--chart-context) 35%, var(--surface)); }
 .strip__grid { stroke: var(--chart-grid); stroke-dasharray: 2 3; }
 .strip__total { stroke: var(--ink); stroke-width: 1.6; }
-.series .strip__label { text-anchor: start; }
+.series .strip__label { text-anchor: start; font-size: calc(var(--fs, 13px) * 0.82); }
 .legend__sq { display: inline-block; inline-size: 0.7em; block-size: 0.7em; margin-right: 0.45em; flex: none; }
 .legend--strip { margin-top: var(--s-1); }
 .series-tip__news { color: var(--ink-2, inherit); }
@@ -244,3 +244,24 @@
 .move-card .move__models { margin-top: auto; padding-top: var(--s-2); border-top: var(--hair) solid var(--rule); }
 .nc-moves-h { margin-top: var(--s-5); margin-bottom: var(--s-3); }
 .nc-moves-row { margin-top: 0; }
+
+/* phones: the models table becomes one block per model; compact clock and calendar */
+@media (max-width: 40rem) {
+  .nc-models table, .nc-models tbody, .nc-models tr, .nc-models td { display: block; }
+  .nc-models thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nc-models tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2) var(--s-3);
+    padding: var(--s-3); border-bottom: var(--hair) solid var(--rule); }
+  .nc-models td { padding: 0 !important; border: 0 !important; background: none !important; white-space: normal !important; min-width: 0; }
+  .nc-models td.nc-models__name { grid-column: 1 / -1; min-width: 0; }
+  .nc-models td[data-label]::before { content: attr(data-label); display: block; font-family: var(--font-mono);
+    font-size: var(--step--2); text-transform: uppercase; letter-spacing: var(--track-label); color: var(--muted);
+    margin-bottom: 2px; }
+  .nc-models tr.is-best { background: var(--accent-wash); box-shadow: inset 4px 0 0 var(--accent); }
+  .nc-models tr.is-best td:first-child { box-shadow: none; }
+  .nc-ratio { max-inline-size: 2.5rem; }
+  .nc-clock th, .nc-clock td { padding: 6px 4px !important; font-size: var(--step--2); }
+  .nc-clock th[scope="row"] { white-space: normal; }
+  .nc-cal li { grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: var(--s-2); }
+  .nc-cal li > span:nth-child(2) { min-width: 0; }
+  .move-card .move__parts li { grid-template-columns: minmax(0, 1fr) 5rem 3rem; }
+}

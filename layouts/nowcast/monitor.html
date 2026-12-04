@@ -165,11 +165,11 @@
               {{- range $d.models }}
               <tr class="{{ if .best }}is-best{{ end }} nc-row--{{ .role }}">
                 <td class="nc-models__name"><strong>{{ .name }}</strong> <span class="badge">{{ .type }}</span><br><span class="nc-desc">{{ .description }}</span></td>
-                <td>{{ with .nowcast }}{{ partial "num.html" (dict "v" .) }}{{ else }}<span class="muted">{{ T "nc_not_yet" }}</span>{{ end }}</td>
-                <td>{{ if .best }}<span class="muted">{{ T "nc_combines" }}</span>{{ else if eq .role "member" }}{{ partial "num.html" (dict "v" .weight) }}{{ else }}<span class="nc-role nc-role--{{ .role }}">{{ T (printf "nc_role_%s" .role) }}</span>{{ end }}</td>
-                <td>{{ partial "num.html" (dict "v" .rmse) }}</td>
-                <td><span class="nc-ratio" style="--w:{{ math.Min 100 (mul .rel_rw 80) }}%"></span>{{ partial "num.html" (dict "v" .rel_rw) }}</td>
-                <td>{{ printf "%.0f" (mul .coverage 100) }}%</td>
+                <td data-label="{{ T "nc_th_nowcast_now" }}">{{ with .nowcast }}{{ partial "num.html" (dict "v" .) }}{{ else }}<span class="muted">{{ T "nc_not_yet" }}</span>{{ end }}</td>
+                <td data-label="{{ T "nc_th_weight_now" }}">{{ if .best }}<span class="muted">{{ T "nc_combines" }}</span>{{ else if eq .role "member" }}{{ partial "num.html" (dict "v" .weight) }}{{ else }}<span class="nc-role nc-role--{{ .role }}">{{ T (printf "nc_role_%s" .role) }}</span>{{ end }}</td>
+                <td data-label="RMSE">{{ partial "num.html" (dict "v" .rmse) }}</td>
+                <td data-label="{{ T "nc_th_vs_rw" }}"><span class="nc-ratio" style="--w:{{ math.Min 100 (mul .rel_rw 80) }}%"></span>{{ partial "num.html" (dict "v" .rel_rw) }}</td>
+                <td data-label="{{ T "nc_th_fires" }}">{{ printf "%.0f" (mul .coverage 100) }}%</td>
               </tr>
               {{- end }}
             </tbody>
