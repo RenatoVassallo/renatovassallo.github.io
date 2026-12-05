@@ -6,7 +6,6 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-04T23:58:13.055157</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -33,29 +32,29 @@ z
    <g id="line2d_1">
     <path d="M 191.6928 176.9472 
 L 317.0304 103.2192 
-" clip-path="url(#p7b1bd3eea4)" style="fill: none; stroke: #c8102e; stroke-width: 25.6; stroke-linecap: round"/>
+" clip-path="url(#pdf6c0ea4c2)" style="fill: none; stroke: #c8102e; stroke-width: 25.6; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
     <path d="M 191.6928 176.9472 
 L 317.0304 176.9472 
-" clip-path="url(#p7b1bd3eea4)" style="fill: none; stroke: #c8102e; stroke-width: 25.6; stroke-linecap: round"/>
+" clip-path="url(#pdf6c0ea4c2)" style="fill: none; stroke: #c8102e; stroke-width: 25.6; stroke-linecap: round"/>
    </g>
    <g id="line2d_3">
     <path d="M 191.6928 176.9472 
 L 317.0304 302.2848 
-" clip-path="url(#p7b1bd3eea4)" style="fill: none; stroke: #c8102e; stroke-width: 25.6; stroke-linecap: round"/>
+" clip-path="url(#pdf6c0ea4c2)" style="fill: none; stroke: #c8102e; stroke-width: 25.6; stroke-linecap: round"/>
    </g>
    <g id="line2d_4">
     <path d="M 36.864 221.184 
 L 81.1008 147.456 
 L 125.3376 235.9296 
 L 191.6928 176.9472 
-" clip-path="url(#p7b1bd3eea4)" style="fill: none; stroke: #1f5fa8; stroke-width: 25.6; stroke-linecap: round"/>
+" clip-path="url(#pdf6c0ea4c2)" style="fill: none; stroke: #1f5fa8; stroke-width: 25.6; stroke-linecap: round"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p7b1bd3eea4">
+  <clipPath id="pdf6c0ea4c2">
    <rect x="0" y="0" width="368.64" height="368.64"/>
   </clipPath>
  </defs>
