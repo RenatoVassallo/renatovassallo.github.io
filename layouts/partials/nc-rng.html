@@ -1,0 +1,5 @@
+{{- /* A band "lo to hi" for the headline grid, kept on one line, in the page language.
+       Call: partial "nc-rng.html" (dict "lo" 1.38 "hi" 3.42 "f" "%.1f" "m" true) */ -}}
+{{- $f := .f | default "%.1f" -}}
+{{- $s := printf `<span class="nc-grid__nw">%s<span class="rng" aria-hidden="true"></span><span class="sr-only">%s</span>%s</span>` (partial "num.html" (dict "v" .lo "f" $f "m" .m)) (T "nc_to") (partial "num.html" (dict "v" .hi "f" $f "m" .m)) -}}
+{{- return ($s | safeHTML) -}}

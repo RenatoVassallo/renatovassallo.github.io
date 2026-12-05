@@ -81,9 +81,10 @@
         <p class="nf-home__text">The current quarter is nowcast by an equal-weight ensemble of a dynamic factor model, a monthly Bayesian VAR and a sectoral bridge, updated about twice a month; each revision is decomposed exactly into the releases that caused it. A quarterly Bayesian VAR extends it seven quarters ahead, conditional on paths the reader sets for China's growth, the terms of trade and business confidence.</p>
         <dl class="nf-home__nums">
           {{- $yrs := slice }}{{ with .annual }}{{ $yrs = $yrs | append . }}{{ end }}{{ with .annual_next }}{{ $yrs = $yrs | append . }}{{ end }}
-          {{- $gm := "" }}{{ $pm := "" }}{{ with .gap }}{{ $gm = .nowcast.gap.median }}{{ $pm = .nowcast.potential_yoy.median }}{{ end }}
-          {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gm "pot" $pm) }}
+          {{- $gp := "" }}{{ with .gap }}{{ $gp = .nowcast.gap }}{{ end }}
+          {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gp) }}
         </dl>
+        <p class="nc-disclaimer nc-disclaimer--inline">{{ T "nc_disclaimer" }}</p>
         <div class="btn-row nf-home__cta">
           <a class="btn btn--primary" href="{{ $nc.RelPermalink }}">NowForecasting <span class="arr" aria-hidden="true">&rarr;</span></a>
           <span class="label nf-home__next">Updated about twice a month</span>

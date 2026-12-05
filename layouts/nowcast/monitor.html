@@ -18,8 +18,8 @@
     </header>
     <dl class="readout mod--flush">
       {{- $yrs := slice }}{{ with $d.annual }}{{ $yrs = $yrs | append . }}{{ end }}{{ with $d.annual_next }}{{ $yrs = $yrs | append . }}{{ end }}
-      {{- $gm := "" }}{{ $pm := "" }}{{ with $g }}{{ $gm = .nowcast.gap.median }}{{ $pm = .nowcast.potential_yoy.median }}{{ end }}
-      {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gm "pot" $pm "cls" "readout__n") }}
+      {{- $gp := "" }}{{ with $g }}{{ $gp = .nowcast.gap }}{{ end }}
+      {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gp "cls" "readout__n") }}
     </dl>
     <p class="nc-status">
       <span><span class="label">{{ T "nc_publication" }}</span> {{ T "nc_publication_in" (dict "date" (partial "date.html" (dict "t" $n.publication_date)) "n" $n.days_to_publication) }}</span>
@@ -27,6 +27,7 @@
       <span><span class="label">{{ T "nc_updates_label" }}</span> {{ T "nc_update_cadence" }}</span>
       <span><span class="label">{{ T "nc_model" }}</span> {{ $n.model }}</span>
     </p>
+    <p class="nc-disclaimer">{{ T "nc_disclaimer" }}</p>
     {{- partial "nc-purpose.html" (dict "data" "#data-h") }}
   </div>
 
@@ -102,7 +103,7 @@
               <tr>
                 <th scope="row">{{ .label }}</th>
                 {{- range .cells }}
-                <td class="{{ if .in }}is-in{{ end }}">{{ if .in }}<span class="nc-dot" aria-hidden="true"></span><span class="sr-only">{{ T "nc_sr_released" }}</span>{{ else }}{{ partial "date.html" (dict "t" .date "f" "day") }}{{ end }}</td>
+                <td class="{{ if .in }}is-in{{ end }}">{{ if .in }}<span class="nc-dot" aria-hidden="true"></span><span class="sr-only">{{ T "nc_sr_released" }}</span>{{ else }}~{{ partial "date.html" (dict "t" .date "f" "day") }}{{ end }}</td>
                 {{- end }}
                 <td>{{ T "nc_lag_days" (dict "n" .delay_days) }}</td>
               </tr>
@@ -116,7 +117,7 @@
         <p class="label">{{ T "nc_next_calendar" }}</p>
         <ol class="nc-cal">
           {{- range $d.clock.upcoming }}
-          <li><span class="mono">{{ partial "date.html" (dict "t" .date "f" "day") }}</span><span>{{ .label }}</span><span class="muted mono">{{ .period }}</span></li>
+          <li><span class="mono">~{{ partial "date.html" (dict "t" .date "f" "day") }}</span><span>{{ .label }}</span><span class="muted mono">{{ .period }}</span></li>
           {{- end }}
         </ol>
         <p class="nc-note">{{ T "nc_updates_note" }}</p>

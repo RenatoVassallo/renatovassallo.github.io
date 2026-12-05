@@ -433,9 +433,13 @@
   font-size: 0.75rem; font-weight: 400; letter-spacing: 0; line-height: 1.3;
   color: var(--muted); text-transform: none;
 }
-.nc-grid__pair, .nc-grid__nw { white-space: nowrap; }
-.nc-grid__pair { display: block; }
-.nc-grid__bar { color: var(--muted); font-weight: 300; margin-inline: 0.18em; }
+.nc-grid__nw { white-space: nowrap; }
+.nc-disclaimer {
+  margin: 0; padding: 0 var(--pad) var(--s-3);
+  font-size: var(--step--1); line-height: 1.45; color: var(--muted);
+}
+.nc-disclaimer--inline { padding: var(--s-2) 0 0; }
+.nc-disclaimer--top { padding-top: var(--s-3); border-top: var(--hair) solid var(--rule); }
 
 /* bulletin: two-line title (product / date), sections with bullets */
 .nc-bul-date { display: block; color: var(--muted); font-weight: 400; }

@@ -18,9 +18,9 @@
       {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
     <dl class="readout mod--flush">
-      {{- $gm := "" }}{{ $pm := "" }}{{ with .Params.gap }}{{ $gm = .median }}{{ $pm = .potential_yoy }}{{ end }}
-      {{ partial "nc-grid.html" (dict "n" $n "years" .Params.annual "gap" $gm "pot" $pm "cls" "readout__n") }}
+      {{ partial "nc-grid.html" (dict "n" $n "years" .Params.annual "gap" .Params.gap "cls" "readout__n") }}
     </dl>
+    <p class="nc-disclaimer nc-disclaimer--top">{{ T "nc_disclaimer" }}</p>
   </div>
 
   <div class="grid post-grid tight">

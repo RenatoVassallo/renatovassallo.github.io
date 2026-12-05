@@ -48,7 +48,7 @@
    {
     "kind": "data",
     "model": "Bridge (INEI flash, sectoral)",
-    "label": "Puente (flash INEI, sectorial)",
+    "label": "Bridge (flash INEI, sectorial)",
     "value": 0.151,
     "member_from": 3.408,
     "member_to": 3.86,
@@ -94,7 +94,7 @@
     {
      "kind": "data",
      "model": "Bridge (INEI flash, sectoral)",
-     "label": "Puente (flash INEI, sectorial)",
+     "label": "Bridge (flash INEI, sectorial)",
      "value": 0.212,
      "member_from": 3.663,
      "member_to": 4.301,
@@ -306,7 +306,7 @@
     {
      "kind": "data",
      "model": "Bridge (INEI flash, sectoral)",
-     "label": "Puente (flash INEI, sectorial)",
+     "label": "Bridge (flash INEI, sectorial)",
      "value": -0.297,
      "member_from": 4.301,
      "member_to": 3.408,
@@ -381,7 +381,7 @@
     {
      "kind": "data",
      "model": "Bridge (INEI flash, sectoral)",
-     "label": "Puente (flash INEI, sectorial)",
+     "label": "Bridge (flash INEI, sectorial)",
      "value": 0.151,
      "member_from": 3.408,
      "member_to": 3.86,
@@ -1904,7 +1904,7 @@
    "id": "Ensemble",
    "name": "Combinación",
    "type": "Promedio simple",
-   "description": "Media simple del modelo de factores dinámicos, el VAR bayesiano mensual y la ecuación puente sectorial con el flash del INEI.",
+   "description": "Media simple del modelo de factores dinámicos, el VAR bayesiano mensual y la ecuación Bridge sectorial con el flash del INEI.",
    "role": "headline",
    "nowcast": 3.188,
    "weight": null,
@@ -1944,8 +1944,8 @@
   },
   {
    "id": "Bridge (INEI flash, sectoral)",
-   "name": "Puente (flash INEI, sectorial)",
-   "type": "Puente con flash, por sectores",
+   "name": "Bridge (flash INEI, sectorial)",
+   "type": "Bridge con flash, por sectores",
    "description": "PBI no primario a partir de las lecturas tempranas de electricidad y cemento del INEI, disponibles unas tres semanas antes del PBI mensual; PBI primario a partir de su propia dinámica; ambos se recombinan con las participaciones sectoriales.",
    "role": "member",
    "nowcast": 3.86,
@@ -2188,7 +2188,16 @@
   "value": 3.2,
   "published": 3,
   "nowcast": "2026Q4",
-  "forecast": 0
+  "forecast": 0,
+  "band": {
+   "lo90": 2.69,
+   "lo60": 2.92,
+   "lo30": 3.05,
+   "median": 3.15,
+   "hi30": 3.25,
+   "hi60": 3.37,
+   "hi90": 3.56
+  }
  },
  "annual_next": {
   "year": 2027,
@@ -13441,7 +13450,7 @@
     },
     {
      "cls": "ch-line--ink",
-     "label": "Puente (flash INEI, sectorial)",
+     "label": "Bridge (flash INEI, sectorial)",
      "segments": [
       [
        [
