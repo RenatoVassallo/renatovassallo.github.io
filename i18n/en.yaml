@@ -137,11 +137,11 @@ nc_reading_p1: "RMSE on the common sample, where every model reports. No member 
 nc_reading_p2: "This update is {{ .n }} days before publication."
 nc_gap_h: "Output gap and potential growth"
 nc_preliminary: "preliminary"
-nc_gap_meta: "UC-SV[c]-COVID model, 68% bands"
+nc_gap_meta: "UC-SV[c]-COVID model, 60% bands"
 nc_fig_gap_caption: "Smoothed gap since {{ .y }} and, at the end, the gap implied by the nowcast. Grey dashed: HP filter (λ = 1600)."
 nc_offscale: "Clipped to keep the scale:"
 nc_fig_potential: "Potential growth, % y/y"
-nc_fig_potential_caption: "Year-on-year growth of the estimated trend, with its 68% band. Grey dashed: HP filter."
+nc_fig_potential_caption: "Year-on-year growth of the estimated trend, with its 60% band. Grey dashed: HP filter."
 nc_gap_p1: "Trend-cycle decomposition of seasonally adjusted real GDP since 1994 (UC-SV[c]-COVID; Vassallo et al., 2027, work in progress): a trend whose growth reverts to a long-run mean, an AR(2) cycle with stochastic volatility, and pandemic scale factors from 2020Q1. Parameters are estimated on published data; trend and cycle are then redrawn with the nowcast and the forecast appended, which steadies the end of the sample."
 nc_gap_p2: "Details in the methodology note."
 nc_record_h: "Track record"
@@ -183,7 +183,6 @@ nc_method_eval: "Back-tests replay every quarter of the last ten years with the 
 nc_run: "Run"
 
 # Nowcast bulletins and archive (layouts/nowcast/single.html, list.html)
-nc_band68: "68% band"
 nc_band: "{{ .lvl }}% band"
 nc_change_since: "Change since {{ .date }}"
 nc_days_to_pub: "Days to publication"

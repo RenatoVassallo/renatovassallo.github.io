@@ -137,11 +137,11 @@ nc_reading_p1: "RMSE en la muestra común, donde todos los modelos reportan. Nin
 nc_reading_p2: "Esta actualización está a {{ .n }} días de la publicación."
 nc_gap_h: "Brecha y crecimiento potencial"
 nc_preliminary: "preliminar"
-nc_gap_meta: "modelo UC-SV[c]-COVID, bandas al 68%"
+nc_gap_meta: "modelo UC-SV[c]-COVID, bandas al 60%"
 nc_fig_gap_caption: "Brecha suavizada desde {{ .y }} y, al final, la brecha implícita en el nowcast. Gris discontinuo: filtro HP (λ = 1600)."
 nc_offscale: "Recortados para conservar la escala:"
 nc_fig_potential: "Crecimiento potencial, var. % anual"
-nc_fig_potential_caption: "Crecimiento interanual de la tendencia estimada, con su banda al 68%. Gris discontinuo: filtro HP."
+nc_fig_potential_caption: "Crecimiento interanual de la tendencia estimada, con su banda al 60%. Gris discontinuo: filtro HP."
 nc_gap_p1: "Descomposición tendencia-ciclo del PBI real desestacionalizado desde 1994 (UC-SV[c]-COVID; Vassallo et al., 2027, en preparación): una tendencia cuyo crecimiento revierte a una media de largo plazo, un ciclo AR(2) con volatilidad estocástica y factores de escala pandémicos desde 2020T1. Los parámetros se estiman con datos publicados; la tendencia y el ciclo se vuelven a extraer con el nowcast y el pronóstico añadidos, lo que estabiliza el final de la muestra."
 nc_gap_p2: "Detalles en la nota metodológica."
 nc_record_h: "Historial"
@@ -183,7 +183,6 @@ nc_method_eval: "Las evaluaciones retrospectivas reproducen cada trimestre de lo
 nc_run: "Ejecución"
 
 # Nowcast bulletins and archive (layouts/nowcast/single.html, list.html)
-nc_band68: "Banda al 68%"
 nc_band: "Banda al {{ .lvl }}%"
 nc_change_since: "Cambio desde el {{ .date }}"
 nc_days_to_pub: "Días para la publicación"

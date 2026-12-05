@@ -38,7 +38,7 @@
 {{- $st := 2.0 -}}{{- if le $span 3.0 }}{{ $st = 0.5 }}{{ else if le $span 9.0 }}{{ $st = 1.0 }}{{ end -}}
 {{- $fmt := cond (lt $st 1.0) "%.1f" "%.0f" -}}
 {{- $minus := "−" -}}
-{{- $ui := dict "dec" (T "decimal_sep") "hint" (T "series_hint") "all" (T "series_all") "y10" (T "series_10y") "y5" (T "series_5y") "ysuf" (T "series_ysuf") "reset" (T "series_reset") "value" (T "series_value") "band" (T "nc_band68") "to" (T "nc_to") "estimate" (T "series_estimate") "zoomed" (T "series_zoomed") "keys" (T "series_keys") -}}
+{{- $ui := dict "dec" (T "decimal_sep") "hint" (T "series_hint") "all" (T "series_all") "y10" (T "series_10y") "y5" (T "series_5y") "ysuf" (T "series_ysuf") "reset" (T "series_reset") "value" (T "series_value") "band" (T "nc_band" (dict "lvl" 60)) "to" (T "nc_to") "estimate" (T "series_estimate") "zoomed" (T "series_zoomed") "keys" (T "series_keys") -}}
 <div class="series-box" data-series data-w="{{ $W }}" data-h="{{ $H }}" data-fs="{{ $fs }}" data-i18n="{{ $ui | jsonify }}">
 <script type="application/json" data-series-json>{{ $d | jsonify | safeJS }}</script>
 <svg class="series" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="{{ $d.aria }}" style="--fs:{{ $fs }}px">

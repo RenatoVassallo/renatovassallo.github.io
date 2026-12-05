@@ -14,7 +14,7 @@
   var MINUS = "−";
   var EN = {
     dec: ".", hint: "Hover for values · drag to zoom", all: "All", y10: "10y", y5: "5y", ysuf: "y",
-    reset: "Reset zoom", value: "value", band: "68% band", to: " to ", estimate: "estimate",
+    reset: "Reset zoom", value: "value", band: "60% band", to: " to ", estimate: "estimate",
     zoomed: "Zoomed to {a} to {b}.", keys: "Use the arrow keys to read values."
   };
 
