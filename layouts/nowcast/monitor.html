@@ -316,7 +316,7 @@ info = pd.read_csv(base + "nowforecasting_peru_dictionary.csv")</code></pre>
   </section>
 
   {{- /* ---------------------------------------------------------- bulletins */}}
-  {{- with site.GetPage "/nowcast/bulletins" }}
+  {{- with site.GetPage "/nowcast/bulletins" }}{{ if .Pages }}
   <section aria-labelledby="bulletins-h">
     <header class="shead">
       <h2 class="shead__title" id="bulletins-h">{{ T "nc_bulletins_h" }}</h2>
@@ -326,7 +326,7 @@ info = pd.read_csv(base + "nowforecasting_peru_dictionary.csv")</code></pre>
       {{- range first 6 .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
     </ol>
   </section>
-  {{- end }}
+  {{- end }}{{ end }}
 
   {{- /* ---------------------------------------------------------- method */}}
   <section aria-labelledby="method-h">
