@@ -5,7 +5,7 @@
 contact:
   institution: "Institut d’Anàlisi Econòmica (IAE-CSIC)"
   address: ["Campus UAB, 08193 Bellaterra", "Barcelona, Spain"]
-  email: "renato.vassallo@iae.csic.es"
+  email: "renato.vassallo@bse.eu"
   web: "renatovassallo.github.io"
 
 fields: ["AI for Economics", "Forecasting & Nowcasting", "Natural Language Processing", "Econometrics", "Causal Inference", "Macroeconomic Policy", "Conflict"]

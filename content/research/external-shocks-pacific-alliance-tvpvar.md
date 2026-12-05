@@ -7,9 +7,7 @@ venue: "Pontificia Universidad Católica del Perú"
 authors: "With Gabriel Rodríguez."
 topics: ["macroeconometrics", "time series", "TVP-VAR-SV"]
 themes: ["macro"]   # keys defined in data/themes.yaml
-# BibTeX is hidden for this paper until the author order is confirmed.
-# To show it, remove the leading "# " from the next line and put the authors in the paper's order.
-# bibtex_authors: ["Rodríguez, Gabriel", "Vassallo, Renato"]
+bibtex_authors: ["Rodríguez, Gabriel", "Vassallo, Renato"]   # order confirmed by the author
 links:
   - label: "Working Paper"
     url: "https://cf.gob.pe/documentos/documentos-investigacion/documento-de-investigacion-n-001-2021-impacto-de-choques-externos-sobre-la-economia-peruana-aplicacion-empirica-usando-modelos-tvp-var-sv/"

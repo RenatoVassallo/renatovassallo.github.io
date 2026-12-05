@@ -7,9 +7,7 @@ venue: "Fiscal Council of Peru"
 authors: "With William Sánchez."
 topics: ["macroeconometrics", "potential output", "filtering"]
 themes: ["macro"]   # keys defined in data/themes.yaml
-# BibTeX is hidden for this paper until the author order is confirmed.
-# To show it, remove the leading "# " from the next line and put the authors in the paper's order.
-# bibtex_authors: ["Sánchez, William", "Vassallo, Renato"]
+bibtex_authors: ["Sánchez, William", "Vassallo, Renato"]   # order confirmed by the author
 links:
   - label: "Working Paper"
     url: "https://cf.gob.pe/documentos/documento-de-investigacion-n-003-2023-midiendo-el-pbi-potencial-peruano-tras-la-pandemia-del-covid-19-un-filtro-multivariado-extendido/"
