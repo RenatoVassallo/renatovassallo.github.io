@@ -170,7 +170,7 @@
   {{- /* ---------------------------------------------------------- the forecast (h = 0..7) */}}
   {{- with $d.forecast }}
   {{- $rows := .rows }}{{ $sc := .scenario }}
-  {{- $ui := dict "dec" (T "decimal_sep") "free" (T "nc_sc_free") "base" (T "nc_sc_base") "opt" (T "nc_sc_opt") "pess" (T "nc_sc_pess") "custom" (T "nc_sc_custom") "observed" (T "nc_sc_observed") "partial" (T "nc_sc_partial") "plaus_none" (T "nc_sc_plaus_none") "plaus" (T "nc_sc_plaus") "sev_mild" (T "nc_sc_sev_mild") "sev_moderate" (T "nc_sc_sev_moderate") "sev_severe" (T "nc_sc_sev_severe") "sev_extreme" (T "nc_sc_sev_extreme") "fig_unc" (T "nc_fc_fig") "fig_sc" (T "nc_sc_fig") "loading" (T "nc_sc_loading") "error" (T "nc_sc_error") "median" (T "nc_fc_th_med") "src_china_satellite" (T "nc_sc_src_china_satellite") "src_bvar" (T "nc_sc_src_bvar") "var_china" (T "nc_sc_var_china") "var_tot" (T "nc_sc_var_tot") "var_conf" (T "nc_sc_var_conf") "point" (T "nc_sc_point") -}}
+  {{- $ui := dict "dec" (T "decimal_sep") "free" (T "nc_sc_free") "base" (T "nc_sc_base") "opt" (T "nc_sc_opt") "pess" (T "nc_sc_pess") "custom" (T "nc_sc_custom") "observed" (T "nc_sc_observed") "partial" (T "nc_sc_partial") "plaus_none" (T "nc_sc_plaus_none") "plaus" (T "nc_sc_plaus") "sev_mild" (T "nc_sc_sev_mild") "sev_moderate" (T "nc_sc_sev_moderate") "sev_severe" (T "nc_sc_sev_severe") "sev_extreme" (T "nc_sc_sev_extreme") "fig_unc" (T "nc_fc_fig") "fig_sc" (T "nc_sc_fig") "tab_unc" (T "nc_fc_table") "tab_sc" (T "nc_sc_table") "loading" (T "nc_sc_loading") "error" (T "nc_sc_error") "median" (T "nc_fc_th_med") "src_china_satellite" (T "nc_sc_src_china_satellite") "src_bvar" (T "nc_sc_src_bvar") "var_china" (T "nc_sc_var_china") "var_tot" (T "nc_sc_var_tot") "var_conf" (T "nc_sc_var_conf") "point" (T "nc_sc_point") -}}
   <section aria-labelledby="forecast-h" class="nc-forecast"{{ with $sc }} data-scenario data-url="{{ .url | relURL }}" data-version="{{ .version }}" data-i18n="{{ $ui | jsonify }}"{{ end }}>
     <header class="shead">
       <h2 class="shead__title" id="forecast-h">{{ T "nc_fc_h" }}</h2>
@@ -190,7 +190,7 @@
         <figcaption>{{ T "nc_fc_caption" (dict "q" (index $rows 0).quarter) }}</figcaption>
       </figure>
       <div class="mod l-4 nc-fc">
-        <p class="label">{{ T "nc_fc_table" }}</p>
+        <p class="label" data-sc-tablelabel>{{ T "nc_fc_table" }}</p>
         <table class="nc-fc__t" data-sc-table>
           <thead><tr><th scope="col">{{ T "nc_fc_th_q" }}</th><th scope="col">{{ T "nc_fc_th_med" }}</th><th scope="col">60%</th><th scope="col">90%</th></tr></thead>
           <tbody>

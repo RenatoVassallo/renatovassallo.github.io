@@ -17,6 +17,7 @@
   var panel = root.querySelector("[data-sc-panel]");
   var plaus = root.querySelector("[data-sc-plaus]");
   var figlabel = root.querySelector("[data-sc-figlabel]");
+  var tablabel = root.querySelector("[data-sc-tablelabel]");
   var tbody = root.querySelector("[data-sc-table] tbody");
   var varsBox = root.querySelector("[data-sc-vars]");
   var chartBox = root.querySelector("[data-series]");
@@ -76,6 +77,7 @@
     if (m === "unc") {
       panel.hidden = true; plaus.hidden = true;
       if (figlabel) figlabel.textContent = t.fig_unc;
+      if (tablabel) tablabel.textContent = t.tab_unc;
       if (base) window.NFSeries.update(chartBox, base);
       if (tbody) tbody.innerHTML = tableHTML;
       return;
@@ -83,6 +85,7 @@
     load().then(function () {
       panel.hidden = false;
       if (figlabel) figlabel.textContent = t.fig_sc;
+      if (tablabel) tablabel.textContent = t.tab_sc;
       schedule();
     });
   }
