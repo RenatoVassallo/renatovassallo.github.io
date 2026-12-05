@@ -2195,7 +2195,16 @@
   "value": 2.4,
   "published": 0,
   "nowcast": "2026Q4",
-  "forecast": 4
+  "forecast": 4,
+  "band": {
+   "lo90": 0.38,
+   "lo60": 1.38,
+   "lo30": 1.94,
+   "median": 2.4,
+   "hi30": 2.87,
+   "hi60": 3.42,
+   "hi90": 4.42
+  }
  },
  "gap": {
   "model": "UC-SV[c]-COVID: local-linear trend with AR(1) drift, AR(2) cycle with random-walk stochastic volatility, Lenza-Primiceri pandemic scales on all three shocks; Gibbs sampler (products/ucsv.py, port of the authors' MATLAB trend_cycle_toolbox)",

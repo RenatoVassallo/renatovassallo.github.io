@@ -5,13 +5,15 @@
        Call: partial "nc-grid.html" (dict "n" $nowcast "years" $annualList
                                           "gap" $gapMedian "pot" $potentialYoY "cls" "readout__n")
        n carries quarter, value, level and lo<level>/hi<level>; years is a list of
-       {year, value}; gap and pot may be nil (no UC run): the cell is then left out. */ -}}
+       {year, value, band?}: a year with a band (one that needs the forecast) is the
+       model's projection and gets a line with its band at the nowcast's level; gap and pot may be nil (no UC run): the cell is then left out. */ -}}
 {{- $n := .n -}}{{- $cls := .cls | default "" -}}
 {{- $lvl := int ($n.level | default 68) -}}
 <div><dt class="label">{{ T "nc_readout_nowcast" (dict "q" $n.quarter) }}</dt><dd class="{{ $cls }} nc-accent">{{ partial "num.html" (dict "v" $n.value) }}<span class="nc-grid__sub">{{ T "nc_band" (dict "lvl" $lvl) }} {{ partial "num.html" (dict "v" (index $n (printf "lo%d" $lvl)) "f" "%.1f") }}<span class="rng" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span>{{ partial "num.html" (dict "v" (index $n (printf "hi%d" $lvl)) "f" "%.1f") }}</span></dd></div>
 {{- with .years }}
 {{- $ys := slice }}{{ $vs := slice }}{{ range . }}{{ $ys = $ys | append (string .year) }}{{ $vs = $vs | append (partial "num.html" (dict "v" .value "f" "%.1f")) }}{{ end }}
-<div><dt class="label">{{ T "nc_annual_label" (dict "y" (delimit $ys " | ")) }}</dt><dd class="{{ $cls }} nc-grid__pair">{{ delimit $vs `<span class="nc-grid__bar" aria-hidden="true">|</span><span class="sr-only">; </span>` | safeHTML }}</dd></div>
+{{- $proj := "" }}{{ range $a := . }}{{ with $a.band }}{{ $proj = printf `<span class="nc-grid__sub">%s <span class="nc-grid__nw">%s<span class="rng" aria-hidden="true"></span><span class="sr-only">%s</span>%s</span></span>` (T "nc_annual_proj" (dict "y" $a.year "lvl" $lvl)) (partial "num.html" (dict "v" (index . (printf "lo%d" $lvl)) "f" "%.1f")) (T "nc_to") (partial "num.html" (dict "v" (index . (printf "hi%d" $lvl)) "f" "%.1f")) }}{{ end }}{{ end }}
+<div><dt class="label">{{ T "nc_annual_label" (dict "y" (delimit $ys " | ")) }}</dt><dd class="{{ $cls }}"><span class="nc-grid__pair">{{ delimit $vs `<span class="nc-grid__bar" aria-hidden="true">|</span><span class="sr-only">; </span>` | safeHTML }}</span>{{ $proj | safeHTML }}</dd></div>
 {{- end }}
 {{- $none := slice "" "<nil>" "%!v(<nil>)" }}
 {{- if not (in $none (printf "%v" .gap)) }}
