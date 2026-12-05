@@ -24,7 +24,7 @@
     <p class="nc-status">
       <span><span class="label">{{ T "nc_publication" }}</span> {{ T "nc_publication_in" (dict "date" (partial "date.html" (dict "t" $n.publication_date)) "n" $n.days_to_publication) }}</span>
       <span><span class="label">{{ T "nc_info_in_hand" }}</span> {{ printf "%.0f" (mul $n.information_index 100) }}%</span>
-      {{- with $d.next_update }}<span><span class="label">{{ T "nc_next_update" }}</span> {{ partial "date.html" (dict "t" .) }}</span>{{ end }}
+      <span><span class="label">{{ T "nc_updates_label" }}</span> {{ T "nc_update_cadence" }}</span>
       <span><span class="label">{{ T "nc_model" }}</span> {{ $n.model }}</span>
     </p>
     {{- partial "nc-purpose.html" (dict "data" "#data-h") }}
@@ -332,7 +332,7 @@ info = pd.read_csv(base + "nowforecasting_peru_dictionary.csv")</code></pre>
         <p><strong>{{ T "nc_method_target_h" }}</strong> {{ T "nc_method_target" (dict "target" $d.target) }}</p>
         <p><strong>{{ T "nc_method_models_h" }}</strong> {{ T "nc_method_models" }}</p>
         <p><strong>{{ T "nc_method_eval_h" }}</strong> {{ T "nc_method_eval" }}</p>
-        <p class="muted">{{ T "nc_run" }} <span class="mono">{{ $d.run_id }}</span> · {{ T "nc_code" }} <span class="mono">{{ $d.code_version }}</span></p>
+        <p class="muted">{{ T "nc_run" }} <span class="mono">{{ $d.run_id }}</span></p>
       </div>
     </div>
   </section>
