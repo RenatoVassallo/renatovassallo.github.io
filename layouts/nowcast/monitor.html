@@ -23,6 +23,9 @@
     </dl>
     <p class="nc-status">
       <span><span class="label">{{ T "nc_publication" }}</span> {{ T "nc_publication_in" (dict "date" (partial "date.html" (dict "t" $n.publication_date)) "n" $n.days_to_publication) }}</span>
+      {{- with $d.next_quarter }}{{ $lv := int .level }}
+      <span><span class="label">{{ T "nc_next_q_label" }}</span> {{ T "nc_next_q" (dict "q" .quarter "v" (partial "num.html" (dict "v" .median "f" "%.1f")) "lvl" $lv "lo" (partial "num.html" (dict "v" (index . (printf "lo%d" $lv)) "f" "%.1f" "m" true)) "hi" (partial "num.html" (dict "v" (index . (printf "hi%d" $lv)) "f" "%.1f" "m" true)) "t" .after "date" (partial "date.html" (dict "t" .after_date))) }}</span>
+      {{- end }}
       <span><span class="label">{{ T "nc_info_in_hand" }}</span> {{ printf "%.0f" (mul $n.information_index 100) }}%</span>
       <span><span class="label">{{ T "nc_updates_label" }}</span> {{ T "nc_update_cadence" }}</span>
       <span><span class="label">{{ T "nc_model" }}</span> {{ $n.model }}</span>
