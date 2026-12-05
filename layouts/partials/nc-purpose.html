@@ -5,4 +5,7 @@
   <p class="label">{{ T "nc_purpose_h" }}</p>
   <p class="nc-purpose__text">{{ $txt | safeHTML }}</p>
   <p class="nc-motto">{{ T "nc_motto" }}</p>
+  {{- with site.Params.nowcastLinkedin }}
+  <p class="nc-follow"><a href="{{ . }}" rel="noopener">{{ T "nc_follow" }} <span aria-hidden="true">&rarr;</span></a></p>
+  {{- end }}
 </aside>

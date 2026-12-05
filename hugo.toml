@@ -19,6 +19,7 @@ enableRobotsTXT = true
   footerBio = "Economist at IAE-CSIC and PhD-track researcher in the IDEA program (UAB / Barcelona School of Economics)."
   affiliationsTitle = "Affiliations & collaborations"
   cvURL = "/pdf/cv/renato-vassallo-cv.pdf"   # printed from /cv/ by tools/make_cv_pdf.sh
+  nowcastLinkedin = "https://www.linkedin.com/company/nowforecasting/"   # the NowForecasting Page; shown on the monitor and bulletins
   cvUpdated = "10 July 2026"   # date of the CV record (data/cv.yaml); printed on the PDF and shown by the download
 
   [params.social]
