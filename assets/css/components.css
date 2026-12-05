@@ -69,7 +69,7 @@
 .hero__tagline { font-size: var(--step-2); line-height: 1.22; letter-spacing: -0.015em; max-width: 28ch; }
 .hero__intro { max-width: 62ch; font-size: var(--step-0); }
 .hero__intro p + p { margin-top: 0.8em; }
-.hero__kicker { color: var(--ink); }
+.hero__kicker { color: var(--support-ink); }
 /* fields and contact, set like the head of a faculty profile */
 .hero__facts { border-top: var(--hair) solid var(--rule); }
 .hero__facts > div {
@@ -88,7 +88,7 @@
 .now__list { list-style: none; }
 .now__list li { padding-block: var(--s-4); border-bottom: var(--hair) solid var(--rule); }
 .now__list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.now__when { color: var(--accent-ink); }
+.now__when { color: var(--support-ink); }
 .now__item { margin-top: var(--s-1); font-weight: 600; line-height: 1.3; }
 .now__text { margin-top: var(--s-1); font-size: var(--step--1); color: var(--muted); }
 /* fan chart: kept for posts (shortcode `fan`) and the 404 page */
@@ -238,7 +238,7 @@
 .paper__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-1); }
 .paper__actions .chip { min-height: 32px; }
 .paper__actions .i-ext, .pkg__links .i-ext { width: 10px; height: 10px; display: inline-block; }
-.copy-status { color: var(--accent-ink); }
+.copy-status { color: var(--support-ink); }
 .paper__bib { grid-area: bib; }
 .paper__bib summary {
   display: inline-flex; align-items: center; gap: var(--s-2);
@@ -259,7 +259,7 @@
   overflow-x: auto;
   background: var(--surface-2);
   border: var(--hair) solid var(--rule);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--support);
   font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55;
   user-select: all;
 }

@@ -17,7 +17,7 @@
 }
 .sched__title { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.25; }
 .sched__meta { margin-top: var(--s-1); font-size: var(--step--1); color: var(--muted); }
-.sched__role { color: var(--accent-ink); }
+.sched__role { color: var(--support-ink); }
 .sched__num { display: flex; align-items: baseline; gap: var(--s-2); }
 .sched__big { font-family: var(--font-mono); font-size: var(--step-2); font-weight: 500; line-height: 1; }
 .sched__terms .chip-row, .sched__terms.chip-row { gap: var(--s-1); }
@@ -39,7 +39,7 @@
 .setup-intro { display: flex; flex-direction: column; gap: var(--s-4); }
 .setup-repo { display: flex; gap: var(--s-3); align-items: baseline; flex-wrap: wrap; }
 .step { display: flex; flex-direction: column; gap: var(--s-3); }
-.step__n { color: var(--accent-ink); }
+.step__n { color: var(--support-ink); }
 .step__title { font-size: var(--step-1); }
 .step__desc, .step__note { font-size: var(--step--1); color: var(--muted); }
 .step .code { margin: 0; }
@@ -161,7 +161,7 @@
       display: block;
       position: fixed; left: 0; right: 0; top: var(--header-h); z-index: 49;
       height: 3px;
-      background: var(--accent);
+      background: var(--support);
       transform-origin: 0 50%;
       animation: grow-x linear both;
       animation-timeline: scroll(root);

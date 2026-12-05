@@ -109,7 +109,7 @@ a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .prose blockquote {
   margin-left: 0; margin-right: 0;
   padding: var(--s-3) var(--s-4);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--support);
   background: var(--surface-2);
   color: var(--ink);
 }
@@ -154,7 +154,7 @@ a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   font-size: var(--step--1);
   color: var(--muted);
 }
-.plate figcaption .label { color: var(--ink); flex: none; }
+.plate figcaption .label { color: var(--support-ink); flex: none; }
 
 /* ---------- tables in prose ---------- */
 .table-scroll {

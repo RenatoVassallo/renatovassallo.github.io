@@ -61,7 +61,7 @@ main > .wrap > .tight { margin-top: var(--s-5); }
 
 /* page head module */
 .phead { padding: var(--pad); }
-.phead__eyebrow { margin-bottom: var(--s-4); }
+.phead__eyebrow { margin-bottom: var(--s-4); color: var(--support-ink); }
 .phead__title { font-size: var(--step-5); letter-spacing: -0.03em; font-weight: 600; overflow-wrap: break-word; }
 .phead__title--term { font-size: clamp(1.9rem, 1.2rem + 4vw, var(--step-5)); overflow-wrap: anywhere; }
 .phead__lead { margin-top: var(--s-4); max-width: 60ch; font-size: var(--step-1); line-height: 1.4; color: var(--muted); }
@@ -258,7 +258,7 @@ a.chip:hover, button.chip:hover { border-color: var(--ink); background: var(--in
   color: var(--muted);
 }
 .tag-row { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
-.tag-row .tag::before { content: "#"; color: var(--rule-strong); }
+.tag-row .tag::before { content: "#"; color: var(--support); }
 
 .badge {
   display: inline-flex; align-items: center;

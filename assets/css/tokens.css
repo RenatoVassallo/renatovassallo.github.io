@@ -2,7 +2,10 @@
    INSTRUMENT. Design tokens.
    Layout idea: a 12-column modular grid on a light grey canvas; white modules
    butt together along 1px hairlines, like the panels of a measuring
-   instrument. Black carries structure, cherry marks data, state and action.
+   instrument. Black carries structure, cherry marks data, state and action;
+   blue is the support voice. It annotates (kickers, when and role labels,
+   figure numbers, tag marks, note and citation rules) and it reads out (the
+   nowcast, reading progress).
    Type: IBM Plex Sans (text, display, condensed labels via wdth) and
    IBM Plex Mono (metadata, numbers, dates, code). Square corners, no shadows.
    Contrast ratios (WCAG 2.x) are noted next to every text colour.
@@ -22,6 +25,9 @@
   --accent-ink:    #990F2B;   /* accent as small text and links: 7.63 canvas, 8.54 surface */
   --on-accent:     #FFFFFF;   /* text on accent fill: 5.88 */
   --accent-wash:   #FBEDEF;   /* selected row or chip ground (decorative) */
+  --support:       #1F5FA8;   /* support blue. Marks, rules, the nowcast series: 6.44 surface, 6.01 surface-2, 5.75 canvas */
+  --support-ink:   #1B5499;   /* support as small text, annotation labels: 7.57 surface, 7.06 surface-2, 6.76 canvas */
+  --support-wash:  #EAF1FA;   /* support row or cell ground (decorative) */
   --band:          #0A0A0A;   /* the one black band (footer) */
   --on-band:       #F2F2F2;   /* 17.68 on band */
   --on-band-muted: #9A9A9A;   /* 7.04 on band */
@@ -44,8 +50,8 @@
   --chart-accent:  var(--accent);    /* the series that matters */
   --chart-context: #8C8C8C;          /* comparison series: 3.36 on surface */
   --chart-fc:      #4A4F57;          /* scenario cards: a cool dark grey */
-  --chart-now:     #1F5FA8;          /* the nowcast, beside the accent forecast fan: 6.4 on surface */
-  --now-wash:      #EAF1FA;          /* nowcast row or cell ground (decorative) */
+  --chart-now:     var(--support);   /* the nowcast, beside the accent forecast fan */
+  --now-wash:      var(--support-wash); /* nowcast row or cell ground (decorative) */
   --on-now:        #FFFFFF;          /* text on a nowcast fill */
   --chart-grid:    #E3E3E3;
   --chart-axis:    var(--muted);
@@ -106,6 +112,9 @@
     --accent-ink:    #FF7A88;   /* 7.23 on surface */
     --on-accent:     #0A0A0A;   /* 6.10 on accent */
     --accent-wash:   #2A1416;
+    --support:       #6EA8E8;   /* 7.26 on surface */
+    --support-ink:   #8BBAEE;   /* 8.92 on surface */
+    --support-wash:  #13202E;
     --band:          #000000;
     --on-band:       #F2F2F2;
     --on-band-muted: #9A9A9A;
@@ -119,8 +128,6 @@
     --logo-rest:         0.72;
     --chart-context: #7A7A7A;   /* 4.22 on surface */
     --chart-fc:      #AEB4BD;
-    --chart-now:     #6EA8E8;
-    --now-wash:      #13202E;
     --on-now:        #0B0B0B;
     --chart-grid:    #262626;
     --chart-band-1:  0.36;
@@ -141,6 +148,9 @@
   --accent-ink:    #FF7A88;
   --on-accent:     #0A0A0A;
   --accent-wash:   #2A1416;
+  --support:       #6EA8E8;
+  --support-ink:   #8BBAEE;
+  --support-wash:  #13202E;
   --band:          #000000;
   --on-band:       #F2F2F2;
   --on-band-muted: #9A9A9A;
@@ -154,8 +164,6 @@
   --logo-rest:         0.72;
   --chart-context: #7A7A7A;
   --chart-fc:      #AEB4BD;
-  --chart-now:     #6EA8E8;
-  --now-wash:      #13202E;
   --on-now:        #0B0B0B;
   --chart-grid:    #262626;
   --chart-band-1:  0.36;
