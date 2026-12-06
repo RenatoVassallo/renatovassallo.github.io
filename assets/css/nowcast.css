@@ -472,3 +472,15 @@
 }
 .nc-follow { margin-top: var(--s-3); font-family: var(--font-mono); font-size: var(--step--1); }
 .post-body .nc-purpose { margin-block: var(--s-5) var(--s-3); padding-inline: 0; }
+
+/* monitor: jump links to the four products */
+.nc-jump {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-2);
+  padding: var(--s-3) var(--pad); border-top: var(--hair) solid var(--rule);
+}
+.nc-jump a {
+  font-family: var(--font-mono); font-size: 0.8125rem; text-decoration: none;
+  padding: 0.3em 0.75em; border: var(--hair) solid var(--rule); border-radius: 999px;
+}
+.nc-jump a:hover, .nc-jump a:focus-visible { border-color: var(--chart-now); color: var(--chart-now); }
+[id$="-h"] { scroll-margin-top: 4.5rem; }
