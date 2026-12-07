@@ -115,7 +115,9 @@
 .theme__counts div { display: flex; flex-direction: column-reverse; }
 .theme__counts dd { font-family: var(--font-mono); font-size: var(--step-1); font-weight: 500; line-height: 1.2; }
 .theme__counts dt { font-size: 0.6875rem; }
-.theme__more { font-size: var(--step--1); }
+.theme__title a { text-decoration: none; }
+.theme__title a::after { content: " \2192"; font-family: var(--font-mono); font-weight: 400; color: var(--muted); }
+.theme__title a:hover { color: var(--accent-ink); }
 .theme__list { list-style: none; border-top: var(--hair) solid var(--rule); }
 .theme__list li { border-bottom: var(--hair) solid var(--rule); }
 .theme__list a { display: block; padding-block: var(--s-2); font-size: var(--step--1); line-height: 1.35; text-decoration: none; }

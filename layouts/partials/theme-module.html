@@ -6,7 +6,9 @@
 {{- $posts := where (site.GetPage "/posts").RegularPages "Params.themes" "intersect" (slice $t.key) -}}
 {{- $teach := where (site.GetPage "/teaching").RegularPages "Params.themes" "intersect" (slice $t.key) -}}
 <section class="theme mod {{ .cls }}"{{ if .anchor }} id="theme-{{ $t.key }}"{{ end }} aria-labelledby="{{ if .anchor }}th-{{ else }}thh-{{ end }}{{ $t.key }}">
-  <h3 class="theme__title" id="{{ if .anchor }}th-{{ else }}thh-{{ end }}{{ $t.key }}">{{ $t.title }}</h3>
+  {{- /* on the home page the title links to the theme on /research/ (it replaces
+         the "N papers in this theme" line, which repeated the Papers count) */}}
+  <h3 class="theme__title" id="{{ if .anchor }}th-{{ else }}thh-{{ end }}{{ $t.key }}">{{ if .list }}{{ $t.title }}{{ else }}<a href="{{ "/research/" | relURL }}#theme-{{ $t.key }}">{{ $t.title }}</a>{{ end }}</h3>
   <p class="theme__summary">{{ $t.summary }}</p>
   <figure class="theme__fig">
     {{ partial (printf "fig-%s.html" $t.figure) . }}
@@ -24,7 +26,5 @@
     <li><a href="#paper-{{ .File.ContentBaseName }}"><span class="mono">{{ .Date.Format "2006" }}</span> {{ .Title }}</a></li>
     {{- end }}
   </ul>
-  {{- else }}
-  <p class="theme__more"><a class="link" href="{{ "/research/" | relURL }}#theme-{{ $t.key }}">{{ len $papers }} {{ cond (eq (len $papers) 1) "paper" "papers" }} in this theme</a></p>
   {{- end }}
 </section>

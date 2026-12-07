@@ -292,7 +292,6 @@
 /* landing-page module (layouts/index.html, section 3b) */
 .nf-home { display: flex; flex-direction: column; gap: var(--s-3); }
 .nf-home__lead { font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.3; }
-.nf-home__text { color: var(--muted); font-size: var(--step--1); line-height: 1.5; }
 .nf-home__nums {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: var(--hair) solid var(--rule); margin-top: var(--s-2);
@@ -306,8 +305,6 @@
 .nf-home__nums dd { font-family: var(--font-mono); font-size: var(--step-2); font-weight: 500; line-height: 1.15; }
 .nf-home__nums .nf-home__date { font-size: var(--step-1); line-height: 1.4; }
 .nf-home__nums dt { font-size: 0.6875rem; }
-.nf-home__cta { margin-top: auto; padding-top: var(--s-3); align-items: center; }
-.nf-home__next { color: var(--muted); }
 /* forecast table (monitor, section "The forecast") */
 .nc-fc { display: flex; flex-direction: column; gap: var(--s-3); }
 .nc-fc__t { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
