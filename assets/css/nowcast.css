@@ -12,12 +12,15 @@
    release, forecast origin): ink, dotted 2 3, labelled in the axis style. Shaded
    region: what is not yet published. */
 .nc-accent { color: var(--chart-now); }
-.nc-status {
-  display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6);
-  padding: var(--s-3) var(--pad);
-  font-family: var(--font-mono); font-size: var(--step--1);
+/* monitor: the grid's footnotes. The next quarter (quarter end to release) is a
+   forecast, so its label takes the forecast colour; then the disclaimer. */
+.nc-foot { padding: var(--s-3) var(--pad); }
+.nc-foot .nc-disclaimer { padding: 0; }
+.nc-nextq {
+  margin: 0 0 var(--s-2);
+  font-size: var(--step--1); line-height: 1.45;
 }
-.nc-status .label { color: var(--muted); margin-right: var(--s-2); }
+.nc-nextq .label { color: var(--accent-ink); margin-right: var(--s-2); }
 
 /* EN / ES switch (partials/nc-lang.html): discreet, top right of the page head */
 .nc-lang {
@@ -435,7 +438,7 @@
 }
 .nc-grid__nw { white-space: nowrap; }
 .nc-disclaimer {
-  margin: 0; padding: 0 var(--pad) var(--s-3);
+  margin: 0; padding: var(--s-3) var(--pad);
   font-size: var(--step--1); line-height: 1.45; color: var(--muted);
 }
 .nc-disclaimer--inline { padding: var(--s-2) 0 0; }
@@ -472,15 +475,7 @@
 }
 .nc-follow { margin-top: var(--s-3); font-family: var(--font-mono); font-size: var(--step--1); }
 .post-body .nc-purpose { margin-block: var(--s-5) var(--s-3); padding-inline: 0; }
+/* monitor: closes the page before the downloads, a hairline and no frame */
+.nc-close .nc-purpose { margin-top: var(--s-6); padding-inline: 0; }
 
-/* monitor: jump links to the four products */
-.nc-jump {
-  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-2);
-  padding: var(--s-3) var(--pad); border-top: var(--hair) solid var(--rule);
-}
-.nc-jump a {
-  font-family: var(--font-mono); font-size: 0.8125rem; text-decoration: none;
-  padding: 0.3em 0.75em; border: var(--hair) solid var(--rule); border-radius: 999px;
-}
-.nc-jump a:hover, .nc-jump a:focus-visible { border-color: var(--chart-now); color: var(--chart-now); }
 [id$="-h"] { scroll-margin-top: 4.5rem; }

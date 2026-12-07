@@ -12,7 +12,7 @@
   <div class="grid">
     <header class="phead">
       {{- partial "nc-lang.html" . }}
-      <p class="label phead__eyebrow">{{ T "nc_eyebrow" (dict "date" (partial "date.html" (dict "t" $d.as_of))) }}</p>
+      <p class="label phead__eyebrow">{{ T "nc_eyebrow" (dict "date" (partial "date.html" (dict "t" $d.as_of))) }} · {{ T "nc_eyebrow_pub" (dict "q" $n.quarter "date" (partial "date.html" (dict "t" $n.publication_date))) }}</p>
       <h1 class="phead__title nf-title"><img class="nf-mark" src="{{ "images/brand/nowforecasting_symbol_light.svg" | relURL }}" alt="" aria-hidden="true" width="40" height="40"><img class="nf-mark nf-mark--dark" src="{{ "images/brand/nowforecasting_symbol_dark.svg" | relURL }}" alt="" aria-hidden="true" width="40" height="40">{{ .Title }}</h1>
       {{- with .Description }}<p class="phead__lead">{{ . }}</p>{{ end }}
     </header>
@@ -21,23 +21,17 @@
       {{- $gp := "" }}{{ with $g }}{{ $gp = .nowcast.gap }}{{ end }}
       {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gp "cls" "readout__n") }}
     </dl>
-    <p class="nc-status">
-      <span><span class="label">{{ T "nc_publication" }}</span> {{ T "nc_publication_in" (dict "date" (partial "date.html" (dict "t" $n.publication_date)) "n" $n.days_to_publication) }}</span>
-      {{- with $d.next_quarter }}{{ $lv := int .level }}
-      <span><span class="label">{{ T "nc_next_q_label" }}</span> {{ T "nc_next_q" (dict "q" .quarter "v" (partial "num.html" (dict "v" .median "f" "%.1f")) "lvl" $lv "lo" (partial "num.html" (dict "v" (index . (printf "lo%d" $lv)) "f" "%.1f" "m" true)) "hi" (partial "num.html" (dict "v" (index . (printf "hi%d" $lv)) "f" "%.1f" "m" true)) "t" .after "date" (partial "date.html" (dict "t" .after_date))) }}</span>
-      {{- end }}
-      <span title="{{ T "nc_info_help" }}"><span class="label">{{ T "nc_info_in_hand" }}</span> {{ printf "%.0f" (mul $n.information_index 100) }}%<span class="sr-only"> ({{ T "nc_info_help" }})</span></span>
-      <span><span class="label">{{ T "nc_updates_label" }}</span> {{ T "nc_update_cadence" }}</span>
-      <span><span class="label">{{ T "nc_model" }}</span> {{ $n.model }}</span>
-    </p>
-    <nav class="nc-jump" aria-label="{{ T "nc_jump_aria" }}">
-      <a href="#quarter-h">{{ T "nc_jump_now" }}</a>
-      <a href="#forecast-h">{{ T "nc_fc_h" }}</a>
-      <a href="#gap-h">{{ T "nc_gap_h" }}</a>
-      <a href="#data-h">{{ T "nc_jump_data" }}</a>
-    </nav>
+    {{- /* under the grid, as its footnotes: the next quarter's forecast (only between
+           quarter end and release; labelled in the forecast colour, never a nowcast),
+           then the disclaimer. The release date sits in the eyebrow, the information
+           index in "What the models know", the cadence in the bulletins section and
+           "Why NowForecasting" closes the page before the data (as in the bulletins). */ -}}
+    <div class="nc-foot">
+    {{- with $d.next_quarter }}{{ $lv := int .level }}
+    <p class="nc-nextq"><span class="label">{{ T "nc_next_q_label" }}</span> {{ T "nc_next_q" (dict "q" .quarter "v" (partial "num.html" (dict "v" .median "f" "%.1f")) "lvl" $lv "lo" (partial "num.html" (dict "v" (index . (printf "lo%d" $lv)) "f" "%.1f" "m" true)) "hi" (partial "num.html" (dict "v" (index . (printf "hi%d" $lv)) "f" "%.1f" "m" true)) "t" .after "date" (partial "date.html" (dict "t" .after_date))) }}</p>
+    {{- end }}
     <p class="nc-disclaimer">{{ T "nc_disclaimer" }}</p>
-    {{- partial "nc-purpose.html" (dict "data" "#data-h") }}
+    </div>
   </div>
 
   {{- /* ---------------------------------------------------------- the quarter so far */}}
@@ -100,7 +94,7 @@
   <section aria-labelledby="clock-h">
     <header class="shead">
       <h2 class="shead__title" id="clock-h">{{ T "nc_clock_h" }}</h2>
-      <p class="shead__meta"><span>{{ T "nc_clock_indicators" (dict "n" (len $d.clock.rows)) }}</span><span>{{ T "nc_clock_lags" }}</span></p>
+      <p class="shead__meta"><span title="{{ T "nc_info_help" }}">{{ T "nc_info_meta" (dict "p" (printf "%.0f" (mul $n.information_index 100))) }}<span class="sr-only"> ({{ T "nc_info_help" }})</span></span><span>{{ T "nc_clock_indicators" (dict "n" (len $d.clock.rows)) }}</span><span>{{ T "nc_clock_lags" }}</span></p>
     </header>
     <div class="grid">
       <div class="mod l-7">
@@ -286,6 +280,8 @@
     <p class="nc-note nc-note--out">{{ T "nc_record_note" }}</p>
   </section>
 
+  <div class="nc-close">{{ partial "nc-purpose.html" (dict "data" "#data-h") }}</div>
+
   {{- /* ---------------------------------------------------------- open data */}}
   <section aria-labelledby="data-h">
     <header class="shead">
@@ -326,7 +322,7 @@ info = pd.read_csv(base + "nowforecasting_peru_dictionary.csv")</code></pre>
   <section aria-labelledby="bulletins-h">
     <header class="shead">
       <h2 class="shead__title" id="bulletins-h">{{ T "nc_bulletins_h" }}</h2>
-      <p class="shead__meta"><span>{{ T "nc_so_far" (dict "n" (len .Pages)) }}</span><a href="{{ .RelPermalink }}">{{ T "nc_all_bulletins" }}</a></p>
+      <p class="shead__meta"><span>{{ T "nc_so_far" (dict "n" (len .Pages)) }}</span><span>{{ T "nc_update_cadence" }}</span><a href="{{ .RelPermalink }}">{{ T "nc_all_bulletins" }}</a></p>
     </header>
     <ol class="plist-posts">
       {{- range first 6 .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
