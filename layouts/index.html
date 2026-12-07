@@ -66,7 +66,7 @@
   {{- end }}
 
   {{- /* 3b. NowForecasting: the live product, with its current numbers
-         (data/nowcast/peru.json, written by NowForecasting products/site_export.py) */}}
+         (data/nowcast/peru.json, written by NowForecasting publish/site_export.py) */}}
   {{- with site.Data.nowcast.peru }}
   {{- $n := .nowcast }}{{ $lvl := int ($n.level | default 60) }}
   {{- $nc := site.GetPage "/nowcast" }}

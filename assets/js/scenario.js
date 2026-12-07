@@ -1,7 +1,7 @@
 /* NowForecasting scenario tool (monitor, section "The forecast").
 
    The payload (static/data/nowcast/scenario.json, written by NowForecasting
-   products/site_export.py) carries the BVAR's draws; scenario-engine.js does the
+   publish/site_export.py) carries the BVAR's draws; scenario-engine.js does the
    exact conditioning. This file is only the interface: per variable and quarter a
    cell is FREE (the model forecasts it) or FIXED (the user's value); presets fix
    all seven quarters; dragging or typing fixes one. Observed data are fixed by the

@@ -2,7 +2,7 @@
 {{ define "mainclass" }}post{{ end }}
 {{ define "main" }}
 {{- /* A bulletin is a frozen snapshot: its numbers live in its own front matter
-       (written by NowForecasting products/site_export.py), never in site data.
+       (written by NowForecasting publish/site_export.py), never in site data.
        <date>.es.md is the Spanish translation of <date>.md. */ -}}
 {{- $n := .Params.nowcast -}}
 {{- $c := .Params.change -}}

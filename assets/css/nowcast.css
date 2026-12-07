@@ -412,7 +412,7 @@
   .nc-quarter2__moves { padding-right: 0; }
 }
 
-/* the NowForecasting symbol beside its titles (static/images/brand, products/brand.py) */
+/* the NowForecasting symbol beside its titles (static/images/brand, publish/brand.py) */
 .nf-title { display: flex; align-items: center; gap: 0.35em; }
 .nf-mark { inline-size: 1.15em; block-size: 1.15em; flex: none; }
 .nf-mark--dark { display: none; }
