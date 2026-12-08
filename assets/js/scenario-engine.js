@@ -1,7 +1,7 @@
 /* NowForecasting scenario engine: exact Gaussian conditioning of a VAR's forecast
    paths, draw by draw, in the browser. The JavaScript twin of
-   scenario/browser.py:Engine (tests/test_scenario.py checks they agree).
-   Copied to the website by products/site_export.py together with the payload it
+   forecast/scenario.py:Engine (tests/test_scenario.py checks they agree).
+   Copied to the website by publish/site_export.py together with the payload it
    reads, so the two always match (payload "version").
 
    Per draw d, under hard conditions Y_C = c the stacked path is Gaussian:
@@ -15,7 +15,7 @@
   "use strict";
   var VERSION = 3;
 
-  /* standard normal CDF: Hart (1968), as in scenario/browser.py:ncdf */
+  /* standard normal CDF: Hart (1968), as in forecast/scenario.py:ncdf */
   function ncdf(x) {
     var a = Math.abs(x), t;
     if (a > 37) t = 0;
@@ -44,7 +44,7 @@
   }
 
   /* p-quantile of the equal-weight mixture of N(mu[i], sd[i]^2): safeguarded
-     Newton from the moment-matched normal (scenario/browser.py:mix_quantile) */
+     Newton from the moment-matched normal (forecast/scenario.py:mix_quantile) */
   function mixQuantile(mu, sd, p) {
     var D = mu.length, i, smax = 0;
     for (i = 0; i < D; i++) if (sd[i] > smax) smax = sd[i];

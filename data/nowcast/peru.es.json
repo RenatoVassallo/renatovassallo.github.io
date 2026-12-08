@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-04",
- "run_id": "2026-12-04__231130",
- "code_version": "3a85b74+dirty.fc319d04",
+ "as_of": "2026-12-08",
+ "run_id": "2026-12-08__121842",
+ "code_version": "66fbcbd",
  "evaluation": "pseudo_real_time_final_vintage",
  "target": "PBI real, variación porcentual interanual, desestacionalizado (BCRP PN02538AQ)",
  "nowcast": {
@@ -15,14 +15,14 @@
   "lo90": 1.39,
   "hi90": 4.57,
   "skew": "downside",
-  "days_to_publication": 78,
+  "days_to_publication": 74,
   "publication_date": "2027-02-20",
-  "information_index": 0.649,
-  "model": "Combinación"
+  "information_index": 0.652,
+  "model": "Promedio de modelos"
  },
  "change": {
-  "from": "2026-11-20",
-  "to": "2026-12-04",
+  "from": "2026-11-22",
+  "to": "2026-12-08",
   "before": 3.148,
   "after": 3.188,
   "delta": 0.04,
@@ -61,236 +61,30 @@
     "label": "Avance INEI",
     "period": "oct 2026",
     "date": "2026-12-02"
+   },
+   {
+    "series": "surveys",
+    "label": "Encuestas empresariales",
+    "period": "nov 2026",
+    "date": "2026-12-07"
    }
   ]
  },
  "ledger": [
   {
    "n": 1,
-   "from": "2026-10-30",
-   "to": "2026-11-06",
-   "before": 3.446,
-   "after": 3.851,
-   "delta": 0.405,
-   "parts": [
-    {
-     "kind": "data",
-     "model": "DFM (m/m)",
-     "label": "DFM (m/m)",
-     "value": 0.035,
-     "member_from": 3.899,
-     "member_to": 4.004,
-     "weight": 0.333
-    },
-    {
-     "kind": "data",
-     "model": "BVAR (monthly)",
-     "label": "BVAR (mensual)",
-     "value": 0.158,
-     "member_from": 2.774,
-     "member_to": 3.247,
-     "weight": 0.333
-    },
-    {
-     "kind": "data",
-     "model": "Bridge (INEI flash, sectoral)",
-     "label": "Bridge (flash INEI, sectorial)",
-     "value": 0.212,
-     "member_from": 3.663,
-     "member_to": 4.301,
-     "weight": 0.333
-    }
-   ],
-   "news": [
-    {
-     "kind": "release",
-     "unit": "cement",
-     "key": "inei_flash",
-     "label": "Consumo de cemento (avance INEI)",
-     "period": "set 2026",
-     "date": "2026-11-01",
-     "value": 0.328,
-     "w": 100.0
-    },
-    {
-     "kind": "release",
-     "unit": "electricity",
-     "key": "inei_flash",
-     "label": "Producción de electricidad (avance INEI)",
-     "period": "set 2026",
-     "date": "2026-11-01",
-     "value": 0.138,
-     "w": 42.2
-    },
-    {
-     "kind": "model",
-     "unit": "(re-estimation)",
-     "key": "reest",
-     "label": "Reestimación de los modelos",
-     "period": null,
-     "date": null,
-     "value": -0.062,
-     "w": 18.8
-    }
-   ],
-   "releases": [
-    {
-     "series": "inei_flash",
-     "label": "Avance INEI",
-     "period": "set 2026",
-     "date": "2026-11-01"
-    }
-   ]
-  },
-  {
-   "n": 2,
-   "from": "2026-11-06",
-   "to": "2026-11-13",
-   "before": 3.851,
-   "after": 3.742,
-   "delta": -0.109,
-   "parts": [
-    {
-     "kind": "data",
-     "model": "DFM (m/m)",
-     "label": "DFM (m/m)",
-     "value": -0.105,
-     "member_from": 4.004,
-     "member_to": 3.688,
-     "weight": 0.333
-    }
-   ],
-   "news": [
-    {
-     "kind": "release",
-     "unit": "exp_sec3m",
-     "key": "surveys",
-     "label": "Expectativas del sector a 3 meses",
-     "period": "oct 2026",
-     "date": "2026-11-07",
-     "value": -0.081,
-     "w": 100.0
-    },
-    {
-     "kind": "release",
-     "unit": "exp_eco3m",
-     "key": "surveys",
-     "label": "Expectativas de la economía a 3 meses",
-     "period": "oct 2026",
-     "date": "2026-11-07",
-     "value": -0.07,
-     "w": 87.0
-    },
-    {
-     "kind": "release",
-     "unit": "exp_ven",
-     "key": "surveys",
-     "label": "Ventas",
-     "period": "oct 2026",
-     "date": "2026-11-07",
-     "value": 0.029,
-     "w": 35.4
-    },
-    {
-     "kind": "release",
-     "unit": "imp_ins",
-     "key": "other",
-     "label": "Importaciones de insumos",
-     "period": "set 2026",
-     "date": "2026-11-09",
-     "value": 0.021,
-     "w": 25.9
-    },
-    {
-     "kind": "release",
-     "unit": "tot",
-     "key": "other",
-     "label": "Términos de intercambio",
-     "period": "set 2026",
-     "date": "2026-11-09",
-     "value": 0.018,
-     "w": 22.3
-    },
-    {
-     "kind": "release",
-     "unit": "imp_bc",
-     "key": "other",
-     "label": "Importaciones de bienes de consumo",
-     "period": "set 2026",
-     "date": "2026-11-09",
-     "value": -0.016,
-     "w": 20.4
-    },
-    {
-     "kind": "release",
-     "unit": "exp_act",
-     "key": "surveys",
-     "label": "Situación actual del negocio",
-     "period": "oct 2026",
-     "date": "2026-11-07",
-     "value": -0.014,
-     "w": 17.0
-    },
-    {
-     "kind": "smaller",
-     "unit": "smaller",
-     "key": "other",
-     "label": "Efectos menores (3)",
-     "period": null,
-     "date": null,
-     "value": 0.005,
-     "items": [
-      {
-       "label": "Importaciones de bienes de capital",
-       "value": -0.009
-      },
-      {
-       "label": "Órdenes de compra",
-       "value": 0.008
-      },
-      {
-       "label": "Reestimación de los modelos",
-       "value": 0.006
-      }
-     ],
-     "w": 6.2
-    }
-   ],
-   "releases": [
-    {
-     "series": "surveys",
-     "label": "Encuestas empresariales",
-     "period": "oct 2026",
-     "date": "2026-11-07"
-    },
-    {
-     "series": "imports",
-     "label": "Importaciones",
-     "period": "set 2026",
-     "date": "2026-11-09"
-    },
-    {
-     "series": "tot",
-     "label": "Términos de intercambio",
-     "period": "set 2026",
-     "date": "2026-11-09"
-    }
-   ]
-  },
-  {
-   "n": 3,
-   "from": "2026-11-13",
-   "to": "2026-11-20",
-   "before": 3.742,
+   "from": "2026-11-08",
+   "to": "2026-11-22",
+   "before": 3.721,
    "after": 3.148,
-   "delta": -0.594,
+   "delta": -0.573,
    "parts": [
     {
      "kind": "data",
      "model": "DFM (m/m)",
      "label": "DFM (m/m)",
-     "value": -0.145,
-     "member_from": 3.688,
+     "value": -0.142,
+     "member_from": 3.68,
      "member_to": 3.253,
      "weight": 0.333
     },
@@ -298,8 +92,8 @@
      "kind": "data",
      "model": "BVAR (monthly)",
      "label": "BVAR (mensual)",
-     "value": -0.151,
-     "member_from": 3.237,
+     "value": -0.133,
+     "member_from": 3.183,
      "member_to": 2.783,
      "weight": 0.333
     },
@@ -317,15 +111,89 @@
     {
      "kind": "release",
      "unit": "gdp_m",
+     "group": "gdp_m",
      "key": "gdp_m",
      "label": "PBI mensual",
      "period": "set 2026",
      "date": "2026-11-20",
-     "value": -0.592,
+     "value": -0.587,
      "w": 100.0
+    },
+    {
+     "kind": "release",
+     "unit": "imp_ins",
+     "group": "imports",
+     "key": "other",
+     "label": "Importaciones de insumos",
+     "period": "set 2026",
+     "date": "2026-11-09",
+     "value": 0.021,
+     "w": 3.6
+    },
+    {
+     "kind": "release",
+     "unit": "tot",
+     "group": "tot",
+     "key": "other",
+     "label": "Términos de intercambio",
+     "period": "set 2026",
+     "date": "2026-11-09",
+     "value": 0.018,
+     "w": 3.1
+    },
+    {
+     "kind": "release",
+     "unit": "imp_bc",
+     "group": "imports",
+     "key": "other",
+     "label": "Importaciones de bienes de consumo",
+     "period": "set 2026",
+     "date": "2026-11-09",
+     "value": -0.016,
+     "w": 2.8
+    },
+    {
+     "kind": "smaller",
+     "unit": "smaller",
+     "key": "other",
+     "label": "Efectos menores (4)",
+     "period": null,
+     "date": null,
+     "value": -0.009,
+     "items": [
+      {
+       "label": "Importaciones de bienes de capital",
+       "value": -0.009
+      },
+      {
+       "label": "Producción industrial de EE.UU.",
+       "value": 0.003
+      },
+      {
+       "label": "Inversión pública",
+       "value": -0.003
+      },
+      {
+       "label": "Reestimación de los modelos",
+       "value": -0.0
+      }
+     ],
+     "w": 1.5
     }
    ],
    "releases": [
+    {
+     "series": "imports",
+     "label": "Importaciones",
+     "period": "set 2026",
+     "date": "2026-11-09"
+    },
+    {
+     "series": "tot",
+     "label": "Términos de intercambio",
+     "period": "set 2026",
+     "date": "2026-11-09"
+    },
     {
      "series": "us_ip",
      "label": "Producción industrial de EE.UU.",
@@ -353,9 +221,9 @@
    ]
   },
   {
-   "n": 4,
-   "from": "2026-11-27",
-   "to": "2026-12-04",
+   "n": 2,
+   "from": "2026-11-22",
+   "to": "2026-12-08",
    "before": 3.148,
    "after": 3.188,
    "delta": 0.04,
@@ -392,6 +260,7 @@
     {
      "kind": "release",
      "unit": "electricity",
+     "group": "inei_flash",
      "key": "inei_flash",
      "label": "Producción de electricidad (avance INEI)",
      "period": "oct 2026",
@@ -402,6 +271,7 @@
     {
      "kind": "release",
      "unit": "cement",
+     "group": "inei_flash",
      "key": "inei_flash",
      "label": "Consumo de cemento (avance INEI)",
      "period": "oct 2026",
@@ -412,6 +282,7 @@
     {
      "kind": "model",
      "unit": "(re-estimation)",
+     "group": "(re-estimation)",
      "key": "reest",
      "label": "Reestimación de los modelos",
      "period": null,
@@ -426,74 +297,28 @@
      "label": "Avance INEI",
      "period": "oct 2026",
      "date": "2026-12-02"
+    },
+    {
+     "series": "surveys",
+     "label": "Encuestas empresariales",
+     "period": "nov 2026",
+     "date": "2026-12-07"
     }
    ]
   }
  ],
  "path": [
   {
-   "date": "2026-10-23",
-   "value": 3.446,
-   "info_index": 0.489,
+   "date": "2026-11-08",
+   "value": 3.721,
+   "info_index": 0.536,
    "members": {
-    "Ensemble": 3.446,
-    "RW": 2.864,
-    "M-AR": 3.315,
-    "Bridge (INEI flash, sectoral)": 3.663,
-    "DFM (m/m)": 3.899,
-    "BVAR (monthly)": 2.774
-   },
-   "weights": {
-    "DFM (m/m)": 0.333,
-    "BVAR (monthly)": 0.333,
-    "Bridge (INEI flash, sectoral)": 0.333
-   },
-   "band": {
-    "lo30": 2.936,
-    "hi30": 3.789,
-    "lo60": 2.333,
-    "hi60": 4.195,
-    "lo90": 1.27,
-    "hi90": 4.909
-   }
-  },
-  {
-   "date": "2026-10-30",
-   "value": 3.446,
-   "info_index": 0.499,
-   "members": {
-    "Ensemble": 3.446,
-    "RW": 2.864,
-    "M-AR": 3.315,
-    "Bridge (INEI flash, sectoral)": 3.663,
-    "DFM (m/m)": 3.899,
-    "BVAR (monthly)": 2.774
-   },
-   "weights": {
-    "DFM (m/m)": 0.333,
-    "BVAR (monthly)": 0.333,
-    "Bridge (INEI flash, sectoral)": 0.333
-   },
-   "band": {
-    "lo30": 2.936,
-    "hi30": 3.789,
-    "lo60": 2.333,
-    "hi60": 4.195,
-    "lo90": 1.27,
-    "hi90": 4.909
-   }
-  },
-  {
-   "date": "2026-11-06",
-   "value": 3.851,
-   "info_index": 0.516,
-   "members": {
-    "Ensemble": 3.851,
+    "Ensemble": 3.721,
     "RW": 2.864,
     "M-AR": 3.315,
     "Bridge (INEI flash, sectoral)": 4.301,
-    "DFM (m/m)": 4.004,
-    "BVAR (monthly)": 3.247
+    "DFM (m/m)": 3.68,
+    "BVAR (monthly)": 3.183
    },
    "weights": {
     "DFM (m/m)": 0.333,
@@ -501,42 +326,16 @@
     "Bridge (INEI flash, sectoral)": 0.333
    },
    "band": {
-    "lo30": 3.429,
-    "hi30": 4.174,
-    "lo60": 2.929,
-    "hi60": 4.557,
-    "lo90": 2.049,
-    "hi90": 5.231
+    "lo30": 3.299,
+    "hi30": 4.044,
+    "lo60": 2.799,
+    "hi60": 4.427,
+    "lo90": 1.919,
+    "hi90": 5.101
    }
   },
   {
-   "date": "2026-11-13",
-   "value": 3.742,
-   "info_index": 0.576,
-   "members": {
-    "Ensemble": 3.742,
-    "RW": 2.864,
-    "M-AR": 3.315,
-    "Bridge (INEI flash, sectoral)": 4.301,
-    "DFM (m/m)": 3.688,
-    "BVAR (monthly)": 3.237
-   },
-   "weights": {
-    "DFM (m/m)": 0.333,
-    "BVAR (monthly)": 0.333,
-    "Bridge (INEI flash, sectoral)": 0.333
-   },
-   "band": {
-    "lo30": 3.32,
-    "hi30": 4.065,
-    "lo60": 2.82,
-    "hi60": 4.448,
-    "lo90": 1.94,
-    "hi90": 5.122
-   }
-  },
-  {
-   "date": "2026-11-20",
+   "date": "2026-11-22",
    "value": 3.148,
    "info_index": 0.627,
    "members": {
@@ -562,35 +361,9 @@
    }
   },
   {
-   "date": "2026-11-27",
-   "value": 3.148,
-   "info_index": 0.637,
-   "members": {
-    "Ensemble": 3.148,
-    "RW": 3.041,
-    "M-AR": 3.032,
-    "Bridge (INEI flash, sectoral)": 3.408,
-    "DFM (m/m)": 3.253,
-    "BVAR (monthly)": 2.783
-   },
-   "weights": {
-    "DFM (m/m)": 0.333,
-    "BVAR (monthly)": 0.333,
-    "Bridge (INEI flash, sectoral)": 0.333
-   },
-   "band": {
-    "lo30": 2.726,
-    "hi30": 3.471,
-    "lo60": 2.226,
-    "hi60": 3.854,
-    "lo90": 1.346,
-    "hi90": 4.528
-   }
-  },
-  {
-   "date": "2026-12-04",
+   "date": "2026-12-08",
    "value": 3.188,
-   "info_index": 0.649,
+   "info_index": 0.652,
    "members": {
     "Ensemble": 3.188,
     "RW": 3.041,
@@ -616,9 +389,9 @@
  ],
  "fan": [
   {
-   "date": "2026-12-04",
-   "days_to_publication": -78,
-   "rmse_profile": 0.968,
+   "date": "2026-12-08",
+   "days_to_publication": -74,
+   "rmse_profile": 0.926,
    "scale": 0.0,
    "lo30": 3.188,
    "hi30": 3.188,
@@ -628,405 +401,393 @@
    "hi90": 3.188
   },
   {
-   "date": "2026-12-05",
-   "days_to_publication": -77,
-   "rmse_profile": 0.959,
-   "scale": 0.141,
-   "lo30": 3.128,
-   "hi30": 3.233,
-   "lo60": 3.058,
-   "hi60": 3.287,
-   "lo90": 2.934,
-   "hi90": 3.382
-  },
-  {
-   "date": "2026-12-06",
-   "days_to_publication": -76,
-   "rmse_profile": 0.949,
-   "scale": 0.199,
-   "lo30": 3.104,
-   "hi30": 3.252,
-   "lo60": 3.005,
-   "hi60": 3.328,
-   "lo90": 2.83,
-   "hi90": 3.462
-  },
-  {
-   "date": "2026-12-07",
-   "days_to_publication": -75,
-   "rmse_profile": 0.939,
-   "scale": 0.243,
-   "lo30": 3.085,
-   "hi30": 3.266,
-   "lo60": 2.964,
-   "hi60": 3.359,
-   "lo90": 2.75,
-   "hi90": 3.523
-  },
-  {
-   "date": "2026-12-08",
-   "days_to_publication": -74,
-   "rmse_profile": 0.926,
-   "scale": 0.292,
-   "lo30": 3.064,
-   "hi30": 3.282,
-   "lo60": 2.918,
-   "hi60": 3.394,
-   "lo90": 2.661,
-   "hi90": 3.591
-  },
-  {
    "date": "2026-12-09",
    "days_to_publication": -73,
    "rmse_profile": 0.913,
-   "scale": 0.334,
-   "lo30": 3.047,
-   "hi30": 3.296,
-   "lo60": 2.88,
-   "hi60": 3.424,
-   "lo90": 2.586,
-   "hi90": 3.649
+   "scale": 0.169,
+   "lo30": 3.116,
+   "hi30": 3.242,
+   "lo60": 3.032,
+   "hi60": 3.307,
+   "lo90": 2.883,
+   "hi90": 3.421
   },
   {
    "date": "2026-12-10",
    "days_to_publication": -72,
    "rmse_profile": 0.899,
-   "scale": 0.371,
-   "lo30": 3.031,
-   "hi30": 3.308,
-   "lo60": 2.846,
-   "hi60": 3.449,
-   "lo90": 2.52,
-   "hi90": 3.699
+   "scale": 0.238,
+   "lo30": 3.087,
+   "hi30": 3.265,
+   "lo60": 2.968,
+   "hi60": 3.356,
+   "lo90": 2.759,
+   "hi90": 3.517
   },
   {
    "date": "2026-12-11",
    "days_to_publication": -71,
    "rmse_profile": 0.886,
-   "scale": 0.403,
-   "lo30": 3.018,
-   "hi30": 3.318,
-   "lo60": 2.816,
-   "hi60": 3.473,
-   "lo90": 2.461,
-   "hi90": 3.744
+   "scale": 0.291,
+   "lo30": 3.065,
+   "hi30": 3.282,
+   "lo60": 2.92,
+   "hi60": 3.393,
+   "lo90": 2.664,
+   "hi90": 3.589
   },
   {
    "date": "2026-12-12",
    "days_to_publication": -70,
    "rmse_profile": 0.873,
-   "scale": 0.433,
-   "lo30": 3.005,
-   "hi30": 3.328,
-   "lo60": 2.788,
-   "hi60": 3.494,
-   "lo90": 2.407,
-   "hi90": 3.786
+   "scale": 0.334,
+   "lo30": 3.047,
+   "hi30": 3.296,
+   "lo60": 2.879,
+   "hi60": 3.424,
+   "lo90": 2.585,
+   "hi90": 3.649
   },
   {
    "date": "2026-12-13",
    "days_to_publication": -69,
    "rmse_profile": 0.859,
-   "scale": 0.461,
-   "lo30": 2.993,
-   "hi30": 3.337,
-   "lo60": 2.763,
-   "hi60": 3.513,
-   "lo90": 2.357,
-   "hi90": 3.824
+   "scale": 0.372,
+   "lo30": 3.031,
+   "hi30": 3.308,
+   "lo60": 2.844,
+   "hi60": 3.451,
+   "lo90": 2.517,
+   "hi90": 3.702
   },
   {
    "date": "2026-12-14",
    "days_to_publication": -68,
    "rmse_profile": 0.846,
-   "scale": 0.486,
-   "lo30": 2.982,
-   "hi30": 3.345,
-   "lo60": 2.739,
-   "hi60": 3.531,
-   "lo90": 2.311,
-   "hi90": 3.859
+   "scale": 0.406,
+   "lo30": 3.016,
+   "hi30": 3.319,
+   "lo60": 2.813,
+   "hi60": 3.475,
+   "lo90": 2.455,
+   "hi90": 3.749
   },
   {
    "date": "2026-12-15",
    "days_to_publication": -67,
    "rmse_profile": 0.833,
-   "scale": 0.51,
-   "lo30": 2.972,
-   "hi30": 3.353,
-   "lo60": 2.717,
-   "hi60": 3.548,
-   "lo90": 2.268,
-   "hi90": 3.892
+   "scale": 0.437,
+   "lo30": 3.003,
+   "hi30": 3.329,
+   "lo60": 2.784,
+   "hi60": 3.497,
+   "lo90": 2.399,
+   "hi90": 3.791
   },
   {
    "date": "2026-12-16",
    "days_to_publication": -66,
    "rmse_profile": 0.819,
-   "scale": 0.533,
-   "lo30": 2.963,
-   "hi30": 3.36,
-   "lo60": 2.696,
-   "hi60": 3.564,
-   "lo90": 2.228,
-   "hi90": 3.923
+   "scale": 0.466,
+   "lo30": 2.991,
+   "hi30": 3.338,
+   "lo60": 2.758,
+   "hi60": 3.517,
+   "lo90": 2.348,
+   "hi90": 3.831
   },
   {
    "date": "2026-12-17",
    "days_to_publication": -65,
    "rmse_profile": 0.806,
-   "scale": 0.554,
-   "lo30": 2.954,
-   "hi30": 3.367,
-   "lo60": 2.677,
-   "hi60": 3.579,
-   "lo90": 2.189,
-   "hi90": 3.952
+   "scale": 0.492,
+   "lo30": 2.98,
+   "hi30": 3.347,
+   "lo60": 2.734,
+   "hi60": 3.535,
+   "lo90": 2.301,
+   "hi90": 3.867
   },
   {
    "date": "2026-12-18",
    "days_to_publication": -64,
    "rmse_profile": 0.793,
-   "scale": 0.574,
-   "lo30": 2.945,
-   "hi30": 3.373,
-   "lo60": 2.658,
-   "hi60": 3.593,
-   "lo90": 2.153,
-   "hi90": 3.98
+   "scale": 0.517,
+   "lo30": 2.97,
+   "hi30": 3.355,
+   "lo60": 2.711,
+   "hi60": 3.553,
+   "lo90": 2.256,
+   "hi90": 3.901
   },
   {
    "date": "2026-12-19",
    "days_to_publication": -63,
    "rmse_profile": 0.779,
-   "scale": 0.593,
-   "lo30": 2.937,
-   "hi30": 3.38,
-   "lo60": 2.641,
-   "hi60": 3.607,
-   "lo90": 2.118,
-   "hi90": 4.007
+   "scale": 0.54,
+   "lo30": 2.96,
+   "hi30": 3.362,
+   "lo60": 2.69,
+   "hi60": 3.569,
+   "lo90": 2.215,
+   "hi90": 3.933
   },
   {
    "date": "2026-12-20",
    "days_to_publication": -62,
    "rmse_profile": 0.766,
-   "scale": 0.612,
-   "lo30": 2.93,
-   "hi30": 3.386,
-   "lo60": 2.624,
-   "hi60": 3.62,
-   "lo90": 2.086,
-   "hi90": 4.032
+   "scale": 0.562,
+   "lo30": 2.951,
+   "hi30": 3.369,
+   "lo60": 2.67,
+   "hi60": 3.584,
+   "lo90": 2.175,
+   "hi90": 3.963
   },
   {
    "date": "2026-12-21",
    "days_to_publication": -61,
    "rmse_profile": 0.753,
-   "scale": 0.629,
-   "lo30": 2.922,
-   "hi30": 3.391,
-   "lo60": 2.608,
-   "hi60": 3.632,
-   "lo90": 2.054,
-   "hi90": 4.056
+   "scale": 0.582,
+   "lo30": 2.942,
+   "hi30": 3.376,
+   "lo60": 2.651,
+   "hi60": 3.599,
+   "lo90": 2.138,
+   "hi90": 3.992
   },
   {
    "date": "2026-12-22",
    "days_to_publication": -60,
    "rmse_profile": 0.739,
-   "scale": 0.646,
-   "lo30": 2.915,
-   "hi30": 3.397,
-   "lo60": 2.592,
-   "hi60": 3.644,
-   "lo90": 2.024,
-   "hi90": 4.079
+   "scale": 0.602,
+   "lo30": 2.934,
+   "hi30": 3.382,
+   "lo60": 2.633,
+   "hi60": 3.613,
+   "lo90": 2.103,
+   "hi90": 4.019
   },
   {
    "date": "2026-12-23",
    "days_to_publication": -59,
    "rmse_profile": 0.728,
-   "scale": 0.659,
-   "lo30": 2.91,
-   "hi30": 3.401,
-   "lo60": 2.58,
-   "hi60": 3.653,
-   "lo90": 2.0,
-   "hi90": 4.097
+   "scale": 0.618,
+   "lo30": 2.927,
+   "hi30": 3.388,
+   "lo60": 2.618,
+   "hi60": 3.624,
+   "lo90": 2.074,
+   "hi90": 4.04
   },
   {
    "date": "2026-12-24",
    "days_to_publication": -58,
    "rmse_profile": 0.717,
-   "scale": 0.672,
-   "lo30": 2.904,
-   "hi30": 3.405,
-   "lo60": 2.568,
-   "hi60": 3.662,
-   "lo90": 1.976,
-   "hi90": 4.115
+   "scale": 0.633,
+   "lo30": 2.921,
+   "hi30": 3.392,
+   "lo60": 2.604,
+   "hi60": 3.635,
+   "lo90": 2.047,
+   "hi90": 4.061
   },
   {
    "date": "2026-12-25",
    "days_to_publication": -57,
    "rmse_profile": 0.706,
-   "scale": 0.685,
-   "lo30": 2.899,
-   "hi30": 3.409,
-   "lo60": 2.556,
-   "hi60": 3.671,
-   "lo90": 1.954,
-   "hi90": 4.133
+   "scale": 0.647,
+   "lo30": 2.914,
+   "hi30": 3.397,
+   "lo60": 2.591,
+   "hi60": 3.645,
+   "lo90": 2.021,
+   "hi90": 4.081
   },
   {
    "date": "2026-12-26",
    "days_to_publication": -56,
    "rmse_profile": 0.694,
-   "scale": 0.697,
-   "lo30": 2.894,
-   "hi30": 3.413,
-   "lo60": 2.545,
-   "hi60": 3.68,
-   "lo90": 1.932,
-   "hi90": 4.149
+   "scale": 0.661,
+   "lo30": 2.909,
+   "hi30": 3.402,
+   "lo60": 2.578,
+   "hi60": 3.655,
+   "lo90": 1.996,
+   "hi90": 4.101
   },
   {
    "date": "2026-12-27",
    "days_to_publication": -55,
    "rmse_profile": 0.683,
-   "scale": 0.709,
-   "lo30": 2.889,
-   "hi30": 3.417,
-   "lo60": 2.534,
-   "hi60": 3.688,
-   "lo90": 1.911,
-   "hi90": 4.166
+   "scale": 0.675,
+   "lo30": 2.903,
+   "hi30": 3.406,
+   "lo60": 2.565,
+   "hi60": 3.664,
+   "lo90": 1.971,
+   "hi90": 4.119
   },
   {
    "date": "2026-12-28",
    "days_to_publication": -54,
    "rmse_profile": 0.672,
-   "scale": 0.72,
-   "lo30": 2.884,
-   "hi30": 3.421,
-   "lo60": 2.524,
-   "hi60": 3.696,
-   "lo90": 1.89,
-   "hi90": 4.181
+   "scale": 0.688,
+   "lo30": 2.897,
+   "hi30": 3.41,
+   "lo60": 2.553,
+   "hi60": 3.674,
+   "lo90": 1.948,
+   "hi90": 4.137
   },
   {
    "date": "2026-12-29",
    "days_to_publication": -53,
    "rmse_profile": 0.661,
-   "scale": 0.731,
-   "lo30": 2.879,
-   "hi30": 3.424,
-   "lo60": 2.514,
-   "hi60": 3.704,
-   "lo90": 1.87,
-   "hi90": 4.197
+   "scale": 0.701,
+   "lo30": 2.892,
+   "hi30": 3.414,
+   "lo60": 2.542,
+   "hi60": 3.682,
+   "lo90": 1.925,
+   "hi90": 4.155
   },
   {
    "date": "2026-12-30",
    "days_to_publication": -52,
    "rmse_profile": 0.65,
-   "scale": 0.742,
-   "lo30": 2.875,
-   "hi30": 3.428,
-   "lo60": 2.504,
-   "hi60": 3.711,
-   "lo90": 1.851,
-   "hi90": 4.211
+   "scale": 0.713,
+   "lo30": 2.887,
+   "hi30": 3.418,
+   "lo60": 2.531,
+   "hi60": 3.691,
+   "lo90": 1.903,
+   "hi90": 4.171
   },
   {
    "date": "2026-12-31",
    "days_to_publication": -51,
    "rmse_profile": 0.638,
-   "scale": 0.752,
-   "lo30": 2.87,
-   "hi30": 3.431,
-   "lo60": 2.494,
-   "hi60": 3.719,
-   "lo90": 1.833,
-   "hi90": 4.225
+   "scale": 0.724,
+   "lo30": 2.882,
+   "hi30": 3.422,
+   "lo60": 2.52,
+   "hi60": 3.699,
+   "lo90": 1.882,
+   "hi90": 4.188
   },
   {
    "date": "2027-01-01",
    "days_to_publication": -50,
    "rmse_profile": 0.627,
-   "scale": 0.762,
-   "lo30": 2.866,
-   "hi30": 3.434,
-   "lo60": 2.485,
-   "hi60": 3.726,
-   "lo90": 1.815,
-   "hi90": 4.239
+   "scale": 0.736,
+   "lo30": 2.877,
+   "hi30": 3.426,
+   "lo60": 2.509,
+   "hi60": 3.707,
+   "lo90": 1.862,
+   "hi90": 4.203
   },
   {
    "date": "2027-01-02",
    "days_to_publication": -49,
    "rmse_profile": 0.616,
-   "scale": 0.772,
-   "lo30": 2.862,
-   "hi30": 3.437,
-   "lo60": 2.476,
-   "hi60": 3.733,
-   "lo90": 1.797,
-   "hi90": 4.253
+   "scale": 0.747,
+   "lo30": 2.873,
+   "hi30": 3.429,
+   "lo60": 2.499,
+   "hi60": 3.715,
+   "lo90": 1.842,
+   "hi90": 4.218
   },
   {
    "date": "2027-01-03",
    "days_to_publication": -48,
    "rmse_profile": 0.605,
-   "scale": 0.781,
-   "lo30": 2.858,
-   "hi30": 3.44,
-   "lo60": 2.468,
-   "hi60": 3.739,
-   "lo90": 1.78,
-   "hi90": 4.266
+   "scale": 0.757,
+   "lo30": 2.868,
+   "hi30": 3.433,
+   "lo60": 2.489,
+   "hi60": 3.723,
+   "lo90": 1.823,
+   "hi90": 4.233
   },
   {
    "date": "2027-01-04",
    "days_to_publication": -47,
    "rmse_profile": 0.593,
-   "scale": 0.79,
-   "lo30": 2.854,
-   "hi30": 3.443,
-   "lo60": 2.459,
-   "hi60": 3.746,
-   "lo90": 1.764,
-   "hi90": 4.278
+   "scale": 0.768,
+   "lo30": 2.864,
+   "hi30": 3.436,
+   "lo60": 2.48,
+   "hi60": 3.73,
+   "lo90": 1.804,
+   "hi90": 4.247
   },
   {
    "date": "2027-01-05",
    "days_to_publication": -46,
    "rmse_profile": 0.582,
-   "scale": 0.799,
-   "lo30": 2.85,
-   "hi30": 3.446,
-   "lo60": 2.451,
-   "hi60": 3.752,
-   "lo90": 1.748,
-   "hi90": 4.291
+   "scale": 0.778,
+   "lo30": 2.859,
+   "hi30": 3.439,
+   "lo60": 2.471,
+   "hi60": 3.737,
+   "lo90": 1.786,
+   "hi90": 4.261
   },
   {
    "date": "2027-01-06",
    "days_to_publication": -45,
    "rmse_profile": 0.571,
-   "scale": 0.808,
-   "lo30": 2.847,
-   "hi30": 3.449,
-   "lo60": 2.443,
-   "hi60": 3.758,
-   "lo90": 1.732,
-   "hi90": 4.302
+   "scale": 0.787,
+   "lo30": 2.855,
+   "hi30": 3.442,
+   "lo60": 2.462,
+   "hi60": 3.744,
+   "lo90": 1.769,
+   "hi90": 4.274
   },
   {
    "date": "2027-01-07",
    "days_to_publication": -44,
    "rmse_profile": 0.563,
+   "scale": 0.794,
+   "lo30": 2.853,
+   "hi30": 3.445,
+   "lo60": 2.455,
+   "hi60": 3.749,
+   "lo90": 1.757,
+   "hi90": 4.284
+  },
+  {
+   "date": "2027-01-08",
+   "days_to_publication": -43,
+   "rmse_profile": 0.555,
+   "scale": 0.801,
+   "lo30": 2.85,
+   "hi30": 3.447,
+   "lo60": 2.449,
+   "hi60": 3.753,
+   "lo90": 1.745,
+   "hi90": 4.293
+  },
+  {
+   "date": "2027-01-09",
+   "days_to_publication": -42,
+   "rmse_profile": 0.546,
+   "scale": 0.807,
+   "lo30": 2.847,
+   "hi30": 3.449,
+   "lo60": 2.443,
+   "hi60": 3.758,
+   "lo90": 1.733,
+   "hi90": 4.302
+  },
+  {
+   "date": "2027-01-10",
+   "days_to_publication": -41,
+   "rmse_profile": 0.538,
    "scale": 0.814,
    "lo30": 2.844,
    "hi30": 3.451,
@@ -1036,520 +797,484 @@
    "hi90": 4.311
   },
   {
-   "date": "2027-01-08",
-   "days_to_publication": -43,
-   "rmse_profile": 0.555,
+   "date": "2027-01-11",
+   "days_to_publication": -40,
+   "rmse_profile": 0.53,
    "scale": 0.82,
    "lo30": 2.842,
    "hi30": 3.453,
    "lo60": 2.432,
    "hi60": 3.767,
-   "lo90": 1.711,
+   "lo90": 1.71,
    "hi90": 4.319
-  },
-  {
-   "date": "2027-01-09",
-   "days_to_publication": -42,
-   "rmse_profile": 0.546,
-   "scale": 0.826,
-   "lo30": 2.839,
-   "hi30": 3.455,
-   "lo60": 2.427,
-   "hi60": 3.771,
-   "lo90": 1.7,
-   "hi90": 4.327
-  },
-  {
-   "date": "2027-01-10",
-   "days_to_publication": -41,
-   "rmse_profile": 0.538,
-   "scale": 0.831,
-   "lo30": 2.837,
-   "hi30": 3.457,
-   "lo60": 2.421,
-   "hi60": 3.775,
-   "lo90": 1.69,
-   "hi90": 4.335
-  },
-  {
-   "date": "2027-01-11",
-   "days_to_publication": -40,
-   "rmse_profile": 0.53,
-   "scale": 0.837,
-   "lo30": 2.835,
-   "hi30": 3.458,
-   "lo60": 2.416,
-   "hi60": 3.779,
-   "lo90": 1.68,
-   "hi90": 4.343
   },
   {
    "date": "2027-01-12",
    "days_to_publication": -39,
    "rmse_profile": 0.522,
-   "scale": 0.842,
-   "lo30": 2.832,
-   "hi30": 3.46,
-   "lo60": 2.411,
-   "hi60": 3.782,
-   "lo90": 1.67,
-   "hi90": 4.35
+   "scale": 0.826,
+   "lo30": 2.839,
+   "hi30": 3.455,
+   "lo60": 2.426,
+   "hi60": 3.771,
+   "lo90": 1.699,
+   "hi90": 4.328
   },
   {
    "date": "2027-01-13",
    "days_to_publication": -38,
    "rmse_profile": 0.514,
-   "scale": 0.848,
-   "lo30": 2.83,
-   "hi30": 3.462,
-   "lo60": 2.406,
-   "hi60": 3.786,
-   "lo90": 1.66,
-   "hi90": 4.357
+   "scale": 0.832,
+   "lo30": 2.837,
+   "hi30": 3.457,
+   "lo60": 2.421,
+   "hi60": 3.775,
+   "lo90": 1.689,
+   "hi90": 4.336
   },
   {
    "date": "2027-01-14",
    "days_to_publication": -37,
    "rmse_profile": 0.506,
-   "scale": 0.853,
-   "lo30": 2.828,
-   "hi30": 3.463,
-   "lo60": 2.401,
-   "hi60": 3.79,
-   "lo90": 1.651,
-   "hi90": 4.365
+   "scale": 0.838,
+   "lo30": 2.834,
+   "hi30": 3.459,
+   "lo60": 2.415,
+   "hi60": 3.779,
+   "lo90": 1.678,
+   "hi90": 4.344
   },
   {
    "date": "2027-01-15",
    "days_to_publication": -36,
    "rmse_profile": 0.498,
-   "scale": 0.858,
-   "lo30": 2.826,
-   "hi30": 3.465,
-   "lo60": 2.397,
-   "hi60": 3.794,
-   "lo90": 1.642,
-   "hi90": 4.372
+   "scale": 0.843,
+   "lo30": 2.832,
+   "hi30": 3.46,
+   "lo60": 2.41,
+   "hi60": 3.783,
+   "lo90": 1.668,
+   "hi90": 4.352
   },
   {
    "date": "2027-01-16",
    "days_to_publication": -35,
    "rmse_profile": 0.489,
-   "scale": 0.863,
-   "lo30": 2.824,
-   "hi30": 3.467,
-   "lo60": 2.392,
-   "hi60": 3.797,
-   "lo90": 1.633,
-   "hi90": 4.379
+   "scale": 0.849,
+   "lo30": 2.829,
+   "hi30": 3.462,
+   "lo60": 2.405,
+   "hi60": 3.787,
+   "lo90": 1.658,
+   "hi90": 4.359
   },
   {
    "date": "2027-01-17",
    "days_to_publication": -34,
    "rmse_profile": 0.481,
-   "scale": 0.868,
-   "lo30": 2.821,
-   "hi30": 3.468,
-   "lo60": 2.388,
-   "hi60": 3.8,
-   "lo90": 1.624,
-   "hi90": 4.385
+   "scale": 0.854,
+   "lo30": 2.827,
+   "hi30": 3.464,
+   "lo60": 2.4,
+   "hi60": 3.791,
+   "lo90": 1.648,
+   "hi90": 4.367
   },
   {
    "date": "2027-01-18",
    "days_to_publication": -33,
    "rmse_profile": 0.473,
-   "scale": 0.872,
-   "lo30": 2.819,
-   "hi30": 3.47,
-   "lo60": 2.383,
-   "hi60": 3.804,
-   "lo90": 1.615,
-   "hi90": 4.392
+   "scale": 0.86,
+   "lo30": 2.825,
+   "hi30": 3.466,
+   "lo60": 2.395,
+   "hi60": 3.795,
+   "lo90": 1.639,
+   "hi90": 4.374
   },
   {
    "date": "2027-01-19",
    "days_to_publication": -32,
    "rmse_profile": 0.465,
-   "scale": 0.877,
-   "lo30": 2.817,
-   "hi30": 3.471,
-   "lo60": 2.379,
-   "hi60": 3.807,
-   "lo90": 1.607,
-   "hi90": 4.398
+   "scale": 0.865,
+   "lo30": 2.823,
+   "hi30": 3.467,
+   "lo60": 2.39,
+   "hi60": 3.798,
+   "lo90": 1.629,
+   "hi90": 4.381
   },
   {
    "date": "2027-01-20",
    "days_to_publication": -31,
    "rmse_profile": 0.457,
-   "scale": 0.882,
-   "lo30": 2.816,
-   "hi30": 3.473,
-   "lo60": 2.375,
-   "hi60": 3.81,
-   "lo90": 1.599,
-   "hi90": 4.405
+   "scale": 0.87,
+   "lo30": 2.821,
+   "hi30": 3.469,
+   "lo60": 2.386,
+   "hi60": 3.802,
+   "lo90": 1.62,
+   "hi90": 4.388
   },
   {
    "date": "2027-01-21",
    "days_to_publication": -30,
    "rmse_profile": 0.449,
-   "scale": 0.886,
-   "lo30": 2.814,
-   "hi30": 3.474,
-   "lo60": 2.371,
-   "hi60": 3.814,
-   "lo90": 1.591,
-   "hi90": 4.411
+   "scale": 0.875,
+   "lo30": 2.818,
+   "hi30": 3.471,
+   "lo60": 2.381,
+   "hi60": 3.805,
+   "lo90": 1.611,
+   "hi90": 4.395
   },
   {
    "date": "2027-01-22",
    "days_to_publication": -29,
    "rmse_profile": 0.441,
-   "scale": 0.89,
-   "lo30": 2.812,
-   "hi30": 3.476,
-   "lo60": 2.367,
-   "hi60": 3.816,
-   "lo90": 1.584,
-   "hi90": 4.416
+   "scale": 0.879,
+   "lo30": 2.817,
+   "hi30": 3.472,
+   "lo60": 2.377,
+   "hi60": 3.809,
+   "lo90": 1.604,
+   "hi90": 4.401
   },
   {
    "date": "2027-01-23",
    "days_to_publication": -28,
    "rmse_profile": 0.434,
-   "scale": 0.894,
-   "lo30": 2.81,
-   "hi30": 3.477,
-   "lo60": 2.364,
-   "hi60": 3.819,
-   "lo90": 1.577,
-   "hi90": 4.421
+   "scale": 0.883,
+   "lo30": 2.815,
+   "hi30": 3.473,
+   "lo60": 2.373,
+   "hi60": 3.812,
+   "lo90": 1.596,
+   "hi90": 4.407
   },
   {
    "date": "2027-01-24",
    "days_to_publication": -27,
    "rmse_profile": 0.427,
-   "scale": 0.898,
-   "lo30": 2.809,
-   "hi30": 3.478,
-   "lo60": 2.36,
-   "hi60": 3.822,
-   "lo90": 1.57,
-   "hi90": 4.427
+   "scale": 0.887,
+   "lo30": 2.813,
+   "hi30": 3.475,
+   "lo60": 2.369,
+   "hi60": 3.814,
+   "lo90": 1.588,
+   "hi90": 4.412
   },
   {
    "date": "2027-01-25",
    "days_to_publication": -26,
    "rmse_profile": 0.419,
-   "scale": 0.901,
-   "lo30": 2.807,
-   "hi30": 3.479,
-   "lo60": 2.357,
-   "hi60": 3.824,
-   "lo90": 1.563,
-   "hi90": 4.432
+   "scale": 0.891,
+   "lo30": 2.811,
+   "hi30": 3.476,
+   "lo60": 2.366,
+   "hi60": 3.817,
+   "lo90": 1.581,
+   "hi90": 4.418
   },
   {
    "date": "2027-01-26",
    "days_to_publication": -25,
    "rmse_profile": 0.412,
-   "scale": 0.905,
-   "lo30": 2.806,
-   "hi30": 3.48,
-   "lo60": 2.353,
-   "hi60": 3.827,
-   "lo90": 1.557,
-   "hi90": 4.437
+   "scale": 0.895,
+   "lo30": 2.81,
+   "hi30": 3.477,
+   "lo60": 2.362,
+   "hi60": 3.82,
+   "lo90": 1.574,
+   "hi90": 4.424
   },
   {
    "date": "2027-01-27",
    "days_to_publication": -24,
    "rmse_profile": 0.405,
-   "scale": 0.908,
-   "lo30": 2.804,
-   "hi30": 3.481,
-   "lo60": 2.35,
-   "hi60": 3.829,
-   "lo90": 1.551,
-   "hi90": 4.441
+   "scale": 0.899,
+   "lo30": 2.808,
+   "hi30": 3.479,
+   "lo60": 2.358,
+   "hi60": 3.823,
+   "lo90": 1.567,
+   "hi90": 4.429
   },
   {
    "date": "2027-01-28",
    "days_to_publication": -23,
    "rmse_profile": 0.398,
-   "scale": 0.912,
-   "lo30": 2.803,
-   "hi30": 3.483,
-   "lo60": 2.347,
-   "hi60": 3.832,
-   "lo90": 1.544,
-   "hi90": 4.446
+   "scale": 0.903,
+   "lo30": 2.806,
+   "hi30": 3.48,
+   "lo60": 2.355,
+   "hi60": 3.826,
+   "lo90": 1.56,
+   "hi90": 4.434
   },
   {
    "date": "2027-01-29",
    "days_to_publication": -22,
    "rmse_profile": 0.39,
-   "scale": 0.915,
-   "lo30": 2.801,
-   "hi30": 3.484,
-   "lo60": 2.344,
-   "hi60": 3.834,
-   "lo90": 1.538,
-   "hi90": 4.451
+   "scale": 0.907,
+   "lo30": 2.805,
+   "hi30": 3.481,
+   "lo60": 2.352,
+   "hi60": 3.828,
+   "lo90": 1.553,
+   "hi90": 4.439
   },
   {
    "date": "2027-01-30",
    "days_to_publication": -21,
    "rmse_profile": 0.383,
-   "scale": 0.918,
-   "lo30": 2.8,
-   "hi30": 3.485,
-   "lo60": 2.341,
-   "hi60": 3.836,
-   "lo90": 1.532,
-   "hi90": 4.455
+   "scale": 0.91,
+   "lo30": 2.803,
+   "hi30": 3.482,
+   "lo60": 2.348,
+   "hi60": 3.831,
+   "lo90": 1.547,
+   "hi90": 4.444
   },
   {
    "date": "2027-01-31",
    "days_to_publication": -20,
    "rmse_profile": 0.376,
-   "scale": 0.922,
-   "lo30": 2.799,
-   "hi30": 3.486,
-   "lo60": 2.338,
-   "hi60": 3.839,
-   "lo90": 1.527,
-   "hi90": 4.46
+   "scale": 0.914,
+   "lo30": 2.802,
+   "hi30": 3.483,
+   "lo60": 2.345,
+   "hi60": 3.833,
+   "lo90": 1.54,
+   "hi90": 4.449
   },
   {
    "date": "2027-02-01",
    "days_to_publication": -19,
    "rmse_profile": 0.368,
-   "scale": 0.925,
-   "lo30": 2.797,
-   "hi30": 3.487,
-   "lo60": 2.335,
-   "hi60": 3.841,
-   "lo90": 1.521,
-   "hi90": 4.464
+   "scale": 0.917,
+   "lo30": 2.8,
+   "hi30": 3.484,
+   "lo60": 2.342,
+   "hi60": 3.836,
+   "lo90": 1.534,
+   "hi90": 4.454
   },
   {
    "date": "2027-02-02",
    "days_to_publication": -18,
    "rmse_profile": 0.361,
-   "scale": 0.928,
-   "lo30": 2.796,
-   "hi30": 3.488,
-   "lo60": 2.332,
-   "hi60": 3.843,
-   "lo90": 1.515,
-   "hi90": 4.468
+   "scale": 0.921,
+   "lo30": 2.799,
+   "hi30": 3.486,
+   "lo60": 2.339,
+   "hi60": 3.838,
+   "lo90": 1.528,
+   "hi90": 4.459
   },
   {
    "date": "2027-02-03",
    "days_to_publication": -17,
    "rmse_profile": 0.354,
-   "scale": 0.931,
-   "lo30": 2.795,
-   "hi30": 3.489,
-   "lo60": 2.329,
-   "hi60": 3.845,
-   "lo90": 1.51,
-   "hi90": 4.472
+   "scale": 0.924,
+   "lo30": 2.798,
+   "hi30": 3.487,
+   "lo60": 2.336,
+   "hi60": 3.84,
+   "lo90": 1.522,
+   "hi90": 4.463
   },
   {
    "date": "2027-02-04",
    "days_to_publication": -16,
    "rmse_profile": 0.346,
-   "scale": 0.934,
-   "lo30": 2.794,
-   "hi30": 3.49,
-   "lo60": 2.327,
-   "hi60": 3.847,
-   "lo90": 1.505,
-   "hi90": 4.476
+   "scale": 0.927,
+   "lo30": 2.796,
+   "hi30": 3.488,
+   "lo60": 2.333,
+   "hi60": 3.843,
+   "lo90": 1.516,
+   "hi90": 4.468
   },
   {
    "date": "2027-02-05",
    "days_to_publication": -15,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-06",
    "days_to_publication": -14,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-07",
    "days_to_publication": -13,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-08",
    "days_to_publication": -12,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-09",
    "days_to_publication": -11,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-10",
    "days_to_publication": -10,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-11",
    "days_to_publication": -9,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-12",
    "days_to_publication": -8,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-13",
    "days_to_publication": -7,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-14",
    "days_to_publication": -6,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-15",
    "days_to_publication": -5,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-16",
    "days_to_publication": -4,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-17",
    "days_to_publication": -3,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-18",
    "days_to_publication": -2,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-19",
    "days_to_publication": -1,
    "rmse_profile": 0.339,
-   "scale": 0.937,
-   "lo30": 2.792,
-   "hi30": 3.491,
-   "lo60": 2.324,
-   "hi60": 3.849,
-   "lo90": 1.5,
-   "hi90": 4.48
+   "scale": 0.931,
+   "lo30": 2.795,
+   "hi30": 3.489,
+   "lo60": 2.33,
+   "hi60": 3.845,
+   "lo90": 1.511,
+   "hi90": 4.472
   },
   {
    "date": "2027-02-20",
@@ -1762,7 +1487,7 @@
      },
      {
       "month": "nov",
-      "in": false,
+      "in": true,
       "date": "2026-12-07"
      },
      {
@@ -1771,7 +1496,7 @@
       "date": "2027-01-07"
      }
     ],
-    "n_in": 1
+    "n_in": 2
    },
    {
     "series": "imports",
@@ -1868,41 +1593,47 @@
   ],
   "upcoming": [
    {
-    "date": "2026-12-07",
-    "label": "Encuestas empresariales",
-    "period": "nov 2026"
-   },
-   {
     "date": "2026-12-10",
     "label": "Importaciones",
-    "period": "oct 2026"
+    "period": "oct 2026",
+    "group": "imports"
    },
    {
     "date": "2026-12-10",
     "label": "Términos de intercambio",
-    "period": "oct 2026"
+    "period": "oct 2026",
+    "group": "tot"
    },
    {
     "date": "2026-12-15",
     "label": "Producción industrial de EE.UU.",
-    "period": "nov 2026"
+    "period": "nov 2026",
+    "group": "us_ip"
    },
    {
     "date": "2026-12-17",
     "label": "Inversión pública",
-    "period": "nov 2026"
+    "period": "nov 2026",
+    "group": "pub_inv"
    },
    {
     "date": "2026-12-21",
     "label": "PBI mensual",
-    "period": "oct 2026"
+    "period": "oct 2026",
+    "group": "gdp_m"
+   },
+   {
+    "date": "2027-01-01",
+    "label": "Avance INEI",
+    "period": "nov 2026",
+    "group": "inei_flash"
    }
   ]
  },
  "models": [
   {
    "id": "Ensemble",
-   "name": "Combinación",
+   "name": "Promedio de modelos",
    "type": "Promedio simple",
    "description": "Media simple del modelo de factores dinámicos, el VAR bayesiano mensual y la ecuación Bridge sectorial con el flash del INEI.",
    "role": "headline",
@@ -2070,33 +1801,16 @@
  ],
  "record": [
   {
-   "run": "2026-08-12__124511",
-   "as_of": "2026-08-12",
-   "quarter": "2026Q2",
-   "days_to_publication": 8,
-   "nowcast": 2.702,
-   "outcome": 2.864,
-   "error": 0.162
-  },
-  {
-   "run": "2026-09-21__201031",
-   "as_of": "2026-09-21",
-   "quarter": "2026Q3",
-   "days_to_publication": 60,
-   "nowcast": 3.28,
-   "outcome": 3.041,
-   "error": -0.239
-  },
-  {
-   "run": "2026-12-04__231130",
-   "as_of": "2026-12-04",
+   "run": "2026-12-08__121842",
+   "as_of": "2026-12-08",
    "quarter": "2026Q4",
-   "days_to_publication": 78,
-   "nowcast": 3.188,
+   "days_to_publication": 74,
+   "nowcast": 3.19,
    "outcome": null,
    "error": null
   }
  ],
+ "record_basis": "first_release",
  "history": [
   {
    "quarter": "2021Q3",
@@ -2201,22 +1915,78 @@
  },
  "annual_next": {
   "year": 2027,
-  "value": 2.4,
+  "value": 2.42,
   "published": 0,
   "nowcast": "2026Q4",
   "forecast": 4,
   "band": {
-   "lo90": 0.38,
-   "lo60": 1.38,
-   "lo30": 1.94,
-   "median": 2.4,
-   "hi30": 2.87,
-   "hi60": 3.42,
-   "hi90": 4.42
+   "lo90": 0.4,
+   "lo60": 1.39,
+   "lo30": 1.95,
+   "median": 2.41,
+   "hi30": 2.88,
+   "hi60": 3.43,
+   "hi90": 4.43
   }
  },
+ "references": [
+  {
+   "source": "BCRP",
+   "document": "Reporte de Inflación, setiembre 2026",
+   "published": "2026-09-18",
+   "year": 2026,
+   "value": 3.2,
+   "url": "https://www.bcrp.gob.pe/docs/Publicaciones/Reporte-Inflacion/2026/setiembre/reporte-de-inflacion-setiembre-2026.pdf",
+   "stale": false
+  },
+  {
+   "source": "BCRP",
+   "document": "Reporte de Inflación, setiembre 2026",
+   "published": "2026-09-18",
+   "year": 2027,
+   "value": 3.0,
+   "url": "https://www.bcrp.gob.pe/docs/Publicaciones/Reporte-Inflacion/2026/setiembre/reporte-de-inflacion-setiembre-2026.pdf",
+   "stale": false
+  },
+  {
+   "source": "MEF",
+   "document": "Informe de Actualización de Proyecciones Macroeconómicas y Fiscales 2027-2031",
+   "published": "2026-11-24",
+   "year": 2026,
+   "value": 3.1,
+   "url": "https://cdn.www.gob.pe/uploads/document/file/11014528/8533022-informe-de-actualizacion-de-proyecciones-macroeconomicas-y-fiscales-2027-2031.pdf",
+   "stale": false
+  },
+  {
+   "source": "MEF",
+   "document": "Informe de Actualización de Proyecciones Macroeconómicas y Fiscales 2027-2031",
+   "published": "2026-11-24",
+   "year": 2027,
+   "value": 3.4,
+   "url": "https://cdn.www.gob.pe/uploads/document/file/11014528/8533022-informe-de-actualizacion-de-proyecciones-macroeconomicas-y-fiscales-2027-2031.pdf",
+   "stale": false
+  },
+  {
+   "source": "FMI",
+   "document": "Perspectivas de la economía mundial, octubre 2026",
+   "published": "2026-10-13",
+   "year": 2026,
+   "value": 3.0,
+   "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026",
+   "stale": false
+  },
+  {
+   "source": "FMI",
+   "document": "Perspectivas de la economía mundial, octubre 2026",
+   "published": "2026-10-13",
+   "year": 2027,
+   "value": 2.87,
+   "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026",
+   "stale": false
+  }
+ ],
  "gap": {
-  "model": "UC-SV[c]-COVID: local-linear trend with AR(1) drift, AR(2) cycle with random-walk stochastic volatility, Lenza-Primiceri pandemic scales on all three shocks; Gibbs sampler (products/ucsv.py, port of the authors' MATLAB trend_cycle_toolbox)",
+  "model": "UC-SV[c]-COVID: local-linear trend with AR(1) drift, AR(2) cycle with random-walk stochastic volatility, Lenza-Primiceri pandemic scales on all three shocks; Gibbs sampler (cycle/ucsv.py, port of the authors' MATLAB trend_cycle_toolbox)",
   "covid_t0": "2020Q1",
   "chain": {
    "nloop": 50000,
@@ -2310,29 +2080,29 @@
    "mode": 3.1878,
    "sigma_left": 1.0957,
    "sigma_right": 0.839,
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-08",
    "gap": {
-    "lo60": -0.7282123830462751,
-    "median": 0.22916370752875537,
-    "hi60": 1.192741494183657
+    "lo60": -0.7470111497195828,
+    "median": 0.2402261040317626,
+    "hi60": 1.1865024583809376
    },
    "gap_given_state": {
-    "lo60": -0.5777317700345973,
-    "median": 0.2773682299654183,
-    "hi60": 1.0556682299654323
+    "lo60": -0.5999869146025046,
+    "median": 0.255113085397511,
+    "hi60": 1.033413085397525
    },
    "potential_yoy": {
-    "lo60": 2.1861702571993193,
-    "median": 2.833178838730305,
-    "hi60": 3.499809197270861
+    "lo60": 2.1779203319860243,
+    "median": 2.8327033856875232,
+    "hi60": 3.4858034137449523
    },
    "potential_2y": {
-    "lo60": 2.4480996792525502,
-    "median": 2.9576751003223194,
-    "hi60": 3.443504160949988
+    "lo60": 2.4637652192291855,
+    "median": 2.957441901675395,
+    "hi60": 3.438512049408291
    },
-   "hp_gap": 0.6362937661097021,
-   "hp_potential_yoy": 2.858813495482991
+   "hp_gap": 0.6153332759192836,
+   "hp_potential_yoy": 2.8727799619869074
   },
   "benchmark": {
    "name": "HP filter",
@@ -2344,2033 +2114,2033 @@
     "quarter": "1995Q1",
     "gdp_yoy": 8.832992742479064,
     "gap": {
-     "lo60": 2.2298147271887503,
-     "median": 3.271907870178552,
-     "hi60": 4.489073589185774
+     "lo60": 2.229814725376991,
+     "median": 3.2719076840144226,
+     "hi60": 4.489217793910258
     },
     "potential_yoy": {
-     "lo60": 4.118293628974198,
-     "median": 5.074558227939519,
-     "hi60": 5.941515434487746
+     "lo60": 4.1182938127383295,
+     "median": 5.074558228337878,
+     "hi60": 5.941515074282779
     },
-    "hp_gap": 1.8272772934517434,
-    "hp_potential_yoy": 4.062111585169532
+    "hp_gap": 1.8272773148119086,
+    "hp_potential_yoy": 4.062111591490293
    },
    {
     "quarter": "1995Q2",
     "gdp_yoy": 8.13767769198239,
     "gap": {
-     "lo60": 1.385222770227347,
-     "median": 2.476764387654498,
-     "hi60": 3.8195235362081816
+     "lo60": 1.3852228040022512,
+     "median": 2.4767644070948336,
+     "hi60": 3.819520277363746
     },
     "potential_yoy": {
-     "lo60": 4.107841044995894,
-     "median": 4.9994130930354,
-     "hi60": 5.78491460536643
+     "lo60": 4.107840564342678,
+     "median": 4.99952688780138,
+     "hi60": 5.784914605390713
     },
-    "hp_gap": 1.2629106755648536,
-    "hp_potential_yoy": 4.02810894141885
+    "hp_gap": 1.2629106950776077,
+    "hp_potential_yoy": 4.028108948069757
    },
    {
     "quarter": "1995Q3",
     "gdp_yoy": 7.8989434685531705,
     "gap": {
-     "lo60": 1.1730379080543571,
-     "median": 2.3155679258635473,
-     "hi60": 3.7379509555684765
+     "lo60": 1.1729836238608642,
+     "median": 2.3155678972979103,
+     "hi60": 3.7380187438596293
     },
     "potential_yoy": {
-     "lo60": 4.069418055864617,
-     "median": 4.876952526847276,
-     "hi60": 5.604170233224522
+     "lo60": 4.069418126067876,
+     "median": 4.876727767854163,
+     "hi60": 5.604169489340212
     },
-    "hp_gap": 1.3064207895431537,
-    "hp_potential_yoy": 3.9758187074367015
+    "hp_gap": 1.3064208069688448,
+    "hp_potential_yoy": 3.9758187146403543
    },
    {
     "quarter": "1995Q4",
     "gdp_yoy": 3.725153622738617,
     "gap": {
-     "lo60": -0.5514390561667369,
-     "median": 0.6496143936180943,
-     "hi60": 2.120250496617109
+     "lo60": -0.5514391813331713,
+     "median": 0.6496117950597409,
+     "hi60": 2.121556391342802
     },
     "potential_yoy": {
-     "lo60": 3.9254069189238634,
-     "median": 4.6984801101585845,
-     "hi60": 5.389129240393595
+     "lo60": 3.925406902530085,
+     "median": 4.6984801146114705,
+     "hi60": 5.389129306540463
     },
-    "hp_gap": -0.21849035184959575,
-    "hp_potential_yoy": 3.905512978848492
+    "hp_gap": -0.21849033683974994,
+    "hp_potential_yoy": 3.9055129868831955
    },
    {
     "quarter": "1996Q1",
     "gdp_yoy": 1.6404501173699373,
     "gap": {
-     "lo60": -0.8985200937803254,
-     "median": 0.3640798888156951,
-     "hi60": 1.9089341901043555
+     "lo60": -0.8985200948163309,
+     "median": 0.3623305222527051,
+     "hi60": 1.9089348173239615
     },
     "potential_yoy": {
-     "lo60": 3.778987965518172,
-     "median": 4.502025121452903,
-     "hi60": 5.185435535522856
+     "lo60": 3.778987982346007,
+     "median": 4.502472060666264,
+     "hi60": 5.185435500814492
     },
-    "hp_gap": -0.35218839343406216,
-    "hp_potential_yoy": 3.819915804255743
+    "hp_gap": -0.35218838126866103,
+    "hp_potential_yoy": 3.819915813450507
    },
    {
     "quarter": "1996Q2",
     "gdp_yoy": 2.182635981707108,
     "gap": {
-     "lo60": -0.99645662976568,
-     "median": 0.28077281256332753,
-     "hi60": 1.9006876411591294
+     "lo60": -0.9964566246540923,
+     "median": 0.28202949535057087,
+     "hi60": 1.901072642473037
     },
     "potential_yoy": {
-     "lo60": 3.6559532542740274,
-     "median": 4.354575171142528,
-     "hi60": 5.017318362742844
+     "lo60": 3.6559533139620726,
+     "median": 4.354575029196781,
+     "hi60": 5.017326613151591
     },
-    "hp_gap": -0.27609185039091244,
-    "hp_potential_yoy": 3.721638507662874
+    "hp_gap": -0.27609184160769473,
+    "hp_potential_yoy": 3.7216385183924103
    },
    {
     "quarter": "1996Q3",
     "gdp_yoy": 2.6611759337420153,
     "gap": {
-     "lo60": -0.5413366463944835,
-     "median": 0.7476758785053335,
-     "hi60": 2.4283162660341078
+     "lo60": -0.5413366463676534,
+     "median": 0.7476761551356503,
+     "hi60": 2.4283162505285874
     },
     "potential_yoy": {
-     "lo60": 3.5263862578807674,
-     "median": 4.205350228779594,
-     "hi60": 4.855013508439334
+     "lo60": 3.526386257875811,
+     "median": 4.2053503091443645,
+     "hi60": 4.8550134731906835
     },
-    "hp_gap": 0.35566647626501435,
-    "hp_potential_yoy": 3.6119302470201546
+    "hp_gap": 0.35566648101121245,
+    "hp_potential_yoy": 3.6119302596996476
    },
    {
     "quarter": "1996Q4",
     "gdp_yoy": 4.435085797297916,
     "gap": {
-     "lo60": -0.3602697216605065,
-     "median": 0.9662804696046123,
-     "hi60": 2.6884676818272064
+     "lo60": -0.3603470075661334,
+     "median": 0.9662977095867973,
+     "hi60": 2.6867973983842606
     },
     "potential_yoy": {
-     "lo60": 3.4061350744907033,
-     "median": 4.068650200337856,
-     "hi60": 4.744903294006553
+     "lo60": 3.406520559005867,
+     "median": 4.06865019774898,
+     "hi60": 4.744903293204198
     },
-    "hp_gap": 0.725517141749151,
-    "hp_potential_yoy": 3.491078303699169
+    "hp_gap": 0.7255171416813937,
+    "hp_potential_yoy": 3.491078318776772
    },
    {
     "quarter": "1997Q1",
     "gdp_yoy": 5.481051444862942,
     "gap": {
-     "lo60": 0.5208289364223674,
-     "median": 1.8410825727809197,
-     "hi60": 3.628919835463603
+     "lo60": 0.5208289361923107,
+     "median": 1.8410616153378214,
+     "hi60": 3.6289198538917846
     },
     "potential_yoy": {
-     "lo60": 3.246595091082645,
-     "median": 3.9311120818313157,
-     "hi60": 4.616421802861578
+     "lo60": 3.2465928367768355,
+     "median": 3.931111324878316,
+     "hi60": 4.616416821025996
     },
-    "hp_gap": 1.7700873138037423,
-    "hp_potential_yoy": 3.3587757376251375
+    "hp_gap": 1.7700873080195834,
+    "hp_potential_yoy": 3.3587757555746975
    },
    {
     "quarter": "1997Q2",
     "gdp_yoy": 7.759619103554542,
     "gap": {
-     "lo60": 2.8640637372764104,
-     "median": 4.213109880882257,
-     "hi60": 6.020471922209663
+     "lo60": 2.863412352055093,
+     "median": 4.214744602893347,
+     "hi60": 6.0205668648752635
     },
     "potential_yoy": {
-     "lo60": 3.0810933920599384,
-     "median": 3.7841962361347896,
-     "hi60": 4.493662908401712
+     "lo60": 3.0810933922381993,
+     "median": 3.784195962163608,
+     "hi60": 4.49362885594519
     },
-    "hp_gap": 4.268221639758622,
-    "hp_potential_yoy": 3.2153056134050075
+    "hp_gap": 4.268221627229877,
+    "hp_potential_yoy": 3.2153056347169695
    },
    {
     "quarter": "1997Q3",
     "gdp_yoy": 6.412489204219355,
     "gap": {
-     "lo60": 2.1785520682826247,
-     "median": 3.578720160136527,
-     "hi60": 5.393260995205493
+     "lo60": 2.17855207011512,
+     "median": 3.5787201603334324,
+     "hi60": 5.393259293570873
     },
     "potential_yoy": {
-     "lo60": 2.868036093704086,
-     "median": 3.58557154788582,
-     "hi60": 4.324206453191801
+     "lo60": 2.8680314819334853,
+     "median": 3.5855727904632886,
+     "hi60": 4.324213294954052
     },
-    "hp_gap": 3.705878262520855,
-    "hp_potential_yoy": 3.0622774179635144
+    "hp_gap": 3.705878242097924,
+    "hp_potential_yoy": 3.0622774431326434
    },
    {
     "quarter": "1997Q4",
     "gdp_yoy": 5.373679258514358,
     "gap": {
-     "lo60": 1.581067061409567,
-     "median": 2.999550309896904,
-     "hi60": 4.8073201377394525
+     "lo60": 1.5810454404165284,
+     "median": 2.9995718265363394,
+     "hi60": 4.808973727785087
     },
     "potential_yoy": {
-     "lo60": 2.6508844419568502,
-     "median": 3.3786625019673693,
-     "hi60": 4.139577791886359
+     "lo60": 2.650890799671515,
+     "median": 3.3786625323273256,
+     "hi60": 4.140459468359814
     },
-    "hp_gap": 3.19505556610693,
-    "hp_potential_yoy": 2.9041408341565784
+    "hp_gap": 3.195055536526752,
+    "hp_potential_yoy": 2.9041408636689994
    },
    {
     "quarter": "1998Q1",
     "gdp_yoy": 2.4453660968179065,
     "gap": {
-     "lo60": -0.22517393640673616,
-     "median": 1.2102312954090166,
-     "hi60": 2.978203668440029
+     "lo60": -0.22511733848714358,
+     "median": 1.2102124857841545,
+     "hi60": 2.9781767550327465
     },
     "potential_yoy": {
-     "lo60": 2.4084445561119994,
-     "median": 3.141174591369463,
-     "hi60": 3.9202570697875676
+     "lo60": 2.4084445561227765,
+     "median": 3.141210559389492,
+     "hi60": 3.9202568488472482
     },
-    "hp_gap": 1.468013983414039,
-    "hp_potential_yoy": 2.7474394272076097
+    "hp_gap": 1.468013943312826,
+    "hp_potential_yoy": 2.747439461524664
    },
    {
     "quarter": "1998Q2",
     "gdp_yoy": -3.0275329219314244,
     "gap": {
-     "lo60": -3.088226189429588,
-     "median": -1.642824243635232,
-     "hi60": 0.09197688948002013
+     "lo60": -3.088226186149859,
+     "median": -1.642824192451485,
+     "hi60": 0.09196084314057784
     },
     "potential_yoy": {
-     "lo60": 2.1694679361298315,
-     "median": 2.898373384390311,
-     "hi60": 3.7328835561839244
+     "lo60": 2.169467993442595,
+     "median": 2.8983733850058115,
+     "hi60": 3.7331161538222206
     },
-    "hp_gap": -1.35957150602826,
-    "hp_potential_yoy": 2.6002602238554573
+    "hp_gap": -1.359571558096377,
+    "hp_potential_yoy": 2.60026026339483
    },
    {
     "quarter": "1998Q3",
     "gdp_yoy": 0.528582367219542,
     "gap": {
-     "lo60": -0.06549495822227974,
-     "median": 1.431580595475566,
-     "hi60": 3.1165334113344216
+     "lo60": -0.056746682922811674,
+     "median": 1.4315805962627337,
+     "hi60": 3.1165330285205983
     },
     "potential_yoy": {
-     "lo60": 1.979287978520233,
-     "median": 2.736538383522202,
-     "hi60": 3.6143070876672483
+     "lo60": 1.9792879884825654,
+     "median": 2.73672451998425,
+     "hi60": 3.614307128838482
     },
-    "hp_gap": 1.7639591747335999,
-    "hp_potential_yoy": 2.470501455006797
+    "hp_gap": 1.7639591091954117,
+    "hp_potential_yoy": 2.4705015001220545
    },
    {
     "quarter": "1998Q4",
     "gdp_yoy": -1.1948189372246816,
     "gap": {
-     "lo60": -2.2760821842839505,
-     "median": -0.7115567668975018,
-     "hi60": 0.9132428750348028
+     "lo60": -2.2760833827425815,
+     "median": -0.7115530884144619,
+     "hi60": 0.9141224641088685
     },
     "potential_yoy": {
-     "lo60": 1.8195578827197552,
-     "median": 2.603013368257052,
-     "hi60": 3.5344723185844034
+     "lo60": 1.8195578821657818,
+     "median": 2.6030133670140003,
+     "hi60": 3.5344723142941805
     },
-    "hp_gap": -0.3623073519695481,
-    "hp_potential_yoy": 2.3625439808517967
+    "hp_gap": -0.3623074325057587,
+    "hp_potential_yoy": 2.362544031807829
    },
    {
     "quarter": "1999Q1",
     "gdp_yoy": -0.3313069878608985,
     "gap": {
-     "lo60": -3.1362508238948066,
-     "median": -1.4871691535889795,
-     "hi60": 0.07503726374843651
+     "lo60": -3.136263646445013,
+     "median": -1.4871691536825438,
+     "hi60": 0.07503726484633305
     },
     "potential_yoy": {
-     "lo60": 1.7205399377592585,
-     "median": 2.5396340718831425,
-     "hi60": 3.4747803935259074
+     "lo60": 1.7205402195198984,
+     "median": 2.5396341265582123,
+     "hi60": 3.474780400459395
     },
-    "hp_gap": -1.1428479665969462,
-    "hp_potential_yoy": 2.279554962150087
+    "hp_gap": -1.1428480636427594,
+    "hp_potential_yoy": 2.279555019094687
    },
    {
     "quarter": "1999Q2",
     "gdp_yoy": 1.851607651910399,
     "gap": {
-     "lo60": -3.844372968702919,
-     "median": -2.0872194394029293,
-     "hi60": -0.535418657536138
+     "lo60": -3.844372964146896,
+     "median": -2.0872194410299016,
+     "hi60": -0.5354141799210081
     },
     "potential_yoy": {
-     "lo60": 1.65011342326452,
-     "median": 2.499124681177932,
-     "hi60": 3.4297198497063164
+     "lo60": 1.6501134224345606,
+     "median": 2.4997924592468053,
+     "hi60": 3.429719819483171
     },
-    "hp_gap": -1.7304420619561824,
-    "hp_potential_yoy": 2.2224782078383214
+    "hp_gap": -1.7304421769565579,
+    "hp_potential_yoy": 2.22247827077058
    },
    {
     "quarter": "1999Q3",
     "gdp_yoy": -0.5939084249012012,
     "gap": {
-     "lo60": -3.2287894237304045,
-     "median": -1.3895112474119742,
-     "hi60": 0.11730344366387767
+     "lo60": -3.2288953517661865,
+     "median": -1.3895112473842346,
+     "hi60": 0.11730333711652788
     },
     "potential_yoy": {
-     "lo60": 1.6036054572071408,
-     "median": 2.454532182888215,
-     "hi60": 3.3893901595231
+     "lo60": 1.6036054571803107,
+     "median": 2.4545322378575065,
+     "hi60": 3.389390159282766
     },
-    "hp_gap": -1.0205749883020871,
-    "hp_potential_yoy": 2.190625738134486
+    "hp_gap": -1.0205751225742006,
+    "hp_potential_yoy": 2.190625806868411
    },
    {
     "quarter": "1999Q4",
     "gdp_yoy": 4.918361939231545,
     "gap": {
-     "lo60": 0.04948498288376899,
-     "median": 1.9539743607055016,
-     "hi60": 3.4268275494202505
+     "lo60": 0.049484978867576815,
+     "median": 1.953973908017474,
+     "hi60": 3.4268277090763153
     },
     "potential_yoy": {
-     "lo60": 1.6413157898914505,
-     "median": 2.464975287018092,
-     "hi60": 3.397619964067053
+     "lo60": 1.641315794883758,
+     "median": 2.4649754570521054,
+     "hi60": 3.3981071699141014
     },
-    "hp_gap": 2.3729768081032034,
-    "hp_potential_yoy": 2.1830777791587934
+    "hp_gap": 2.3729766534413557,
+    "hp_potential_yoy": 2.1830778532844306
    },
    {
     "quarter": "2000Q1",
     "gdp_yoy": 6.770207284206208,
     "gap": {
-     "lo60": 0.9806026972094516,
-     "median": 3.005952407925861,
-     "hi60": 4.474344204316958
+     "lo60": 0.9804204607143221,
+     "median": 3.0061204208584513,
+     "hi60": 4.474344865713602
     },
     "potential_yoy": {
-     "lo60": 1.668266770686796,
-     "median": 2.473703946805472,
-     "hi60": 3.4169190129287474
+     "lo60": 1.6682666996068292,
+     "median": 2.4737667605318165,
+     "hi60": 3.4169215852655275
     },
-    "hp_gap": 3.430185094430044,
-    "hp_potential_yoy": 2.1971742231792177
+    "hp_gap": 3.430184918543546,
+    "hp_potential_yoy": 2.197174302019903
    },
    {
     "quarter": "2000Q2",
     "gdp_yoy": 4.591350680209871,
     "gap": {
-     "lo60": -1.9081072684409264,
-     "median": 0.15032791398573409,
-     "hi60": 1.6743343501096677
+     "lo60": -1.9081031586886639,
+     "median": 0.15032791457917938,
+     "hi60": 1.6743343483277857
     },
     "potential_yoy": {
-     "lo60": 1.6774208194278801,
-     "median": 2.493883606505733,
-     "hi60": 3.4316082327724873
+     "lo60": 1.6774216209730641,
+     "median": 2.493702857538665,
+     "hi60": 3.431051975382525
     },
-    "hp_gap": 0.6289441031894967,
-    "hp_potential_yoy": 2.231964515064192
+    "hp_gap": 0.6289439056231458,
+    "hp_potential_yoy": 2.231964597630167
    },
    {
     "quarter": "2000Q3",
     "gdp_yoy": 2.5147348119605795,
     "gap": {
-     "lo60": -3.4547143278730794,
-     "median": -1.2537555830459723,
-     "hi60": 0.23599167909701474
+     "lo60": -3.454700443124693,
+     "median": -1.2537572179147674,
+     "hi60": 0.23599164359316102
     },
     "potential_yoy": {
-     "lo60": 1.6945588445643807,
-     "median": 2.5296958296354433,
-     "hi60": 3.4587495966532065
+     "lo60": 1.6945588443038104,
+     "median": 2.5296958361132056,
+     "hi60": 3.4587548823556067
     },
-    "hp_gap": -0.7951964216874785,
-    "hp_potential_yoy": 2.289356245345971
+    "hp_gap": -0.7951966408991211,
+    "hp_potential_yoy": 2.2893563302855
    },
    {
     "quarter": "2000Q4",
     "gdp_yoy": -3.0107002537918106,
     "gap": {
-     "lo60": -5.7570081495759045,
-     "median": -3.490861234785484,
-     "hi60": -1.9848164853310206
+     "lo60": -5.756893688451055,
+     "median": -3.490840660030017,
+     "hi60": -1.9848165679057728
     },
     "potential_yoy": {
-     "lo60": 1.7322964870936175,
-     "median": 2.575335766701528,
-     "hi60": 3.464387630499596
+     "lo60": 1.732296487343774,
+     "median": 2.5753381952011978,
+     "hi60": 3.4643889051551016
     },
-    "hp_gap": -3.010455066598979,
-    "hp_potential_yoy": 2.372731620910372
+    "hp_gap": -3.0104553068083533,
+    "hp_potential_yoy": 2.3727317064578983
    },
    {
     "quarter": "2001Q1",
     "gdp_yoy": -5.13309640778607,
     "gap": {
-     "lo60": -6.968400372436872,
-     "median": -4.677581366034019,
-     "hi60": -3.138292457738634
+     "lo60": -6.968399365209234,
+     "median": -4.677581313732162,
+     "hi60": -3.1382922352561753
     },
     "potential_yoy": {
-     "lo60": 1.8697438834930382,
-     "median": 2.6480489588797127,
-     "hi60": 3.51070807103024
+     "lo60": 1.8703708783177262,
+     "median": 2.6480482218150883,
+     "hi60": 3.5122776849635104
     },
-    "hp_gap": -4.188525023604825,
-    "hp_potential_yoy": 2.485613710248799
+    "hp_gap": -4.18852528341381,
+    "hp_potential_yoy": 2.485613794171286
    },
    {
     "quarter": "2001Q2",
     "gdp_yoy": -0.28804535258291253,
     "gap": {
-     "lo60": -5.147471941816775,
-     "median": -2.801821704931058,
-     "hi60": -1.252449448742436
+     "lo60": -5.147471920771887,
+     "median": -2.8018188457286897,
+     "hi60": -1.252449447103936
     },
     "potential_yoy": {
-     "lo60": 2.048660766693229,
-     "median": 2.805695307655583,
-     "hi60": 3.6188091145323145
+     "lo60": 2.048660756183108,
+     "median": 2.80605544564105,
+     "hi60": 3.6188091271892975
     },
-    "hp_gap": -2.28726218632346,
-    "hp_potential_yoy": 2.628160936930044
+    "hp_gap": -2.2872624634335352,
+    "hp_potential_yoy": 2.6281610164737685
    },
    {
     "quarter": "2001Q3",
     "gdp_yoy": 2.8130910373336064,
     "gap": {
-     "lo60": -3.7368945860016987,
-     "median": -1.289969964804186,
-     "hi60": 0.19131535745332315
+     "lo60": -3.736909253048588,
+     "median": -1.2899699864161676,
+     "hi60": 0.19131535358906207
     },
     "potential_yoy": {
-     "lo60": 2.2663755513914112,
-     "median": 2.99281898157858,
-     "hi60": 3.780473414756398
+     "lo60": 2.266375544979519,
+     "median": 2.9929256089740193,
+     "hi60": 3.7804733054968893
     },
-    "hp_gap": -0.7778754150529039,
-    "hp_potential_yoy": 2.795770030699032
+    "hp_gap": -0.7778757061028045,
+    "hp_potential_yoy": 2.79577010253729
    },
    {
     "quarter": "2001Q4",
     "gdp_yoy": 4.969586880696397,
     "gap": {
-     "lo60": -4.0136295292608795,
-     "median": -1.5587566287695154,
-     "hi60": -0.1193353384333477
+     "lo60": -4.015899466566816,
+     "median": -1.5568882349058413,
+     "hi60": -0.11933533881506263
     },
     "potential_yoy": {
-     "lo60": 2.4670084264342225,
-     "median": 3.1809629768367813,
-     "hi60": 3.9183968116137295
+     "lo60": 2.467008428962663,
+     "median": 3.1809629722305317,
+     "hi60": 3.91817989579954
     },
-    "hp_gap": -1.0228832782720474,
-    "hp_potential_yoy": 2.9820150923694655
+    "hp_gap": -1.022883578664505,
+    "hp_potential_yoy": 2.982015152552549
    },
    {
     "quarter": "2002Q1",
     "gdp_yoy": 6.385529294075468,
     "gap": {
-     "lo60": -3.971748043652223,
-     "median": -1.5072765043310028,
-     "hi60": -0.13774352235723192
+     "lo60": -3.971732346702537,
+     "median": -1.5072762948259424,
+     "hi60": -0.13774352224863826
     },
     "potential_yoy": {
-     "lo60": 2.680231718166124,
-     "median": 3.3726571549099162,
-     "hi60": 4.075782668299872
+     "lo60": 2.6802317482793114,
+     "median": 3.3726571613709666,
+     "hi60": 4.077730245110979
     },
-    "hp_gap": -0.983476777912756,
-    "hp_potential_yoy": 3.180481048383399
+    "hp_gap": -0.9834770816328273,
+    "hp_potential_yoy": 3.1804810922944853
    },
    {
     "quarter": "2002Q2",
     "gdp_yoy": 5.93896999037338,
     "gap": {
-     "lo60": -2.7230386398081463,
-     "median": -0.2666922361016759,
-     "hi60": 1.0776400478541293
+     "lo60": -2.723048328540153,
+     "median": -0.26669223307908396,
+     "hi60": 1.0776407467026732
     },
     "potential_yoy": {
-     "lo60": 2.8553797908826257,
-     "median": 3.549741383267815,
-     "hi60": 4.232098841951301
+     "lo60": 2.8553798751809154,
+     "median": 3.549740959449764,
+     "hi60": 4.232090388680535
     },
-    "hp_gap": 0.26571274649836596,
-    "hp_potential_yoy": 3.385995057551554
+    "hp_gap": 0.26571244707110964,
+    "hp_potential_yoy": 3.385995079868735
    },
    {
     "quarter": "2002Q3",
     "gdp_yoy": 4.310388532815978,
     "gap": {
-     "lo60": -3.0124488125675724,
-     "median": -0.5626360174483125,
-     "hi60": 0.7135802222658642
+     "lo60": -3.0124509830046007,
+     "median": -0.5626360697089012,
+     "hi60": 0.7135802129905643
     },
     "potential_yoy": {
-     "lo60": 3.0053744425900275,
-     "median": 3.7044946240291665,
-     "hi60": 4.39099118386157
+     "lo60": 3.005374661718224,
+     "median": 3.7047568969927624,
+     "hi60": 4.39099116069915
     },
-    "hp_gap": -0.06287431607483995,
-    "hp_potential_yoy": 3.5953874338379137
+    "hp_gap": -0.06287460179351001,
+    "hp_potential_yoy": 3.595387428506683
    },
    {
     "quarter": "2002Q4",
     "gdp_yoy": 4.685329723748282,
     "gap": {
-     "lo60": -3.0413168994039097,
-     "median": -0.6408932333401935,
-     "hi60": 0.6212775837758728
+     "lo60": -3.041268149325333,
+     "median": -0.6408932393050009,
+     "hi60": 0.6212639020693588
     },
     "potential_yoy": {
-     "lo60": 3.159577350360405,
-     "median": 3.846554312877629,
-     "hi60": 4.526410480664436
+     "lo60": 3.159577348898574,
+     "median": 3.8465542188112067,
+     "hi60": 4.526410325505776
     },
-    "hp_gap": -0.14463765506434356,
-    "hp_potential_yoy": 3.807084100540578
+    "hp_gap": -0.144637915676185,
+    "hp_potential_yoy": 3.807084060759962
    },
    {
     "quarter": "2003Q1",
     "gdp_yoy": 5.279193120367381,
     "gap": {
-     "lo60": -2.585551136364802,
-     "median": -0.19959215466371916,
-     "hi60": 1.0786407610419704
+     "lo60": -2.5855537821489634,
+     "median": -0.1995920102204991,
+     "hi60": 1.0786430230564297
     },
     "potential_yoy": {
-     "lo60": 3.3035503498466823,
-     "median": 4.0024841325274565,
-     "hi60": 4.669433895982456
+     "lo60": 3.3035833369715872,
+     "median": 4.002467205520475,
+     "hi60": 4.669452273056004
     },
-    "hp_gap": 0.27575848580909224,
-    "hp_potential_yoy": 4.019957856645533
+    "hp_gap": 0.2757582638637359,
+    "hp_potential_yoy": 4.019957774870818
    },
    {
     "quarter": "2003Q2",
     "gdp_yoy": 4.369186966355755,
     "gap": {
-     "lo60": -2.3562020175945233,
-     "median": -0.024705729848506053,
-     "hi60": 1.2278159386824437
+     "lo60": -2.3562088444831715,
+     "median": -0.02117427882899392,
+     "hi60": 1.2278159785615126
     },
     "potential_yoy": {
-     "lo60": 3.4653779570870937,
-     "median": 4.1347849902711005,
-     "hi60": 4.809980325771448
+     "lo60": 3.4653665849830304,
+     "median": 4.134977474120433,
+     "hi60": 4.809980318847329
     },
-    "hp_gap": 0.4014693082019676,
-    "hp_potential_yoy": 4.233430404652154
+    "hp_gap": 0.4014691408069666,
+    "hp_potential_yoy": 4.2334302726198985
    },
    {
     "quarter": "2003Q3",
     "gdp_yoy": 4.054214561593426,
     "gap": {
-     "lo60": -3.0516183241548327,
-     "median": -0.7998791053607874,
-     "hi60": 0.39569552945190584
+     "lo60": -3.0616987319930558,
+     "median": -0.7981341518332101,
+     "hi60": 0.39569548431332
     },
     "potential_yoy": {
-     "lo60": 3.6208258301696334,
-     "median": 4.2806217789822085,
-     "hi60": 4.935462000791176
+     "lo60": 3.6205921753150507,
+     "median": 4.280624675646777,
+     "hi60": 4.935462044726274
     },
-    "hp_gap": -0.4563702235816436,
-    "hp_potential_yoy": 4.44771046910023
+    "hp_gap": -0.45637031807950734,
+    "hp_potential_yoy": 4.447710277879423
    },
    {
     "quarter": "2003Q4",
     "gdp_yoy": 2.6139915110454695,
     "gap": {
-     "lo60": -4.687689586336228,
-     "median": -2.439790502321557,
-     "hi60": -1.2843475754048992
+     "lo60": -4.68715734480943,
+     "median": -2.43898311967439,
+     "hi60": -1.2843765008925399
     },
     "potential_yoy": {
-     "lo60": 3.770280870256465,
-     "median": 4.441603370549046,
-     "hi60": 5.0801710352110145
+     "lo60": 3.770280915452486,
+     "median": 4.44159525818668,
+     "hi60": 5.080171032470753
     },
-    "hp_gap": -2.1937377663989537,
-    "hp_potential_yoy": 4.66309162238008
+    "hp_gap": -2.193737767085395,
+    "hp_potential_yoy": 4.663091362454679
    },
    {
     "quarter": "2004Q1",
     "gdp_yoy": 4.057780110481644,
     "gap": {
-     "lo60": -2.94591436579808,
-     "median": -0.757705908893513,
-     "hi60": 0.38610697462472676
+     "lo60": -2.9459152964579056,
+     "median": -0.7577089540709494,
+     "hi60": 0.3861065113873338
     },
     "potential_yoy": {
-     "lo60": 3.9587746933866583,
-     "median": 4.644116479410059,
-     "hi60": 5.285805380325655
+     "lo60": 3.9590209137792955,
+     "median": 4.644807849539916,
+     "hi60": 5.286354763476629
     },
-    "hp_gap": -0.546082905647836,
-    "hp_potential_yoy": 4.879621501938573
+    "hp_gap": -0.5460827889826305,
+    "hp_potential_yoy": 4.879621163328011
    },
    {
     "quarter": "2004Q2",
     "gdp_yoy": 4.016764780528547,
     "gap": {
-     "lo60": -2.999495887918192,
-     "median": -0.8296419527358694,
-     "hi60": 0.2827085374718537
+     "lo60": -2.999472499415333,
+     "median": -0.8296398790271269,
+     "hi60": 0.2827085215401441
     },
     "potential_yoy": {
-     "lo60": 4.146677481337474,
-     "median": 4.816509494170873,
-     "hi60": 5.455221233279417
+     "lo60": 4.146084881627485,
+     "median": 4.816510170462152,
+     "hi60": 5.455221197664332
     },
-    "hp_gap": -0.6778329689232123,
-    "hp_potential_yoy": 5.096067057653727
+    "hp_gap": -0.6778327087392881,
+    "hp_potential_yoy": 5.096066630074802
    },
    {
     "quarter": "2004Q3",
     "gdp_yoy": 4.43189744499,
     "gap": {
-     "lo60": -3.5518300229154645,
-     "median": -1.430767297938928,
-     "hi60": -0.33459911622335303
+     "lo60": -3.550476999247212,
+     "median": -1.431631135940279,
+     "hi60": -0.33459024345252136
     },
     "potential_yoy": {
-     "lo60": 4.366509955690844,
-     "median": 5.0273683686643835,
-     "hi60": 5.686142681188767
+     "lo60": 4.366557530144519,
+     "median": 5.027378043404951,
+     "hi60": 5.686142543781853
     },
-    "hp_gap": -1.3351543671246873,
-    "hp_potential_yoy": 5.310681588533043
+    "hp_gap": -1.335153934701566,
+    "hp_potential_yoy": 5.310681061612058
    },
    {
     "quarter": "2004Q4",
     "gdp_yoy": 6.588787096460237,
     "gap": {
-     "lo60": -3.2101681195698344,
-     "median": -1.2019906863091592,
-     "hi60": -0.11070900796462367
+     "lo60": -3.2101507543427936,
+     "median": -1.2019916018186905,
+     "hi60": -0.11070900611089156
     },
     "potential_yoy": {
-     "lo60": 4.598309289473218,
-     "median": 5.277519685458174,
-     "hi60": 5.933962010316418
+     "lo60": 4.598311183831448,
+     "median": 5.278104338534263,
+     "hi60": 5.934031787907633
     },
-    "hp_gap": -1.1259944995997557,
-    "hp_potential_yoy": 5.521043829661039
+    "hp_gap": -1.1259938638254425,
+    "hp_potential_yoy": 5.521043193200285
    },
    {
     "quarter": "2005Q1",
     "gdp_yoy": 5.243085970644415,
     "gap": {
-     "lo60": -3.0080929274338812,
-     "median": -1.0984438942497263,
-     "hi60": -0.024260063825886354
+     "lo60": -3.005452369391014,
+     "median": -1.0995377287279098,
+     "hi60": -0.024260368596878797
     },
     "potential_yoy": {
-     "lo60": 4.804963902598047,
-     "median": 5.501813618486949,
-     "hi60": 6.130192566556571
+     "lo60": 4.805129648196816,
+     "median": 5.502105797772856,
+     "hi60": 6.129988162977497
     },
-    "hp_gap": -1.027180211035784,
-    "hp_potential_yoy": 5.724183276032363
+    "hp_gap": -1.0271793386775698,
+    "hp_potential_yoy": 5.724182520339355
    },
    {
     "quarter": "2005Q2",
     "gdp_yoy": 6.008948317725071,
     "gap": {
-     "lo60": -2.5059321216211172,
-     "median": -0.6624816491489582,
-     "hi60": 0.4081074215994708
+     "lo60": -2.5085130050099904,
+     "median": -0.6628477451423578,
+     "hi60": 0.4081083719284838
     },
     "potential_yoy": {
-     "lo60": 5.0370868174243695,
-     "median": 5.740600939181945,
-     "hi60": 6.362818364953
+     "lo60": 5.037086673687599,
+     "median": 5.740601121806208,
+     "hi60": 6.362817215774249
     },
-    "hp_gap": -0.5866814133819389,
-    "hp_potential_yoy": 5.917796762183798
+    "hp_gap": -0.5866802694836224,
+    "hp_potential_yoy": 5.917795878469406
    },
    {
     "quarter": "2005Q3",
     "gdp_yoy": 6.0735648696309,
     "gap": {
-     "lo60": -3.158797811650493,
-     "median": -1.4094913467783954,
-     "hi60": -0.3785036577090977
+     "lo60": -3.1587982478774848,
+     "median": -1.4094923944297761,
+     "hi60": -0.3785036525575378
     },
     "potential_yoy": {
-     "lo60": 5.240020090558483,
-     "median": 5.95708294061285,
-     "hi60": 6.602819474439594
+     "lo60": 5.240427885199369,
+     "median": 5.957083001521482,
+     "hi60": 6.602818794232189
     },
-    "hp_gap": -1.3608699343299122,
-    "hp_potential_yoy": 6.099280436836125
+    "hp_gap": -1.3608684827570414,
+    "hp_potential_yoy": 6.099279417686375
    },
    {
     "quarter": "2005Q4",
     "gdp_yoy": 6.758553660788948,
     "gap": {
-     "lo60": -2.357457384958343,
-     "median": -0.7110969174626689,
-     "hi60": 0.2883444685309769
+     "lo60": -2.3550062579599396,
+     "median": -0.7110782361959309,
+     "hi60": 0.2883478536397888
     },
     "potential_yoy": {
-     "lo60": 5.449976118800668,
-     "median": 6.174878253871611,
-     "hi60": 6.828784058419887
+     "lo60": 5.44997588796482,
+     "median": 6.174618104078263,
+     "hi60": 6.828783246634794
     },
-    "hp_gap": -0.6335282572429151,
-    "hp_potential_yoy": 6.266087418432107
+    "hp_gap": -0.6335264613976506,
+    "hp_potential_yoy": 6.266086258361156
    },
    {
     "quarter": "2006Q1",
     "gdp_yoy": 8.011802737046537,
     "gap": {
-     "lo60": -1.1029059906149996,
-     "median": 0.45044156416020087,
-     "hi60": 1.4229504922663636
+     "lo60": -1.1028916604645018,
+     "median": 0.4502125403116679,
+     "hi60": 1.4228744670754168
     },
     "potential_yoy": {
-     "lo60": 5.634095907985466,
-     "median": 6.3692172948722146,
-     "hi60": 7.050619312894878
+     "lo60": 5.634099478189137,
+     "median": 6.369235901794582,
+     "hi60": 7.050634434761605
     },
-    "hp_gap": 0.5689677728259994,
-    "hp_potential_yoy": 6.415654753184754
+    "hp_gap": 0.5689699490976636,
+    "hp_potential_yoy": 6.4156534492713035
    },
    {
     "quarter": "2006Q2",
     "gdp_yoy": 7.057472475464692,
     "gap": {
-     "lo60": -1.709100573736214,
-     "median": -0.2309062478150281,
-     "hi60": 0.7608245593901303
+     "lo60": -1.7077509602637746,
+     "median": -0.2308749979561071,
+     "hi60": 0.7614659693644629
     },
     "potential_yoy": {
-     "lo60": 5.7490675101852045,
-     "median": 6.52222882828687,
-     "hi60": 7.193040678744092
+     "lo60": 5.749075091151053,
+     "median": 6.522255345033386,
+     "hi60": 7.193049114893483
     },
-    "hp_gap": -0.07493621662570149,
-    "hp_potential_yoy": 6.545727278708455
+    "hp_gap": -0.07493362534023618,
+    "hp_potential_yoy": 6.545725831321306
    },
    {
     "quarter": "2006Q3",
     "gdp_yoy": 7.3947133568588015,
     "gap": {
-     "lo60": -2.232065582413952,
-     "median": -0.8061849399371113,
-     "hi60": 0.1972914351739292
+     "lo60": -2.229726465874137,
+     "median": -0.8061849327950767,
+     "hi60": 0.1972914388560185
     },
     "potential_yoy": {
-     "lo60": 5.868212142886113,
-     "median": 6.660137725300046,
-     "hi60": 7.328815523824824
+     "lo60": 5.868255864177764,
+     "median": 6.660139134438737,
+     "hi60": 7.3288149915898435
     },
-    "hp_gap": -0.6212040025795886,
-    "hp_potential_yoy": 6.655047425108478
+    "hp_gap": -0.62120096461922,
+    "hp_potential_yoy": 6.65504583872098
    },
    {
     "quarter": "2006Q4",
     "gdp_yoy": 6.456172548223094,
     "gap": {
-     "lo60": -2.505955682866397,
-     "median": -1.1372808603262001,
-     "hi60": -0.14893763500231202
+     "lo60": -2.505948053322163,
+     "median": -1.1367584275277522,
+     "hi60": -0.14893673462806858
     },
     "potential_yoy": {
-     "lo60": 5.929007515106969,
-     "median": 6.742670561529394,
-     "hi60": 7.41346538097423
+     "lo60": 5.929007122029543,
+     "median": 6.742669544254454,
+     "hi60": 7.413465612944811
     },
-    "hp_gap": -0.9200331722572628,
-    "hp_potential_yoy": 6.742677463237442
+    "hp_gap": -0.9200296605067706,
+    "hp_potential_yoy": 6.742675747332214
    },
    {
     "quarter": "2007Q1",
     "gdp_yoy": 5.52262603010854,
     "gap": {
-     "lo60": -2.2917801191267246,
-     "median": -1.0007666883089996,
-     "hi60": 0.02791424237047979
+     "lo60": -2.290436272454008,
+     "median": -1.0007700040107466,
+     "hi60": 0.02540814513367962
     },
     "potential_yoy": {
-     "lo60": 6.010564441139468,
-     "median": 6.83366438978328,
-     "hi60": 7.507872532519423
+     "lo60": 6.010585244508502,
+     "median": 6.833663527234648,
+     "hi60": 7.5078251341024504
     },
-    "hp_gap": -0.7165481522213213,
-    "hp_potential_yoy": 6.808141955155861
+    "hp_gap": -0.7165441460099373,
+    "hp_potential_yoy": 6.808140125216141
    },
    {
     "quarter": "2007Q2",
     "gdp_yoy": 6.998020573482336,
     "gap": {
-     "lo60": -1.5087329688163662,
-     "median": -0.30514588929167985,
-     "hi60": 0.7798797314720562
+     "lo60": -1.508695322574158,
+     "median": -0.305857636073938,
+     "hi60": 0.7811619184318264
     },
     "potential_yoy": {
-     "lo60": 6.112199662329931,
-     "median": 6.933789457530224,
-     "hi60": 7.600338360176465
+     "lo60": 6.112205155146831,
+     "median": 6.933680251000283,
+     "hi60": 7.6003383979269525
     },
-    "hp_gap": 0.07229795950433981,
-    "hp_potential_yoy": 6.850786397352294
+    "hp_gap": 0.0723024722080936,
+    "hp_potential_yoy": 6.850784475934006
    },
    {
     "quarter": "2007Q3",
     "gdp_yoy": 9.583162970968942,
     "gap": {
-     "lo60": 0.44170464994599573,
-     "median": 1.619726323788882,
-     "hi60": 2.780359967550476
+     "lo60": 0.44121846702259976,
+     "median": 1.6197279041301726,
+     "hi60": 2.7809448065125255
     },
     "potential_yoy": {
-     "lo60": 6.199599605810908,
-     "median": 6.983522759434777,
-     "hi60": 7.6951145246585835
+     "lo60": 6.199718070619246,
+     "median": 6.983522163704379,
+     "hi60": 7.695114640486599
     },
-    "hp_gap": 2.0928061295282987,
-    "hp_potential_yoy": 6.869152838861055
+    "hp_gap": 2.092811149612089,
+    "hp_potential_yoy": 6.869150856737633
    },
    {
     "quarter": "2007Q4",
     "gdp_yoy": 10.299431148831445,
     "gap": {
-     "lo60": 0.812224113245657,
-     "median": 2.0012218228154097,
-     "hi60": 3.230063240344998
+     "lo60": 0.8138572741621829,
+     "median": 2.001455722781998,
+     "hi60": 3.230040572983353
     },
     "potential_yoy": {
-     "lo60": 6.218104977092935,
-     "median": 6.998581189305128,
-     "hi60": 7.69676223823808
+     "lo60": 6.218032353512262,
+     "median": 6.998358870400125,
+     "hi60": 7.6967601423060845
     },
-    "hp_gap": 2.5175226264964294,
-    "hp_potential_yoy": 6.861875350077753
+    "hp_gap": 2.517528140884224,
+    "hp_potential_yoy": 6.861873347440451
    },
    {
     "quarter": "2008Q1",
     "gdp_yoy": 10.140001454439926,
     "gap": {
-     "lo60": 0.8850395670976013,
-     "median": 2.0812569700669883,
-     "hi60": 3.3135248560780384
+     "lo60": 0.8839397719745198,
+     "median": 2.0810609155915927,
+     "hi60": 3.3125585417360983
     },
     "potential_yoy": {
-     "lo60": 6.165948001491597,
-     "median": 6.930732605069011,
-     "hi60": 7.618065230161482
+     "lo60": 6.165242804490299,
+     "median": 6.931015873974502,
+     "hi60": 7.618067580591105
     },
-    "hp_gap": 2.594169044488126,
-    "hp_potential_yoy": 6.829284257730478
+    "hp_gap": 2.59417502300289,
+    "hp_potential_yoy": 6.829282285427098
    },
    {
     "quarter": "2008Q2",
     "gdp_yoy": 10.600368869405202,
     "gap": {
-     "lo60": 2.1710776121120032,
-     "median": 3.4076213844979293,
-     "hi60": 4.66508523003854
+     "lo60": 2.171462747453461,
+     "median": 3.406792372621112,
+     "hi60": 4.666646035754957
     },
     "potential_yoy": {
-     "lo60": 6.0740937442019005,
-     "median": 6.798805231045549,
-     "hi60": 7.458823977891052
+     "lo60": 6.074100795044297,
+     "median": 6.798815131681295,
+     "hi60": 7.458777621597711
     },
-    "hp_gap": 3.8988084679886015,
-    "hp_potential_yoy": 6.77385836092094
+    "hp_gap": 3.898814859905542,
+    "hp_potential_yoy": 6.773856481707753
    },
    {
     "quarter": "2008Q3",
     "gdp_yoy": 8.622924703242916,
     "gap": {
-     "lo60": 2.3867029946023193,
-     "median": 3.6070869699801733,
-     "hi60": 4.873550512877091
+     "lo60": 2.386831067526373,
+     "median": 3.6060604125354985,
+     "hi60": 4.873541297083693
     },
     "potential_yoy": {
-     "lo60": 5.90368635919508,
-     "median": 6.601597223272734,
-     "hi60": 7.238314229223943
+     "lo60": 5.903667725316336,
+     "median": 6.6015968482624885,
+     "hi60": 7.238313920180736
     },
-    "hp_gap": 4.015585175771548,
-    "hp_potential_yoy": 6.700145656999666
+    "hp_gap": 4.015591906081909,
+    "hp_potential_yoy": 6.700143946773096
    },
    {
     "quarter": "2008Q4",
     "gdp_yoy": 5.905165261710181,
     "gap": {
-     "lo60": 0.31990583412048185,
-     "median": 1.5447326873796783,
-     "hi60": 2.7916387959253828
+     "lo60": 0.3188214687572327,
+     "median": 1.5447324543976038,
+     "hi60": 2.7923078968894064
     },
     "potential_yoy": {
-     "lo60": 5.690466949701931,
-     "median": 6.355826497540306,
-     "hi60": 7.011437797172994
+     "lo60": 5.690792763880609,
+     "median": 6.3556386329186125,
+     "hi60": 7.011437371765488
     },
-    "hp_gap": 1.8076021758222396,
-    "hp_potential_yoy": 6.615085712384371
+    "hp_gap": 1.8076091412381174,
+    "hp_potential_yoy": 6.615084261356287
    },
    {
     "quarter": "2009Q1",
     "gdp_yoy": 2.8746491813160446,
     "gap": {
-     "lo60": -2.417573611180387,
-     "median": -1.1666517934597778,
-     "hi60": 0.06921030760622701
+     "lo60": -2.4185297875280414,
+     "median": -1.1658881980872593,
+     "hi60": 0.06906702452656699
     },
     "potential_yoy": {
-     "lo60": 5.469940606465434,
-     "median": 6.128743931406802,
-     "hi60": 6.781896188152177
+     "lo60": 5.469940712886182,
+     "median": 6.128641767665499,
+     "hi60": 6.781902792904975
     },
-    "hp_gap": -1.058001604592846,
-    "hp_potential_yoy": 6.526819830397017
+    "hp_gap": -1.0579945398449127,
+    "hp_potential_yoy": 6.526818744163847
    },
    {
     "quarter": "2009Q2",
     "gdp_yoy": -0.33672036235611813,
     "gap": {
-     "lo60": -4.1260492213259115,
-     "median": -2.8381146041248257,
-     "hi60": -1.6498129173947744
+     "lo60": -4.126270828559609,
+     "median": -2.8381118894560586,
+     "hi60": -1.6521308394713277
     },
     "potential_yoy": {
-     "lo60": 5.2986893037608755,
-     "median": 5.947821153000632,
-     "hi60": 6.620164515363877
+     "lo60": 5.298812005737818,
+     "median": 5.947823526025104,
+     "hi60": 6.620163836569191
     },
-    "hp_gap": -2.8809575084458174,
-    "hp_potential_yoy": 6.443045614078301
+    "hp_gap": -2.8809505169783733,
+    "hp_potential_yoy": 6.443045014527797
    },
    {
     "quarter": "2009Q3",
     "gdp_yoy": -0.380260337579557,
     "gap": {
-     "lo60": -3.8619935552620515,
-     "median": -2.6180378565999263,
-     "hi60": -1.4712136170730432
+     "lo60": -3.8620077665997083,
+     "median": -2.6180477256989434,
+     "hi60": -1.4671115132978225
     },
     "potential_yoy": {
-     "lo60": 5.202598151645634,
-     "median": 5.8816330316428775,
-     "hi60": 6.546624527242876
+     "lo60": 5.202687731660944,
+     "median": 5.8814684301275975,
+     "hi60": 6.546597919266288
     },
-    "hp_gap": -2.7338532216208478,
-    "hp_potential_yoy": 6.369178059812839
+    "hp_gap": -2.73384651730089,
+    "hp_potential_yoy": 6.369178085803242
    },
    {
     "quarter": "2009Q4",
     "gdp_yoy": 2.461124590867712,
     "gap": {
-     "lo60": -3.090082763840746,
-     "median": -1.8719798998105261,
-     "hi60": -0.7201557396585481
+     "lo60": -3.090293125571088,
+     "median": -1.8730413621399293,
+     "hi60": -0.7218085615079413
     },
     "potential_yoy": {
-     "lo60": 5.246011265712832,
-     "median": 5.922436043260177,
-     "hi60": 6.548443184194685
+     "lo60": 5.24601500065246,
+     "median": 5.923397714453472,
+     "hi60": 6.549726035113827
     },
-    "hp_gap": -2.0376680435595063,
-    "hp_potential_yoy": 6.306394810249458
+    "hp_gap": -2.0376618858783786,
+    "hp_potential_yoy": 6.306395617984208
    },
    {
     "quarter": "2010Q1",
     "gdp_yoy": 5.425753199205474,
     "gap": {
-     "lo60": -2.880832444898351,
-     "median": -1.6910666359152629,
-     "hi60": -0.5901575240348844
+     "lo60": -2.880216588385656,
+     "median": -1.6910390749657154,
+     "hi60": -0.5917223360905605
     },
     "potential_yoy": {
-     "lo60": 5.324923794335473,
-     "median": 5.967288881908985,
-     "hi60": 6.607551297083001
+     "lo60": 5.323012744290781,
+     "median": 5.9670768238243,
+     "hi60": 6.607527988057882
     },
-    "hp_gap": -1.88390351442672,
-    "hp_potential_yoy": 6.251655109039348
+    "hp_gap": -1.8838982126899282,
+    "hp_potential_yoy": 6.251656872050489
    },
    {
     "quarter": "2010Q2",
     "gdp_yoy": 9.271905941631758,
     "gap": {
-     "lo60": -0.8019445473268206,
-     "median": 0.3649755037745308,
-     "hi60": 1.421216890898086
+     "lo60": -0.805589183815391,
+     "median": 0.3655739565234626,
+     "hi60": 1.422606233348961
     },
     "potential_yoy": {
-     "lo60": 5.422170630979963,
-     "median": 6.064563620504373,
-     "hi60": 6.705994169692076
+     "lo60": 5.423290797158188,
+     "median": 6.064563566687298,
+     "hi60": 6.705996795518695
     },
-    "hp_gap": 0.19143352723995122,
-    "hp_potential_yoy": 6.199514905945989
+    "hp_gap": 0.19143761006398563,
+    "hp_potential_yoy": 6.199517814589399
    },
    {
     "quarter": "2010Q3",
     "gdp_yoy": 9.021567996868498,
     "gap": {
-     "lo60": -0.8226126930543615,
-     "median": 0.2974823181402826,
-     "hi60": 1.3592492720909377
+     "lo60": -0.8228716767375317,
+     "median": 0.29739712515447536,
+     "hi60": 1.3591952725470948
     },
     "potential_yoy": {
-     "lo60": 5.452696153753687,
-     "median": 6.089947817831899,
-     "hi60": 6.715131244808572
+     "lo60": 5.453479246810412,
+     "median": 6.089904193636926,
+     "hi60": 6.715115355379567
     },
-    "hp_gap": 0.14370081320817008,
-    "hp_potential_yoy": 6.14401396203948
+    "hp_gap": 0.1437032571745931,
+    "hp_potential_yoy": 6.144018222393015
    },
    {
     "quarter": "2010Q4",
     "gdp_yoy": 8.17890517168803,
     "gap": {
-     "lo60": -0.8790603965910577,
-     "median": 0.17366927261878118,
-     "hi60": 1.2436544937553666
+     "lo60": -0.8791846695514778,
+     "median": 0.17627716728122778,
+     "hi60": 1.2436993261662797
     },
     "potential_yoy": {
-     "lo60": 5.429417161888478,
-     "median": 6.064033390157988,
-     "hi60": 6.693253535519716
+     "lo60": 5.428728747844116,
+     "median": 6.064034370722879,
+     "hi60": 6.69277755521207
     },
-    "hp_gap": 0.06012484534085161,
-    "hp_potential_yoy": 6.081112282787672
+    "hp_gap": 0.060125170976562003,
+    "hp_potential_yoy": 6.081118114833089
    },
    {
     "quarter": "2011Q1",
     "gdp_yoy": 8.010940245137363,
     "gap": {
-     "lo60": -0.8012765026184296,
-     "median": 0.20247411069192367,
-     "hi60": 1.2692197821374984
+     "lo60": -0.8011237291036195,
+     "median": 0.20247142477933266,
+     "hi60": 1.268514120347163
     },
     "potential_yoy": {
-     "lo60": 5.396551036786787,
-     "median": 6.027598720361652,
-     "hi60": 6.655547420574021
+     "lo60": 5.397040539828231,
+     "median": 6.027185033750925,
+     "hi60": 6.655430573052309
     },
-    "hp_gap": 0.11846838578094321,
-    "hp_potential_yoy": 6.008568344929699
+    "hp_gap": 0.11846605255777831,
+    "hp_potential_yoy": 6.008575979889656
    },
    {
     "quarter": "2011Q2",
     "gdp_yoy": 5.434206421089357,
     "gap": {
-     "lo60": -1.2052291583810526,
-     "median": -0.23409914285321065,
-     "hi60": 0.8290722612926402
+     "lo60": -1.2052347620022827,
+     "median": -0.23497168335802598,
+     "hi60": 0.8289996559977681
     },
     "potential_yoy": {
-     "lo60": 5.289364181175233,
-     "median": 5.927977096310883,
-     "hi60": 6.549077497539884
+     "lo60": 5.289569057302833,
+     "median": 5.9277166222616415,
+     "hi60": 6.550406350914545
     },
-    "hp_gap": -0.2998117974316301,
-    "hp_potential_yoy": 5.925451745760938
+    "hp_gap": -0.299817391301076,
+    "hp_potential_yoy": 5.925461422454418
    },
    {
     "quarter": "2011Q3",
     "gdp_yoy": 5.5878029064670045,
     "gap": {
-     "lo60": -0.996211396928038,
-     "median": -0.07147233273713027,
-     "hi60": 0.9979941532831185
+     "lo60": -0.9961567591061339,
+     "median": -0.07089002175371206,
+     "hi60": 1.0012401628929186
     },
     "potential_yoy": {
-     "lo60": 5.209904938458749,
-     "median": 5.8564289040181166,
-     "hi60": 6.451796630361378
+     "lo60": 5.2089484764811465,
+     "median": 5.8568291255618306,
+     "hi60": 6.452454472146883
     },
-    "hp_gap": -0.10057984533887065,
-    "hp_potential_yoy": 5.832083565014045
+    "hp_gap": -0.10058936144309882,
+    "hp_potential_yoy": 5.832095525084696
    },
    {
     "quarter": "2011Q4",
     "gdp_yoy": 5.6689180166781625,
     "gap": {
-     "lo60": -0.9034636440374015,
-     "median": -0.007621934286362375,
-     "hi60": 1.076558308509221
+     "lo60": -0.9032090247252653,
+     "median": -0.004086321214003874,
+     "hi60": 1.0764346249524357
     },
     "potential_yoy": {
-     "lo60": 5.126936950237996,
-     "median": 5.779451676726467,
-     "hi60": 6.356762224174964
+     "lo60": 5.126795180262161,
+     "median": 5.779454391433092,
+     "hi60": 6.35675065572259
     },
-    "hp_gap": 0.0005650079244787776,
-    "hp_potential_yoy": 5.728477854094535
+    "hp_gap": 0.000550851691969001,
+    "hp_potential_yoy": 5.7284923359627555
    },
    {
     "quarter": "2012Q1",
     "gdp_yoy": 5.907069498768124,
     "gap": {
-     "lo60": -0.5051168058003893,
-     "median": 0.3570760894741625,
-     "hi60": 1.444944286724558
+     "lo60": -0.5051169759673028,
+     "median": 0.3570053506665545,
+     "hi60": 1.4396503145551396
     },
     "potential_yoy": {
-     "lo60": 5.039543028357366,
-     "median": 5.674202019467316,
-     "hi60": 6.271681538221083
+     "lo60": 5.039548174579795,
+     "median": 5.6742593463937965,
+     "hi60": 6.271720398358411
     },
-    "hp_gap": 0.4110418955526711,
-    "hp_potential_yoy": 5.614495988996396
+    "hp_gap": 0.41102233094102303,
+    "hp_potential_yoy": 5.614513220384879
    },
    {
     "quarter": "2012Q2",
     "gdp_yoy": 5.977669558853677,
     "gap": {
-     "lo60": -0.7594643802878636,
-     "median": 0.11910131045124217,
-     "hi60": 1.2305579446616777
+     "lo60": -0.7589041711536992,
+     "median": 0.12222431843565573,
+     "hi60": 1.2295149662381846
     },
     "potential_yoy": {
-     "lo60": 4.91509781077134,
-     "median": 5.559601581905099,
-     "hi60": 6.146448291251045
+     "lo60": 4.9147170414372345,
+     "median": 5.559683125213837,
+     "hi60": 6.14645333110484
     },
-    "hp_gap": 0.18789564060625707,
-    "hp_potential_yoy": 5.48996212081579
+    "hp_gap": 0.18786985785573052,
+    "hp_potential_yoy": 5.48998230969687
    },
    {
     "quarter": "2012Q3",
     "gdp_yoy": 6.729811512119795,
     "gap": {
-     "lo60": 0.2868649160139288,
-     "median": 1.1586296765455018,
-     "hi60": 2.3049287878777704
+     "lo60": 0.28482759037942756,
+     "median": 1.159036114109199,
+     "hi60": 2.3007842079895013
     },
     "potential_yoy": {
-     "lo60": 4.812822676186852,
-     "median": 5.429416561216499,
-     "hi60": 6.012661273719733
+     "lo60": 4.812841511047372,
+     "median": 5.429445161365834,
+     "hi60": 6.012885090274268
     },
-    "hp_gap": 1.2743484076886489,
-    "hp_potential_yoy": 5.354883259092276
+    "hp_gap": 1.2743155677580944,
+    "hp_potential_yoy": 5.354906582918602
    },
    {
     "quarter": "2012Q4",
     "gdp_yoy": 5.207985958206336,
     "gap": {
-     "lo60": -0.9844016362458659,
-     "median": -0.10413688340190674,
-     "hi60": 1.0796847906033245
+     "lo60": -0.9847516193239697,
+     "median": -0.1034579970746563,
+     "hi60": 1.0787167637507538
     },
     "potential_yoy": {
-     "lo60": 4.6503431617611115,
-     "median": 5.238685407213097,
-     "hi60": 5.8295031857561295
+     "lo60": 4.650193466103156,
+     "median": 5.239269152068005,
+     "hi60": 5.829286420064409
     },
-    "hp_gap": -0.0010202643827597058,
-    "hp_potential_yoy": 5.209571230513575
+    "hp_gap": -0.001061013701473712,
+    "hp_potential_yoy": 5.209597823599779
    },
    {
     "quarter": "2013Q1",
     "gdp_yoy": 4.8953513323895095,
     "gap": {
-     "lo60": -0.7185257037102474,
-     "median": 0.1609793972592115,
-     "hi60": 1.3333052073281584
+     "lo60": -0.7190208365470879,
+     "median": 0.16241087380217323,
+     "hi60": 1.3363066982870808
     },
     "potential_yoy": {
-     "lo60": 4.483941925199678,
-     "median": 5.059234855110162,
-     "hi60": 5.627527809169942
+     "lo60": 4.484063230886477,
+     "median": 5.058178931030284,
+     "hi60": 5.628957795314818
     },
-    "hp_gap": 0.2511960360172907,
-    "hp_potential_yoy": 5.05519719192489
+    "hp_gap": 0.2511465324596429,
+    "hp_potential_yoy": 5.05522713087089
    },
    {
     "quarter": "2013Q2",
     "gdp_yoy": 6.27277971505373,
     "gap": {
-     "lo60": 0.6102299586231766,
-     "median": 1.4626737224205044,
-     "hi60": 2.6375720928366264
+     "lo60": 0.6101264042232742,
+     "median": 1.463230489892112,
+     "hi60": 2.638803249198965
     },
     "potential_yoy": {
-     "lo60": 4.330811259108851,
-     "median": 4.894379916552566,
-     "hi60": 5.443890309736663
+     "lo60": 4.330779819836062,
+     "median": 4.893935365152856,
+     "hi60": 5.443822533695812
     },
-    "hp_gap": 1.567744046284588,
-    "hp_potential_yoy": 4.892931309375399
+    "hp_gap": 1.5676849764629424,
+    "hp_potential_yoy": 4.892964596446518
    },
    {
     "quarter": "2013Q3",
     "gdp_yoy": 5.110194943199758,
     "gap": {
-     "lo60": 0.7497607261841496,
-     "median": 1.598802130878994,
-     "hi60": 2.7722718612345036
+     "lo60": 0.7485185018760604,
+     "median": 1.598160882969296,
+     "hi60": 2.770234714366053
     },
     "potential_yoy": {
-     "lo60": 4.112355308342467,
-     "median": 4.659975240443146,
-     "hi60": 5.2119876621482035
+     "lo60": 4.11234163267618,
+     "median": 4.659727143833038,
+     "hi60": 5.211979615219161
     },
-    "hp_gap": 1.6606995056365577,
-    "hp_potential_yoy": 4.723843845251849
+    "hp_gap": 1.660630121291888,
+    "hp_potential_yoy": 4.723880389665965
    },
    {
     "quarter": "2013Q4",
     "gdp_yoy": 6.368764376096578,
     "gap": {
-     "lo60": 0.9799288356216039,
-     "median": 1.824920631068835,
-     "hi60": 2.976484024843967
+     "lo60": 0.9792134832736338,
+     "median": 1.824186485833252,
+     "hi60": 2.978140244525912
     },
     "potential_yoy": {
-     "lo60": 3.894483189806124,
-     "median": 4.447518108803138,
-     "hi60": 4.995305796607773
+     "lo60": 3.8949425241847164,
+     "median": 4.449082953448169,
+     "hi60": 4.99476487407419
     },
-    "hp_gap": 1.8178766445182646,
-    "hp_potential_yoy": 4.549867467195554
+    "hp_gap": 1.8177962980762459,
+    "hp_potential_yoy": 4.549907064318859
    },
    {
     "quarter": "2014Q1",
     "gdp_yoy": 4.87201301480809,
     "gap": {
-     "lo60": 0.05713042452093765,
-     "median": 0.8855917857304121,
-     "hi60": 2.0005365848298426
+     "lo60": 0.057516728327163966,
+     "median": 0.8846004703408425,
+     "hi60": 1.9949999119747197
     },
     "potential_yoy": {
-     "lo60": 3.620625530450434,
-     "median": 4.140281880992916,
-     "hi60": 4.707592243155159
+     "lo60": 3.620965938772315,
+     "median": 4.141068881848355,
+     "hi60": 4.7089180261331425
     },
-    "hp_gap": 0.7500327385414494,
-    "hp_potential_yoy": 4.373176312283931
+    "hp_gap": 0.7499409264773931,
+    "hp_potential_yoy": 4.37321862079034
    },
    {
     "quarter": "2014Q2",
     "gdp_yoy": 2.1713292214160447,
     "gap": {
-     "lo60": -1.0005489983151163,
-     "median": -0.16695880578868127,
-     "hi60": 0.9007939668223571
+     "lo60": -1.0023708695838194,
+     "median": -0.16694295862384934,
+     "hi60": 0.8997575374549344
     },
     "potential_yoy": {
-     "lo60": 3.2924432311717284,
-     "median": 3.8405262023012483,
-     "hi60": 4.410238838849773
+     "lo60": 3.291747329357986,
+     "median": 3.84024336442792,
+     "hi60": 4.408733445284861
     },
-    "hp_gap": -0.45800806046167963,
-    "hp_potential_yoy": 4.197081328162312
+    "hp_gap": -0.4581116474062128,
+    "hp_potential_yoy": 4.1971258452852
    },
    {
     "quarter": "2014Q3",
     "gdp_yoy": 1.7400765740994757,
     "gap": {
-     "lo60": -1.062829452616188,
-     "median": -0.2429227342951208,
-     "hi60": 0.7892203679423806
+     "lo60": -1.0615018111606331,
+     "median": -0.24264744095125934,
+     "hi60": 0.7915100064868967
     },
     "potential_yoy": {
-     "lo60": 3.0741955700178094,
-     "median": 3.604452442333809,
-     "hi60": 4.201076188747675
+     "lo60": 3.074167889314549,
+     "median": 3.605066803088107,
+     "hi60": 4.2007131321062845
     },
-    "hp_gap": -0.6244291556790813,
-    "hp_potential_yoy": 4.025205235415115
+    "hp_gap": -0.6245445751139869,
+    "hp_potential_yoy": 4.0252512705053505
    },
    {
     "quarter": "2014Q4",
     "gdp_yoy": 0.8983647639317951,
     "gap": {
-     "lo60": -1.4820066285411484,
-     "median": -0.6618692440833911,
-     "hi60": 0.3562981110650988
+     "lo60": -1.483299399853331,
+     "median": -0.6618696871759084,
+     "hi60": 0.35690665717420444
     },
     "potential_yoy": {
-     "lo60": 2.903908004295636,
-     "median": 3.4319353640603367,
-     "hi60": 4.037321186161399
+     "lo60": 2.9038027163223887,
+     "median": 3.432416524487053,
+     "hi60": 4.039608657700865
     },
-    "hp_gap": -1.1436632511085918,
-    "hp_potential_yoy": 3.8599046595586515
+    "hp_gap": -1.143790244253296,
+    "hp_potential_yoy": 3.859951306261337
    },
    {
     "quarter": "2015Q1",
     "gdp_yoy": 1.9649929210399932,
     "gap": {
-     "lo60": -1.2952239914722212,
-     "median": -0.4947837525146497,
-     "hi60": 0.5017322872541177
+     "lo60": -1.29285321339853,
+     "median": -0.4928648850320769,
+     "hi60": 0.503986201762064
     },
     "potential_yoy": {
-     "lo60": 2.8447708005227925,
-     "median": 3.3840824819113777,
-     "hi60": 3.9800889228859893
+     "lo60": 2.845230934050096,
+     "median": 3.38582385915106,
+     "hi60": 3.9780199982886644
     },
-    "hp_gap": -0.9870823611147443,
-    "hp_potential_yoy": 3.702108020696187
+    "hp_gap": -0.9872202806609494,
+    "hp_potential_yoy": 3.7021541281783357
    },
    {
     "quarter": "2015Q2",
     "gdp_yoy": 3.293150275480002,
     "gap": {
-     "lo60": -1.0296205049849048,
-     "median": -0.22949619429903123,
-     "hi60": 0.7306466531531899
+     "lo60": -1.029351985781568,
+     "median": -0.22919486388286714,
+     "hi60": 0.73153330105215
     },
     "potential_yoy": {
-     "lo60": 2.8506791235796753,
-     "median": 3.3837762942175686,
-     "hi60": 3.9666244641818595
+     "lo60": 2.8509212157457116,
+     "median": 3.3844106522064976,
+     "hi60": 3.966002902835953
     },
-    "hp_gap": -0.7157505614784441,
-    "hp_potential_yoy": 3.5508927764967666
+    "hp_gap": -0.7158982922198902,
+    "hp_potential_yoy": 3.5509369202936796
    },
    {
     "quarter": "2015Q3",
     "gdp_yoy": 3.0105899813163433,
     "gap": {
-     "lo60": -1.3793485063675235,
-     "median": -0.567587236423833,
-     "hi60": 0.34747170470782324
+     "lo60": -1.3736369516961984,
+     "median": -0.5699635357153738,
+     "hi60": 0.34754994740510525
     },
     "potential_yoy": {
-     "lo60": 2.855914886412802,
-     "median": 3.394384124944395,
-     "hi60": 3.9444183048442487
+     "lo60": 2.855643540674464,
+     "median": 3.3937812607755404,
+     "hi60": 3.9434368598284437
     },
-    "hp_gap": -1.0180898620562857,
-    "hp_potential_yoy": 3.4042506876935477
+    "hp_gap": -1.0182457346882074,
+    "hp_potential_yoy": 3.404291140890564
    },
    {
     "quarter": "2015Q4",
     "gdp_yoy": 4.414516951424048,
     "gap": {
-     "lo60": -0.44288157630112435,
-     "median": 0.33470190669970634,
-     "hi60": 1.2516043816934144
+     "lo60": -0.44195699723809395,
+     "median": 0.3349753376261333,
+     "hi60": 1.2521482971423217
     },
     "potential_yoy": {
-     "lo60": 2.9027641848108034,
-     "median": 3.4470003431109717,
-     "hi60": 3.990016603504728
+     "lo60": 2.904753790118275,
+     "median": 3.4466454867682614,
+     "hi60": 3.9890814055981085
     },
-    "hp_gap": 0.010841274358426745,
-    "hp_potential_yoy": 3.2600124259570293
+    "hp_gap": 0.010679575570748057,
+    "hp_potential_yoy": 3.260047131600004
    },
    {
     "quarter": "2016Q1",
     "gdp_yoy": 4.454296044384364,
     "gap": {
-     "lo60": -0.23005941744645497,
-     "median": 0.5626206209072961,
-     "hi60": 1.4897903615375079
+     "lo60": -0.22986387485161683,
+     "median": 0.562859616510309,
+     "hi60": 1.4813191215740533
     },
     "potential_yoy": {
-     "lo60": 2.9077467667983457,
-     "median": 3.4341147289992477,
-     "hi60": 3.9820000290145803
+     "lo60": 2.909254743819929,
+     "median": 3.4344440651277637,
+     "hi60": 3.9813312152261466
     },
-    "hp_gap": 0.35145105825313294,
-    "hp_potential_yoy": 3.1157626250164867
+    "hp_gap": 0.35128659289489406,
+    "hp_potential_yoy": 3.1157891708285206
    },
    {
     "quarter": "2016Q2",
     "gdp_yoy": 3.821455993134805,
     "gap": {
-     "lo60": -0.5518365434220412,
-     "median": 0.22627486064266122,
-     "hi60": 1.1681205866941127
+     "lo60": -0.5526987880912202,
+     "median": 0.22765654960880966,
+     "hi60": 1.1624326418025717
     },
     "potential_yoy": {
-     "lo60": 2.842983772975731,
-     "median": 3.3881729522865953,
-     "hi60": 3.9212305086824473
+     "lo60": 2.8472722524250913,
+     "median": 3.3883943899789983,
+     "hi60": 3.921568738959104
     },
-    "hp_gap": 0.13589794772769892,
-    "hp_potential_yoy": 2.969807483928662
+    "hp_gap": 0.13573462029603434,
+    "hp_potential_yoy": 2.9698230806188803
    },
    {
     "quarter": "2016Q3",
     "gdp_yoy": 4.311956685129417,
     "gap": {
-     "lo60": -0.3738579683542412,
-     "median": 0.41544964517026983,
-     "hi60": 1.334601336828064
+     "lo60": -0.3705302266449051,
+     "median": 0.41370520593284255,
+     "hi60": 1.334392016918764
     },
     "potential_yoy": {
-     "lo60": 2.8021838321996713,
-     "median": 3.328276843410208,
-     "hi60": 3.87000593048615
+     "lo60": 2.802249194582555,
+     "median": 3.3280807709035116,
+     "hi60": 3.869848369174997
     },
-    "hp_gap": 0.4725770379370715,
-    "hp_potential_yoy": 2.8212897851360594
+    "hp_gap": 0.4724197006319173,
+    "hp_potential_yoy": 2.821291249809292
    },
    {
     "quarter": "2016Q4",
     "gdp_yoy": 2.9737280387607825,
     "gap": {
-     "lo60": -0.6851885368225794,
-     "median": 0.10205127120013913,
-     "hi60": 1.0349166038241497
+     "lo60": -0.6839987211285006,
+     "median": 0.10205064688989296,
+     "hi60": 1.036472989333379
     },
     "potential_yoy": {
-     "lo60": 2.673280577197829,
-     "median": 3.196371362603145,
-     "hi60": 3.7367423025752946
+     "lo60": 2.6729702649632143,
+     "median": 3.1962273308200793,
+     "hi60": 3.73678807251581
     },
-    "hp_gap": 0.3146847217199138,
-    "hp_potential_yoy": 2.6698845913992955
+    "hp_gap": 0.31453927652364655,
+    "hp_potential_yoy": 2.669868337807884
    },
    {
     "quarter": "2017Q1",
     "gdp_yoy": 2.4743310850053604,
     "gap": {
-     "lo60": -0.8775230446952264,
-     "median": -0.07833463915358152,
-     "hi60": 0.8593879130996358
+     "lo60": -0.8772374127792318,
+     "median": -0.08117150707755627,
+     "hi60": 0.8670507804439695
     },
     "potential_yoy": {
-     "lo60": 2.5742716694065164,
-     "median": 3.112404298835031,
-     "hi60": 3.6504336424461146
+     "lo60": 2.5750535131534433,
+     "median": 3.1116173161185543,
+     "hi60": 3.6517771066428395
     },
-    "hp_gap": 0.30958351096842307,
-    "hp_potential_yoy": 2.5161986322900702
+    "hp_gap": 0.3094570079811092,
+    "hp_potential_yoy": 2.516160669919145
    },
    {
     "quarter": "2017Q2",
     "gdp_yoy": 2.5942741996693712,
     "gap": {
-     "lo60": -1.0385431091787722,
-     "median": -0.22488451936294496,
-     "hi60": 0.707945477670592
+     "lo60": -1.0416677871968658,
+     "median": -0.22534278511488992,
+     "hi60": 0.7122856993241854
     },
     "potential_yoy": {
-     "lo60": 2.509219750784223,
-     "median": 3.0466843088047426,
-     "hi60": 3.6091035050096716
+     "lo60": 2.5130157979302115,
+     "median": 3.0469515232020967,
+     "hi60": 3.608402804950902
     },
-    "hp_gap": 0.3691436078618153,
-    "hp_potential_yoy": 2.361028539535255
+    "hp_gap": 0.369044336204297,
+    "hp_potential_yoy": 2.3609644837611086
    },
    {
     "quarter": "2017Q3",
     "gdp_yoy": 2.6614198217964713,
     "gap": {
-     "lo60": -0.7619178711074709,
-     "median": 0.0807349367723873,
-     "hi60": 1.0498531419125363
+     "lo60": -0.7611926107859743,
+     "median": 0.0842475821490325,
+     "hi60": 1.0496047970070321
     },
     "potential_yoy": {
-     "lo60": 2.4468498465106223,
-     "median": 3.003622502479061,
-     "hi60": 3.5631257467466186
+     "lo60": 2.4449781093739147,
+     "median": 3.0049273849019755,
+     "hi60": 3.5652077217045646
     },
-    "hp_gap": 0.9288520820880422,
-    "hp_potential_yoy": 2.2051447776455007
+    "hp_gap": 0.9287896489668128,
+    "hp_potential_yoy": 2.2050498734615758
    },
    {
     "quarter": "2017Q4",
     "gdp_yoy": 2.206169907075264,
     "gap": {
-     "lo60": -1.501646576587609,
-     "median": -0.6366363466742087,
-     "hi60": 0.35352011002632994
+     "lo60": -1.5015653379461582,
+     "median": -0.634597349619753,
+     "hi60": 0.3550882735556119
     },
     "potential_yoy": {
-     "lo60": 2.3857408274591307,
-     "median": 2.96444543775101,
-     "hi60": 3.525432017845151
+     "lo60": 2.3867682679006066,
+     "median": 2.963324438641962,
+     "hi60": 3.526014042986162
     },
-    "hp_gap": 0.4713910391258196,
-    "hp_potential_yoy": 2.049463589669358
+    "hp_gap": 0.47137643187716094,
+    "hp_potential_yoy": 2.0493327517217494
    },
    {
     "quarter": "2018Q1",
     "gdp_yoy": 3.3691654019723956,
     "gap": {
-     "lo60": -0.537965070726159,
-     "median": 0.35734381002930604,
-     "hi60": 1.4048118074796094
+     "lo60": -0.5375140086664941,
+     "median": 0.3616368503093099,
+     "hi60": 1.403299537671228
     },
     "potential_yoy": {
-     "lo60": 2.326076079027962,
-     "median": 2.9353085716251144,
-     "hi60": 3.5286949600683784
+     "lo60": 2.3272625276016696,
+     "median": 2.935219172965162,
+     "hi60": 3.527124252217527
     },
-    "hp_gap": 1.7835625223813167,
-    "hp_potential_yoy": 1.8951863905595019
+    "hp_gap": 1.7836081474927141,
+    "hp_potential_yoy": 1.8950142624607906
    },
    {
     "quarter": "2018Q2",
     "gdp_yoy": 5.39114704579697,
     "gap": {
-     "lo60": 1.31608656342778,
-     "median": 2.259901747052936,
-     "hi60": 3.3779448741689975
+     "lo60": 1.3193579394393056,
+     "median": 2.261391940613521,
+     "hi60": 3.3671213153710142
     },
     "potential_yoy": {
-     "lo60": 2.2657216276076726,
-     "median": 2.9003560055468824,
-     "hi60": 3.531224465747028
+     "lo60": 2.261424404812942,
+     "median": 2.899539798795331,
+     "hi60": 3.530856914743754
     },
-    "hp_gap": 4.016678116942558,
-    "hp_potential_yoy": 1.7436125367162276
+    "hp_gap": 4.0167978091819805,
+    "hp_potential_yoy": 1.7433935728192864
    },
    {
     "quarter": "2018Q3",
     "gdp_yoy": 2.3965791898242514,
     "gap": {
-     "lo60": -1.3042249249925588,
-     "median": -0.31278562020372647,
-     "hi60": 0.814971912539568
+     "lo60": -1.3015685191929152,
+     "median": -0.30782757833856067,
+     "hi60": 0.8147121041276479
     },
     "potential_yoy": {
-     "lo60": 2.156668634309517,
-     "median": 2.8045914251908926,
-     "hi60": 3.4617311987763517
+     "lo60": 2.1598917997469016,
+     "median": 2.80739456017443,
+     "hi60": 3.458935190640432
     },
-    "hp_gap": 1.7284686504913225,
-    "hp_potential_yoy": 1.5969626214209711
+    "hp_gap": 1.728677644391155,
+    "hp_potential_yoy": 1.5966911943999094
    },
    {
     "quarter": "2018Q4",
     "gdp_yoy": 4.304646916345746,
     "gap": {
-     "lo60": -0.10799213260806928,
-     "median": 0.9455109620250823,
-     "hi60": 2.141274265134553
+     "lo60": -0.10801686327163224,
+     "median": 0.9488534420216865,
+     "hi60": 2.130805572358213
     },
     "potential_yoy": {
-     "lo60": 2.0700683444190875,
-     "median": 2.734168719486547,
-     "hi60": 3.388528788788335
+     "lo60": 2.0698267467847016,
+     "median": 2.7300423951465973,
+     "hi60": 3.387247556265629
     },
-    "hp_gap": 3.3163010084485904,
-    "hp_potential_yoy": 1.459736947022975
+    "hp_gap": 3.3166158634983276,
+    "hp_potential_yoy": 1.4594074847245793
    },
    {
     "quarter": "2019Q1",
     "gdp_yoy": 2.62809186586378,
     "gap": {
-     "lo60": -0.7043273130083432,
-     "median": 0.39714375874984853,
-     "hi60": 1.637122124301414
+     "lo60": -0.7060800038083016,
+     "median": 0.39642406019163445,
+     "hi60": 1.6282114963818917
     },
     "potential_yoy": {
-     "lo60": 1.9561343197833139,
-     "median": 2.6277671658859845,
-     "hi60": 3.2617908874789463
+     "lo60": 1.95677747920422,
+     "median": 2.629422917902275,
+     "hi60": 3.256914708181739
     },
-    "hp_gap": 3.074718812018773,
-    "hp_potential_yoy": 1.336935576226324
+    "hp_gap": 3.075157282043847,
+    "hp_potential_yoy": 1.3365427313126474
    },
    {
     "quarter": "2019Q2",
     "gdp_yoy": 1.1535528345816601,
     "gap": {
-     "lo60": -0.21150403661217748,
-     "median": 0.9651801006725691,
-     "hi60": 2.21727295807209
+     "lo60": -0.2072434481410255,
+     "median": 0.9658589527056165,
+     "hi60": 2.2146900701122383
     },
     "potential_yoy": {
-     "lo60": 1.8353935245710546,
-     "median": 2.503593959243176,
-     "hi60": 3.1559672976394726
+     "lo60": 1.8372110610443997,
+     "median": 2.5053202568839197,
+     "hi60": 3.1491436701741806
     },
-    "hp_gap": 3.934894311057633,
-    "hp_potential_yoy": 1.2353366404665849
+    "hp_gap": 3.935475147435227,
+    "hp_potential_yoy": 1.2348754963284136
    },
    {
     "quarter": "2019Q3",
     "gdp_yoy": 3.338870307003617,
     "gap": {
-     "lo60": -0.5619121567837283,
-     "median": 0.6662530195355885,
-     "hi60": 1.9601437288514263
+     "lo60": -0.5600643244866204,
+     "median": 0.667534605976698,
+     "hi60": 1.9483167264873829
     },
     "potential_yoy": {
-     "lo60": 1.7430717182296576,
-     "median": 2.4049538203373686,
-     "hi60": 3.06363827656578
+     "lo60": 1.7414681107983598,
+     "median": 2.405311130916516,
+     "hi60": 3.060777933727468
     },
-    "hp_gap": 3.9048137136337573,
-    "hp_potential_yoy": 1.1625252438611824
+    "hp_gap": 3.905556391248865,
+    "hp_potential_yoy": 1.161991560145907
    },
    {
     "quarter": "2019Q4",
     "gdp_yoy": 1.8301988440621244,
     "gap": {
-     "lo60": -0.7285010670329937,
-     "median": 0.5426941151993105,
-     "hi60": 1.8676548410502172
+     "lo60": -0.7233879271635942,
+     "median": 0.5335337006144982,
+     "hi60": 1.8448896639703438
     },
     "potential_yoy": {
-     "lo60": 1.6377297815854035,
-     "median": 2.281736606221557,
-     "hi60": 2.974419266113637
+     "lo60": 1.6381667514946456,
+     "median": 2.2826980957526075,
+     "hi60": 2.9744319377680317
     },
-    "hp_gap": 4.020464476861207,
-    "hp_potential_yoy": 1.1260353756495078
+    "hp_gap": 4.021388831084096,
+    "hp_potential_yoy": 1.1254258764763563
    },
    {
     "quarter": "2020Q1",
     "gdp_yoy": -3.554837999853362,
     "gap": {
-     "lo60": -6.64825294194352,
-     "median": -5.295510471258808,
-     "hi60": -3.9330854104330664
+     "lo60": -6.6475232712627985,
+     "median": -5.290827103949027,
+     "hi60": -3.9313819055265404
     },
     "potential_yoy": {
-     "lo60": 1.4895105465172036,
-     "median": 2.1826710816385457,
-     "hi60": 2.9144909380825994
+     "lo60": 1.4928132965461374,
+     "median": 2.184568196555915,
+     "hi60": 2.917955264796865
     },
-    "hp_gap": -1.6148804285694496,
-    "hp_potential_yoy": 1.1347612407348606
+    "hp_gap": -1.6137546660572752,
+    "hp_potential_yoy": 1.1340739482477602
    },
    {
     "quarter": "2020Q2",
     "gdp_yoy": -35.53751337261269,
     "gap": {
-     "lo60": -37.939845145106844,
-     "median": -36.55869861863982,
-     "hi60": -35.13553325466255
+     "lo60": -37.940793878236946,
+     "median": -36.56115193252958,
+     "hi60": -35.13198960005438
     },
     "potential_yoy": {
-     "lo60": 1.3044709439807778,
-     "median": 2.030042454513932,
-     "hi60": 2.7932734225812967
+     "lo60": 1.3055951845349683,
+     "median": 2.034451428064699,
+     "hi60": 2.796587694026175
     },
-    "hp_gap": -32.80065620774349,
-    "hp_potential_yoy": 1.198037146188426
+    "hp_gap": -32.799309986670096,
+    "hp_potential_yoy": 1.1972717614926296
    },
    {
     "quarter": "2020Q3",
     "gdp_yoy": -9.118194343391679,
     "gap": {
-     "lo60": -11.691945406759306,
-     "median": -10.255422269464134,
-     "hi60": -8.845399149065997
+     "lo60": -11.678489848525441,
+     "median": -10.251612900316672,
+     "hi60": -8.83916576620154
     },
     "potential_yoy": {
-     "lo60": 1.1096329087577033,
-     "median": 1.8391915002669066,
-     "hi60": 2.596142237590766
+     "lo60": 1.1117675131140459,
+     "median": 1.8398468884140584,
+     "hi60": 2.599996260090029
     },
-    "hp_gap": -6.535647029314077,
-    "hp_potential_yoy": 1.322266399556156
+    "hp_gap": -6.534062684419041,
+    "hp_potential_yoy": 1.3214247322762276
    },
    {
     "quarter": "2020Q4",
     "gdp_yoy": -1.6342284243994527,
     "gap": {
-     "lo60": -4.110134413009473,
-     "median": -2.687484987211974,
-     "hi60": -1.2600194969358642
+     "lo60": -4.0965719271930086,
+     "median": -2.683409082589037,
+     "hi60": -1.260224755323088
     },
     "potential_yoy": {
-     "lo60": 0.887743313043984,
-     "median": 1.6097357777160823,
-     "hi60": 2.3652465214142016
+     "lo60": 0.892866629479795,
+     "median": 1.6097852868492737,
+     "hi60": 2.3733224743969004
     },
-    "hp_gap": 0.895343463151903,
-    "hp_potential_yoy": 1.4908925893098512
+    "hp_gap": 0.8971813707296405,
+    "hp_potential_yoy": 1.4899790359550025
    },
    {
     "quarter": "2021Q1",
     "gdp_yoy": 4.1767437978016915,
     "gap": {
-     "lo60": -3.9125495480035624,
-     "median": -2.474909057388686,
-     "hi60": -1.063750610980014
+     "lo60": -3.9116735511581733,
+     "median": -2.471724490348606,
+     "hi60": -1.0737038280028157
     },
     "potential_yoy": {
-     "lo60": 0.6599143977240147,
-     "median": 1.4001412003746054,
-     "hi60": 2.212525501998471
+     "lo60": 0.6574334064739106,
+     "median": 1.401407513253048,
+     "hi60": 2.217740439276713
     },
-    "hp_gap": 0.8810293532749256,
-    "hp_potential_yoy": 1.6808340159573163
+    "hp_gap": 0.8831330457810509,
+    "hp_potential_yoy": 1.6798560859633653
    },
    {
     "quarter": "2021Q2",
     "gdp_yoy": 35.421923452646524,
     "gap": {
-     "lo60": -3.8103734390409953,
-     "median": -2.363466815402603,
-     "hi60": -0.9844195580646099
+     "lo60": -3.8070572815925514,
+     "median": -2.367249018481516,
+     "hi60": -0.9903782073648922
     },
     "potential_yoy": {
-     "lo60": 0.48747804728418487,
-     "median": 1.2557365185549543,
-     "hi60": 2.064335224511797
+     "lo60": 0.4891453219357118,
+     "median": 1.2584372130199881,
+     "hi60": 2.059481479410124
     },
-    "hp_gap": 0.7542114655295791,
-    "hp_potential_yoy": 1.8670557793734588
+    "hp_gap": 0.7565887999028291,
+    "hp_potential_yoy": 1.8660246660735993
    },
    {
     "quarter": "2021Q3",
     "gdp_yoy": 10.978225457527742,
     "gap": {
-     "lo60": -1.9065730589943086,
-     "median": -0.4320971129093323,
-     "hi60": 0.8908220058611733
+     "lo60": -1.8977945726633603,
+     "median": -0.4376381327834906,
+     "hi60": 0.9129524171384674
     },
     "potential_yoy": {
-     "lo60": 0.4429581793601301,
-     "median": 1.2222732416096278,
-     "hi60": 2.0122582666530433
+     "lo60": 0.430563870773085,
+     "median": 1.2247449883298032,
+     "hi60": 2.00752963084542
     },
-    "hp_gap": 2.4164955051676316,
-    "hp_potential_yoy": 2.026082923046033
+    "hp_gap": 2.419148658231279,
+    "hp_potential_yoy": 2.025014114877422
    },
    {
     "quarter": "2021Q4",
     "gdp_yoy": 3.27900890738988,
     "gap": {
-     "lo60": -1.9288497149673731,
-     "median": -0.49083114965117147,
-     "hi60": 0.7182555280231554
+     "lo60": -1.9488505367397466,
+     "median": -0.49427777469531975,
+     "hi60": 0.7401709120735636
     },
     "potential_yoy": {
-     "lo60": 0.435670800668413,
-     "median": 1.1829955488478845,
-     "hi60": 1.942138263530524
+     "lo60": 0.4320442418803396,
+     "median": 1.1816179294988842,
+     "hi60": 1.9401568662804038
     },
-    "hp_gap": 2.018940087784813,
-    "hp_potential_yoy": 2.15541228275697
+    "hp_gap": 2.0218640704119935,
+    "hp_potential_yoy": 2.154326207707527
    },
    {
     "quarter": "2022Q1",
     "gdp_yoy": 3.8490673536744,
     "gap": {
-     "lo60": -1.1465098541930727,
-     "median": 0.27111086987622457,
-     "hi60": 1.4427572647702165
+     "lo60": -1.1418859035358306,
+     "median": 0.2675866840556864,
+     "hi60": 1.45770135800417
     },
     "potential_yoy": {
-     "lo60": 0.4879128021712859,
-     "median": 1.2006770186891345,
-     "hi60": 1.9291037034496186
+     "lo60": 0.48683611071896854,
+     "median": 1.202231764864564,
+     "hi60": 1.9268138081296005
     },
-    "hp_gap": 2.4719609235760345,
-    "hp_potential_yoy": 2.258135783373291
+    "hp_gap": 2.47514192246922,
+    "hp_potential_yoy": 2.2570584769862307
    },
    {
     "quarter": "2022Q2",
     "gdp_yoy": 3.6096196238149787,
     "gap": {
-     "lo60": -1.2046721176014217,
-     "median": 0.16788330695385412,
-     "hi60": 1.3076674047691994
+     "lo60": -1.2063412038498424,
+     "median": 0.17800292030119635,
+     "hi60": 1.3037724182994226
     },
     "potential_yoy": {
-     "lo60": 0.47269709673309995,
-     "median": 1.175026795624376,
-     "hi60": 1.9026393926367748
+     "lo60": 0.4740243986292626,
+     "median": 1.176554516788542,
+     "hi60": 1.9035317995112564
     },
-    "hp_gap": 2.0257834916924367,
-    "hp_potential_yoy": 2.338047597652121
+    "hp_gap": 2.0291970418943492,
+    "hp_potential_yoy": 2.3370113818234586
    },
    {
     "quarter": "2022Q3",
     "gdp_yoy": 1.9356654477071515,
     "gap": {
-     "lo60": -0.8910516489665952,
-     "median": 0.45909526858713434,
-     "hi60": 1.5140044126636896
+     "lo60": -0.8893919456101682,
+     "median": 0.46525525681943236,
+     "hi60": 1.5032833607268459
     },
     "potential_yoy": {
-     "lo60": 0.45499381770182484,
-     "median": 1.1479021254707504,
-     "hi60": 1.8650933009281745
+     "lo60": 0.44735228011481926,
+     "median": 1.154348554230296,
+     "hi60": 1.8561192557051527
     },
-    "hp_gap": 1.9522247222923852,
-    "hp_potential_yoy": 2.399936230582398
+    "hp_gap": 1.9558337190619568,
+    "hp_potential_yoy": 2.398980386876474
    },
    {
     "quarter": "2022Q4",
     "gdp_yoy": 1.8603754288769778,
     "gap": {
-     "lo60": -1.0331286456741506,
-     "median": 0.3168884783589192,
-     "hi60": 1.3216230126478425
+     "lo60": -1.0340324945022072,
+     "median": 0.31548411796325126,
+     "hi60": 1.3077316021199759
     },
     "potential_yoy": {
-     "lo60": 0.467826213609942,
-     "median": 1.1321467873819984,
-     "hi60": 1.840823494149663
+     "lo60": 0.4703689915983433,
+     "median": 1.138943172263339,
+     "hi60": 1.8436508973573382
     },
-    "hp_gap": 1.4299305969918805,
-    "hp_potential_yoy": 2.4493849196699102
+    "hp_gap": 1.4336831623343187,
+    "hp_potential_yoy": 2.4485563369546526
    },
    {
     "quarter": "2023Q1",
     "gdp_yoy": 0.056140706369433246,
     "gap": {
-     "lo60": -2.0416021393249593,
-     "median": -0.7039105291962642,
-     "hi60": 0.24013626537648683
+     "lo60": -2.0258130728539525,
+     "median": -0.695827520656735,
+     "hi60": 0.24305499932556834
     },
     "potential_yoy": {
-     "lo60": 0.41858882183296375,
-     "median": 1.1067472696472578,
-     "hi60": 1.8039208980543664
+     "lo60": 0.42053743812593897,
+     "median": 1.1069478641181831,
+     "hi60": 1.809498579782212
     },
-    "hp_gap": 0.036414896765109006,
-    "hp_potential_yoy": 2.4916867331803587
+    "hp_gap": 0.04024212380932113,
+    "hp_potential_yoy": 2.491040505029332
    },
    {
     "quarter": "2023Q2",
     "gdp_yoy": -0.308930246080763,
     "gap": {
-     "lo60": -2.5443335134772496,
-     "median": -1.2295626123517422,
-     "hi60": -0.31848547773288344
+     "lo60": -2.528858847293713,
+     "median": -1.2218518699742162,
+     "hi60": -0.3140840394633869
     },
     "potential_yoy": {
-     "lo60": 0.48906439691359094,
-     "median": 1.1836771161899833,
-     "hi60": 1.853308101411949
+     "lo60": 0.48099286026649696,
+     "median": 1.191711527985376,
+     "hi60": 1.8547882019592647
     },
-    "hp_gap": -0.8149133628367053,
-    "hp_potential_yoy": 2.531766608448379
+    "hp_gap": -0.8110997551907531,
+    "hp_potential_yoy": 2.5313665510043393
    },
    {
     "quarter": "2023Q3",
     "gdp_yoy": -0.7148681447072249,
     "gap": {
-     "lo60": -2.7926271448822715,
-     "median": -1.5103259182405964,
-     "hi60": -0.6386972244631572
+     "lo60": -2.80042214764012,
+     "median": -1.495798137560655,
+     "hi60": -0.6296450824961537
     },
     "potential_yoy": {
-     "lo60": 0.6544734624923877,
-     "median": 1.3315196389899029,
-     "hi60": 1.9843550000593044
+     "lo60": 0.6554782067116776,
+     "median": 1.3257662858148933,
+     "hi60": 1.982872504135912
     },
-    "hp_gap": -1.3356706889558154,
-    "hp_potential_yoy": 2.5730272665409757
+    "hp_gap": -1.3319807480547752,
+    "hp_potential_yoy": 2.572946322409507
    },
    {
     "quarter": "2023Q4",
     "gdp_yoy": -0.34167325518274083,
     "gap": {
-     "lo60": -2.7831835858931755,
-     "median": -1.5359013514399749,
-     "hi60": -0.710603844638399
+     "lo60": -2.796650495022186,
+     "median": -1.53269581099471,
+     "hi60": -0.7011624074306381
     },
     "potential_yoy": {
-     "lo60": 0.9281629042207442,
-     "median": 1.5507093595891774,
-     "hi60": 2.191834037200306
+     "lo60": 0.9271749344132787,
+     "median": 1.5516915058063887,
+     "hi60": 2.1878453080163127
     },
-    "hp_gap": -1.5288386511817862,
-    "hp_potential_yoy": 2.617095992990926
+    "hp_gap": -1.5254065741232807,
+    "hp_potential_yoy": 2.6174164812748586
    },
    {
     "quarter": "2024Q1",
     "gdp_yoy": 1.4936246778729583,
     "gap": {
-     "lo60": -2.322694599683973,
-     "median": -1.0872297771250032,
-     "hi60": -0.2966781712714234
+     "lo60": -2.2942657577316368,
+     "median": -1.0986627343851296,
+     "hi60": -0.29233928044600344
     },
     "potential_yoy": {
-     "lo60": 1.324173690382986,
-     "median": 1.91133284241414,
-     "hi60": 2.481599967504235
+     "lo60": 1.319803446842934,
+     "median": 1.912231564806234,
+     "hi60": 2.480735835774658
     },
-    "hp_gap": -1.133505564060215,
-    "hp_potential_yoy": 2.6635451386982822
+    "hp_gap": -1.1304920039060562,
+    "hp_potential_yoy": 2.6643588055883356
    },
    {
     "quarter": "2024Q2",
     "gdp_yoy": 3.8378038707255655,
     "gap": {
-     "lo60": -0.8339780317322947,
-     "median": 0.29907417043318674,
-     "hi60": 1.0645283919942816
+     "lo60": -0.821499049608883,
+     "median": 0.308647981872582,
+     "hi60": 1.0657257975805354
     },
     "potential_yoy": {
-     "lo60": 1.7416958477254412,
-     "median": 2.3045703077178814,
-     "hi60": 2.869175963985981
+     "lo60": 1.7386599841030148,
+     "median": 2.306523441824311,
+     "hi60": 2.870681346015272
     },
-    "hp_gap": 0.3127926841061708,
-    "hp_potential_yoy": 2.7100978237826894
+    "hp_gap": 0.3151984732821802,
+    "hp_potential_yoy": 2.7115056422526322
    },
    {
     "quarter": "2024Q3",
     "gdp_yoy": 3.9725966317655548,
     "gap": {
-     "lo60": -1.1943509639975671,
-     "median": -0.14092616161383376,
-     "hi60": 0.6010907583413428
+     "lo60": -1.1922311287533376,
+     "median": -0.14431626736472936,
+     "hi60": 0.6040505157323879
     },
     "potential_yoy": {
-     "lo60": 1.9825262107142863,
-     "median": 2.575274048940855,
-     "hi60": 3.1369152428035707
+     "lo60": 1.9724681834420608,
+     "median": 2.577989156449462,
+     "hi60": 3.1333404312976203
     },
-    "hp_gap": -0.1168200252668612,
-    "hp_potential_yoy": 2.7537459680766005
+    "hp_gap": -0.11524174563010092,
+    "hp_potential_yoy": 2.7558576293408805
    },
    {
     "quarter": "2024Q4",
     "gdp_yoy": 4.336668622735942,
     "gap": {
-     "lo60": -1.0769873855105287,
-     "median": -0.05598082351468747,
-     "hi60": 0.6563088768261424
+     "lo60": -1.0565414326263636,
+     "median": -0.06426744513316862,
+     "hi60": 0.6557367559889826
     },
     "potential_yoy": {
-     "lo60": 2.205891137559002,
-     "median": 2.7954849164890447,
-     "hi60": 3.372548584981769
+     "lo60": 2.196439939315451,
+     "median": 2.8003927132625677,
+     "hi60": 3.3653698492021706
     },
-    "hp_gap": 0.01564366386196525,
-    "hp_potential_yoy": 2.792186307692191
+    "hp_gap": 0.016142707293056446,
+    "hp_potential_yoy": 2.795119341319605
    },
    {
     "quarter": "2025Q1",
     "gdp_yoy": 3.9396458757375967,
     "gap": {
-     "lo60": -1.0679847588698066,
-     "median": -0.14886571680335692,
-     "hi60": 0.5449812429991654
+     "lo60": -1.0638022739801272,
+     "median": -0.1494255894072012,
+     "hi60": 0.5489380459101086
     },
     "potential_yoy": {
-     "lo60": 2.3325689463468735,
-     "median": 2.9367481331637464,
-     "hi60": 3.477715766786241
+     "lo60": 2.3241030459819285,
+     "median": 2.9378694563200725,
+     "hi60": 3.4764729532607364
     },
-    "hp_gap": -0.017737048729259186,
-    "hp_potential_yoy": 2.823877360406641
+    "hp_gap": -0.018601942700570362,
+    "hp_potential_yoy": 2.827755814532111
    },
    {
     "quarter": "2025Q2",
     "gdp_yoy": 2.8256544091805154,
     "gap": {
-     "lo60": -0.7910253856969576,
-     "median": 0.06409101455403743,
-     "hi60": 0.7471386543497832
+     "lo60": -0.7786861106015748,
+     "median": 0.050605241400376144,
+     "hi60": 0.7564399694939766
     },
     "potential_yoy": {
-     "lo60": 2.404676962348913,
-     "median": 2.9981357011547516,
-     "hi60": 3.53154095700761
+     "lo60": 2.4034956079726273,
+     "median": 2.988610465955503,
+     "hi60": 3.535502946046245
     },
-    "hp_gap": 0.2902041478432693,
-    "hp_potential_yoy": 2.848242945443417
+    "hp_gap": 0.2876573288403961,
+    "hp_potential_yoy": 2.8531955536222995
    },
    {
     "quarter": "2025Q3",
     "gdp_yoy": 3.469986922914586,
     "gap": {
-     "lo60": -0.6060954484501052,
-     "median": 0.1701466093891213,
-     "hi60": 0.8463746979186456
+     "lo60": -0.5997595991315391,
+     "median": 0.16649721573469378,
+     "hi60": 0.8812833895613045
     },
     "potential_yoy": {
-     "lo60": 2.499218233079046,
-     "median": 3.08314103247028,
-     "hi60": 3.5999829529690035
+     "lo60": 2.4972851109059775,
+     "median": 3.0660205911132152,
+     "hi60": 3.5924542664211914
     },
-    "hp_gap": 0.48776266029926774,
-    "hp_potential_yoy": 2.865404237348457
+    "hp_gap": 0.4831831827618771,
+    "hp_potential_yoy": 2.871561994522608
    },
    {
     "quarter": "2025Q4",
     "gdp_yoy": 3.3284318905637065,
     "gap": {
-     "lo60": -0.6158628913953179,
-     "median": 0.10845517442487562,
-     "hi60": 0.7941091123730987
+     "lo60": -0.6125571991021387,
+     "median": 0.10810219063500881,
+     "hi60": 0.7983225566743848
     },
     "potential_yoy": {
-     "lo60": 2.5221793651254756,
-     "median": 3.094088590921956,
-     "hi60": 3.5914016047054704
+     "lo60": 2.517380445203571,
+     "median": 3.08580489270571,
+     "hi60": 3.583807502953096
     },
-    "hp_gap": 0.46860726159275146,
-    "hp_potential_yoy": 2.8754682928329203
+    "hp_gap": 0.4616132379062492,
+    "hp_potential_yoy": 2.8829613599505137
    },
    {
     "quarter": "2026Q1",
     "gdp_yoy": 3.4948785836249954,
     "gap": {
-     "lo60": -0.5029647571898295,
-     "median": 0.20519345792888544,
-     "hi60": 0.8989188313033095
+     "lo60": -0.4989950651881826,
+     "median": 0.18930874428053812,
+     "hi60": 0.9041065876614994
     },
     "potential_yoy": {
-     "lo60": 2.514667772746634,
-     "median": 3.0734761422725114,
-     "hi60": 3.5802864727914314
+     "lo60": 2.518711750575858,
+     "median": 3.060550636921562,
+     "hi60": 3.5780148745284808
     },
-    "hp_gap": 0.5982215021090269,
-    "hp_potential_yoy": 2.8789200327867093
+    "hp_gap": 0.5884027527204125,
+    "hp_potential_yoy": 2.8878738882040125
    },
    {
     "quarter": "2026Q2",
     "gdp_yoy": 2.8637406972629833,
     "gap": {
-     "lo60": -0.824885934714257,
-     "median": -0.09742774885103245,
-     "hi60": 0.6243126906708313
+     "lo60": -0.8073669637677994,
+     "median": -0.1060969803519356,
+     "hi60": 0.593965305527627
     },
     "potential_yoy": {
-     "lo60": 2.4168805156862163,
-     "median": 2.969770871220021,
-     "hi60": 3.493384231659684
+     "lo60": 2.407945908435886,
+     "median": 2.9596617108545615,
+     "hi60": 3.4897124113934295
     },
-    "hp_gap": 0.27741736475809375,
-    "hp_potential_yoy": 2.876527480348159
+    "hp_gap": 0.26433978944101,
+    "hp_potential_yoy": 2.8870582366623694
    },
    {
     "quarter": "2026Q3",
     "gdp_yoy": 3.040817561660333,
     "gap": {
-     "lo60": -0.5177752895774573,
-     "median": 0.2627485017970912,
-     "hi60": 1.0409466411433643
+     "lo60": -0.48702845420161783,
+     "median": 0.25647905220102984,
+     "hi60": 0.9996437303589119
     },
     "potential_yoy": {
-     "lo60": 2.3430888668927765,
-     "median": 2.904258436981422,
-     "hi60": 3.4921005637672806
+     "lo60": 2.3424210853582283,
+     "median": 2.914191600874574,
+     "hi60": 3.4717504791531155
     },
-    "hp_gap": 0.659136589209993,
-    "hp_potential_yoy": 2.869443632749608
+    "hp_gap": 0.6423483037826827,
+    "hp_potential_yoy": 2.8816524406395274
    }
   ],
   "forecast": [
@@ -4378,145 +4148,145 @@
     "quarter": "2027Q1",
     "h": 1,
     "gdp_yoy": {
-     "lo60": 1.6910300677128367,
-     "median": 2.786397273979105,
-     "hi60": 4.004553273437706
+     "lo60": 1.6798360298205353,
+     "median": 2.807738680530292,
+     "hi60": 3.912930604819578
     },
     "gap": {
-     "lo60": -0.7834104267407381,
-     "median": 0.2808309592907108,
-     "hi60": 1.2786962744804897
+     "lo60": -0.8326706505366473,
+     "median": 0.24260977373057813,
+     "hi60": 1.3185889790848253
     },
     "potential_yoy": {
-     "lo60": 2.002705381895794,
-     "median": 2.7504750095037025,
-     "hi60": 3.498480511566504
+     "lo60": 1.9989965004023362,
+     "median": 2.7524671343712726,
+     "hi60": 3.4897876557194194
     }
    },
    {
     "quarter": "2027Q2",
     "h": 2,
     "gdp_yoy": {
-     "lo60": 1.2679275114680881,
-     "median": 2.569724236713114,
-     "hi60": 3.8032812226393165
+     "lo60": 1.1776495905866344,
+     "median": 2.405796931458326,
+     "hi60": 3.7333364866093235
     },
     "gap": {
-     "lo60": -1.31150668046389,
-     "median": -0.14625630516434285,
-     "hi60": 0.9010469255166754
+     "lo60": -1.3966724444358987,
+     "median": -0.2727003801861656,
+     "hi60": 0.7981928096824505
     },
     "potential_yoy": {
-     "lo60": 1.821883409706834,
-     "median": 2.6447524121213064,
-     "hi60": 3.5078194337821516
+     "lo60": 1.8083542956465863,
+     "median": 2.6683153747226243,
+     "hi60": 3.477443071288917
     }
    },
    {
     "quarter": "2027Q3",
     "h": 3,
     "gdp_yoy": {
-     "lo60": 0.8359906616588436,
-     "median": 2.1876847295346806,
-     "hi60": 3.6407783966342335
+     "lo60": 0.81740452893896,
+     "median": 2.254449590655099,
+     "hi60": 3.6492041447595085
     },
     "gap": {
-     "lo60": -1.1623611521402382,
-     "median": -0.022959377729080188,
-     "hi60": 0.9857227218766185
+     "lo60": -1.1897393796600226,
+     "median": -0.0869854912646133,
+     "hi60": 1.006991454039736
     },
     "potential_yoy": {
-     "lo60": 1.6289743387677391,
-     "median": 2.5763665883356452,
-     "hi60": 3.536722700471864
+     "lo60": 1.6400328452823487,
+     "median": 2.587620412679371,
+     "hi60": 3.539175844350939
     }
    },
    {
     "quarter": "2027Q4",
     "h": 4,
     "gdp_yoy": {
-     "lo60": 0.5911317628651442,
-     "median": 2.112019576444254,
-     "hi60": 3.6687063878436237
+     "lo60": 0.7277265197600196,
+     "median": 2.1809849965790136,
+     "hi60": 3.627220674324694
     },
     "gap": {
-     "lo60": -1.4538596340909407,
-     "median": -0.1747730121485347,
-     "hi60": 1.0670542836870938
+     "lo60": -1.3908084165893797,
+     "median": -0.09069311457972162,
+     "hi60": 1.079190766287957
     },
     "potential_yoy": {
-     "lo60": 1.4456915850536916,
-     "median": 2.5280456738566954,
-     "hi60": 3.6226729357638776
+     "lo60": 1.5073177642513202,
+     "median": 2.537469094075391,
+     "hi60": 3.6175883316700497
     }
    },
    {
     "quarter": "2028Q1",
     "h": 5,
     "gdp_yoy": {
-     "lo60": 0.5175526808840915,
-     "median": 2.112760761401205,
-     "hi60": 3.7929379708505637
+     "lo60": 0.6093545831637132,
+     "median": 2.2617775010066907,
+     "hi60": 3.8283719545469497
     },
     "gap": {
-     "lo60": -1.5107995044403195,
-     "median": -0.1185443498151244,
-     "hi60": 1.2511380381973596
+     "lo60": -1.534528183186694,
+     "median": -0.07023745074150156,
+     "hi60": 1.406034448119364
     },
     "potential_yoy": {
-     "lo60": 1.310770039140198,
-     "median": 2.5405746073824957,
-     "hi60": 3.727915131592227
+     "lo60": 1.3910820688179228,
+     "median": 2.5671923411796342,
+     "hi60": 3.7547090592226606
     }
    },
    {
     "quarter": "2028Q2",
     "h": 6,
     "gdp_yoy": {
-     "lo60": 0.453327169557679,
-     "median": 2.2469676968598833,
-     "hi60": 4.114569897450976
+     "lo60": 0.5963771898066182,
+     "median": 2.4349530772374237,
+     "hi60": 4.092500119426632
     },
     "gap": {
-     "lo60": -1.9462217308754588,
-     "median": -0.46965151146218886,
-     "hi60": 0.9692099826298091
+     "lo60": -2.014089454824898,
+     "median": -0.4415831408867916,
+     "hi60": 0.9364212848088309
     },
     "potential_yoy": {
-     "lo60": 1.2221885382708024,
-     "median": 2.554587901521245,
-     "hi60": 3.923776020878496
+     "lo60": 1.2865595812147603,
+     "median": 2.6367968981222702,
+     "hi60": 3.9186395463189463
     }
    },
    {
     "quarter": "2028Q3",
     "h": 7,
     "gdp_yoy": {
-     "lo60": 0.5241487762724776,
-     "median": 2.4054784085410574,
-     "hi60": 4.330579385653675
+     "lo60": 0.7533057869021833,
+     "median": 2.470004414627738,
+     "hi60": 4.295895361475324
     },
     "gap": {
-     "lo60": -1.2756840563357401,
-     "median": -0.17103008169431178,
-     "hi60": 0.7393575734948629
+     "lo60": -1.223762197428141,
+     "median": -0.15500082436392404,
+     "hi60": 0.7119912371476403
     },
     "potential_yoy": {
-     "lo60": 1.123259513022458,
-     "median": 2.6193266191154407,
-     "hi60": 4.169509854113312
+     "lo60": 1.1817216682395155,
+     "median": 2.723249655868244,
+     "hi60": 4.153811557751078
     }
    }
   ],
   "seconds": {
-   "fit": 37.8,
+   "fit": 39.9,
    "augment": 0.5
   },
-  "run_id": "2026-12-04__231130"
+  "run_id": "2026-12-08__121842"
  },
  "forecast": {
   "model": "BVAR",
-  "origin": "2026-12-04",
+  "origin": "2026-12-08",
   "rows": [
    {
     "h": 0,
@@ -4532,35 +4302,35 @@
    {
     "h": 1,
     "quarter": "2027Q1",
-    "median": 2.78,
-    "lo30": 2.26,
-    "hi30": 3.31,
-    "lo60": 1.63,
-    "hi60": 3.93,
-    "lo90": 0.52,
-    "hi90": 5.02
+    "median": 2.8,
+    "lo30": 2.28,
+    "hi30": 3.33,
+    "lo60": 1.66,
+    "hi60": 3.95,
+    "lo90": 0.54,
+    "hi90": 5.04
    },
    {
     "h": 2,
     "quarter": "2027Q2",
-    "median": 2.46,
-    "lo30": 1.87,
-    "hi30": 3.04,
-    "lo60": 1.18,
-    "hi60": 3.73,
-    "lo90": -0.05,
-    "hi90": 4.95
+    "median": 2.47,
+    "lo30": 1.89,
+    "hi30": 3.05,
+    "lo60": 1.2,
+    "hi60": 3.74,
+    "lo90": -0.04,
+    "hi90": 4.98
    },
    {
     "h": 3,
     "quarter": "2027Q3",
-    "median": 2.2,
-    "lo30": 1.57,
-    "hi30": 2.83,
-    "lo60": 0.82,
-    "hi60": 3.57,
+    "median": 2.21,
+    "lo30": 1.58,
+    "hi30": 2.84,
+    "lo60": 0.83,
+    "hi60": 3.59,
     "lo90": -0.52,
-    "hi90": 4.9
+    "hi90": 4.92
    },
    {
     "h": 4,
@@ -4570,41 +4340,41 @@
     "hi30": 2.8,
     "lo60": 0.61,
     "hi60": 3.61,
-    "lo90": -0.86,
+    "lo90": -0.87,
     "hi90": 5.05
    },
    {
     "h": 5,
     "quarter": "2028Q1",
-    "median": 2.18,
-    "lo30": 1.43,
-    "hi30": 2.93,
-    "lo60": 0.54,
-    "hi60": 3.81,
-    "lo90": -1.06,
+    "median": 2.17,
+    "lo30": 1.42,
+    "hi30": 2.92,
+    "lo60": 0.53,
+    "hi60": 3.8,
+    "lo90": -1.08,
     "hi90": 5.37
    },
    {
     "h": 6,
     "quarter": "2028Q2",
-    "median": 2.33,
-    "lo30": 1.53,
-    "hi30": 3.13,
-    "lo60": 0.56,
-    "hi60": 4.08,
-    "lo90": -1.17,
-    "hi90": 5.76
+    "median": 2.31,
+    "lo30": 1.51,
+    "hi30": 3.12,
+    "lo60": 0.54,
+    "hi60": 4.07,
+    "lo90": -1.2,
+    "hi90": 5.75
    },
    {
     "h": 7,
     "quarter": "2028Q3",
-    "median": 2.51,
-    "lo30": 1.66,
-    "hi30": 3.36,
-    "lo60": 0.64,
-    "hi60": 4.37,
-    "lo90": -1.21,
-    "hi90": 6.15
+    "median": 2.49,
+    "lo30": 1.64,
+    "hi30": 3.34,
+    "lo60": 0.61,
+    "hi60": 4.35,
+    "lo90": -1.23,
+    "hi90": 6.14
    }
   ],
   "scenario": {
@@ -4625,7 +4395,7 @@
    }
   }
  },
- "next_update": "2026-12-08",
+ "next_update": "2026-12-22",
  "charts": {
   "path": {
    "x": [
@@ -5158,7 +4928,7 @@
    "lines": [
     {
      "cls": "ch-line--prev",
-     "label": "Combinación 2026Q3",
+     "label": "Promedio de modelos 2026Q3",
      "segments": [
       [
        [
@@ -5646,128 +5416,64 @@
     },
     {
      "cls": "ch-line--now",
-     "label": "Combinación 2026Q4",
+     "label": "Promedio de modelos 2026Q4",
      "segments": [
       [
        [
-        135,
-        3.446
-       ],
-       [
-        136,
-        3.446
-       ],
-       [
-        137,
-        3.446
-       ],
-       [
-        138,
-        3.446
-       ],
-       [
-        139,
-        3.446
-       ],
-       [
-        140,
-        3.446
-       ],
-       [
-        141,
-        3.446
-       ],
-       [
-        142,
-        3.446
-       ],
-       [
-        143,
-        3.446
-       ],
-       [
-        144,
-        3.446
-       ],
-       [
-        145,
-        3.446
-       ],
-       [
-        146,
-        3.446
-       ],
-       [
-        147,
-        3.446
-       ],
-       [
-        148,
-        3.446
-       ],
-       [
-        149,
-        3.851
-       ],
-       [
-        150,
-        3.851
-       ],
-       [
         151,
-        3.851
+        3.721
        ],
        [
         152,
-        3.851
+        3.721
        ],
        [
         153,
-        3.851
+        3.721
        ],
        [
         154,
-        3.851
+        3.721
        ],
        [
         155,
-        3.851
+        3.721
        ],
        [
         156,
-        3.742
+        3.721
        ],
        [
         157,
-        3.742
+        3.721
        ],
        [
         158,
-        3.742
+        3.721
        ],
        [
         159,
-        3.742
+        3.721
        ],
        [
         160,
-        3.742
+        3.721
        ],
        [
         161,
-        3.742
+        3.721
        ],
        [
         162,
-        3.742
+        3.721
        ],
        [
         163,
-        3.148
+        3.721
        ],
        [
         164,
-        3.148
+        3.721
        ],
        [
         165,
@@ -5819,6 +5525,22 @@
        ],
        [
         177,
+        3.148
+       ],
+       [
+        178,
+        3.148
+       ],
+       [
+        179,
+        3.148
+       ],
+       [
+        180,
+        3.148
+       ],
+       [
+        181,
         3.188
        ]
       ]
@@ -5829,22 +5551,6 @@
      "label": "Último nowcast, mantenido hacia adelante",
      "segments": [
       [
-       [
-        177,
-        3.188
-       ],
-       [
-        178,
-        3.188
-       ],
-       [
-        179,
-        3.188
-       ],
-       [
-        180,
-        3.188
-       ],
        [
         181,
         3.188
@@ -7987,154 +7693,74 @@
      "segments": [
       [
        [
-        135,
-        1.27,
-        4.909
-       ],
-       [
-        136,
-        1.27,
-        4.909
-       ],
-       [
-        137,
-        1.27,
-        4.909
-       ],
-       [
-        138,
-        1.27,
-        4.909
-       ],
-       [
-        139,
-        1.27,
-        4.909
-       ],
-       [
-        140,
-        1.27,
-        4.909
-       ],
-       [
-        141,
-        1.27,
-        4.909
-       ],
-       [
-        142,
-        1.27,
-        4.909
-       ],
-       [
-        143,
-        1.27,
-        4.909
-       ],
-       [
-        144,
-        1.27,
-        4.909
-       ],
-       [
-        145,
-        1.27,
-        4.909
-       ],
-       [
-        146,
-        1.27,
-        4.909
-       ],
-       [
-        147,
-        1.27,
-        4.909
-       ],
-       [
-        148,
-        1.27,
-        4.909
-       ],
-       [
-        149,
-        2.049,
-        5.231
-       ],
-       [
-        150,
-        2.049,
-        5.231
-       ],
-       [
         151,
-        2.049,
-        5.231
+        1.919,
+        5.101
        ],
        [
         152,
-        2.049,
-        5.231
+        1.919,
+        5.101
        ],
        [
         153,
-        2.049,
-        5.231
+        1.919,
+        5.101
        ],
        [
         154,
-        2.049,
-        5.231
+        1.919,
+        5.101
        ],
        [
         155,
-        2.049,
-        5.231
+        1.919,
+        5.101
        ],
        [
         156,
-        1.94,
-        5.122
+        1.919,
+        5.101
        ],
        [
         157,
-        1.94,
-        5.122
+        1.919,
+        5.101
        ],
        [
         158,
-        1.94,
-        5.122
+        1.919,
+        5.101
        ],
        [
         159,
-        1.94,
-        5.122
+        1.919,
+        5.101
        ],
        [
         160,
-        1.94,
-        5.122
+        1.919,
+        5.101
        ],
        [
         161,
-        1.94,
-        5.122
+        1.919,
+        5.101
        ],
        [
         162,
-        1.94,
-        5.122
+        1.919,
+        5.101
        ],
        [
         163,
-        1.346,
-        4.528
+        1.919,
+        5.101
        ],
        [
         164,
-        1.346,
-        4.528
+        1.919,
+        5.101
        ],
        [
         165,
@@ -8198,6 +7824,26 @@
        ],
        [
         177,
+        1.346,
+        4.528
+       ],
+       [
+        178,
+        1.346,
+        4.528
+       ],
+       [
+        179,
+        1.346,
+        4.528
+       ],
+       [
+        180,
+        1.346,
+        4.528
+       ],
+       [
+        181,
         1.386,
         4.568
        ]
@@ -8211,154 +7857,74 @@
      "segments": [
       [
        [
-        135,
-        2.333,
-        4.195
-       ],
-       [
-        136,
-        2.333,
-        4.195
-       ],
-       [
-        137,
-        2.333,
-        4.195
-       ],
-       [
-        138,
-        2.333,
-        4.195
-       ],
-       [
-        139,
-        2.333,
-        4.195
-       ],
-       [
-        140,
-        2.333,
-        4.195
-       ],
-       [
-        141,
-        2.333,
-        4.195
-       ],
-       [
-        142,
-        2.333,
-        4.195
-       ],
-       [
-        143,
-        2.333,
-        4.195
-       ],
-       [
-        144,
-        2.333,
-        4.195
-       ],
-       [
-        145,
-        2.333,
-        4.195
-       ],
-       [
-        146,
-        2.333,
-        4.195
-       ],
-       [
-        147,
-        2.333,
-        4.195
-       ],
-       [
-        148,
-        2.333,
-        4.195
-       ],
-       [
-        149,
-        2.929,
-        4.557
-       ],
-       [
-        150,
-        2.929,
-        4.557
-       ],
-       [
         151,
-        2.929,
-        4.557
+        2.799,
+        4.427
        ],
        [
         152,
-        2.929,
-        4.557
+        2.799,
+        4.427
        ],
        [
         153,
-        2.929,
-        4.557
+        2.799,
+        4.427
        ],
        [
         154,
-        2.929,
-        4.557
+        2.799,
+        4.427
        ],
        [
         155,
-        2.929,
-        4.557
+        2.799,
+        4.427
        ],
        [
         156,
-        2.82,
-        4.448
+        2.799,
+        4.427
        ],
        [
         157,
-        2.82,
-        4.448
+        2.799,
+        4.427
        ],
        [
         158,
-        2.82,
-        4.448
+        2.799,
+        4.427
        ],
        [
         159,
-        2.82,
-        4.448
+        2.799,
+        4.427
        ],
        [
         160,
-        2.82,
-        4.448
+        2.799,
+        4.427
        ],
        [
         161,
-        2.82,
-        4.448
+        2.799,
+        4.427
        ],
        [
         162,
-        2.82,
-        4.448
+        2.799,
+        4.427
        ],
        [
         163,
-        2.226,
-        3.854
+        2.799,
+        4.427
        ],
        [
         164,
-        2.226,
-        3.854
+        2.799,
+        4.427
        ],
        [
         165,
@@ -8422,6 +7988,26 @@
        ],
        [
         177,
+        2.226,
+        3.854
+       ],
+       [
+        178,
+        2.226,
+        3.854
+       ],
+       [
+        179,
+        2.226,
+        3.854
+       ],
+       [
+        180,
+        2.226,
+        3.854
+       ],
+       [
+        181,
         2.266,
         3.894
        ]
@@ -8435,154 +8021,74 @@
      "segments": [
       [
        [
-        135,
-        2.936,
-        3.789
-       ],
-       [
-        136,
-        2.936,
-        3.789
-       ],
-       [
-        137,
-        2.936,
-        3.789
-       ],
-       [
-        138,
-        2.936,
-        3.789
-       ],
-       [
-        139,
-        2.936,
-        3.789
-       ],
-       [
-        140,
-        2.936,
-        3.789
-       ],
-       [
-        141,
-        2.936,
-        3.789
-       ],
-       [
-        142,
-        2.936,
-        3.789
-       ],
-       [
-        143,
-        2.936,
-        3.789
-       ],
-       [
-        144,
-        2.936,
-        3.789
-       ],
-       [
-        145,
-        2.936,
-        3.789
-       ],
-       [
-        146,
-        2.936,
-        3.789
-       ],
-       [
-        147,
-        2.936,
-        3.789
-       ],
-       [
-        148,
-        2.936,
-        3.789
-       ],
-       [
-        149,
-        3.429,
-        4.174
-       ],
-       [
-        150,
-        3.429,
-        4.174
-       ],
-       [
         151,
-        3.429,
-        4.174
+        3.299,
+        4.044
        ],
        [
         152,
-        3.429,
-        4.174
+        3.299,
+        4.044
        ],
        [
         153,
-        3.429,
-        4.174
+        3.299,
+        4.044
        ],
        [
         154,
-        3.429,
-        4.174
+        3.299,
+        4.044
        ],
        [
         155,
-        3.429,
-        4.174
+        3.299,
+        4.044
        ],
        [
         156,
-        3.32,
-        4.065
+        3.299,
+        4.044
        ],
        [
         157,
-        3.32,
-        4.065
+        3.299,
+        4.044
        ],
        [
         158,
-        3.32,
-        4.065
+        3.299,
+        4.044
        ],
        [
         159,
-        3.32,
-        4.065
+        3.299,
+        4.044
        ],
        [
         160,
-        3.32,
-        4.065
+        3.299,
+        4.044
        ],
        [
         161,
-        3.32,
-        4.065
+        3.299,
+        4.044
        ],
        [
         162,
-        3.32,
-        4.065
+        3.299,
+        4.044
        ],
        [
         163,
-        2.726,
-        3.471
+        3.299,
+        4.044
        ],
        [
         164,
-        2.726,
-        3.471
+        3.299,
+        4.044
        ],
        [
         165,
@@ -8646,6 +8152,26 @@
        ],
        [
         177,
+        2.726,
+        3.471
+       ],
+       [
+        178,
+        2.726,
+        3.471
+       ],
+       [
+        179,
+        2.726,
+        3.471
+       ],
+       [
+        180,
+        2.726,
+        3.471
+       ],
+       [
+        181,
         2.766,
         3.511
        ]
@@ -8655,28 +8181,16 @@
    ],
    "notes": [
     {
-     "i": 149,
-     "y": 3.851,
-     "n": 1,
-     "text": "avance INEI set +0,41"
-    },
-    {
-     "i": 156,
-     "y": 3.742,
-     "n": 2,
-     "text": "encuestas oct, importaciones set, términos de intercambio set −0,11"
-    },
-    {
-     "i": 163,
+     "i": 165,
      "y": 3.148,
-     "n": 3,
-     "text": "industria EE.UU. oct, inversión pública oct, PBI mensual set, PBI trimestral Q3 −0,59"
+     "n": 1,
+     "text": "importaciones set, términos de intercambio set, industria EE.UU. oct, inversión pública oct, PBI mensual set, PBI trimestral Q3 −0,57"
     },
     {
-     "i": 177,
+     "i": 181,
      "y": 3.188,
-     "n": 4,
-     "text": "avance INEI oct +0,04"
+     "n": 2,
+     "text": "avance INEI oct, encuestas nov +0,04"
     }
    ],
    "points": [
@@ -8695,8 +8209,8 @@
      "text": "Publicación 2026Q3"
     },
     {
-     "i": 177,
-     "text": "4 dic"
+     "i": 181,
+     "text": "8 dic"
     },
     {
      "i": 255,
@@ -8705,9 +8219,9 @@
    ],
    "unit": "%",
    "region": {
-    "i": 177
+    "i": 181
    },
-   "aria": "El ciclo completo del nowcast de 2026Q3 y su resultado; luego, el nowcast de 2026Q4 hasta el 4 de diciembre, con bandas al 30%, 60% y 90% en tiempo real, y ese valor mantenido hasta la publicación del PBI."
+   "aria": "El ciclo completo del nowcast de 2026Q3 y su resultado; luego, el nowcast de 2026Q4 hasta el 8 de diciembre, con bandas al 30%, 60% y 90% en pseudo tiempo real, y ese valor mantenido hasta la publicación del PBI."
   },
   "news": {
    "x": [
@@ -8989,10 +8503,6 @@
       "label": "Avance INEI"
      },
      {
-      "key": "surveys",
-      "label": "Encuestas empresariales"
-     },
-     {
       "key": "other",
       "label": "Otros indicadores"
      },
@@ -9003,66 +8513,24 @@
     ],
     "bars": [
      {
-      "i": 14,
+      "i": 30,
       "n": 1,
-      "total": 0.405,
+      "total": -0.573,
       "parts": [
        {
-        "key": "inei_flash",
-        "v": 0.466
-       },
-       {
-        "key": "reest",
-        "v": -0.062
-       }
-      ],
-      "items": [
-       {
-        "label": "Consumo de cemento (avance INEI)",
-        "v": 0.328,
-        "key": "inei_flash"
-       },
-       {
-        "label": "Producción de electricidad (avance INEI)",
-        "v": 0.138,
-        "key": "inei_flash"
-       },
-       {
-        "label": "Reestimación de los modelos",
-        "v": -0.062,
-        "key": "reest"
-       }
-      ]
-     },
-     {
-      "i": 21,
-      "n": 2,
-      "total": -0.109,
-      "parts": [
-       {
-        "key": "surveys",
-        "v": -0.136
+        "key": "gdp_m",
+        "v": -0.587
        },
        {
         "key": "other",
-        "v": 0.028
+        "v": 0.014
        }
       ],
       "items": [
        {
-        "label": "Expectativas del sector a 3 meses",
-        "v": -0.081,
-        "key": "surveys"
-       },
-       {
-        "label": "Expectativas de la economía a 3 meses",
-        "v": -0.07,
-        "key": "surveys"
-       },
-       {
-        "label": "Ventas",
-        "v": 0.029,
-        "key": "surveys"
+        "label": "PBI mensual",
+        "v": -0.587,
+        "key": "gdp_m"
        },
        {
         "label": "Importaciones de insumos",
@@ -9080,38 +8548,15 @@
         "key": "other"
        },
        {
-        "label": "Situación actual del negocio",
-        "v": -0.014,
-        "key": "surveys"
-       },
-       {
-        "label": "Efectos menores (3)",
-        "v": 0.005,
+        "label": "Efectos menores (4)",
+        "v": -0.009,
         "key": "other"
        }
       ]
      },
      {
-      "i": 28,
-      "n": 3,
-      "total": -0.594,
-      "parts": [
-       {
-        "key": "gdp_m",
-        "v": -0.592
-       }
-      ],
-      "items": [
-       {
-        "label": "PBI mensual",
-        "v": -0.592,
-        "key": "gdp_m"
-       }
-      ]
-     },
-     {
-      "i": 42,
-      "n": 4,
+      "i": 46,
+      "n": 2,
       "total": 0.04,
       "parts": [
        {
@@ -9145,8 +8590,8 @@
    },
    "vlines": [
     {
-     "i": 42,
-     "text": "4 dic"
+     "i": 46,
+     "text": "8 dic"
     },
     {
      "i": 120,
@@ -9399,15 +8844,15 @@
        ],
        [
         13,
-        2.78
+        2.8
        ],
        [
         14,
-        2.46
+        2.47
        ],
        [
         15,
-        2.2
+        2.21
        ],
        [
         16,
@@ -9415,15 +8860,15 @@
        ],
        [
         17,
-        2.18
+        2.17
        ],
        [
         18,
-        2.33
+        2.31
        ],
        [
         19,
-        2.51
+        2.49
        ]
       ]
      ]
@@ -9449,38 +8894,38 @@
        ],
        [
         13,
-        0.52,
-        5.02
+        0.54,
+        5.04
        ],
        [
         14,
-        -0.05,
-        4.95
+        -0.04,
+        4.98
        ],
        [
         15,
         -0.52,
-        4.9
+        4.92
        ],
        [
         16,
-        -0.86,
+        -0.87,
         5.05
        ],
        [
         17,
-        -1.06,
+        -1.08,
         5.37
        ],
        [
         18,
-        -1.17,
-        5.76
+        -1.2,
+        5.75
        ],
        [
         19,
-        -1.21,
-        6.15
+        -1.23,
+        6.14
        ]
       ]
      ]
@@ -9504,18 +8949,18 @@
        ],
        [
         13,
-        1.63,
-        3.93
+        1.66,
+        3.95
        ],
        [
         14,
-        1.18,
-        3.73
+        1.2,
+        3.74
        ],
        [
         15,
-        0.82,
-        3.57
+        0.83,
+        3.59
        ],
        [
         16,
@@ -9524,18 +8969,18 @@
        ],
        [
         17,
-        0.54,
-        3.81
+        0.53,
+        3.8
        ],
        [
         18,
-        0.56,
-        4.08
+        0.54,
+        4.07
        ],
        [
         19,
-        0.64,
-        4.37
+        0.61,
+        4.35
        ]
       ]
      ]
@@ -9559,18 +9004,18 @@
        ],
        [
         13,
-        2.26,
-        3.31
+        2.28,
+        3.33
        ],
        [
         14,
-        1.87,
-        3.04
+        1.89,
+        3.05
        ],
        [
         15,
-        1.57,
-        2.83
+        1.58,
+        2.84
        ],
        [
         16,
@@ -9579,18 +9024,18 @@
        ],
        [
         17,
-        1.43,
-        2.93
+        1.42,
+        2.92
        ],
        [
         18,
-        1.53,
-        3.13
+        1.51,
+        3.12
        ],
        [
         19,
-        1.66,
-        3.36
+        1.64,
+        3.34
        ]
       ]
      ]
@@ -9792,7 +9237,7 @@
        [
         3,
         -0.551,
-        2.12
+        2.122
        ],
        [
         4,
@@ -9812,7 +9257,7 @@
        [
         7,
         -0.36,
-        2.688
+        2.687
        ],
        [
         8,
@@ -9821,8 +9266,8 @@
        ],
        [
         9,
-        2.864,
-        6.02
+        2.863,
+        6.021
        ],
        [
         10,
@@ -9832,7 +9277,7 @@
        [
         11,
         1.581,
-        4.807
+        4.809
        ],
        [
         12,
@@ -9846,13 +9291,13 @@
        ],
        [
         14,
-        -0.065,
+        -0.057,
         3.117
        ],
        [
         15,
         -2.276,
-        0.913
+        0.914
        ],
        [
         16,
@@ -9876,7 +9321,7 @@
        ],
        [
         20,
-        0.981,
+        0.98,
         4.474
        ],
        [
@@ -9911,7 +9356,7 @@
        ],
        [
         27,
-        -4.014,
+        -4.016,
         -0.119
        ],
        [
@@ -9946,12 +9391,12 @@
        ],
        [
         34,
-        -3.052,
+        -3.062,
         0.396
        ],
        [
         35,
-        -4.688,
+        -4.687,
         -1.284
        ],
        [
@@ -9966,7 +9411,7 @@
        ],
        [
         38,
-        -3.552,
+        -3.55,
         -0.335
        ],
        [
@@ -9976,12 +9421,12 @@
        ],
        [
         40,
-        -3.008,
+        -3.005,
         -0.024
        ],
        [
         41,
-        -2.506,
+        -2.509,
         0.408
        ],
        [
@@ -9991,7 +9436,7 @@
        ],
        [
         43,
-        -2.357,
+        -2.355,
         0.288
        ],
        [
@@ -10001,12 +9446,12 @@
        ],
        [
         45,
-        -1.709,
+        -1.708,
         0.761
        ],
        [
         46,
-        -2.232,
+        -2.23,
         0.197
        ],
        [
@@ -10016,33 +9461,33 @@
        ],
        [
         48,
-        -2.292,
-        0.028
+        -2.29,
+        0.025
        ],
        [
         49,
         -1.509,
-        0.78
+        0.781
        ],
        [
         50,
-        0.442,
-        2.78
+        0.441,
+        2.781
        ],
        [
         51,
-        0.812,
+        0.814,
         3.23
        ],
        [
         52,
-        0.885,
-        3.314
+        0.884,
+        3.313
        ],
        [
         53,
         2.171,
-        4.665
+        4.667
        ],
        [
         54,
@@ -10051,38 +9496,38 @@
        ],
        [
         55,
-        0.32,
+        0.319,
         2.792
        ],
        [
         56,
-        -2.418,
+        -2.419,
         0.069
        ],
        [
         57,
         -4.126,
-        -1.65
+        -1.652
        ],
        [
         58,
         -3.862,
-        -1.471
+        -1.467
        ],
        [
         59,
         -3.09,
-        -0.72
+        -0.722
        ],
        [
         60,
-        -2.881,
-        -0.59
+        -2.88,
+        -0.592
        ],
        [
         61,
-        -0.802,
-        1.421
+        -0.806,
+        1.423
        ],
        [
         62,
@@ -10107,307 +9552,307 @@
        [
         66,
         -0.996,
-        0.998
+        1.001
        ],
        [
         67,
         -0.903,
-        1.077
+        1.076
        ],
        [
         68,
         -0.505,
-        1.445
+        1.44
        ],
        [
         69,
         -0.759,
-        1.231
+        1.23
        ],
        [
         70,
-        0.287,
-        2.305
+        0.285,
+        2.301
        ],
        [
         71,
-        -0.984,
-        1.08
+        -0.985,
+        1.079
        ],
        [
         72,
         -0.719,
-        1.333
+        1.336
        ],
        [
         73,
         0.61,
-        2.638
+        2.639
        ],
        [
         74,
-        0.75,
-        2.772
+        0.749,
+        2.77
        ],
        [
         75,
-        0.98,
-        2.976
+        0.979,
+        2.978
        ],
        [
         76,
-        0.057,
-        2.001
+        0.058,
+        1.995
        ],
        [
         77,
-        -1.001,
-        0.901
+        -1.002,
+        0.9
        ],
        [
         78,
-        -1.063,
-        0.789
+        -1.062,
+        0.792
        ],
        [
         79,
-        -1.482,
-        0.356
+        -1.483,
+        0.357
        ],
        [
         80,
-        -1.295,
-        0.502
+        -1.293,
+        0.504
        ],
        [
         81,
-        -1.03,
-        0.731
+        -1.029,
+        0.732
        ],
        [
         82,
-        -1.379,
-        0.347
+        -1.374,
+        0.348
        ],
        [
         83,
-        -0.443,
+        -0.442,
         1.252
        ],
        [
         84,
         -0.23,
-        1.49
+        1.481
        ],
        [
         85,
-        -0.552,
-        1.168
+        -0.553,
+        1.162
        ],
        [
         86,
-        -0.374,
-        1.335
+        -0.371,
+        1.334
        ],
        [
         87,
-        -0.685,
-        1.035
+        -0.684,
+        1.036
        ],
        [
         88,
-        -0.878,
-        0.859
+        -0.877,
+        0.867
        ],
        [
         89,
-        -1.039,
-        0.708
+        -1.042,
+        0.712
        ],
        [
         90,
-        -0.762,
+        -0.761,
         1.05
        ],
        [
         91,
         -1.502,
-        0.354
+        0.355
        ],
        [
         92,
         -0.538,
-        1.405
+        1.403
        ],
        [
         93,
-        1.316,
-        3.378
+        1.319,
+        3.367
        ],
        [
         94,
-        -1.304,
+        -1.302,
         0.815
        ],
        [
         95,
         -0.108,
-        2.141
+        2.131
        ],
        [
         96,
-        -0.704,
-        1.637
+        -0.706,
+        1.628
        ],
        [
         97,
-        -0.212,
-        2.217
+        -0.207,
+        2.215
        ],
        [
         98,
-        -0.562,
-        1.96
+        -0.56,
+        1.948
        ],
        [
         99,
-        -0.729,
-        1.868
+        -0.723,
+        1.845
        ],
        [
         100,
         -6.648,
-        -3.933
+        -3.931
        ],
        [
         101,
-        -37.94,
-        -35.136
+        -37.941,
+        -35.132
        ],
        [
         102,
-        -11.692,
-        -8.845
+        -11.678,
+        -8.839
        ],
        [
         103,
-        -4.11,
+        -4.097,
         -1.26
        ],
        [
         104,
-        -3.913,
-        -1.064
+        -3.912,
+        -1.074
        ],
        [
         105,
-        -3.81,
-        -0.984
+        -3.807,
+        -0.99
        ],
        [
         106,
-        -1.907,
-        0.891
+        -1.898,
+        0.913
        ],
        [
         107,
-        -1.929,
-        0.718
+        -1.949,
+        0.74
        ],
        [
         108,
-        -1.147,
-        1.443
+        -1.142,
+        1.458
        ],
        [
         109,
-        -1.205,
-        1.308
+        -1.206,
+        1.304
        ],
        [
         110,
-        -0.891,
-        1.514
+        -0.889,
+        1.503
        ],
        [
         111,
-        -1.033,
-        1.322
+        -1.034,
+        1.308
        ],
        [
         112,
-        -2.042,
-        0.24
+        -2.026,
+        0.243
        ],
        [
         113,
-        -2.544,
-        -0.318
+        -2.529,
+        -0.314
        ],
        [
         114,
-        -2.793,
-        -0.639
+        -2.8,
+        -0.63
        ],
        [
         115,
-        -2.783,
-        -0.711
+        -2.797,
+        -0.701
        ],
        [
         116,
-        -2.323,
-        -0.297
+        -2.294,
+        -0.292
        ],
        [
         117,
-        -0.834,
-        1.065
+        -0.821,
+        1.066
        ],
        [
         118,
-        -1.194,
-        0.601
+        -1.192,
+        0.604
        ],
        [
         119,
-        -1.077,
+        -1.057,
         0.656
        ],
        [
         120,
-        -1.068,
-        0.545
+        -1.064,
+        0.549
        ],
        [
         121,
-        -0.791,
-        0.747
+        -0.779,
+        0.756
        ],
        [
         122,
-        -0.606,
-        0.846
+        -0.6,
+        0.881
        ],
        [
         123,
-        -0.616,
-        0.794
+        -0.613,
+        0.798
        ],
        [
         124,
-        -0.503,
-        0.899
+        -0.499,
+        0.904
        ],
        [
         125,
-        -0.825,
-        0.624
+        -0.807,
+        0.594
        ],
        [
         126,
-        -0.518,
-        1.041
+        -0.487,
+        1.0
        ]
       ]
      ]
@@ -10736,7 +10181,7 @@
        ],
        [
         78,
-        -0.624
+        -0.625
        ],
        [
         79,
@@ -10768,7 +10213,7 @@
        ],
        [
         86,
-        0.473
+        0.472
        ],
        [
         87,
@@ -10776,7 +10221,7 @@
        ],
        [
         88,
-        0.31
+        0.309
        ],
        [
         89,
@@ -10800,11 +10245,11 @@
        ],
        [
         94,
-        1.728
+        1.729
        ],
        [
         95,
-        3.316
+        3.317
        ],
        [
         96,
@@ -10816,87 +10261,87 @@
        ],
        [
         98,
-        3.905
+        3.906
        ],
        [
         99,
-        4.02
+        4.021
        ],
        [
         100,
-        -1.615
+        -1.614
        ],
        [
         101,
-        -32.801
+        -32.799
        ],
        [
         102,
-        -6.536
+        -6.534
        ],
        [
         103,
-        0.895
+        0.897
        ],
        [
         104,
-        0.881
+        0.883
        ],
        [
         105,
-        0.754
+        0.757
        ],
        [
         106,
-        2.416
+        2.419
        ],
        [
         107,
-        2.019
+        2.022
        ],
        [
         108,
-        2.472
+        2.475
        ],
        [
         109,
-        2.026
+        2.029
        ],
        [
         110,
-        1.952
+        1.956
        ],
        [
         111,
-        1.43
+        1.434
        ],
        [
         112,
-        0.036
+        0.04
        ],
        [
         113,
-        -0.815
+        -0.811
        ],
        [
         114,
-        -1.336
+        -1.332
        ],
        [
         115,
-        -1.529
+        -1.525
        ],
        [
         116,
-        -1.134
+        -1.13
        ],
        [
         117,
-        0.313
+        0.315
        ],
        [
         118,
-        -0.117
+        -0.115
        ],
        [
         119,
@@ -10904,35 +10349,35 @@
        ],
        [
         120,
-        -0.018
+        -0.019
        ],
        [
         121,
-        0.29
+        0.288
        ],
        [
         122,
-        0.488
+        0.483
        ],
        [
         123,
-        0.469
+        0.462
        ],
        [
         124,
-        0.598
+        0.588
        ],
        [
         125,
-        0.277
+        0.264
        ],
        [
         126,
-        0.659
+        0.642
        ],
        [
         127,
-        0.636
+        0.615
        ]
       ]
      ]
@@ -10960,11 +10405,11 @@
        ],
        [
         4,
-        0.364
+        0.362
        ],
        [
         5,
-        0.281
+        0.282
        ],
        [
         6,
@@ -10980,7 +10425,7 @@
        ],
        [
         9,
-        4.213
+        4.215
        ],
        [
         10,
@@ -11052,7 +10497,7 @@
        ],
        [
         27,
-        -1.559
+        -1.557
        ],
        [
         28,
@@ -11076,15 +10521,15 @@
        ],
        [
         33,
-        -0.025
+        -0.021
        ],
        [
         34,
-        -0.8
+        -0.798
        ],
        [
         35,
-        -2.44
+        -2.439
        ],
        [
         36,
@@ -11096,7 +10541,7 @@
        ],
        [
         38,
-        -1.431
+        -1.432
        ],
        [
         39,
@@ -11104,11 +10549,11 @@
        ],
        [
         40,
-        -1.098
+        -1.1
        ],
        [
         41,
-        -0.662
+        -0.663
        ],
        [
         42,
@@ -11140,7 +10585,7 @@
        ],
        [
         49,
-        -0.305
+        -0.306
        ],
        [
         50,
@@ -11156,11 +10601,11 @@
        ],
        [
         53,
-        3.408
+        3.407
        ],
        [
         54,
-        3.607
+        3.606
        ],
        [
         55,
@@ -11168,7 +10613,7 @@
        ],
        [
         56,
-        -1.167
+        -1.166
        ],
        [
         57,
@@ -11180,7 +10625,7 @@
        ],
        [
         59,
-        -1.872
+        -1.873
        ],
        [
         60,
@@ -11188,7 +10633,7 @@
        ],
        [
         61,
-        0.365
+        0.366
        ],
        [
         62,
@@ -11196,7 +10641,7 @@
        ],
        [
         63,
-        0.174
+        0.176
        ],
        [
         64,
@@ -11204,7 +10649,7 @@
        ],
        [
         65,
-        -0.234
+        -0.235
        ],
        [
         66,
@@ -11212,7 +10657,7 @@
        ],
        [
         67,
-        -0.008
+        -0.004
        ],
        [
         68,
@@ -11220,7 +10665,7 @@
        ],
        [
         69,
-        0.119
+        0.122
        ],
        [
         70,
@@ -11228,11 +10673,11 @@
        ],
        [
         71,
-        -0.104
+        -0.103
        ],
        [
         72,
-        0.161
+        0.162
        ],
        [
         73,
@@ -11240,15 +10685,15 @@
        ],
        [
         74,
-        1.599
+        1.598
        ],
        [
         75,
-        1.825
+        1.824
        ],
        [
         76,
-        0.886
+        0.885
        ],
        [
         77,
@@ -11264,7 +10709,7 @@
        ],
        [
         80,
-        -0.495
+        -0.493
        ],
        [
         81,
@@ -11272,7 +10717,7 @@
        ],
        [
         82,
-        -0.568
+        -0.57
        ],
        [
         83,
@@ -11284,11 +10729,11 @@
        ],
        [
         85,
-        0.226
+        0.228
        ],
        [
         86,
-        0.415
+        0.414
        ],
        [
         87,
@@ -11296,7 +10741,7 @@
        ],
        [
         88,
-        -0.078
+        -0.081
        ],
        [
         89,
@@ -11304,123 +10749,123 @@
        ],
        [
         90,
-        0.081
+        0.084
        ],
        [
         91,
-        -0.637
+        -0.635
        ],
        [
         92,
-        0.357
+        0.362
        ],
        [
         93,
-        2.26
+        2.261
        ],
        [
         94,
-        -0.313
+        -0.308
        ],
        [
         95,
-        0.946
+        0.949
        ],
        [
         96,
-        0.397
+        0.396
        ],
        [
         97,
-        0.965
+        0.966
        ],
        [
         98,
-        0.666
+        0.668
        ],
        [
         99,
-        0.543
+        0.534
        ],
        [
         100,
-        -5.296
+        -5.291
        ],
        [
         101,
-        -36.559
+        -36.561
        ],
        [
         102,
-        -10.255
+        -10.252
        ],
        [
         103,
-        -2.687
+        -2.683
        ],
        [
         104,
-        -2.475
+        -2.472
        ],
        [
         105,
-        -2.363
+        -2.367
        ],
        [
         106,
-        -0.432
+        -0.438
        ],
        [
         107,
-        -0.491
+        -0.494
        ],
        [
         108,
-        0.271
+        0.268
        ],
        [
         109,
-        0.168
+        0.178
        ],
        [
         110,
-        0.459
+        0.465
        ],
        [
         111,
-        0.317
+        0.315
        ],
        [
         112,
-        -0.704
+        -0.696
        ],
        [
         113,
-        -1.23
+        -1.222
        ],
        [
         114,
-        -1.51
+        -1.496
        ],
        [
         115,
-        -1.536
+        -1.533
        ],
        [
         116,
-        -1.087
+        -1.099
        ],
        [
         117,
-        0.299
+        0.309
        ],
        [
         118,
-        -0.141
+        -0.144
        ],
        [
         119,
-        -0.056
+        -0.064
        ],
        [
         120,
@@ -11428,11 +10873,11 @@
        ],
        [
         121,
-        0.064
+        0.051
        ],
        [
         122,
-        0.17
+        0.166
        ],
        [
         123,
@@ -11440,15 +10885,15 @@
        ],
        [
         124,
-        0.205
+        0.189
        ],
        [
         125,
-        -0.097
+        -0.106
        ],
        [
         126,
-        0.263
+        0.256
        ]
       ]
      ]
@@ -11457,11 +10902,11 @@
    "points": [
     {
      "i": 127,
-     "y": 0.22916370752875537,
-     "lo": -0.7282123830462751,
-     "hi": 1.192741494183657,
+     "y": 0.2402261040317626,
+     "lo": -0.7470111497195828,
+     "hi": 1.1865024583809376,
      "band": "Banda al 60%",
-     "text": "+0,23"
+     "text": "+0,24"
     }
    ],
    "offscale": [
@@ -11675,7 +11120,7 @@
        ],
        [
         7,
-        3.406,
+        3.407,
         4.745
        ],
        [
@@ -11746,7 +11191,7 @@
        [
         21,
         1.677,
-        3.432
+        3.431
        ],
        [
         22,
@@ -11761,7 +11206,7 @@
        [
         24,
         1.87,
-        3.511
+        3.512
        ],
        [
         25,
@@ -11781,7 +11226,7 @@
        [
         28,
         2.68,
-        4.076
+        4.078
        ],
        [
         29,
@@ -11825,7 +11270,7 @@
        ],
        [
         37,
-        4.147,
+        4.146,
         5.455
        ],
        [
@@ -11900,7 +11345,7 @@
        ],
        [
         52,
-        6.166,
+        6.165,
         7.618
        ],
        [
@@ -11915,7 +11360,7 @@
        ],
        [
         55,
-        5.69,
+        5.691,
         7.011
        ],
        [
@@ -11936,16 +11381,16 @@
        [
         59,
         5.246,
-        6.548
+        6.55
        ],
        [
         60,
-        5.325,
+        5.323,
         6.608
        ],
        [
         61,
-        5.422,
+        5.423,
         6.706
        ],
        [
@@ -11961,16 +11406,16 @@
        [
         64,
         5.397,
-        6.656
+        6.655
        ],
        [
         65,
-        5.289,
-        6.549
+        5.29,
+        6.55
        ],
        [
         66,
-        5.21,
+        5.209,
         6.452
        ],
        [
@@ -11996,12 +11441,12 @@
        [
         71,
         4.65,
-        5.83
+        5.829
        ],
        [
         72,
         4.484,
-        5.628
+        5.629
        ],
        [
         73,
@@ -12015,18 +11460,18 @@
        ],
        [
         75,
-        3.894,
+        3.895,
         4.995
        ],
        [
         76,
         3.621,
-        4.708
+        4.709
        ],
        [
         77,
         3.292,
-        4.41
+        4.409
        ],
        [
         78,
@@ -12036,37 +11481,37 @@
        [
         79,
         2.904,
-        4.037
+        4.04
        ],
        [
         80,
         2.845,
-        3.98
+        3.978
        ],
        [
         81,
         2.851,
-        3.967
+        3.966
        ],
        [
         82,
         2.856,
-        3.944
+        3.943
        ],
        [
         83,
-        2.903,
-        3.99
+        2.905,
+        3.989
        ],
        [
         84,
-        2.908,
-        3.982
+        2.909,
+        3.981
        ],
        [
         85,
-        2.843,
-        3.921
+        2.847,
+        3.922
        ],
        [
         86,
@@ -12080,58 +11525,58 @@
        ],
        [
         88,
-        2.574,
-        3.65
+        2.575,
+        3.652
        ],
        [
         89,
-        2.509,
-        3.609
+        2.513,
+        3.608
        ],
        [
         90,
-        2.447,
-        3.563
+        2.445,
+        3.565
        ],
        [
         91,
-        2.386,
-        3.525
+        2.387,
+        3.526
        ],
        [
         92,
-        2.326,
-        3.529
+        2.327,
+        3.527
        ],
        [
         93,
-        2.266,
+        2.261,
         3.531
        ],
        [
         94,
-        2.157,
-        3.462
+        2.16,
+        3.459
        ],
        [
         95,
         2.07,
-        3.389
+        3.387
        ],
        [
         96,
-        1.956,
-        3.262
+        1.957,
+        3.257
        ],
        [
         97,
-        1.835,
-        3.156
+        1.837,
+        3.149
        ],
        [
         98,
-        1.743,
-        3.064
+        1.741,
+        3.061
        ],
        [
         99,
@@ -12140,138 +11585,138 @@
        ],
        [
         100,
-        1.49,
-        2.914
+        1.493,
+        2.918
        ],
        [
         101,
-        1.304,
-        2.793
+        1.306,
+        2.797
        ],
        [
         102,
-        1.11,
-        2.596
+        1.112,
+        2.6
        ],
        [
         103,
-        0.888,
-        2.365
+        0.893,
+        2.373
        ],
        [
         104,
-        0.66,
-        2.213
+        0.657,
+        2.218
        ],
        [
         105,
-        0.487,
-        2.064
+        0.489,
+        2.059
        ],
        [
         106,
-        0.443,
-        2.012
+        0.431,
+        2.008
        ],
        [
         107,
-        0.436,
-        1.942
+        0.432,
+        1.94
        ],
        [
         108,
-        0.488,
-        1.929
+        0.487,
+        1.927
        ],
        [
         109,
-        0.473,
-        1.903
+        0.474,
+        1.904
        ],
        [
         110,
-        0.455,
-        1.865
+        0.447,
+        1.856
        ],
        [
         111,
-        0.468,
-        1.841
+        0.47,
+        1.844
        ],
        [
         112,
-        0.419,
-        1.804
+        0.421,
+        1.809
        ],
        [
         113,
-        0.489,
-        1.853
+        0.481,
+        1.855
        ],
        [
         114,
-        0.654,
-        1.984
+        0.655,
+        1.983
        ],
        [
         115,
-        0.928,
-        2.192
+        0.927,
+        2.188
        ],
        [
         116,
-        1.324,
-        2.482
+        1.32,
+        2.481
        ],
        [
         117,
-        1.742,
-        2.869
+        1.739,
+        2.871
        ],
        [
         118,
-        1.983,
-        3.137
+        1.972,
+        3.133
        ],
        [
         119,
-        2.206,
-        3.373
+        2.196,
+        3.365
        ],
        [
         120,
-        2.333,
-        3.478
+        2.324,
+        3.476
        ],
        [
         121,
-        2.405,
-        3.532
+        2.403,
+        3.536
        ],
        [
         122,
-        2.499,
-        3.6
+        2.497,
+        3.592
        ],
        [
         123,
-        2.522,
-        3.591
+        2.517,
+        3.584
        ],
        [
         124,
-        2.515,
-        3.58
+        2.519,
+        3.578
        ],
        [
         125,
-        2.417,
-        3.493
+        2.408,
+        3.49
        ],
        [
         126,
-        2.343,
-        3.492
+        2.342,
+        3.472
        ]
       ]
      ]
@@ -12560,7 +12005,7 @@
        ],
        [
         68,
-        5.614
+        5.615
        ],
        [
         69,
@@ -12660,7 +12105,7 @@
        ],
        [
         93,
-        1.744
+        1.743
        ],
        [
         94,
@@ -12668,7 +12113,7 @@
        ],
        [
         95,
-        1.46
+        1.459
        ],
        [
         96,
@@ -12680,55 +12125,55 @@
        ],
        [
         98,
-        1.163
+        1.162
        ],
        [
         99,
-        1.126
+        1.125
        ],
        [
         100,
-        1.135
+        1.134
        ],
        [
         101,
-        1.198
+        1.197
        ],
        [
         102,
-        1.322
+        1.321
        ],
        [
         103,
-        1.491
+        1.49
        ],
        [
         104,
-        1.681
+        1.68
        ],
        [
         105,
-        1.867
+        1.866
        ],
        [
         106,
-        2.026
+        2.025
        ],
        [
         107,
-        2.155
+        2.154
        ],
        [
         108,
-        2.258
+        2.257
        ],
        [
         109,
-        2.338
+        2.337
        ],
        [
         110,
-        2.4
+        2.399
        ],
        [
         111,
@@ -12736,11 +12181,11 @@
        ],
        [
         112,
-        2.492
+        2.491
        ],
        [
         113,
-        2.532
+        2.531
        ],
        [
         114,
@@ -12756,47 +12201,47 @@
        ],
        [
         117,
-        2.71
+        2.712
        ],
        [
         118,
-        2.754
+        2.756
        ],
        [
         119,
-        2.792
+        2.795
        ],
        [
         120,
-        2.824
+        2.828
        ],
        [
         121,
-        2.848
+        2.853
        ],
        [
         122,
-        2.865
+        2.872
        ],
        [
         123,
-        2.875
+        2.883
        ],
        [
         124,
-        2.879
+        2.888
        ],
        [
         125,
-        2.877
+        2.887
        ],
        [
         126,
-        2.869
+        2.882
        ],
        [
         127,
-        2.859
+        2.873
        ]
       ]
      ]
@@ -12812,7 +12257,7 @@
        ],
        [
         1,
-        4.999
+        5.0
        ],
        [
         2,
@@ -12876,7 +12321,7 @@
        ],
        [
         17,
-        2.499
+        2.5
        ],
        [
         18,
@@ -12928,7 +12373,7 @@
        ],
        [
         30,
-        3.704
+        3.705
        ],
        [
         31,
@@ -12952,7 +12397,7 @@
        ],
        [
         36,
-        4.644
+        4.645
        ],
        [
         37,
@@ -13012,7 +12457,7 @@
        ],
        [
         51,
-        6.999
+        6.998
        ],
        [
         52,
@@ -13040,11 +12485,11 @@
        ],
        [
         58,
-        5.882
+        5.881
        ],
        [
         59,
-        5.922
+        5.923
        ],
        [
         60,
@@ -13064,7 +12509,7 @@
        ],
        [
         64,
-        6.028
+        6.027
        ],
        [
         65,
@@ -13072,7 +12517,7 @@
        ],
        [
         66,
-        5.856
+        5.857
        ],
        [
         67,
@@ -13096,7 +12541,7 @@
        ],
        [
         72,
-        5.059
+        5.058
        ],
        [
         73,
@@ -13108,19 +12553,19 @@
        ],
        [
         75,
-        4.448
+        4.449
        ],
        [
         76,
-        4.14
+        4.141
        ],
        [
         77,
-        3.841
+        3.84
        ],
        [
         78,
-        3.604
+        3.605
        ],
        [
         79,
@@ -13128,7 +12573,7 @@
        ],
        [
         80,
-        3.384
+        3.386
        ],
        [
         81,
@@ -13168,11 +12613,11 @@
        ],
        [
         90,
-        3.004
+        3.005
        ],
        [
         91,
-        2.964
+        2.963
        ],
        [
         92,
@@ -13184,19 +12629,19 @@
        ],
        [
         94,
-        2.805
+        2.807
        ],
        [
         95,
-        2.734
+        2.73
        ],
        [
         96,
-        2.628
+        2.629
        ],
        [
         97,
-        2.504
+        2.505
        ],
        [
         98,
@@ -13204,19 +12649,19 @@
        ],
        [
         99,
-        2.282
+        2.283
        ],
        [
         100,
-        2.183
+        2.185
        ],
        [
         101,
-        2.03
+        2.034
        ],
        [
         102,
-        1.839
+        1.84
        ],
        [
         103,
@@ -13224,35 +12669,35 @@
        ],
        [
         104,
-        1.4
+        1.401
        ],
        [
         105,
-        1.256
+        1.258
        ],
        [
         106,
-        1.222
+        1.225
        ],
        [
         107,
-        1.183
+        1.182
        ],
        [
         108,
-        1.201
+        1.202
        ],
        [
         109,
-        1.175
+        1.177
        ],
        [
         110,
-        1.148
+        1.154
        ],
        [
         111,
-        1.132
+        1.139
        ],
        [
         112,
@@ -13260,59 +12705,59 @@
        ],
        [
         113,
-        1.184
+        1.192
        ],
        [
         114,
-        1.332
+        1.326
        ],
        [
         115,
-        1.551
+        1.552
        ],
        [
         116,
-        1.911
+        1.912
        ],
        [
         117,
-        2.305
+        2.307
        ],
        [
         118,
-        2.575
+        2.578
        ],
        [
         119,
-        2.795
+        2.8
        ],
        [
         120,
-        2.937
+        2.938
        ],
        [
         121,
-        2.998
+        2.989
        ],
        [
         122,
-        3.083
+        3.066
        ],
        [
         123,
-        3.094
+        3.086
        ],
        [
         124,
-        3.073
+        3.061
        ],
        [
         125,
-        2.97
+        2.96
        ],
        [
         126,
-        2.904
+        2.914
        ]
       ]
      ]
@@ -13321,9 +12766,9 @@
    "points": [
     {
      "i": 127,
-     "y": 2.833178838730305,
-     "lo": 2.1861702571993193,
-     "hi": 3.499809197270861,
+     "y": 2.8327033856875232,
+     "lo": 2.1779203319860243,
+     "hi": 3.4858034137449523,
      "band": "Banda al 60%",
      "text": "2,83"
     }
@@ -13584,7 +13029,7 @@
     },
     {
      "cls": "ch-line--now",
-     "label": "Combinación",
+     "label": "Promedio de modelos",
      "segments": [
       [
        [
