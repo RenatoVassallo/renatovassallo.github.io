@@ -476,3 +476,70 @@
 .nc-close .nc-purpose { margin-top: var(--s-6); padding-inline: 0; }
 
 [id$="-h"] { scroll-margin-top: 4.5rem; }
+
+/* key messages of an edition (partial nc-messages.html): under the four numbers on the
+   monitor and in every bulletin. Plain text in ink, numbered in the label style, up to
+   three columns split by hairlines; stacked on phones. */
+.nc-msgs { padding: var(--s-4) var(--pad); }
+.nc-msgs__list {
+  list-style: none; margin: var(--s-3) 0 0; padding: 0; counter-reset: msg;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3);
+}
+.nc-msgs__list li {
+  counter-increment: msg; position: relative; padding-left: 1.6em;
+  font-size: var(--step-0); line-height: 1.5; max-width: 62ch;
+}
+.nc-msgs__list li::before {
+  content: counter(msg); position: absolute; left: 0; top: 0.1em;
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted);
+}
+@media (min-width: 720px) {
+  .nc-msgs__list { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+  .nc-msgs__list li { padding-right: var(--s-4); }
+  .nc-msgs__list li + li { padding-left: calc(var(--s-4) + 1.6em); border-left: var(--hair) solid var(--rule); }
+  .nc-msgs__list li + li::before { left: var(--s-4); }
+}
+.nc-msgs + .nc-disclaimer--top { border-top: 0; }
+.nc-scope-link { white-space: nowrap; color: var(--ink); }
+
+/* annual growth projections: ours in ink with its band, references in neutral grey;
+   no colour of better or worse, rows in the export's order */
+.nc-refs { margin-block: 0; border: 0; }
+.nc-refs th, .nc-refs td { vertical-align: top; }
+.nc-refs tbody tr:not(.nc-refs__ours) td, .nc-refs tbody tr:not(.nc-refs__ours) th { color: var(--muted); }
+.nc-refs tbody tr:not(.nc-refs__ours) a { color: var(--muted); }
+.nc-refs__ours th { font-weight: 600; }
+.nc-refs td:nth-child(2) { white-space: normal; min-width: 9rem; }
+.nc-refs td:nth-child(3) { white-space: nowrap; }
+.nc-refs__v { font-family: var(--font-mono); white-space: nowrap; }
+.nc-refs__band { display: block; margin-top: 2px; color: var(--muted); font-size: var(--step--2); }
+.nc-refs__stale {
+  color: var(--ink); font-weight: 600;
+  text-decoration: underline dotted var(--rule-strong); text-underline-offset: 0.2em;
+}
+.nc-refs__notes p:first-child { line-height: 1.5; }
+@media (max-width: 40rem) {
+  .nc-refs table, .nc-refs tbody, .nc-refs tr, .nc-refs td, .nc-refs th { display: block; }
+  .nc-refs thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nc-refs tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-3);
+    padding: var(--s-3); border-bottom: var(--hair) solid var(--rule); }
+  .nc-refs th, .nc-refs td { padding: 0 !important; border: 0 !important; white-space: normal; min-width: 0; }
+  .nc-refs th[scope="row"] { grid-column: 1 / -1; }
+  .nc-refs td[data-label]::before { content: attr(data-label); display: block; font-family: var(--font-mono);
+    font-size: var(--step--2); text-transform: uppercase; letter-spacing: var(--track-label); color: var(--muted);
+    margin-bottom: 2px; }
+}
+
+/* scope, inside "Why NowForecasting" */
+.nc-scope__h { margin-top: var(--s-4); }
+.nc-scope { font-size: var(--step--1); line-height: 1.55; margin-top: var(--s-1); color: var(--ink); }
+.nc-contact { display: block; margin-top: var(--s-1); color: var(--muted); }
+.nc-contact a { color: var(--ink); }
+
+/* the second layer of the monitor: "How it is computed", a part head (larger title,
+   strong hairline above) so it does not read as one more section */
+.nc-part { padding-top: var(--s-5); border-top: var(--hair) solid var(--rule-strong); }
+main > .wrap > .nc-part { margin-top: calc(var(--gap-section) * 1.5); }
+.nc-part__title { font-size: var(--step-3); letter-spacing: -0.025em; font-weight: 600; }
+.nc-part__lead { margin-top: var(--s-2); max-width: 60ch; color: var(--muted); font-size: var(--step-0); line-height: 1.45; }
+main > .wrap > .nc-part + section { margin-top: var(--s-6); }

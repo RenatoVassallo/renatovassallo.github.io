@@ -1,0 +1,16 @@
+{{- /* An edition's key messages: up to three plain-text strings, already translated,
+       written by NowForecasting publish/site_export.py from the edition's numbers
+       (`messages` in data/nowcast/peru(.es).json for the monitor, in front matter for
+       a bulletin). They interpret the four numbers, never repeat them. Nothing is
+       drawn when the key is absent or empty.
+       Call: partial "nc-messages.html" $list */ -}}
+{{- with first 3 (. | default slice) }}
+<section class="nc-msgs" aria-labelledby="msgs-h">
+  <p class="label nc-msgs__h" id="msgs-h">{{ T "nc_messages_h" }}</p>
+  <ol class="nc-msgs__list">
+    {{- range . }}
+    <li>{{ . }}</li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}

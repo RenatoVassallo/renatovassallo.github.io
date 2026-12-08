@@ -21,16 +21,19 @@
       {{- $gp := "" }}{{ with $g }}{{ $gp = .nowcast.gap }}{{ end }}
       {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gp "cls" "readout__n") }}
     </dl>
-    {{- /* under the grid, as its footnotes: the next quarter's forecast (only between
-           quarter end and release; labelled in the forecast colour, never a nowcast),
-           then the disclaimer. The release date sits in the eyebrow, the information
-           index in "What the models know", the cadence in the bulletins section and
-           "Why NowForecasting" closes the page before the data (as in the bulletins). */ -}}
+    {{- /* the edition's key messages (`messages`, written by the export), then the
+           grid's footnotes: the next quarter's forecast (only between quarter end and
+           release; labelled in the forecast colour, never a nowcast) and the scope
+           sentence, linked to the full scope in "Why NowForecasting". The release date
+           sits in the eyebrow, the information index in "What the models know". The
+           page reads in two layers: results down to "Why NowForecasting", then "How it
+           is computed". Section ids are stable: bulletins and the landing link to them. */ -}}
+    {{ partial "nc-messages.html" $d.messages }}
     <div class="nc-foot">
     {{- with $d.next_quarter }}{{ $lv := int .level }}
     <p class="nc-nextq"><span class="label">{{ T "nc_next_q_label" }}</span> {{ T "nc_next_q" (dict "q" .quarter "v" (partial "num.html" (dict "v" .median "f" "%.1f")) "lvl" $lv "lo" (partial "num.html" (dict "v" (index . (printf "lo%d" $lv)) "f" "%.1f" "m" true)) "hi" (partial "num.html" (dict "v" (index . (printf "hi%d" $lv)) "f" "%.1f" "m" true)) "t" .after "date" (partial "date.html" (dict "t" .after_date))) }}</p>
     {{- end }}
-    <p class="nc-disclaimer">{{ T "nc_disclaimer" }}</p>
+    <p class="nc-disclaimer">{{ T "nc_disclaimer" }} <a class="nc-scope-link" href="#scope-h">{{ T "nc_scope_h" }}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </div>
 
@@ -89,6 +92,188 @@
       </figure>
     </div>
   </section>
+
+  {{- /* ---------------------------------------------------------- the forecast (h = 0..7) */}}
+  {{- with $d.forecast }}
+  {{- $rows := .rows }}{{ $sc := .scenario }}
+  {{- $ui := dict "dec" (T "decimal_sep") "free" (T "nc_sc_free") "base" (T "nc_sc_base") "opt" (T "nc_sc_opt") "pess" (T "nc_sc_pess") "custom" (T "nc_sc_custom") "observed" (T "nc_sc_observed") "partial" (T "nc_sc_partial") "plaus_none" (T "nc_sc_plaus_none") "plaus" (T "nc_sc_plaus") "sev_mild" (T "nc_sc_sev_mild") "sev_moderate" (T "nc_sc_sev_moderate") "sev_severe" (T "nc_sc_sev_severe") "sev_extreme" (T "nc_sc_sev_extreme") "fig_unc" (T "nc_fc_fig") "fig_sc" (T "nc_sc_fig") "tab_unc" (T "nc_fc_table") "tab_sc" (T "nc_sc_table") "loading" (T "nc_sc_loading") "error" (T "nc_sc_error") "median" (T "nc_fc_th_med") "src_china_satellite" (T "nc_sc_src_china_satellite") "src_bvar" (T "nc_sc_src_bvar") "var_china" (T "nc_sc_var_china") "var_tot" (T "nc_sc_var_tot") "var_conf" (T "nc_sc_var_conf") "point" (T "nc_sc_point") -}}
+  <section aria-labelledby="forecast-h" class="nc-forecast"{{ with $sc }} data-scenario data-url="{{ .url | relURL }}" data-version="{{ .version }}" data-i18n="{{ $ui | jsonify }}"{{ end }}>
+    <header class="shead">
+      <h2 class="shead__title" id="forecast-h">{{ T "nc_fc_h" }}</h2>
+      <p class="shead__meta"><span>{{ (index $rows 0).quarter }}{{ T "nc_to" }}{{ (index $rows (sub (len $rows) 1)).quarter }}</span><span>{{ T "nc_fc_meta" }}</span></p>
+    </header>
+    {{- with $sc }}
+    <div class="nc-sc-bar" role="group" aria-label="{{ T "nc_sc_mode_aria" }}" hidden data-sc-bar>
+      <button type="button" class="nc-sc-mode" aria-pressed="true" data-mode="unc">{{ T "nc_sc_mode_unc" }}</button>
+      <button type="button" class="nc-sc-mode" aria-pressed="false" data-mode="sc">{{ T "nc_sc_mode_sc" }}</button>
+      <span class="nc-sc-bar__hint">{{ T "nc_sc_hint" }}</span>
+    </div>
+    {{- end }}
+    <div class="grid">
+      <figure class="mod l-8 nc-fig">
+        <p class="label" data-sc-figlabel>{{ T "nc_fc_fig" }}</p>
+        {{ partial "fig-series.html" (dict "d" $d.charts.forecast "w" 760 "h" 400 "fs" 13) }}
+        <figcaption>{{ T "nc_fc_caption" (dict "q" (index $rows 0).quarter) }}</figcaption>
+      </figure>
+      <div class="mod l-4 nc-fc">
+        <p class="label" data-sc-tablelabel>{{ T "nc_fc_table" }}</p>
+        <table class="nc-fc__t" data-sc-table>
+          <thead><tr><th scope="col">{{ T "nc_fc_th_q" }}</th><th scope="col">{{ T "nc_fc_th_med" }}</th><th scope="col">60%</th><th scope="col">90%</th></tr></thead>
+          <tbody>
+            {{- range $rows }}
+            <tr{{ if eq (int .h) 0 }} class="is-now"{{ end }} data-h="{{ .h }}"><th scope="row">{{ .quarter }}</th><td data-k="median">{{ partial "num.html" (dict "v" .median "f" "%.1f" "m" true) }}</td><td><span data-k="lo60">{{ partial "num.html" (dict "v" .lo60 "f" "%.1f" "m" true) }}</span><span class="rng nc-fc__dash" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi60">{{ partial "num.html" (dict "v" .hi60 "f" "%.1f" "m" true) }}</span></td><td><span data-k="lo90">{{ partial "num.html" (dict "v" .lo90 "f" "%.1f" "m" true) }}</span><span class="rng nc-fc__dash" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi90">{{ partial "num.html" (dict "v" .hi90 "f" "%.1f" "m" true) }}</span></td></tr>
+            {{- end }}
+          </tbody>
+        </table>
+        <p class="nc-note">{{ T "nc_fc_table_note" }}</p>
+        <p class="nc-sc-plaus" data-sc-plaus hidden aria-live="polite"></p>
+      </div>
+      {{- with $sc }}
+      <div class="mod l-12 nc-sc" data-sc-panel hidden>
+        <div class="nc-sc__head">
+          <p class="nc-sc__intro">{{ T "nc_sc_intro" }}</p>
+          <div class="nc-sc__global">
+            <span class="label">{{ T "nc_sc_size" }}</span>
+            <button type="button" class="nc-sc-chip" aria-pressed="true" data-size="1">{{ T "nc_sc_size1" }}</button>
+            <button type="button" class="nc-sc-chip" aria-pressed="false" data-size="2">{{ T "nc_sc_size2" }}</button>
+            <button type="button" class="nc-sc-chip nc-sc-chip--reset" data-reset>{{ T "nc_sc_reset" }}</button>
+          </div>
+        </div>
+        <div class="nc-sc__vars" data-sc-vars></div>
+        <p class="nc-note">{{ T "nc_sc_note" }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- with $sc }}
+  {{- $ejs := resources.Get "js/scenario-engine.js" | minify | fingerprint }}
+  {{- $scjs := resources.Get "js/scenario.js" | minify | fingerprint }}
+  <script defer src="{{ $ejs.RelPermalink }}" integrity="{{ $ejs.Data.Integrity }}"></script>
+  <script defer src="{{ $scjs.RelPermalink }}" integrity="{{ $scjs.Data.Integrity }}"></script>
+  {{- end }}
+  {{- end }}
+
+  {{- /* section: annual references */}}
+  {{- /* NowForecasting's annual growth beside the reference projections (BCRP Inflation
+         Report, MEF, BCRP expectations survey consensus): `references` in the page
+         data, one object per source, document and year, each with its own
+         publication date. Rows keep the export's order, never sorted by value; only
+         our row is in ink, the references are neutral grey. A stale reference keeps its
+         row and its date is marked. */}}
+  {{- with $d.references }}
+  {{- $refs := . }}
+  {{- $heads := slice }}{{ $seen := slice }}
+  {{- range $refs }}{{ $k := printf "%v|%v|%v" .source .document .published }}{{ if not (in $seen $k) }}{{ $seen = $seen | append $k }}{{ $heads = $heads | append . }}{{ end }}{{ end }}
+  <section aria-labelledby="refs-h">
+    <header class="shead">
+      <h2 class="shead__title" id="refs-h">{{ T "nc_refs_h" }}</h2>
+      <p class="shead__meta"><span>{{ T "nc_refs_meta" }}</span><span>{{ T "nc_refs_meta2" }}</span></p>
+    </header>
+    <div class="grid">
+      <div class="mod--flush l-8">
+        <div class="table-scroll nc-refs">
+          <table>
+            <thead><tr><th scope="col">{{ T "nc_th_source" }}</th><th scope="col">{{ T "nc_th_document" }}</th><th scope="col">{{ T "nc_th_published" }}</th>{{ range $yrs }}<th scope="col">{{ .year }}</th>{{ end }}</tr></thead>
+            <tbody>
+              <tr class="nc-refs__ours">
+                <th scope="row">NowForecasting</th>
+                <td data-label="{{ T "nc_th_document" }}">{{ T "nc_refs_ours" }}</td>
+                <td data-label="{{ T "nc_th_published" }}">{{ partial "date.html" (dict "t" $d.as_of) }}</td>
+                {{- range $a := $yrs }}
+                <td data-label="{{ $a.year }}" class="nc-refs__v">{{ partial "num.html" (dict "v" $a.value "f" "%.1f") }}{{ with $a.band }} <span class="nc-refs__band">{{ partial "nc-rng.html" (dict "lo" (index . (printf "lo%d" $lvl)) "hi" (index . (printf "hi%d" $lvl)) "m" true) }}</span>{{ end }}</td>
+                {{- end }}
+              </tr>
+              {{- range $h := $heads }}
+              {{- $grp := where (where (where $refs "source" $h.source) "document" $h.document) "published" $h.published }}
+              {{- $st := gt (len (where $grp "stale" true)) 0 }}
+              <tr>
+                <th scope="row">{{ $h.source }}</th>
+                <td data-label="{{ T "nc_th_document" }}">{{ with $h.url }}<a href="{{ . }}" rel="noopener">{{ $h.document }}</a>{{ else }}{{ $h.document }}{{ end }}</td>
+                <td data-label="{{ T "nc_th_published" }}">{{ if $st }}<span class="nc-refs__stale" title="{{ T "nc_refs_stale" }}">{{ partial "date.html" (dict "t" $h.published) }}<span aria-hidden="true">*</span><span class="sr-only"> ({{ T "nc_refs_stale_sr" }})</span></span>{{ else }}{{ partial "date.html" (dict "t" $h.published) }}{{ end }}</td>
+                {{- range $a := $yrs }}{{ $c := where $grp "year" $a.year }}
+                <td data-label="{{ $a.year }}" class="nc-refs__v">{{ with $c }}{{ partial "num.html" (dict "v" (index . 0).value "f" "%.1f" "m" true) }}{{ else }}<span class="muted">·</span>{{ end }}</td>
+                {{- end }}
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mod l-4 nc-refs__notes">
+        <p>{{ T "nc_refs_note" }}</p>
+        <p class="nc-note">{{ T "nc_refs_band" (dict "lvl" $lvl) }}{{ if where $refs "stale" true }} <span aria-hidden="true">*</span> {{ T "nc_refs_stale" }}{{ end }}</p>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* ---------------------------------------------------------- output gap */}}
+  {{- with $g }}
+  <section aria-labelledby="gap-h">
+    <header class="shead">
+      <h2 class="shead__title" id="gap-h">{{ T "nc_gap_h" }}</h2>
+      <p class="shead__meta"><span>{{ T "nc_gap_meta" }}</span></p>
+    </header>
+    <div class="grid">
+      <figure class="mod l-6 nc-fig">
+        <p class="label">{{ T "nc_fig_gap" }}</p>
+        {{ partial "fig-series.html" (dict "d" $d.charts.gap "w" 640 "h" 320 "fs" 13) }}
+        <figcaption>{{ T "nc_fig_gap_caption" (dict "y" (substr (index $d.charts.gap.x 0) 0 4)) }}{{ with $d.charts.gap.offscale }} {{ T "nc_offscale" }}{{ range . }} {{ .quarter }} ({{ partial "num.html" (dict "v" .value "f" "%.1f" "m" true) }}){{ end }}.{{ end }}</figcaption>
+      </figure>
+      <figure class="mod l-6 nc-fig">
+        <p class="label">{{ T "nc_fig_potential" }}</p>
+        {{ partial "fig-series.html" (dict "d" $d.charts.potential "w" 640 "h" 320 "fs" 13) }}
+        <figcaption>{{ T "nc_fig_potential_caption" }}</figcaption>
+      </figure>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* ---------------------------------------------------------- track record */}}
+  <section aria-labelledby="record-h">
+    <header class="shead">
+      <h2 class="shead__title" id="record-h">{{ T "nc_record_h" }}</h2>
+      <p class="shead__meta"><span>{{ T "nc_record_meta" }}</span></p>
+    </header>
+    <div class="grid">
+      <div class="mod--flush l-12">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">{{ T "nc_th_quarter" }}</th><th scope="col">{{ T "nc_th_published" }}</th><th scope="col">{{ T "nc_th_days_before" }}</th><th scope="col">Nowcast</th><th scope="col">{{ T "nc_th_outcome" }}</th><th scope="col">{{ T "nc_th_error" }}</th></tr></thead>
+            <tbody>
+              {{- range sort $d.record "as_of" "desc" }}
+              <tr><td>{{ .quarter }}</td><td>{{ partial "date.html" (dict "t" .as_of) }}</td><td>{{ .days_to_publication }}</td><td>{{ partial "num.html" (dict "v" .nowcast) }}</td><td>{{ with .outcome }}{{ partial "num.html" (dict "v" .) }}{{ else }}<span class="muted">{{ T "nc_pending" }}</span>{{ end }}</td><td>{{ with .error }}{{ partial "num.html" (dict "v" . "f" "%+.2f" "m" true) }}{{ else }}<span class="muted">·</span>{{ end }}</td></tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="nc-note nc-note--out">{{ if eq ($d.record_basis | default "") "first_release" }}{{ T "nc_record_note_first" }}{{ else }}{{ T "nc_record_note" }}{{ end }}</p>
+  </section>
+
+  {{- /* ---------------------------------------------------------- bulletins */}}
+  {{- with site.GetPage "/nowcast/bulletins" }}{{ if .Pages }}
+  <section aria-labelledby="bulletins-h">
+    <header class="shead">
+      <h2 class="shead__title" id="bulletins-h">{{ T "nc_bulletins_h" }}</h2>
+      <p class="shead__meta"><span>{{ T "nc_so_far" (dict "n" (len .Pages)) }}</span><span>{{ T "nc_update_cadence" }}</span><a href="{{ .RelPermalink }}">{{ T "nc_all_bulletins" }}</a></p>
+    </header>
+    <ol class="plist-posts">
+      {{- range first 6 .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+    </ol>
+  </section>
+  {{- end }}{{ end }}
+
+  <div class="nc-close">{{ partial "nc-purpose.html" (dict "data" "#data-h") }}</div>
+
+  {{- /* layer 2: how it is computed */}}
+  {{- /* Above: results, for any economist. Below: what the models read, the models
+         and their accuracy, the method and the downloads. */}}
+  <header class="nc-part">
+    <h2 class="nc-part__title" id="how-h">{{ T "nc_how_h" }}</h2>
+    <p class="nc-part__lead">{{ T "nc_how_lead" }}</p>
+  </header>
 
   {{- /* ---------------------------------------------------------- what the models know */}}
   <section aria-labelledby="clock-h">
@@ -167,121 +352,24 @@
     </div>
   </section>
 
-  {{- /* ---------------------------------------------------------- the forecast (h = 0..7) */}}
-  {{- with $d.forecast }}
-  {{- $rows := .rows }}{{ $sc := .scenario }}
-  {{- $ui := dict "dec" (T "decimal_sep") "free" (T "nc_sc_free") "base" (T "nc_sc_base") "opt" (T "nc_sc_opt") "pess" (T "nc_sc_pess") "custom" (T "nc_sc_custom") "observed" (T "nc_sc_observed") "partial" (T "nc_sc_partial") "plaus_none" (T "nc_sc_plaus_none") "plaus" (T "nc_sc_plaus") "sev_mild" (T "nc_sc_sev_mild") "sev_moderate" (T "nc_sc_sev_moderate") "sev_severe" (T "nc_sc_sev_severe") "sev_extreme" (T "nc_sc_sev_extreme") "fig_unc" (T "nc_fc_fig") "fig_sc" (T "nc_sc_fig") "tab_unc" (T "nc_fc_table") "tab_sc" (T "nc_sc_table") "loading" (T "nc_sc_loading") "error" (T "nc_sc_error") "median" (T "nc_fc_th_med") "src_china_satellite" (T "nc_sc_src_china_satellite") "src_bvar" (T "nc_sc_src_bvar") "var_china" (T "nc_sc_var_china") "var_tot" (T "nc_sc_var_tot") "var_conf" (T "nc_sc_var_conf") "point" (T "nc_sc_point") -}}
-  <section aria-labelledby="forecast-h" class="nc-forecast"{{ with $sc }} data-scenario data-url="{{ .url | relURL }}" data-version="{{ .version }}" data-i18n="{{ $ui | jsonify }}"{{ end }}>
-    <header class="shead">
-      <h2 class="shead__title" id="forecast-h">{{ T "nc_fc_h" }}</h2>
-      <p class="shead__meta"><span>{{ (index $rows 0).quarter }}{{ T "nc_to" }}{{ (index $rows (sub (len $rows) 1)).quarter }}</span><span>{{ T "nc_fc_meta" }}</span></p>
-    </header>
-    {{- with $sc }}
-    <div class="nc-sc-bar" role="group" aria-label="{{ T "nc_sc_mode_aria" }}" hidden data-sc-bar>
-      <button type="button" class="nc-sc-mode" aria-pressed="true" data-mode="unc">{{ T "nc_sc_mode_unc" }}</button>
-      <button type="button" class="nc-sc-mode" aria-pressed="false" data-mode="sc">{{ T "nc_sc_mode_sc" }}</button>
-      <span class="nc-sc-bar__hint">{{ T "nc_sc_hint" }}</span>
-    </div>
-    {{- end }}
+  {{- /* ---------------------------------------------------------- method */}}
+  <section aria-labelledby="method-h">
+    <header class="shead"><h2 class="shead__title" id="method-h">{{ T "nc_method_h" }}</h2></header>
     <div class="grid">
-      <figure class="mod l-8 nc-fig">
-        <p class="label" data-sc-figlabel>{{ T "nc_fc_fig" }}</p>
-        {{ partial "fig-series.html" (dict "d" $d.charts.forecast "w" 760 "h" 400 "fs" 13) }}
-        <figcaption>{{ T "nc_fc_caption" (dict "q" (index $rows 0).quarter) }}</figcaption>
-      </figure>
-      <div class="mod l-4 nc-fc">
-        <p class="label" data-sc-tablelabel>{{ T "nc_fc_table" }}</p>
-        <table class="nc-fc__t" data-sc-table>
-          <thead><tr><th scope="col">{{ T "nc_fc_th_q" }}</th><th scope="col">{{ T "nc_fc_th_med" }}</th><th scope="col">60%</th><th scope="col">90%</th></tr></thead>
-          <tbody>
-            {{- range $rows }}
-            <tr{{ if eq (int .h) 0 }} class="is-now"{{ end }} data-h="{{ .h }}"><th scope="row">{{ .quarter }}</th><td data-k="median">{{ partial "num.html" (dict "v" .median "f" "%.1f" "m" true) }}</td><td><span data-k="lo60">{{ partial "num.html" (dict "v" .lo60 "f" "%.1f" "m" true) }}</span><span class="rng nc-fc__dash" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi60">{{ partial "num.html" (dict "v" .hi60 "f" "%.1f" "m" true) }}</span></td><td><span data-k="lo90">{{ partial "num.html" (dict "v" .lo90 "f" "%.1f" "m" true) }}</span><span class="rng nc-fc__dash" aria-hidden="true"></span><span class="sr-only">{{ T "nc_to" }}</span><span data-k="hi90">{{ partial "num.html" (dict "v" .hi90 "f" "%.1f" "m" true) }}</span></td></tr>
-            {{- end }}
-          </tbody>
-        </table>
-        <p class="nc-note">{{ T "nc_fc_table_note" }}</p>
-        <p class="nc-sc-plaus" data-sc-plaus hidden aria-live="polite"></p>
-      </div>
-      {{- with $sc }}
-      <div class="mod l-12 nc-sc" data-sc-panel hidden>
-        <div class="nc-sc__head">
-          <p class="nc-sc__intro">{{ T "nc_sc_intro" }}</p>
-          <div class="nc-sc__global">
-            <span class="label">{{ T "nc_sc_size" }}</span>
-            <button type="button" class="nc-sc-chip" aria-pressed="true" data-size="1">{{ T "nc_sc_size1" }}</button>
-            <button type="button" class="nc-sc-chip" aria-pressed="false" data-size="2">{{ T "nc_sc_size2" }}</button>
-            <button type="button" class="nc-sc-chip nc-sc-chip--reset" data-reset>{{ T "nc_sc_reset" }}</button>
-          </div>
-        </div>
-        <div class="nc-sc__vars" data-sc-vars></div>
-        <p class="nc-note">{{ T "nc_sc_note" }}</p>
-      </div>
-      {{- end }}
       <div class="mod l-12 nc-text nc-text--wide">
-        <p>{{ T "nc_fc_p1" }}</p>
-        <p class="muted">{{ T "nc_fc_p2" }}</p>
+        <p><strong>{{ T "nc_method_target_h" }}</strong> {{ T "nc_method_target" (dict "target" $d.target) }}</p>
+        <p><strong>{{ T "nc_method_models_h" }}</strong> {{ T "nc_method_models" }}</p>
+        {{- with $d.forecast }}
+        <p><strong>{{ T "nc_method_fc_h" }}</strong> {{ T "nc_fc_p1" }} {{ T "nc_fc_p2" }}</p>
+        {{- end }}
+        {{- with $g }}
+        <p><strong>{{ T "nc_method_gap_h" }}</strong> {{ T "nc_gap_p1" }} {{ T "nc_gap_p2" }}</p>
+        {{- end }}
+        <p><strong>{{ T "nc_method_eval_h" }}</strong> {{ T "nc_method_eval" }}</p>
+        <p class="muted">{{ T "nc_run" }} <span class="mono">{{ $d.run_id }}</span></p>
       </div>
     </div>
   </section>
-  {{- with $sc }}
-  {{- $ejs := resources.Get "js/scenario-engine.js" | minify | fingerprint }}
-  {{- $scjs := resources.Get "js/scenario.js" | minify | fingerprint }}
-  <script defer src="{{ $ejs.RelPermalink }}" integrity="{{ $ejs.Data.Integrity }}"></script>
-  <script defer src="{{ $scjs.RelPermalink }}" integrity="{{ $scjs.Data.Integrity }}"></script>
-  {{- end }}
-  {{- end }}
-
-  {{- /* ---------------------------------------------------------- output gap */}}
-  {{- with $g }}
-  <section aria-labelledby="gap-h">
-    <header class="shead">
-      <h2 class="shead__title" id="gap-h">{{ T "nc_gap_h" }}</h2>
-      <p class="shead__meta"><span>{{ T "nc_gap_meta" }}</span></p>
-    </header>
-    <div class="grid">
-      <figure class="mod l-6 nc-fig">
-        <p class="label">{{ T "nc_fig_gap" }}</p>
-        {{ partial "fig-series.html" (dict "d" $d.charts.gap "w" 640 "h" 320 "fs" 13) }}
-        <figcaption>{{ T "nc_fig_gap_caption" (dict "y" (substr (index $d.charts.gap.x 0) 0 4)) }}{{ with $d.charts.gap.offscale }} {{ T "nc_offscale" }}{{ range . }} {{ .quarter }} ({{ partial "num.html" (dict "v" .value "f" "%.1f" "m" true) }}){{ end }}.{{ end }}</figcaption>
-      </figure>
-      <figure class="mod l-6 nc-fig">
-        <p class="label">{{ T "nc_fig_potential" }}</p>
-        {{ partial "fig-series.html" (dict "d" $d.charts.potential "w" 640 "h" 320 "fs" 13) }}
-        <figcaption>{{ T "nc_fig_potential_caption" }}</figcaption>
-      </figure>
-      <div class="mod l-12 nc-text nc-text--wide">
-        <p>{{ T "nc_gap_p1" }}</p>
-        <p class="muted">{{ T "nc_gap_p2" }}</p>
-      </div>
-    </div>
-  </section>
-  {{- end }}
-
-  {{- /* ---------------------------------------------------------- track record */}}
-  <section aria-labelledby="record-h">
-    <header class="shead">
-      <h2 class="shead__title" id="record-h">{{ T "nc_record_h" }}</h2>
-      <p class="shead__meta"><span>{{ T "nc_record_meta" }}</span></p>
-    </header>
-    <div class="grid">
-      <div class="mod--flush l-12">
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th scope="col">{{ T "nc_th_quarter" }}</th><th scope="col">{{ T "nc_th_published" }}</th><th scope="col">{{ T "nc_th_days_before" }}</th><th scope="col">Nowcast</th><th scope="col">{{ T "nc_th_outcome" }}</th><th scope="col">{{ T "nc_th_error" }}</th></tr></thead>
-            <tbody>
-              {{- range sort $d.record "quarter" "desc" }}
-              <tr><td>{{ .quarter }}</td><td>{{ partial "date.html" (dict "t" .as_of) }}</td><td>{{ .days_to_publication }}</td><td>{{ partial "num.html" (dict "v" .nowcast) }}</td><td>{{ with .outcome }}{{ partial "num.html" (dict "v" .) }}{{ else }}<span class="muted">{{ T "nc_pending" }}</span>{{ end }}</td><td>{{ with .error }}{{ partial "num.html" (dict "v" . "f" "%+.2f" "m" true) }}{{ else }}<span class="muted">·</span>{{ end }}</td></tr>
-              {{- end }}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <p class="nc-note nc-note--out">{{ T "nc_record_note" }}</p>
-  </section>
-
-  <div class="nc-close">{{ partial "nc-purpose.html" (dict "data" "#data-h") }}</div>
-
   {{- /* ---------------------------------------------------------- open data */}}
   <section aria-labelledby="data-h">
     <header class="shead">
@@ -317,31 +405,6 @@ info = pd.read_csv(base + "nowforecasting_peru_dictionary.csv")</code></pre>
     </div>
   </section>
 
-  {{- /* ---------------------------------------------------------- bulletins */}}
-  {{- with site.GetPage "/nowcast/bulletins" }}{{ if .Pages }}
-  <section aria-labelledby="bulletins-h">
-    <header class="shead">
-      <h2 class="shead__title" id="bulletins-h">{{ T "nc_bulletins_h" }}</h2>
-      <p class="shead__meta"><span>{{ T "nc_so_far" (dict "n" (len .Pages)) }}</span><span>{{ T "nc_update_cadence" }}</span><a href="{{ .RelPermalink }}">{{ T "nc_all_bulletins" }}</a></p>
-    </header>
-    <ol class="plist-posts">
-      {{- range first 6 .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
-    </ol>
-  </section>
-  {{- end }}{{ end }}
-
-  {{- /* ---------------------------------------------------------- method */}}
-  <section aria-labelledby="method-h">
-    <header class="shead"><h2 class="shead__title" id="method-h">{{ T "nc_method_h" }}</h2></header>
-    <div class="grid">
-      <div class="mod l-12 nc-text nc-text--wide">
-        <p><strong>{{ T "nc_method_target_h" }}</strong> {{ T "nc_method_target" (dict "target" $d.target) }}</p>
-        <p><strong>{{ T "nc_method_models_h" }}</strong> {{ T "nc_method_models" }}</p>
-        <p><strong>{{ T "nc_method_eval_h" }}</strong> {{ T "nc_method_eval" }}</p>
-        <p class="muted">{{ T "nc_run" }} <span class="mono">{{ $d.run_id }}</span></p>
-      </div>
-    </div>
-  </section>
 </div>
 {{- $sjs := resources.Get "js/series.js" | minify | fingerprint }}
 <script defer src="{{ $sjs.RelPermalink }}" integrity="{{ $sjs.Data.Integrity }}"></script>

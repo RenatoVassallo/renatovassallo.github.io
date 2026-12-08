@@ -20,7 +20,9 @@
     <dl class="readout mod--flush">
       {{ partial "nc-grid.html" (dict "n" $n "years" .Params.annual "gap" .Params.gap "cls" "readout__n") }}
     </dl>
-    <p class="nc-disclaimer nc-disclaimer--top">{{ T "nc_disclaimer" }}</p>
+    {{- /* the edition's key messages (front matter `messages`, written by the export) */}}
+    {{ partial "nc-messages.html" .Params.messages }}
+    <p class="nc-disclaimer nc-disclaimer--top">{{ T "nc_disclaimer" }} <a class="nc-scope-link" href="#scope-h">{{ T "nc_scope_h" }}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>
   </div>
 
   <div class="grid post-grid tight">

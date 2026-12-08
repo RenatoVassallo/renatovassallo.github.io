@@ -84,7 +84,7 @@
           {{- $gp := "" }}{{ with .gap }}{{ $gp = .nowcast.gap }}{{ end }}
           {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gp) }}
         </dl>
-        <p class="nc-disclaimer nc-disclaimer--inline">{{ T "nc_disclaimer" }}</p>
+        <p class="nc-disclaimer nc-disclaimer--inline">{{ T "nc_disclaimer" }} <a class="nc-scope-link" href="{{ $nc.RelPermalink }}#scope-h">{{ T "nc_scope_h" }}&nbsp;<span aria-hidden="true">&rarr;</span></a></p>
       </section>
       {{- with .charts.forecast }}
       <figure class="mod l-7 nc-fig nf-home__fig">

@@ -1,11 +1,21 @@
-{{- /* Why NowForecasting: purpose and motto. Shared by the monitor and the
-       bulletins. "data" is the href of the downloads section from that page. */ -}}
+{{- /* Why NowForecasting: purpose, scope, motto and contact. Shared by the monitor and
+       the bulletins. "data" is the href of the downloads section from that page.
+       The scope's last sentence says how the track record is scored: against the first
+       published GDP figure once NowForecasting's export writes record_basis =
+       "first_release" in data/nowcast/peru.json, against the latest figure before. */ -}}
 {{- $txt := replace (T "nc_purpose") `href="#data-h"` (printf `href="%s"` .data) -}}
+{{- $first := eq (site.Data.nowcast.peru.record_basis | default "") "first_release" -}}
 <aside class="nc-purpose" aria-label="{{ T "nc_purpose_h" }}">
   <p class="label">{{ T "nc_purpose_h" }}</p>
   <p class="nc-purpose__text">{{ $txt | safeHTML }}</p>
+  <p class="label nc-scope__h" id="scope-h">{{ T "nc_scope_h" }}</p>
+  <p class="nc-scope">{{ T "nc_scope" }} {{ if $first }}{{ T "nc_scope_record_first" }}{{ else }}{{ T "nc_scope_record_last" }}{{ end }}</p>
   <p class="nc-motto">{{ T "nc_motto" }}</p>
-  {{- with site.Params.nowcastLinkedin }}
-  <p class="nc-follow"><a href="{{ . }}" rel="noopener">{{ T "nc_follow" }} <span aria-hidden="true">&rarr;</span></a></p>
+  {{- $mail := site.Params.social.email }}
+  {{- if or site.Params.nowcastLinkedin $mail }}
+  <p class="nc-follow">
+    {{- with site.Params.nowcastLinkedin }}<a href="{{ . }}" rel="noopener">{{ T "nc_follow" }} <span aria-hidden="true">&rarr;</span></a>{{ end }}
+    {{- with $mail }}<span class="nc-contact">{{ T "nc_contact" }}: <a href="mailto:{{ . }}">{{ . }}</a></span>{{ end -}}
+  </p>
   {{- end }}
 </aside>
