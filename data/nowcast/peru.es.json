@@ -61,12 +61,6 @@
     "label": "Avance INEI",
     "period": "oct 2026",
     "date": "2026-12-02"
-   },
-   {
-    "series": "surveys",
-    "label": "Encuestas empresariales",
-    "period": "nov 2026",
-    "date": "2026-12-07"
    }
   ]
  },
@@ -297,12 +291,6 @@
      "label": "Avance INEI",
      "period": "oct 2026",
      "date": "2026-12-02"
-    },
-    {
-     "series": "surveys",
-     "label": "Encuestas empresariales",
-     "period": "nov 2026",
-     "date": "2026-12-07"
     }
    ]
   }
@@ -1487,7 +1475,7 @@
      },
      {
       "month": "nov",
-      "in": true,
+      "in": false,
       "date": "2026-12-07"
      },
      {
@@ -1496,7 +1484,7 @@
       "date": "2027-01-07"
      }
     ],
-    "n_in": 2
+    "n_in": 1
    },
    {
     "series": "imports",
@@ -1593,40 +1581,46 @@
   ],
   "upcoming": [
    {
+    "date": "2026-12-07",
+    "label": "Encuestas empresariales",
+    "period": "nov 2026",
+    "group": "surveys",
+    "late": true
+   },
+   {
     "date": "2026-12-10",
     "label": "Importaciones",
     "period": "oct 2026",
-    "group": "imports"
+    "group": "imports",
+    "late": false
    },
    {
     "date": "2026-12-10",
     "label": "Términos de intercambio",
     "period": "oct 2026",
-    "group": "tot"
+    "group": "tot",
+    "late": false
    },
    {
     "date": "2026-12-15",
     "label": "Producción industrial de EE.UU.",
     "period": "nov 2026",
-    "group": "us_ip"
+    "group": "us_ip",
+    "late": false
    },
    {
     "date": "2026-12-17",
     "label": "Inversión pública",
     "period": "nov 2026",
-    "group": "pub_inv"
+    "group": "pub_inv",
+    "late": false
    },
    {
     "date": "2026-12-21",
     "label": "PBI mensual",
     "period": "oct 2026",
-    "group": "gdp_m"
-   },
-   {
-    "date": "2027-01-01",
-    "label": "Avance INEI",
-    "period": "nov 2026",
-    "group": "inei_flash"
+    "group": "gdp_m",
+    "late": false
    }
   ]
  },
@@ -8190,7 +8184,7 @@
      "i": 181,
      "y": 3.188,
      "n": 2,
-     "text": "avance INEI oct, encuestas nov +0,04"
+     "text": "avance INEI oct +0,04"
     }
    ],
    "points": [
