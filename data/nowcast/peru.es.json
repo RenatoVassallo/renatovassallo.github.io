@@ -8554,7 +8554,7 @@
      -0.5,
      -0.75
     ],
-    "label": "Cambio semanal, por publicación (p.p.)",
+    "label": "Cambio entre lecturas, por publicación (p.p.)",
     "total_label": "Cambio del nowcast",
     "keys": [
      {
@@ -8683,7 +8683,7 @@
      "text": "Publicación 2026Q4"
     }
    ],
-   "aria": "Cada cambio semanal del nowcast de 2026Q4, en puntos porcentuales, descompuesto en las publicaciones de datos que lo causaron y la reestimación de los modelos, por día antes de la publicación."
+   "aria": "Cada cambio del nowcast de 2026Q4 entre lecturas, en puntos porcentuales, descompuesto en las publicaciones de datos que lo causaron y la reestimación de los modelos, por día antes de la publicación."
   },
   "gdp": {
    "x": [

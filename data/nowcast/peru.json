@@ -8554,7 +8554,7 @@
      -0.5,
      -0.75
     ],
-    "label": "Weekly change, by release (pp)",
+    "label": "Change between readings, by release (pp)",
     "total_label": "Change in the nowcast",
     "keys": [
      {
@@ -8683,7 +8683,7 @@
      "text": "2026Q4 release"
     }
    ],
-   "aria": "Each weekly change of the 2026Q4 nowcast, in percentage points, split into the data releases that caused it and the re-estimation of the models, by day before publication."
+   "aria": "Each change of the 2026Q4 nowcast between readings, in percentage points, split into the data releases that caused it and the re-estimation of the models, by day before publication."
   },
   "gdp": {
    "x": [
