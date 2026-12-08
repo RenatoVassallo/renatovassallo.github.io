@@ -21,14 +21,13 @@
       {{- $gp := "" }}{{ with $g }}{{ $gp = .nowcast.gap }}{{ end }}
       {{ partial "nc-grid.html" (dict "n" $n "years" $yrs "gap" $gp "cls" "readout__n") }}
     </dl>
-    {{- /* the edition's key messages (`messages`, written by the export), then the
-           grid's footnotes: the next quarter's forecast (only between quarter end and
-           release; labelled in the forecast colour, never a nowcast) and the scope
+    {{- /* the grid's footnotes: the next quarter's forecast (only between quarter end
+           and release; labelled in the forecast colour, never a nowcast) and the scope
            sentence, linked to the full scope in "Why NowForecasting". The release date
-           sits in the eyebrow, the information index in "What the models know". The
-           page reads in two layers: results down to "Why NowForecasting", then "How it
-           is computed". Section ids are stable: bulletins and the landing link to them. */ -}}
-    {{ partial "nc-messages.html" $d.messages }}
+           sits in the eyebrow, the information index in "Nowcast: what the models know".
+           The page reads in two layers: results down to "Why NowForecasting", then
+           "Methodological detail". Section ids are stable: bulletins and the landing
+           link to them. Key messages are written for the bulletins only. */ -}}
     <div class="nc-foot">
     {{- with $d.next_quarter }}{{ $lv := int .level }}
     <p class="nc-nextq"><span class="label">{{ T "nc_next_q_label" }}</span> {{ T "nc_next_q" (dict "q" .quarter "v" (partial "num.html" (dict "v" .median "f" "%.1f")) "lvl" $lv "lo" (partial "num.html" (dict "v" (index . (printf "lo%d" $lv)) "f" "%.1f" "m" true)) "hi" (partial "num.html" (dict "v" (index . (printf "hi%d" $lv)) "f" "%.1f" "m" true)) "t" .after "date" (partial "date.html" (dict "t" .after_date))) }}</p>
@@ -265,14 +264,18 @@
   </section>
   {{- end }}{{ end }}
 
-  <div class="nc-close">{{ partial "nc-purpose.html" (dict "data" "#data-h") }}</div>
+  {{ partial "nc-purpose.html" (dict "data" "#data-h" "mode" "page") }}
 
-  {{- /* layer 2: how it is computed */}}
+  {{- /* layer 2: methodological detail */}}
   {{- /* Above: results, for any economist. Below: what the models read, the models
-         and their accuracy, the method and the downloads. */}}
+         and their accuracy, the method and the downloads; the methodology note is
+         offered here, where the method begins, and again in the downloads. */}}
   <header class="nc-part">
-    <h2 class="nc-part__title" id="how-h">{{ T "nc_how_h" }}</h2>
-    <p class="nc-part__lead">{{ T "nc_how_lead" }}</p>
+    <div class="nc-part__text">
+      <h2 class="nc-part__title" id="how-h">{{ T "nc_how_h" }}</h2>
+      <p class="nc-part__lead">{{ T "nc_how_lead" }}</p>
+    </div>
+    <a class="btn btn--primary nc-part__btn" href="{{ "pdf/nowforecasting_methodology.pdf" | relURL }}">{{ T "nc_method_pdf" }} <span class="arr" aria-hidden="true">&darr;</span></a>
   </header>
 
   {{- /* ---------------------------------------------------------- what the models know */}}

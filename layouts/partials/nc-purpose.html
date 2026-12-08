@@ -1,21 +1,56 @@
-{{- /* Why NowForecasting: purpose, scope, motto and contact. Shared by the monitor and
-       the bulletins. "data" is the href of the downloads section from that page.
-       The scope's last sentence says how the track record is scored: against the first
-       published GDP figure once NowForecasting's export writes record_basis =
-       "first_release" in data/nowcast/peru.json, against the latest figure before. */ -}}
-{{- $txt := replace (T "nc_purpose") `href="#data-h"` (printf `href="%s"` .data) -}}
+{{- /* Why NowForecasting: the motto, the purpose and the four points of scope. Shared
+       by the monitor (mode "page": a section of grid modules, the last of the results
+       layer) and the bulletins (mode "post": one column inside the article).
+       Call: partial "nc-purpose.html" (dict "data" "#data-h" "mode" "page")
+       "data" is the href of the downloads section from that page. The fourth point says
+       how the track record is scored: against the first published GDP figure once
+       NowForecasting's export writes record_basis = "first_release" in
+       data/nowcast/peru.json, against the latest figure before. */ -}}
+{{- $txt := replace (T "nc_purpose") `href="#data-h"` (printf `href="%s"` .data) | safeHTML -}}
 {{- $first := eq (site.Data.nowcast.peru.record_basis | default "") "first_release" -}}
-<aside class="nc-purpose" aria-label="{{ T "nc_purpose_h" }}">
-  <p class="label">{{ T "nc_purpose_h" }}</p>
-  <p class="nc-purpose__text">{{ $txt | safeHTML }}</p>
-  <p class="label nc-scope__h" id="scope-h">{{ T "nc_scope_h" }}</p>
-  <p class="nc-scope">{{ T "nc_scope" }} {{ if $first }}{{ T "nc_scope_record_first" }}{{ else }}{{ T "nc_scope_record_last" }}{{ end }}</p>
-  <p class="nc-motto">{{ T "nc_motto" }}</p>
-  {{- $mail := site.Params.social.email }}
-  {{- if or site.Params.nowcastLinkedin $mail }}
-  <p class="nc-follow">
-    {{- with site.Params.nowcastLinkedin }}<a href="{{ . }}" rel="noopener">{{ T "nc_follow" }} <span aria-hidden="true">&rarr;</span></a>{{ end }}
-    {{- with $mail }}<span class="nc-contact">{{ T "nc_contact" }}: <a href="mailto:{{ . }}">{{ . }}</a></span>{{ end -}}
-  </p>
-  {{- end }}
+{{- $scope := slice
+      (dict "h" (T "nc_scope_1_h") "t" (T "nc_scope_1"))
+      (dict "h" (T "nc_scope_2_h") "t" (T "nc_scope_2"))
+      (dict "h" (T "nc_scope_3_h") "t" (T "nc_scope_3"))
+      (dict "h" (T "nc_scope_4_h") "t" (cond $first (T "nc_scope_4_first") (T "nc_scope_4_last"))) -}}
+{{- $mail := site.Params.social.email -}}
+{{- $li := site.Params.nowcastLinkedin -}}
+{{- $links := "" -}}
+{{- if or $li $mail -}}
+{{- $links = printf `<ul class="nc-why__links">%s%s</ul>`
+      (cond (ne $li nil) (printf `<li><a href="%s" rel="noopener">%s <span aria-hidden="true">&rarr;</span></a></li>` $li (T "nc_follow")) "")
+      (cond (ne $mail nil) (printf `<li>%s: <a href="mailto:%s">%s</a></li>` (T "nc_contact") $mail $mail) "") | safeHTML -}}
+{{- end -}}
+{{- $list := "" -}}
+{{- range $i, $s := $scope -}}
+{{- $list = printf `%s<li><span class="nc-scope__n" aria-hidden="true">%02d</span><p class="nc-scope__h">%s</p><p class="nc-scope__t">%s</p></li>` $list (add $i 1) $s.h $s.t -}}
+{{- end -}}
+{{- $list = printf `<ol class="nc-scope">%s</ol>` $list | safeHTML -}}
+{{- if eq .mode "page" }}
+<section class="nc-why" aria-labelledby="why-h">
+  <header class="shead">
+    <h2 class="shead__title" id="why-h">{{ T "nc_purpose_h" }}</h2>
+  </header>
+  <div class="grid">
+    <div class="mod l-12 nc-why__lead"><p class="nc-why__motto">{{ T "nc_motto" }}</p></div>
+    <div class="mod l-6 nc-why__purpose">
+      <p class="label">{{ T "nc_purpose_label" }}</p>
+      <p class="nc-why__text">{{ $txt }}</p>
+      {{ $links }}
+    </div>
+    <div class="mod l-6 nc-why__scope">
+      <p class="label" id="scope-h">{{ T "nc_scope_h" }}</p>
+      {{ $list }}
+    </div>
+  </div>
+</section>
+{{- else }}
+<aside class="nc-why nc-why--post" aria-labelledby="why-h">
+  <p class="label" id="why-h">{{ T "nc_purpose_h" }}</p>
+  <p class="nc-why__motto">{{ T "nc_motto" }}</p>
+  <p class="nc-why__text">{{ $txt }}</p>
+  <p class="label" id="scope-h">{{ T "nc_scope_h" }}</p>
+  {{ $list }}
+  {{ $links }}
 </aside>
+{{- end }}

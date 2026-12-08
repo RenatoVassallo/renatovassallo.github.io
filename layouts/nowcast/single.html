@@ -90,7 +90,7 @@
       </section>
       {{- end }}
       {{- end }}
-      {{- partial "nc-purpose.html" (dict "data" (printf "%s#data-h" ("/nowcast/" | relLangURL))) }}
+      {{- partial "nc-purpose.html" (dict "data" (printf "%s#data-h" ("/nowcast/" | relLangURL)) "mode" "post") }}
       <aside class="nc-cite">
         <p class="label">{{ T "nc_cite_h" }}</p>
         <p>{{ T "nc_cite" (dict "title" .Title "year" (.Date.Format "2006") "url" .Permalink) }}</p>
