@@ -12,7 +12,7 @@ math: true
 
 We will explore three methods to generate text-based variables, ranging from simple dictionary approaches to more complex, fine-tuned few-shot learning models using pre-trained LLMs.
 
-![Overview](/images/posts/text_as_data/xyplot.png)
+![Schematic, not data: the three methods ordered by semantic richness and by complexity.](/images/posts/text_as_data/xyplot.svg)
 
 > All examples in this post are implemented using [FewShotX](https://github.com/RenatoVassallo/FewShotX), a Python package  
 > for dictionary scoring, zero-shot, and few-shot learning in text classification.  

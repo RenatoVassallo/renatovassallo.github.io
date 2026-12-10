@@ -32,8 +32,9 @@ We’ll start with quarterly growth data for the **Export Price Index Growth ($x
 ```python
 import pandas as pd
 
-# Make sure the index is parsed as a datetime format
-csv_file = 'https://raw.githubusercontent.com/RenatoVassallo/MacroPy/main/datasets/Peru_Data.csv'
+# Make sure the index is parsed as a datetime format.
+# The URL is pinned to the version of the dataset used here (1997Q1 to 2019Q4).
+csv_file = 'https://raw.githubusercontent.com/RenatoVassallo/MacroPy/270ecb8/datasets/Peru_Data.csv'
 df = pd.read_csv(csv_file, index_col=0, parse_dates=True)
 df.rename(columns={'g_ipx': 'xpi', 'g_pbi': 'gdp'}, inplace=True)
 df = df[['xpi', 'gdp']]
@@ -49,7 +50,7 @@ df.head()
 | 1998-03-01 | -6.4383  | 2.2278   |
 | ...        | ...      | ...      |
 
-![Model Variables](/images/posts/bvar_tutorial/variables.png)
+![Quarterly growth of the export price index and of real GDP in Peru, 1997Q1 to 2019Q4, in percent.](/images/posts/bvar_tutorial/variables.svg)
 
 We estimate a **bivariate VAR(1)** model:
 
@@ -211,7 +212,7 @@ Sigma_draws = np.array(Sigma_draws[burnin:])
 
 As a result, we can visualize the **marginal posterior distributions** for each VAR coefficient. One key advantage of the Bayesian approach is that it provides not just point estimates, but full probability distributions. This allows us to **quantify the uncertainty** surrounding each parameter and assess the credibility of different values, rather than relying solely on confidence intervals or asymptotic theory.
 
-![Marginal Posterior Distributions](/images/posts/bvar_tutorial/post_dist.png)
+![Marginal posterior densities of the four lag coefficients, with the posterior median of each; 500 draws kept after burn-in.](/images/posts/bvar_tutorial/post_dist.svg)
 
 ---
 
@@ -261,7 +262,7 @@ ir_draws = np.array(ir_draws)
 
 This gives you a full distribution of IRFs for each shock and variable. You can now compute credible intervals and median responses for policy analysis or forecasting.
 
-![Impulse Responses](/images/posts/bvar_tutorial/irfs.png)
+![Responses of xpi and gdp to a one standard deviation shock in xpi, Cholesky identification: posterior median with 68% and 90% credible bands.](/images/posts/bvar_tutorial/irfs.svg)
 
 
 ---
