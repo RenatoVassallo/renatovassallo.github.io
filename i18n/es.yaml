@@ -143,7 +143,7 @@ nc_fig_potential_caption: "Crecimiento interanual de la tendencia estimada, con 
 nc_gap_p1: "Descomposición tendencia-ciclo del PBI real desestacionalizado desde 1994 (UC-SV[c]-COVID; Vassallo et al., 2027, en preparación): una tendencia cuyo crecimiento revierte a una media de largo plazo, un ciclo AR(2) con volatilidad estocástica y factores de escala pandémicos desde 2020T1. Los parámetros se estiman con datos publicados; la tendencia y el ciclo se vuelven a extraer con el nowcast y el pronóstico añadidos, lo que estabiliza el final de la muestra."
 nc_gap_p2: "Detalles en la nota metodológica."
 nc_record_h: "Historial"
-nc_record_meta: "nowcasts tal como se publicaron, desde agosto de 2026"
+nc_record_meta: "ediciones publicadas, desde diciembre de 2026"
 nc_th_quarter: "Trimestre"
 nc_th_published: "Publicado"
 nc_th_days_before: "Días antes"

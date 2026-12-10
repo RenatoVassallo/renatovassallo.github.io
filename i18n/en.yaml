@@ -143,7 +143,7 @@ nc_fig_potential_caption: "Year-on-year growth of the estimated trend, with its 
 nc_gap_p1: "Trend-cycle decomposition of seasonally adjusted real GDP since 1994 (UC-SV[c]-COVID; Vassallo et al., 2027, work in progress): a trend whose growth reverts to a long-run mean, an AR(2) cycle with stochastic volatility, and pandemic scale factors from 2020Q1. Parameters are estimated on published data; trend and cycle are then redrawn with the nowcast and the forecast appended, which steadies the end of the sample."
 nc_gap_p2: "Details in the methodology note."
 nc_record_h: "Track record"
-nc_record_meta: "nowcasts as published, live since August 2026"
+nc_record_meta: "published editions, since December 2026"
 nc_th_quarter: "Quarter"
 nc_th_published: "Published"
 nc_th_days_before: "Days before"
