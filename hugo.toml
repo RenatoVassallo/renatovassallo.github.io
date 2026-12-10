@@ -58,25 +58,29 @@ enableRobotsTXT = true
       url = "/research/"
       weight = 1
     [[languages.en.menus.main]]
+      name = "NowForecasting"
+      url = "/nowcast/"
+      weight = 2
+    [[languages.en.menus.main]]
       name = "Software"
       url = "/software/"
-      weight = 2
+      weight = 3
     [[languages.en.menus.main]]
       name = "Teaching"
       url = "/teaching/"
-      weight = 3
+      weight = 4
     [[languages.en.menus.main]]
       name = "Writing"
       url = "/posts/"
-      weight = 4
+      weight = 5
     [[languages.en.menus.main]]
       name = "About"
       url = "/about/"
-      weight = 5
+      weight = 6
     [[languages.en.menus.main]]
       name = "CV"
       url = "/cv/"
-      weight = 6
+      weight = 7
 
   # Spanish: the nowcast section only; the menu links to the English pages for the rest
   [languages.es]
@@ -91,25 +95,29 @@ enableRobotsTXT = true
       url = "/research/"
       weight = 1
     [[languages.es.menus.main]]
+      name = "NowForecasting"
+      url = "/es/nowcast/"
+      weight = 2
+    [[languages.es.menus.main]]
       name = "Software"
       url = "/software/"
-      weight = 2
+      weight = 3
     [[languages.es.menus.main]]
       name = "Docencia"
       url = "/teaching/"
-      weight = 3
+      weight = 4
     [[languages.es.menus.main]]
       name = "Escritos"
       url = "/posts/"
-      weight = 4
+      weight = 5
     [[languages.es.menus.main]]
       name = "Sobre mí"
       url = "/about/"
-      weight = 5
+      weight = 6
     [[languages.es.menus.main]]
       name = "CV"
       url = "/cv/"
-      weight = 6
+      weight = 7
 
 # Spanish has no home, taxonomy or 404 pages of its own: only translated sections render
 [[cascade]]
