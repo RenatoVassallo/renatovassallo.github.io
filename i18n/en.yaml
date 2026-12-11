@@ -201,7 +201,7 @@ nc_fc_table: "Forecast by quarter, % y/y"
 nc_fc_th_q: "Quarter"
 nc_fc_th_med: "Central"
 nc_fc_table_note: "First row: the published nowcast, the mode of its density, with highest-density bands. Then medians with central bands: 60% = 20th to 80th percentile, 90% = 5th to 95th."
-nc_fc_p1: "Quarterly Bayesian VAR in year-on-year growth of Peru's and China's GDP, the terms of trade and BCRP three-month business expectations. Each parameter draw pins the current quarter to a draw from the nowcast's published distribution (and China's, while unpublished, to its satellite nowcast) and conditions on data already released; the fan is the resulting predictive distribution, mixed over draws."
+nc_fc_p1: "Quarterly Bayesian VAR with Peru's GDP as the log of its seasonally adjusted level, year-on-year growth of China's GDP and of the terms of trade, and BCRP three-month business expectations; Peru's year-on-year growth follows by identity. Each parameter draw pins the current quarter to a draw from the nowcast's published distribution (and China's, while unpublished, to its satellite nowcast) and conditions on data already released; the fan is the resulting predictive distribution, mixed over draws, with its spread around the median adjusted by a factor calibrated on the model's own past forecasts."
 nc_fc_p2: "Evaluated in pseudo real time against a random walk and an autoregression; scores and band coverage are in the methodology note."
 # scenario tool (The forecast)
 nc_sc_mode_aria: "Forecast or conditional projection"
