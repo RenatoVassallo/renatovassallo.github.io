@@ -86,7 +86,7 @@ nc_info_help: "Share of the monthly releases the models expect for this quarter 
 nc_info_meta: "information index {{ .p }}%"
 nc_update_cadence: "About twice a month"
 nc_quarter_h: "The quarter so far"
-nc_weekly_readings: "{{ .n }} readings (the 8th and the 22nd)"
+nc_weekly_readings: "{{ .n }} readings"
 nc_n_moves: "{{ .n }} moves"
 nc_fig_path: "Nowcast, last cycle and this one, % y/y"
 nc_fig_path_caption: "Two nowcast cycles, each the 120 days before its GDP release, drawn in sequence. Grey: the {{ .prev }} cycle with 30%, 60% and 90% bands as calibrated at each date (pseudo real time), ending at the outcome. Colour: {{ .q }} up to this update, bands as they stood each week; numbered markers are the moves listed below. Dashed: the latest nowcast carried to the release."
