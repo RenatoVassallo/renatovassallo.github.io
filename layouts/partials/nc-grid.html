@@ -19,5 +19,5 @@
 </span></dd></div>
 {{- end }}
 {{- with .gap }}{{ if isset . "median" }}{{ $gl := cond (isset . "lo68") 68 60 }}{{ $glo := index . (printf "lo%d" $gl) }}
-<div><dt class="label">{{ T "nc_gap_label" (dict "q" $n.quarter) }}</dt><dd class="{{ $cls }}">{{ partial "num.html" (dict "v" .median "f" "%+.1f" "m" true) }}{{ if ne $glo nil }}<span class="nc-grid__sub">{{ T "nc_band" (dict "lvl" $gl) }} {{ partial "nc-rng.html" (dict "lo" $glo "hi" (index . (printf "hi%d" $gl)) "m" true) }}</span>{{ end }}</dd></div>
+<div><dt class="label">{{ T "nc_gap_label" (dict "q" $n.quarter) }}</dt><dd class="{{ $cls }}">{{ if and (lt .median 0.05) (gt .median -0.05) }}{{ partial "num.html" (dict "v" 0.0 "f" "%.1f") }}{{ else }}{{ partial "num.html" (dict "v" .median "f" "%+.1f" "m" true) }}{{ end }}{{ if ne $glo nil }}<span class="nc-grid__sub">{{ T "nc_band" (dict "lvl" $gl) }} {{ partial "nc-rng.html" (dict "lo" $glo "hi" (index . (printf "hi%d" $gl)) "m" true) }}</span>{{ end }}</dd></div>
 {{- end }}{{ end }}

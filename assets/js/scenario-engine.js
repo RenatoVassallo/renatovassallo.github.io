@@ -10,10 +10,13 @@
    the impulse blocks theta. The fan is the exact quantile of the equal-weight
    mixture of these Gaussians (Rao-Blackwellised: no simulated shocks).
    Severity: d2 of the user's cells given the h0 conditions, from the same
-   Cholesky factor. */
+   Cholesky factor.
+   Spread factor (payload "spread", one per step, 1 at h0): the target's path
+   is published as med + k (y - med), med the predictive median of the step
+   under the conditions in force; per draw the mean and sd are mapped. */
 (function (root) {
   "use strict";
-  var VERSION = 3;
+  var VERSION = 4;
 
   /* standard normal CDF: Hart (1968), as in forecast/scenario.py:ncdf */
   function ncdf(x) {
@@ -172,6 +175,19 @@
         }
         mu[mo + row] = acc;
         sd[mo + row] = Math.sqrt(Math.max(this.S[sr + row] - ss, 0));
+      }
+    }
+    if (p.spread) {
+      var cm = new Float64Array(D), cs = new Float64Array(D);
+      for (var h = 1; h < this.H; h++) {
+        var kk = p.spread[h], c = this.cell(h, p.target);
+        if (kk === 1 || isC[c] >= 0) continue;
+        for (d = 0; d < D; d++) { cm[d] = mu[d * N + c]; cs[d] = sd[d * N + c]; }
+        var med = mixQuantile(cm, cs, 0.5);
+        for (d = 0; d < D; d++) {
+          mu[d * N + c] = med + kk * (mu[d * N + c] - med);
+          sd[d * N + c] = kk * sd[d * N + c];
+        }
       }
     }
     return { mu: mu, sd: sd, d2: d2, q: q - k0 };
